@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7MGSKM9BJX');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Abney Effect &amp; Bezold–Brücke Hue-Shift Calculator – Perceptual Color Scales</title>
+    <meta name="description" content="Compensate for the Abney effect (white dilution hue drift) and Bezold–Brücke luminance shift to build perceptually constant tint/shade scales—or emulate natural sunlight-to-shadow hue bending for painting and UI design.">
+    <link rel="canonical" href="https://colorwheel.app/tools/hue-shift-compensator/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/hue-shift-compensator/">
+    <meta property="og:title" content="Free Abney Effect &amp; Bezold–Brücke Hue-Shift Calculator">
+    <meta property="og:description" content="Stop blue tints from turning purple and yellow shades from turning muddy green. Calculate exact perceptual hue-shift ramps with CSS export.">
+    <meta property="og:site_name" content="Color Wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Abney Effect &amp; Bezold–Brücke Hue-Shift Lab">
+    <meta name="twitter:description" content="Turn optical hue-drift physics into clean UI color ramps and natural sunlit painting scales.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Abney Effect & Bezold–Brücke Hue-Shift Calculator",
+          "url": "https://colorwheel.app/tools/hue-shift-compensator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free online color science tool compensating for the Abney Effect and Bezold–Brücke hue shift across 7-step tint and shade ramps, or emulating natural optical sunlight-to-shadow hue shifting."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Abney & Bezold–Brücke Hue-Shift Lab", "item": "https://colorwheel.app/tools/hue-shift-compensator/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is the Abney effect in color theory?", "acceptedAnswer": { "@type": "Answer", "text": "Discovered by William Abney in 1909, the Abney effect describes how adding pure white light or pigment shifts a color's perceived hue—most visibly pushing blues toward violet-purple and reds toward pink-magenta." } },
+            { "@type": "Question", "name": "What is the Bezold–Brücke hue shift?", "acceptedAnswer": { "@type": "Answer", "text": "Documented by Wilhelm von Bezold (1873) and Ernst Brücke (1878), changing light intensity bends perceived hues toward yellow or blue in bright light, and away from them in dim shadows—except at the four invariant unique hues." } },
+            { "@type": "Question", "name": "How do UI designers and painters use hue shifting?", "acceptedAnswer": { "@type": "Answer", "text": "UI design systems counter-shift tints and shades so a 100–900 brand ramp stays perceptually faithful to its base hue, while painters use forward Bezold–Brücke hue shifting to give highlights warm radiance and shadows rich depth." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        :root { --color-bg: #FAECF6; --color-text: #1D1D1F; }
+        body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; background-color: var(--color-bg); padding-top: 50px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 50px; width: 100%; background-color: var(--color-text); position: fixed; top: 0; left: 0; z-index: 1000; }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: white; text-decoration: none; }
+        .link-button { font-size: 20px; font-weight: 300; display: inline-block; padding: 10px 20px; background-color: var(--color-text); color: white; text-decoration: none; cursor: pointer; }
+
+        .tool-button { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: pointer; font-weight: 500; font-size: 13px; width: 102px; transition: background-color 0.2s; text-align: center; user-select: none; box-sizing: border-box; }
+        .tool-button:hover { background-color: #f0f0f0; }
+        .tool-button.is-active { background-color: var(--color-text); color: white; }
+        .tool-button.auto-width { width: auto; padding: 7px 12px; }
+
+       .tool-text-box { all: unset; display: inline-block; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: default; font-weight: 600; font-size: 13px;
+    width: 102px; text-align: center; box-sizing: border-box;}
+        .tool-text-box.auto-width { width: auto; padding: 7px 12px; font-weight: 500; }
+
+        .tool-text-field { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; font-weight: 500; font-size: 13px; width: 102px; text-align: center; cursor: text; box-sizing: border-box; }
+        .tool-text-field:focus { box-shadow: 0 0 0 2px var(--color-text); }
+
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: var(--color-text); color: white; padding: 10px 20px; z-index: 1000; opacity: 0; transition: opacity 0.35s; pointer-events: none; font-size: 14px; }
+
+        .slider { -webkit-appearance: none; appearance: none; height: 2px; background: white; border-radius: 1px; outline: none; width: 100%; margin: 9px 0; display: block; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; }
+        .slider::-moz-range-thumb { width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; border-color: white; }
+        .on-white-surface .slider, .on-white-surface .slider::-webkit-slider-thumb, .on-white-surface .slider::-moz-range-thumb { background: var(--color-text); border-color: var(--color-text); }
+
+        .tool-viewport { height: calc(100vh - 50px); height: calc(100dvh - 50px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+
+        .ramps-stage { flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; width: 100%; }
+        .ramp-row { flex: 1 1 0%; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); position: relative; }
+        .ramp-tag { position: absolute; top: 16px; left: 16px; display: flex; z-index: 5; pointer-events: none; }
+
+        .swatch-cell { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 12px 10px; gap: 4px; cursor: pointer; box-sizing: border-box; user-select: none; overflow: hidden; }
+        .swatch-cell.is-base::after { content: ''; position: absolute; inset: 0; border: 3px solid currentColor; opacity: 0.7; pointer-events: none; }
+        .swatch-step { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; opacity: 0.85; }
+        .swatch-hex { font-size: 13px; font-weight: 600; }
+        .swatch-shift { font-size: 12px; font-weight: 400; opacity: 0.92; }
+
+        .controls-section { flex: 0 0 auto; padding: 10px 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; }
+        .controls-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .explain-text { text-align: center; font-size: 14px; font-weight: 400; line-height: 1.35; max-width: 920px; margin: 0 auto; }
+        .sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; width: 100%; }
+        .slider-block { display: flex; flex-direction: column; }
+        .slider-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .presets-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .seo-section { background-color: #18181b; color: #f4f4f5; padding: 60px 20px; border-top: 1px solid #27272a; }
+        .seo-container { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #ffffff; text-align: left; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 36px 0 12px; color: #ffffff; }
+        .seo-container h3 { font-size: 16px; font-weight: 500; margin: 22px 0 6px; color: #ffffff; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #d4d4d8; margin-bottom: 14px; }
+        .seo-container code { background: #27272a; padding: 2px 6px; color: #ffffff; font-size: 13px; }
+        .seo-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .seo-table th, .seo-table td { border: 1px solid #3f3f46; padding: 10px 12px; text-align: left; }
+        .seo-table th { background-color: #27272a; color: #ffffff; font-weight: 500; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 760px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .ramps-stage { min-height: 360px; }
+            .ramp-row { grid-template-columns: repeat(7, minmax(0, 1fr)); min-height: 170px; }
+            .swatch-hex { font-size: 10px; }
+            .swatch-shift { font-size: 10px; }
+            .sliders-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left-block"><a href="/tools/" class="top-nav-btn">Tools</a></div>
+        <div class="top-nav-right-block"><a href="/" class="top-nav-btn">Download App</a></div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div class="ramps-stage" aria-label="Raw vs Optical Hue-Shifted Color Ramps">
+            <div id="raw-ramp" class="ramp-row" aria-label="Uncompensated Straight Hue Ramp"></div>
+            <div id="optical-ramp" class="ramp-row" aria-label="Abney and Bezold-Brucke Adjusted Ramp"></div>
+        </div>
+
+        <section id="controls-section" class="controls-section" aria-label="Hue Shift Controls">
+            <div class="controls-top-row">
+                <div class="control-group" role="group" aria-label="Optical Mode">
+                    <button id="mode-compensate" class="tool-button auto-width is-active" type="button">COMPENSATE (CONSTANT HUE)</button>
+                    <button id="mode-natural" class="tool-button auto-width" type="button">NATURAL LIGHT (B–B SHIFT)</button>
+                </div>
+                <div class="control-group" role="group" aria-label="Export Actions">
+                    <button id="copy-hex-all" class="tool-button auto-width" type="button">COPY 7 HEX</button>
+                    <button id="copy-css-btn" class="tool-button auto-width" type="button">COPY CSS SCALE</button>
+                </div>
+            </div>
+
+            <div id="explain-text" class="explain-text"></div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Base Hue — 226°</div>
+                        <input type="text" id="hex-input" class="tool-text-field" aria-label="Base HEX Color">
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Base Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="strength-label" class="tool-text-box auto-width">Optical Correction — 100%</div>
+                        <button id="reset-strength-btn" class="tool-button" type="button">100%</button>
+                    </div>
+                    <input type="range" class="slider" id="strength-slider" min="0" max="160" step="5" value="100" aria-label="Hue Shift Strength">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 82%</div>
+                        <button id="copy-base-btn" class="tool-button" type="button">COPY BASE</button>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Base Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 78%</div>
+                        <div id="pole-box" class="tool-text-box auto-width">Drift: Blue → Violet</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Base Brightness">
+                </div>
+            </div>
+
+            <div class="presets-row">
+                <div class="tool-text-box auto-width">PRESETS</div>
+                <button class="tool-button auto-width preset-btn" data-mode="compensate" data-hex="#244EC7" type="button">Ultramarine (Abney Fix)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="compensate" data-hex="#D62B2B" type="button">Cadmium Red (Pink Fix)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="natural" data-hex="#F0C419" type="button">Yellow (Avoid Muddy Olive)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="natural" data-hex="#2E9E5B" type="button">Foliage Sunlight → Shadow</button>
+                <button class="tool-button auto-width preset-btn" data-mode="compensate" data-hex="#E86A17" type="button">UI Orange Scale</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Abney Effect &amp; Bezold–Brücke Hue-Shift Calculator</h1>
+            <p>Why do straight digital tints of blue turn lavender-purple, why do red tints turn pink-magenta, and why do darkened yellows turn sickly olive? Two classic vision-science phenomena explain it: the <strong>Abney Effect</strong> (1909) and the <strong>Bezold–Brücke Shift</strong> (1873–1878). Compare the uncompensated straight-hue strip on top with the optically corrected strip below, then click any swatch to copy its HEX.</p>
+
+            <h2>How Perceived Hue Drifts Across the Spectrum</h2>
+            <table class="seo-table">
+                <thead><tr><th>Base Hue Zone</th><th>Raw Tint / Highlight Drift</th><th>Raw Shadow Drift</th><th>Optical Counter-Shift</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Blue (210°–265°)</strong></td><td>Abney pulls tints toward violet/purple</td><td>Darkens slightly cooler</td><td>Nudge tints toward cyan (<code>-ΔH</code>) for pure blue</td></tr>
+                    <tr><td><strong>Red (350°–25°)</strong></td><td>Abney pulls tints toward pink/magenta</td><td>Drifts toward dull maroon</td><td>Nudge tints warmer (<code>+ΔH</code>) or shadows cooler</td></tr>
+                    <tr><td><strong>Yellow (48°–72°)</strong></td><td>Near invariant unique yellow (~57°)</td><td>Turns muddy olive-green</td><td>Shift shades warmer toward ochre/orange (<code>-ΔH</code>)</td></tr>
+                    <tr><td><strong>Green (110°–165°)</strong></td><td>Bright light bends toward yellow-green</td><td>Shadows lean cool blue-green</td><td>Natural sunlight mode amplifies warm/cool depth</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>When should I use COMPENSATE vs. NATURAL LIGHT?</h3>
+            <p>Choose <strong>COMPENSATE (CONSTANT HUE)</strong> for UI design systems, data visualization, and clean pigment tinting where every shade from <code>900</code> to <code>100</code> must read as the same brand hue. Choose <strong>NATURAL LIGHT (B–B SHIFT)</strong> for illustration, pixel art, and painting to emulate warm sunlit highlights and rich, atmospheric shadows.</p>
+            <h3>What are the four Invariant (Unique) Hues?</h3>
+            <p>Psychological Unique Yellow (~57°), Unique Green (~145°), Unique Blue (~215°), and Unique Red (~358°) experience near-zero Bezold–Brücke shift as brightness changes; all intermediate hues bend toward Yellow or Blue as luminance rises.</p>
+            <h3>Can I export the scale directly into CSS?</h3>
+            <p>Yes—click <strong>COPY CSS SCALE</strong> to copy clean custom properties from <code>--color-900</code> (deepest shadow) through <code>--color-500</code> (your base) to <code>--color-100</code> (lightest tint).</p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/albers-transparency/" class="link-button">Albers Transparency</a>
+                <a href="/tools/isoluminance-hk-calculator/" class="link-button">Isoluminance &amp; H–K Lab</a>
+                <a href="/tools/optical-mixing-bezold/" class="link-button">Optical Mixing &amp; Bezold</a>
+                <a href="/tools/tint-tone-shade/" class="link-button">Tint, Tone &amp; Shade</a>
+                <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function wrapHue(h) { return ((h % 360) + 360) % 360; }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [h%360, max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=wrapHue(h); s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function angleDiff(a, b) { const d = Math.abs(wrapHue(a) - wrapHue(b)); return d > 180 ? 360 - d : d; }
+
+        // Psychophysical Bezold-Brucke shift (degrees per +1 luminance unit toward bright)
+        // Pivots at 4 unique hues: Red(0), Yellow(57), Green(145), Blue(215)
+        function bezoldBruckeSlope(h) {
+            h = wrapHue(h);
+            if (h < 57)  return  16 * Math.sin((h / 57) * Math.PI);              // Red-Orange shifts toward Yellow (+)
+            if (h < 145) return -14 * Math.sin(((h - 57) / 88) * Math.PI);       // Yellow-Green shifts toward Yellow (-)
+            if (h < 215) return  12 * Math.sin(((h - 145) / 70) * Math.PI);      // Blue-Green shifts toward Blue (+)
+            return -15 * Math.sin(((h - 215) / 145) * Math.PI);                  // Violet-Purple shifts toward Blue (-)
+        }
+
+        // Psychophysical Abney shift (perceived hue drift in degrees when diluted with white)
+        // Blue/Violet drifts + toward magenta; Red drifts - toward pink; Yellow-Green drifts - toward yellow
+        function abneyWhiteDrift(h) {
+            h = wrapHue(h);
+            const bluePurpleDrift =  18 * Math.exp(-Math.pow(angleDiff(h, 240) / 42, 2));
+            const redPinkDrift    = -13 * Math.exp(-Math.pow(angleDiff(h, 5) / 30, 2));
+            const ygYellowDrift   =  -9 * Math.exp(-Math.pow(angleDiff(h, 102) / 34, 2));
+            return bluePurpleDrift + redPinkDrift + ygYellowDrift;
+        }
+
+        function describeZone(h) {
+            h = wrapHue(h);
+            if (h >= 205 && h <= 275) return 'Abney: Blue → Violet';
+            if (h >= 340 || h <= 28)  return 'Abney: Red → Pink';
+            if (h >= 42 && h <= 72)   return 'B–B: Yellow → Olive Shadow';
+            if (h > 72 && h < 160)    return 'B–B: Green → Yellow Light';
+            if (h > 28 && h < 42)     return 'B–B: Orange → Yellow Light';
+            if (h >= 160 && h < 205)  return 'B–B: Cyan → Blue Light';
+            return 'B–B: Violet → Blue Light';
+        }
+
+        function buildScale(baseHsb, mode, strengthPct) {
+            const [h0, s0, v0] = baseHsb;
+            const k = strengthPct / 100;
+            const steps = [
+                { token: '900', label: 'Deep Shadow', dir: -1.0 },
+                { token: '800', label: 'Shadow',      dir: -0.66 },
+                { token: '700', label: 'Mid Shade',   dir: -0.33 },
+                { token: '500', label: 'BASE',        dir:  0.0 },
+                { token: '300', label: 'Light Tint',  dir:  0.34 },
+                { token: '200', label: 'Pale Tint',   dir:  0.67 },
+                { token: '100', label: 'Highlight',   dir:  1.0 }
+            ];
+
+            const bb = bezoldBruckeSlope(h0);
+            const ab = abneyWhiteDrift(h0);
+            const chromaFactor = clamp(s0 / 0.65, 0, 1);
+
+            const raw = [], opt = [];
+            steps.forEach(st => {
+                let s = s0, v = v0;
+                if (st.dir < 0) {
+                    const u = -st.dir;
+                    v = clamp(v0 * (1 - 0.72 * u) + 0.06 * (1 - u), 0.10, v0);
+                    s = s0 === 0 ? 0 : clamp(s0 + (1 - s0) * 0.28 * u, 0, 1);
+                } else if (st.dir > 0) {
+                    const u = st.dir;
+                    v = clamp(v0 + (0.98 - v0) * Math.pow(u, 0.78), v0, 0.99);
+                    s = clamp(s0 * (1 - 0.80 * u), 0, 1);
+                }
+
+                const rawRgb = hsbToRgb(h0, s, v);
+                raw.push({ ...st, rgb: rawRgb, hex: rgbToHex(rawRgb), lum: relativeLuminance(rawRgb), shift: 0 });
+
+                let deltaH = 0;
+                if (st.dir !== 0 && chromaFactor > 0.02) {
+                    const whiteAdded = Math.max(0, st.dir);
+                    if (mode === 'compensate') {
+                        // Counteract Abney white-dilution drift and Bezold-Brucke intensity drift
+                        deltaH = (-ab * whiteAdded - bb * st.dir * 0.65) * k * chromaFactor;
+                    } else {
+                        // Natural Sunlight-to-Shadow: highlights bend toward warm yellow/bright B-B; shadows cool/enrich
+                        const warmSun = (h0 >= 45 && h0 <= 70 && st.dir < 0) ? (18 * st.dir) : 0; // stops olive yellow shadows by warming toward ochre
+                        const naturalBB = bb * st.dir * 1.15;
+                        const coolShadowBias = (st.dir < 0 && h0 > 70 && h0 < 210) ? (-14 * st.dir) : 0; // greens cool toward blue in shadow
+                        deltaH = (naturalBB + warmSun + coolShadowBias) * k * chromaFactor;
+                    }
+                }
+                const optRgb = hsbToRgb(wrapHue(h0 + deltaH), s, v);
+                opt.push({ ...st, rgb: optRgb, hex: rgbToHex(optRgb), lum: relativeLuminance(optRgb), shift: deltaH });
+            });
+            return { raw, opt };
+        }
+
+        const state = { base: rgbToHsb(parseHex('#244EC7')), mode: 'compensate', strength: 100 };
+
+        const rawRamp = document.getElementById('raw-ramp'), opticalRamp = document.getElementById('optical-ramp');
+        const controls = document.getElementById('controls-section'), explainText = document.getElementById('explain-text');
+        const modeComp = document.getElementById('mode-compensate'), modeNat = document.getElementById('mode-natural');
+        const hueLabel = document.getElementById('hue-label'), satLabel = document.getElementById('sat-label'), briLabel = document.getElementById('bri-label'), strengthLabel = document.getElementById('strength-label');
+        const hexInput = document.getElementById('hex-input'), hueSlider = document.getElementById('hue-slider'), satSlider = document.getElementById('sat-slider'), briSlider = document.getElementById('bri-slider'), strengthSlider = document.getElementById('strength-slider');
+        const poleBox = document.getElementById('pole-box'), toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600); }
+        function copyText(txt, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); showToast(msg || ('Copied ' + txt)); }
+
+        function renderRow(container, list, tagText, showShift) {
+            container.innerHTML = '<div class="ramp-tag"><div class="tool-text-box auto-width">' + tagText + '</div></div>';
+            list.forEach(item => {
+                const cell = document.createElement('div');
+                cell.className = 'swatch-cell' + (item.dir === 0 ? ' is-base' : '');
+                cell.style.backgroundColor = item.hex;
+                cell.style.color = item.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                cell.setAttribute('role', 'button'); cell.setAttribute('tabindex', '0');
+                const shiftStr = showShift ? (item.dir === 0 ? 'BASE (0°)' : ((item.shift >= 0 ? '+' : '') + item.shift.toFixed(1) + '°')) : (item.dir === 0 ? 'BASE (0°)' : '0.0°');
+                cell.innerHTML = '<div class="swatch-step">' + item.token + '</div><div class="swatch-hex">' + item.hex + '</div><div class="swatch-shift">' + shiftStr + '</div>';
+                cell.addEventListener('click', () => copyText(item.hex));
+                container.appendChild(cell);
+            });
+        }
+
+        function update(skipHex) {
+            const { raw, opt } = buildScale(state.base, state.mode, state.strength);
+            renderRow(rawRamp, raw, 'RAW STRAIGHT HUE (UNCOMPENSATED)', false);
+            renderRow(opticalRamp, opt, state.mode === 'compensate' ? 'ABNEY + B–B COMPENSATED (CONSTANT PERCEIVED HUE)' : 'NATURAL SUNLIGHT → SHADOW (BEZOLD–BRÜCKE SHIFT)', true);
+
+            const baseItem = raw[3];
+            controls.style.backgroundColor = baseItem.hex;
+            controls.style.color = baseItem.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            controls.classList.toggle('on-white-surface', baseItem.lum > 0.88);
+
+            modeComp.classList.toggle('is-active', state.mode === 'compensate');
+            modeNat.classList.toggle('is-active', state.mode === 'natural');
+
+            hueLabel.textContent = 'Base Hue — ' + Math.round(state.base[0]) + '°';
+            satLabel.textContent = 'Saturation — ' + Math.round(state.base[1]*100) + '%';
+            briLabel.textContent = 'Brightness — ' + Math.round(state.base[2]*100) + '%';
+            strengthLabel.textContent = (state.mode === 'compensate' ? 'Optical Correction — ' : 'Natural Shift — ') + state.strength + '%';
+            poleBox.textContent = describeZone(state.base[0]);
+
+            const maxShift = Math.max(...opt.map(x => Math.abs(x.shift)));
+            explainText.textContent = (state.mode === 'compensate'
+                ? 'Counter-shifting up to ' + maxShift.toFixed(1) + '° to eliminate Abney white-dilution & Bezold–Brücke hue drift.'
+                : 'Applying natural Bezold–Brücke optical shift (up to ' + maxShift.toFixed(1) + '°) from sunlit highlights to deep shadows.') + ' Click any swatch to copy HEX.';
+
+            if (!skipHex) hexInput.value = baseItem.hex;
+            hueSlider.value = Math.round(state.base[0]);
+            satSlider.value = state.base[1].toFixed(2);
+            briSlider.value = state.base[2].toFixed(2);
+            strengthSlider.value = state.strength;
+        }
+
+        modeComp.addEventListener('click', () => { state.mode = 'compensate'; update(); });
+        modeNat.addEventListener('click', () => { state.mode = 'natural'; update(); });
+        hueSlider.addEventListener('input', () => { state.base = [parseFloat(hueSlider.value), state.base[1], state.base[2]]; update(); });
+        satSlider.addEventListener('input', () => { state.base = [state.base[0], parseFloat(satSlider.value), state.base[2]]; update(); });
+        briSlider.addEventListener('input', () => { state.base = [state.base[0], state.base[1], parseFloat(briSlider.value)]; update(); });
+        strengthSlider.addEventListener('input', () => { state.strength = parseInt(strengthSlider.value, 10); update(); });
+        document.getElementById('reset-strength-btn').addEventListener('click', () => { state.strength = 100; update(); });
+
+        hexInput.addEventListener('input', () => {
+            const p = parseHex(hexInput.value);
+            if (p) { const next = rgbToHsb(p); state.base = [next[1]===0?state.base[0]:next[0], next[1], next[2]]; update(true); }
+        });
+        hexInput.addEventListener('blur', () => update());
+
+        document.getElementById('copy-base-btn').addEventListener('click', () => copyText(hexInput.value));
+        document.getElementById('copy-hex-all').addEventListener('click', () => {
+            const { opt } = buildScale(state.base, state.mode, state.strength);
+            copyText(opt.map(i => i.hex).join(', '), 'Copied 7 optical HEX codes');
+        });
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const { opt } = buildScale(state.base, state.mode, state.strength);
+            const lines = [':root {'];
+            opt.forEach(i => lines.push('  --color-' + i.token + ': ' + i.hex + ';'));
+            lines.push('}');
+            copyText(lines.join('\n'), 'Copied CSS scale');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            state.mode = btn.dataset.mode;
+            state.base = rgbToHsb(parseHex(btn.dataset.hex));
+            state.strength = 100;
+            update();
+        }));
+
+        update();
+    })();
+    </script>
+</body>
+</html>

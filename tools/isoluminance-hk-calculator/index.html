@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7MGSKM9BJX');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Helmholtz–Kohlrausch &amp; Isoluminance Calculator – Perceived Brightness vs. Luminance</title>
+    <meta name="description" content="Measure the Helmholtz–Kohlrausch chroma-brightness boost, test Margaret Livingstone's Impressionist isoluminant shimmer, detect chromostereopsis, and snap any color to true isoluminance or equal perceived brightness.">
+    <link rel="canonical" href="https://colorwheel.app/tools/isoluminance-hk-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/isoluminance-hk-calculator/">
+    <meta property="og:title" content="Free Helmholtz–Kohlrausch &amp; Isoluminance Calculator">
+    <meta property="og:description" content="Compare true CIE luminance (Y) against perceived chromatic brightness (L_HK), create Monet-style isoluminant shimmer, or fix vibrating UI edges.">
+    <meta property="og:site_name" content="Color Wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Helmholtz–Kohlrausch &amp; Isoluminance Lab">
+    <meta name="twitter:description" content="Why vivid blue looks brighter than an equal-luminance gray—and how to create or avoid isoluminant vibration.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Helmholtz–Kohlrausch & Isoluminance Calculator",
+          "url": "https://colorwheel.app/tools/isoluminance-hk-calculator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Interactive color science tool calculating CIE Luminance (Y), Helmholtz-Kohlrausch perceived brightness boost, isoluminant edge shimmer, and red-blue chromostereopsis."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Helmholtz–Kohlrausch & Isoluminance Lab", "item": "https://colorwheel.app/tools/isoluminance-hk-calculator/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is the Helmholtz–Kohlrausch effect?", "acceptedAnswer": { "@type": "Answer", "text": "The Helmholtz–Kohlrausch effect is a visual phenomenon where highly saturated colors—especially deep blues, violets, magentas, and reds—appear noticeably brighter than neutral grays or yellows that have the exact same measured CIE luminance." } },
+            { "@type": "Question", "name": "What is isoluminance in painting and UI design?", "acceptedAnswer": { "@type": "Answer", "text": "Two colors are isoluminant when they have identical luminance (Y) but different hues. As neurobiologist Margaret Livingstone documented in Monet's Impression, Sunrise, isoluminant edges cause a shimmering, floating sensation—magical in art, but fatiguing for UI text." } },
+            { "@type": "Question", "name": "What causes red-on-blue text to look 3D or blurry?", "acceptedAnswer": { "@type": "Answer", "text": "Chromostereopsis occurs because the human eye's lens focuses short-wavelength blue light and long-wavelength red light at slightly different depths, making saturated red and blue elements appear to pop forward or sink backward." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        :root { --color-bg: #FAECF6; --color-text: #1D1D1F; }
+        body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; background-color: var(--color-bg); padding-top: 50px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 50px; width: 100%; background-color: var(--color-text); position: fixed; top: 0; left: 0; z-index: 1000; }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: white; text-decoration: none; }
+        .link-button { font-size: 20px; font-weight: 300; display: inline-block; padding: 10px 20px; background-color: var(--color-text); color: white; text-decoration: none; cursor: pointer; }
+
+        .tool-button { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: pointer; font-weight: 500; font-size: 13px; width: 102px; transition: background-color 0.2s; text-align: center; user-select: none; box-sizing: border-box; }
+        .tool-button:hover { background-color: #f0f0f0; }
+        .tool-button.is-active { background-color: var(--color-text); color: white; }
+        .tool-button.auto-width { width: auto; padding: 7px 12px; }
+
+        .tool-text-box { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: default; font-weight: 600; font-size: 13px; width: 102px; text-align: center; box-sizing: border-box; }
+        .tool-text-box.auto-width { width: auto; padding: 7px 12px; font-weight: 500; }
+
+        .tool-text-field { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; font-weight: 500; font-size: 13px; width: 102px; text-align: center; cursor: text; box-sizing: border-box; }
+        .tool-text-field:focus { box-shadow: 0 0 0 2px var(--color-text); }
+
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: var(--color-text); color: white; padding: 10px 20px; z-index: 1000; opacity: 0; transition: opacity 0.35s; pointer-events: none; font-size: 14px; }
+
+        .slider { -webkit-appearance: none; appearance: none; height: 2px; background: white; border-radius: 1px; outline: none; width: 100%; margin: 9px 0; display: block; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; }
+        .slider::-moz-range-thumb { width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; border-color: white; }
+        .on-white-surface .slider, .on-white-surface .slider::-webkit-slider-thumb, .on-white-surface .slider::-moz-range-thumb { background: var(--color-text); border-color: var(--color-text); }
+
+        .tool-viewport { height: calc(100vh - 50px); height: calc(100dvh - 50px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+
+        .hk-stage { flex: 1 1 0%; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .stage-pane { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box; overflow: hidden; }
+        .pane-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; z-index: 2; }
+        .pane-stack { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+        .pane-stack.right { align-items: flex-end; }
+
+        .shimmer-demo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; }
+        .monet-sun { width: 126px; height: 126px; border-radius: 50%; pointer-events: auto; cursor: pointer; }
+        .shimmer-sample { font-size: 26px; font-weight: 600; letter-spacing: 0.04em; text-align: center; padding: 4px 12px; pointer-events: auto; cursor: pointer; }
+
+        .metric-caption { font-size: 13px; font-weight: 400; line-height: 1.4; opacity: 0.94; z-index: 2; }
+        .stage-pane.is-selected::after { content: ''; position: absolute; inset: 0; border: 3px solid currentColor; opacity: 0.65; pointer-events: none; }
+
+        .controls-section { flex: 0 0 auto; padding: 10px 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; }
+        .controls-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .explain-text { text-align: center; font-size: 14px; font-weight: 400; line-height: 1.35; max-width: 920px; margin: 0 auto; }
+        .sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; width: 100%; }
+        .slider-block { display: flex; flex-direction: column; }
+        .slider-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .presets-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .seo-section { background-color: #18181b; color: #f4f4f5; padding: 60px 20px; border-top: 1px solid #27272a; }
+        .seo-container { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #ffffff; text-align: left; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 36px 0 12px; color: #ffffff; }
+        .seo-container h3 { font-size: 16px; font-weight: 500; margin: 22px 0 6px; color: #ffffff; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #d4d4d8; margin-bottom: 14px; }
+        .seo-container code { background: #27272a; padding: 2px 6px; color: #ffffff; font-size: 13px; }
+        .seo-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .seo-table th, .seo-table td { border: 1px solid #3f3f46; padding: 10px 12px; text-align: left; }
+        .seo-table th { background-color: #27272a; color: #ffffff; font-weight: 500; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 760px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .hk-stage { grid-template-columns: 1fr; min-height: 400px; }
+            .stage-pane { min-height: 200px; }
+            .monet-sun { width: 88px; height: 88px; }
+            .sliders-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left-block"><a href="/tools/" class="top-nav-btn">Tools</a></div>
+        <div class="top-nav-right-block"><a href="/" class="top-nav-btn">Download App</a></div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div class="hk-stage" aria-label="Isoluminance and Helmholtz-Kohlrausch Visual Test">
+            <div id="pane-color" class="stage-pane" role="button" tabindex="0" aria-label="Color View — Click background to edit Ground">
+                <div class="pane-top">
+                    <div class="pane-stack">
+                        <div class="tool-text-box auto-width">GROUND (A)</div>
+                        <div id="ground-hex-box" class="tool-text-box">#6B828C</div>
+                    </div>
+                    <div class="pane-stack right">
+                        <div class="tool-text-box auto-width">FIGURE (B)</div>
+                        <div id="figure-hex-box" class="tool-text-box">#F26A2E</div>
+                    </div>
+                </div>
+
+                <div class="shimmer-demo">
+                    <div id="monet-sun" class="monet-sun" title="Click to edit Figure (B)"></div>
+                    <div id="shimmer-sample" class="shimmer-sample" title="Click to edit Figure (B)">ISOLUMINANT EDGE</div>
+                </div>
+
+                <div class="pane-top">
+                    <div id="ground-hk-note" class="metric-caption"></div>
+                    <div id="figure-hk-note" class="metric-caption" style="text-align:right;"></div>
+                </div>
+            </div>
+
+            <div id="pane-squint" class="stage-pane" aria-label="True CIE Luminance Y Grayscale Squint Check">
+                <div class="pane-top">
+                    <div class="pane-stack">
+                        <div class="tool-text-box auto-width">TRUE LUMINANCE (Y)</div>
+                        <div id="delta-y-box" class="tool-text-box auto-width">ΔL* = 0.0</div>
+                    </div>
+                    <div class="pane-stack right">
+                        <div id="status-badge" class="tool-text-box auto-width">ISOLUMINANT</div>
+                        <button id="copy-pair-btn" class="tool-button" type="button">COPY PAIR</button>
+                    </div>
+                </div>
+
+                <div class="shimmer-demo">
+                    <div id="squint-sun" class="monet-sun"></div>
+                    <div id="squint-sample" class="shimmer-sample">LUMINANCE ONLY</div>
+                </div>
+
+                <div class="pane-top">
+                    <div id="squint-note-left" class="metric-caption">What the eye's "Where" pathway sees (zero chroma)</div>
+                    <div id="squint-note-right" class="metric-caption" style="text-align:right;"></div>
+                </div>
+            </div>
+        </div>
+
+        <section id="controls-section" class="controls-section" aria-label="Luminance and Helmholtz-Kohlrausch Controls">
+            <div class="controls-top-row">
+                <div class="control-group" role="group" aria-label="Active Color & Snap Solvers">
+                    <button id="edit-a-btn" class="tool-button auto-width" type="button">EDIT GROUND (A)</button>
+                    <button id="edit-b-btn" class="tool-button auto-width is-active" type="button">EDIT FIGURE (B)</button>
+                    <button id="snap-iso-btn" class="tool-button auto-width" type="button">SNAP ISOLUMINANT (Y)</button>
+                    <button id="snap-hk-btn" class="tool-button auto-width" type="button">MATCH PERCEIVED (H–K)</button>
+                </div>
+                <div class="control-group" role="group" aria-label="Quick Actions">
+                    <button id="swap-btn" class="tool-button auto-width" type="button">SWAP A/B</button>
+                    <button id="copy-hex-btn" class="tool-button auto-width" type="button">COPY ACTIVE</button>
+                    <button id="copy-report-btn" class="tool-button auto-width" type="button">COPY METRICS</button>
+                </div>
+            </div>
+
+            <div id="explain-text" class="explain-text"></div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Figure (B) — Hue</div>
+                        <input type="text" id="hex-input" class="tool-text-field" aria-label="Active HEX Color">
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation</div>
+                        <div id="hk-boost-box" class="tool-text-box auto-width">H–K Glow: +0.0 L*</div>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness</div>
+                        <div id="lstar-box" class="tool-text-box auto-width">CIE L*: 50.0</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="chroma-alert-box" class="tool-text-box auto-width">Chromostereopsis: None</div>
+                        <div id="hk-perc-box" class="tool-text-box auto-width">Perceived L_HK: 50.0</div>
+                    </div>
+                    <div style="height:20px; display:flex; align-items:center; font-size:12px; opacity:0.9;">Click SNAP ISOLUMINANT for Monet shimmer, or MATCH PERCEIVED to counter H–K glow.</div>
+                </div>
+            </div>
+
+            <div class="presets-row">
+                <div class="tool-text-box auto-width">PRESETS</div>
+                <button class="tool-button auto-width preset-btn" data-a="#7C8D96" data-b="#F07846" type="button">Monet: Impression, Sunrise</button>
+                <button class="tool-button auto-width preset-btn" data-a="#6B6B6B" data-b="#2C4BFF" type="button">H–K Blue vs Equal Gray</button>
+                <button class="tool-button auto-width preset-btn" data-a="#1025A8" data-b="#E62222" type="button">Red/Blue Chromostereopsis</button>
+                <button class="tool-button auto-width preset-btn" data-a="#1E9E5A" data-b="#E84A5F" type="button">Isoluminant Vibrating Edge</button>
+                <button class="tool-button auto-width preset-btn" data-a="#595959" data-b="#C724B1" type="button">H–K Vivid Magenta Glow</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Helmholtz–Kohlrausch &amp; Isoluminance Calculator – Perceived Brightness vs. True Luminance</h1>
+            <p>Standard grayscale conversions and WCAG contrast tools measure <strong>CIE Luminance ($Y$)</strong>, which ignores chroma. Yet as physicists <strong>Hermann von Helmholtz</strong> (1867) and <strong>V. A. Kohlrausch</strong> (1935) proved—and neurobiologist <strong>Margaret Livingstone</strong> explained in <em>Vision and Art: The Biology of Seeing</em> (2002)—vivid colors carry an extra perceptual brightness called the <strong>Helmholtz–Kohlrausch (H–K) effect</strong>.</p>
+
+            <h2>Why Painters &amp; UI Designers Need Both Measures</h2>
+            <table class="seo-table">
+                <thead><tr><th>Phenomenon</th><th>Condition</th><th>Effect in Painting &amp; UI Design</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Helmholtz–Kohlrausch Glow</strong></td><td>High chroma in Blue, Violet, Magenta, or Red</td><td>A saturated badge or pigment feels <code>+10</code> to <code>+16 L*</code> brighter than a neutral gray of identical luminance.</td></tr>
+                    <tr><td><strong>Isoluminant Shimmer</strong></td><td><code>ΔL* &lt; 5</code> with strong hue separation</td><td>The color-blind "Where" brain pathway loses the edge—making Monet's orange sun glow and float, while making UI text vibrate painfully.</td></tr>
+                    <tr><td><strong>Chromostereopsis</strong></td><td>Saturated Red/Orange paired with deep Blue/Violet</td><td>Axial chromatic aberration in the eye focuses red and blue at different depths, creating an unintended 3D pop or blur.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What happens when you click SNAP ISOLUMINANT (Y)?</h3>
+            <p>The solver locks your active hue and calculates the exact brightness where Figure (B) matches Ground (A) in true CIE Luminance. Look at the right-hand <strong>True Luminance (Y)</strong> panel: the shape nearly vanishes while staying vivid on the left.</p>
+            <h3>When should I use MATCH PERCEIVED (H–K)?</h3>
+            <p>Use it in UI design systems and balanced palettes when a saturated button, tag, or swatch looks overly loud compared to muted neighbors—even though standard luminance formulas claim they match.</p>
+            <h3>Which hue has the smallest Helmholtz–Kohlrausch shift?</h3>
+            <p>Pure yellow has the smallest H–K boost because yellow already possesses naturally high luminance; deep blues, violets, magentas, and pure reds show the strongest chromatic brightness boost.</p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/albers-transparency/" class="link-button">Albers Transparency</a>
+                <a href="/tools/hue-shift-compensator/" class="link-button">Abney &amp; B–B Hue Shift</a>
+                <a href="/tools/optical-mixing-bezold/" class="link-button">Optical Mixing &amp; Bezold</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [h%360, max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=((h%360)+360)%360; s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function linearToSrgb(c) { c=clamp(c,0,1); return Math.round((c<=0.0031308 ? 12.92*c : 1.055*Math.pow(c, 1/2.4)-0.055)*255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function yToLstar(Y) { return Y > 0.008856 ? (116 * Math.cbrt(Y) - 16) : (903.3 * Y); }
+        function yToGrayHex(Y) { const g = linearToSrgb(Y); return rgbToHex([g, g, g]); }
+        function angleDiff(a, b) { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+
+        function rgbToOklch(rgb) {
+            const lr=srgbToLinear(rgb[0]), lg=srgbToLinear(rgb[1]), lb=srgbToLinear(rgb[2]);
+            const l=Math.cbrt(0.4122214708*lr+0.5363325363*lg+0.0514459929*lb);
+            const m=Math.cbrt(0.2119034982*lr+0.6806995451*lg+0.1073969566*lb);
+            const s=Math.cbrt(0.0883024619*lr+0.2817188376*lg+0.6299787005*lb);
+            const L=0.2104542553*l+0.7936177850*m-0.0040720468*s;
+            const a=1.9779984951*l-2.4285922050*m+0.4505937099*s;
+            const b=0.0259040371*l+0.7827717662*m-0.8086757660*s;
+            const C=Math.hypot(a,b), h=(Math.atan2(b,a)*180/Math.PI + 360)%360;
+            return { L, C, h };
+        }
+
+        function analyzeColor(rgb) {
+            const Y = relativeLuminance(rgb);
+            const lStar = yToLstar(Y);
+            const ok = rgbToOklch(rgb);
+            // Nayatani-calibrated Helmholtz-Kohlrausch hue factor: min at yellow (~102°), max at blue/violet/magenta/red
+            const yellowTrough = 0.5 - 0.5 * Math.cos((ok.h - 102) * Math.PI / 180);
+            const redPeak = 0.22 * Math.exp(-Math.pow(angleDiff(ok.h, 28) / 36, 2));
+            const hueWeight = clamp(0.18 + 0.80 * yellowTrough + redPeak, 0.18, 1.08);
+            const hkBoost = ok.C * 54 * hueWeight;
+            const lHK = clamp(lStar + hkBoost, 0, 100);
+            return { Y, lStar, hkBoost, lHK, ok, grayHex: yToGrayHex(Y) };
+        }
+
+        function detectChromostereopsis(mA, mB) {
+            if (mA.ok.C < 0.10 || mB.ok.C < 0.10) return 'None';
+            const isWarm = h => (h <= 55 || h >= 335);
+            const isBlue = h => (h >= 220 && h <= 290);
+            if ((isWarm(mA.ok.h) && isBlue(mB.ok.h)) || (isBlue(mA.ok.h) && isWarm(mB.ok.h))) {
+                return (mA.ok.C > 0.16 && mB.ok.C > 0.16) ? 'STRONG 3D DEPTH POP' : 'Moderate Red/Blue Pop';
+            }
+            return 'Low / None';
+        }
+
+        function solveMetricMatch(targetVal, hsb, metricKey) {
+            const [h, s0] = hsb;
+            const evalAt = (s, v) => analyzeColor(hsbToRgb(h, s, v))[metricKey];
+            const minV = evalAt(s0, 0), maxV = evalAt(s0, 1);
+            if (targetVal >= minV && targetVal <= maxV) {
+                let lo = 0, hi = 1;
+                for (let i = 0; i < 24; i++) {
+                    const mid = (lo + hi) / 2;
+                    if (evalAt(s0, mid) < targetVal) lo = mid; else hi = mid;
+                }
+                return { hsb: [h, s0, (lo + hi) / 2], adjustedSat: false };
+            }
+            // If target is brighter than v=1 at full saturation, reduce saturation at v=1
+            if (targetVal > maxV) {
+                let lo = 0, hi = s0;
+                for (let i = 0; i < 24; i++) {
+                    const mid = (lo + hi) / 2;
+                    if (evalAt(mid, 1) > targetVal) lo = mid; else hi = mid;
+                }
+                return { hsb: [h, (lo + hi) / 2, 1], adjustedSat: true };
+            }
+            return { hsb: [h, s0, 0], adjustedSat: false };
+        }
+
+        const state = {
+            colors: [rgbToHsb(parseHex('#7C8D96')), rgbToHsb(parseHex('#F07846'))],
+            active: 1
+        };
+
+        const paneColor = document.getElementById('pane-color'), paneSquint = document.getElementById('pane-squint');
+        const monetSun = document.getElementById('monet-sun'), shimmerSample = document.getElementById('shimmer-sample');
+        const squintSun = document.getElementById('squint-sun'), squintSample = document.getElementById('squint-sample');
+        const groundHexBox = document.getElementById('ground-hex-box'), figureHexBox = document.getElementById('figure-hex-box');
+        const groundHkNote = document.getElementById('ground-hk-note'), figureHkNote = document.getElementById('figure-hk-note');
+        const deltaYBox = document.getElementById('delta-y-box'), statusBadge = document.getElementById('status-badge'), squintNoteRight = document.getElementById('squint-note-right');
+        const controls = document.getElementById('controls-section'), explainText = document.getElementById('explain-text');
+        const editABtn = document.getElementById('edit-a-btn'), editBBtn = document.getElementById('edit-b-btn');
+        const hueLabel = document.getElementById('hue-label'), satLabel = document.getElementById('sat-label'), briLabel = document.getElementById('bri-label');
+        const hexInput = document.getElementById('hex-input'), hueSlider = document.getElementById('hue-slider'), satSlider = document.getElementById('sat-slider'), briSlider = document.getElementById('bri-slider');
+        const hkBoostBox = document.getElementById('hk-boost-box'), lstarBox = document.getElementById('lstar-box'), hkPercBox = document.getElementById('hk-perc-box'), chromaAlertBox = document.getElementById('chroma-alert-box');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600); }
+        function copyText(txt, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); showToast(msg || ('Copied ' + txt)); }
+
+        function update(skipHex) {
+            const rgbA = hsbToRgb(...state.colors[0]), rgbB = hsbToRgb(...state.colors[1]);
+            const hexA = rgbToHex(rgbA), hexB = rgbToHex(rgbB);
+            const mA = analyzeColor(rgbA), mB = analyzeColor(rgbB);
+
+            paneColor.style.backgroundColor = hexA;
+            paneColor.style.color = mA.Y > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            monetSun.style.backgroundColor = hexB;
+            shimmerSample.style.color = hexB;
+
+            paneSquint.style.backgroundColor = mA.grayHex;
+            paneSquint.style.color = mA.Y > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            squintSun.style.backgroundColor = mB.grayHex;
+            squintSample.style.color = mB.grayHex;
+
+            groundHexBox.textContent = hexA;
+            figureHexBox.textContent = hexB;
+            groundHkNote.textContent = 'CIE L* ' + mA.lStar.toFixed(1) + ' · H–K +' + mA.hkBoost.toFixed(1) + ' → Perceived ' + mA.lHK.toFixed(1);
+            figureHkNote.textContent = 'CIE L* ' + mB.lStar.toFixed(1) + ' · H–K +' + mB.hkBoost.toFixed(1) + ' → Perceived ' + mB.lHK.toFixed(1);
+
+            const dL = Math.abs(mA.lStar - mB.lStar);
+            const dHK = Math.abs(mA.lHK - mB.lHK);
+            const hueSep = angleDiff(mA.ok.h, mB.ok.h);
+            const chromo = detectChromostereopsis(mA, mB);
+
+            deltaYBox.textContent = 'ΔL* = ' + dL.toFixed(1) + ' · ΔH–K = ' + dHK.toFixed(1);
+            squintNoteRight.textContent = 'Gray Y: ' + mA.grayHex + ' vs ' + mB.grayHex;
+
+            let badge = 'CLEAR VALUE';
+            let summary = 'Clear luminance separation (ΔL* ' + dL.toFixed(1) + '). ';
+            if (dL < 5.5 && (mA.ok.C > 0.08 || mB.ok.C > 0.08) && hueSep > 25) {
+                badge = 'ISOLUMINANT SHIMMER';
+                summary = 'Isoluminant pair (ΔL* ' + dL.toFixed(1) + '): figure disappears in grayscale while shimmering optically in color. ';
+            } else if (dHK < 4.5 && dL >= 5.5) {
+                badge = 'PERCEPTUAL MATCH';
+                summary = 'Helmholtz–Kohlrausch balanced: both colors feel equally bright (ΔL_HK ' + dHK.toFixed(1) + ') despite ' + dL.toFixed(1) + ' L* luminance gap. ';
+            } else if (dL < 5.5) {
+                badge = 'LOW CONTRAST';
+                summary = 'Nearly equal luminance and low chroma separation. ';
+            }
+            if (chromo !== 'Low / None' && chromo !== 'None') summary += 'Chromostereopsis warning: ' + chromo + '.';
+            statusBadge.textContent = badge;
+            explainText.textContent = summary;
+
+            const activeM = state.active === 0 ? mA : mB;
+            const activeHex = state.active === 0 ? hexA : hexB;
+            const activeHsb = state.colors[state.active];
+
+            controls.style.backgroundColor = activeHex;
+            controls.style.color = activeM.Y > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            controls.classList.toggle('on-white-surface', activeM.Y > 0.88);
+
+            editABtn.classList.toggle('is-active', state.active === 0);
+            editBBtn.classList.toggle('is-active', state.active === 1);
+
+            const labelName = state.active === 0 ? 'Ground (A)' : 'Figure (B)';
+            hueLabel.textContent = labelName + ' — Hue (' + Math.round(activeHsb[0]) + '°)';
+            satLabel.textContent = 'Saturation — ' + Math.round(activeHsb[1]*100) + '%';
+            briLabel.textContent = 'Brightness — ' + Math.round(activeHsb[2]*100) + '%';
+            hkBoostBox.textContent = 'H–K Glow: +' + activeM.hkBoost.toFixed(1) + ' L*';
+            lstarBox.textContent = 'CIE L*: ' + activeM.lStar.toFixed(1);
+            hkPercBox.textContent = 'Perceived L_HK: ' + activeM.lHK.toFixed(1);
+            chromaAlertBox.textContent = 'Chromostereopsis: ' + chromo;
+
+            if (!skipHex) hexInput.value = activeHex;
+            hueSlider.value = Math.round(activeHsb[0]);
+            satSlider.value = activeHsb[1].toFixed(2);
+            briSlider.value = activeHsb[2].toFixed(2);
+        }
+
+        paneColor.addEventListener('click', e => {
+            if (e.target === monetSun || e.target === shimmerSample) { state.active = 1; } else { state.active = 0; }
+            update();
+        });
+        editABtn.addEventListener('click', () => { state.active = 0; update(); });
+        editBBtn.addEventListener('click', () => { state.active = 1; update(); });
+
+        document.getElementById('snap-iso-btn').addEventListener('click', () => {
+            const other = 1 - state.active;
+            const targetL = analyzeColor(hsbToRgb(...state.colors[other])).lStar;
+            const solved = solveMetricMatch(targetL, state.colors[state.active], 'lStar');
+            state.colors[state.active] = solved.hsb;
+            update();
+            showToast(solved.adjustedSat ? 'Snapped isoluminant (adjusted chroma to match Y)' : 'Snapped to exact CIE isoluminance');
+        });
+        document.getElementById('snap-hk-btn').addEventListener('click', () => {
+            const other = 1 - state.active;
+            const targetHK = analyzeColor(hsbToRgb(...state.colors[other])).lHK;
+            const solved = solveMetricMatch(targetHK, state.colors[state.active], 'lHK');
+            state.colors[state.active] = solved.hsb;
+            update();
+            showToast('Matched Helmholtz–Kohlrausch perceived brightness');
+        });
+        document.getElementById('swap-btn').addEventListener('click', () => { state.colors = [state.colors[1], state.colors[0]]; update(); });
+
+        hueSlider.addEventListener('input', () => { const c = state.colors[state.active]; state.colors[state.active] = [parseFloat(hueSlider.value), c[1], c[2]]; update(); });
+        satSlider.addEventListener('input', () => { const c = state.colors[state.active]; state.colors[state.active] = [c[0], parseFloat(satSlider.value), c[2]]; update(); });
+        briSlider.addEventListener('input', () => { const c = state.colors[state.active]; state.colors[state.active] = [c[0], c[1], parseFloat(briSlider.value)]; update(); });
+        hexInput.addEventListener('input', () => {
+            const p = parseHex(hexInput.value);
+            if (p) { const prev = state.colors[state.active], next = rgbToHsb(p); state.colors[state.active] = [next[1]===0?prev[0]:next[0], next[1], next[2]]; update(true); }
+        });
+        hexInput.addEventListener('blur', () => update());
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => copyText(hexInput.value));
+        document.getElementById('copy-pair-btn').addEventListener('click', () => copyText(groundHexBox.textContent + ' / ' + figureHexBox.textContent, 'Copied pair HEX'));
+        document.getElementById('copy-report-btn').addEventListener('click', () => {
+            const rgbA = hsbToRgb(...state.colors[0]), rgbB = hsbToRgb(...state.colors[1]);
+            const mA = analyzeColor(rgbA), mB = analyzeColor(rgbB);
+            copyText('Ground ' + rgbToHex(rgbA) + ' (L* ' + mA.lStar.toFixed(1) + ', L_HK ' + mA.lHK.toFixed(1) + ') | Figure ' + rgbToHex(rgbB) + ' (L* ' + mB.lStar.toFixed(1) + ', L_HK ' + mB.lHK.toFixed(1) + ')', 'Copied luminance & H–K metrics');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            state.colors = [rgbToHsb(parseHex(btn.dataset.a)), rgbToHsb(parseHex(btn.dataset.b))];
+            state.active = 1; update();
+        }));
+
+        update();
+    })();
+    </script>
+</body>
+</html>

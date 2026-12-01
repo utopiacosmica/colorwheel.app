@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7MGSKM9BJX');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Chevreul Optical Mixing &amp; Bezold Effect Simulator – Pointillism &amp; Assimilation</title>
+    <meta name="description" content="Simulate Chevreul's optical color mixing (pointillism, stripes, woven textiles) vs. subtractive paint mixing, and test the Bezold color assimilation effect where fine outlines shift a color toward its neighbors.">
+    <link rel="canonical" href="https://colorwheel.app/tools/optical-mixing-bezold/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/optical-mixing-bezold/">
+    <meta property="og:title" content="Free Chevreul Optical Mixing &amp; Bezold Effect Simulator">
+    <meta property="og:description" content="Compare retinal optical linear mixing against subtractive paint and sRGB averages—plus test the Bezold assimilation illusion live.">
+    <meta property="og:site_name" content="Color Wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chevreul Optical Mixing &amp; Bezold Effect Simulator">
+    <meta name="twitter:description" content="Explore Seurat's optical color fusion and Wilhelm von Bezold's assimilation effect on any HEX palette.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Chevreul Optical Mixing & Bezold Effect Simulator",
+          "url": "https://colorwheel.app/tools/optical-mixing-bezold/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free interactive simulator for Michel Eugene Chevreul's optical color mixing (pointillist dots, stripes, textile weave) comparing optical linear light against subtractive paint and sRGB averaging, plus a split Wilhelm von Bezold color assimilation lab."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Optical Mixing & Bezold Simulator", "item": "https://colorwheel.app/tools/optical-mixing-bezold/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "Why is Chevreul optical mixing brighter than mixing paint?", "acceptedAnswer": { "@type": "Answer", "text": "Physical paint mixes subtractively—each pigment absorbs part of the spectrum, making mixtures darker and duller. Small adjacent strokes or threads fuse in linear light on the retina (partitive additive mixing), preserving higher luminosity." } },
+            { "@type": "Question", "name": "What is the Bezold effect (color assimilation)?", "acceptedAnswer": { "@type": "Answer", "text": "Discovered by Wilhelm von Bezold in 1874, color assimilation occurs when fine patterns or outlines pull a color perceptually toward its neighbor's lightness and hue—the exact opposite of simultaneous contrast." } },
+            { "@type": "Question", "name": "When does simultaneous contrast flip into Bezold assimilation?", "acceptedAnswer": { "@type": "Answer", "text": "Pattern spatial frequency controls the flip: large blocks trigger simultaneous contrast (repulsion away from the ground), whereas fine stripes, weaves, or thin outlines trigger Bezold assimilation (blending toward the neighbor)." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        :root { --color-bg: #FAECF6; --color-text: #1D1D1F; }
+        body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; background-color: var(--color-bg); padding-top: 50px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 50px; width: 100%; background-color: var(--color-text); position: fixed; top: 0; left: 0; z-index: 1000; }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: white; text-decoration: none; }
+        .link-button { font-size: 20px; font-weight: 300; display: inline-block; padding: 10px 20px; background-color: var(--color-text); color: white; text-decoration: none; cursor: pointer; }
+
+        .tool-button { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: pointer; font-weight: 500; font-size: 13px; width: 102px; transition: background-color 0.2s; text-align: center; user-select: none; box-sizing: border-box; }
+        .tool-button:hover { background-color: #f0f0f0; }
+        .tool-button.is-active { background-color: var(--color-text); color: white; }
+        .tool-button.auto-width { width: auto; padding: 7px 12px; }
+
+        .tool-text-box { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: default; font-weight: 600; font-size: 13px; width: 102px; text-align: center; box-sizing: border-box; }
+        .tool-text-box.auto-width { width: auto; padding: 7px 12px; font-weight: 500; }
+
+        .tool-text-field { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; font-weight: 500; font-size: 13px; width: 102px; text-align: center; cursor: text; box-sizing: border-box; }
+        .tool-text-field:focus { box-shadow: 0 0 0 2px var(--color-text); }
+
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: var(--color-text); color: white; padding: 10px 20px; z-index: 1000; opacity: 0; transition: opacity 0.35s; pointer-events: none; font-size: 14px; }
+
+        .slider { -webkit-appearance: none; appearance: none; height: 2px; background: white; border-radius: 1px; outline: none; width: 100%; margin: 9px 0; display: block; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; }
+        .slider::-moz-range-thumb { width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; border-color: white; }
+        .on-white-surface .slider, .on-white-surface .slider::-webkit-slider-thumb, .on-white-surface .slider::-moz-range-thumb { background: var(--color-text); border-color: var(--color-text); }
+
+        .tool-viewport { height: calc(100vh - 50px); height: calc(100dvh - 50px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+
+        .optic-stage { flex: 1 1 0%; min-height: 0; display: flex; width: 100%; }
+        .canvas-pane { flex: 1 1 0%; min-width: 0; min-height: 0; position: relative; overflow: hidden; background-color: #1D1D1F; }
+        #optic-canvas { width: 100%; height: 100%; display: block; }
+        .canvas-overlay { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px; }
+        .canvas-overlay > * { pointer-events: auto; }
+
+        .mix-sidebar { flex: 0 0 270px; display: flex; flex-direction: column; min-height: 0; }
+        .mix-sidebar.is-hidden { display: none; }
+        .mix-card { flex: 1 1 0%; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; box-sizing: border-box; cursor: pointer; }
+        .mix-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .mix-note { font-size: 12px; font-weight: 400; opacity: 0.92; line-height: 1.35; }
+
+        .controls-section { flex: 0 0 auto; padding: 10px 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; }
+        .controls-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .explain-text { text-align: center; font-size: 14px; font-weight: 400; line-height: 1.35; max-width: 920px; margin: 0 auto; }
+        .sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; width: 100%; }
+        .slider-block { display: flex; flex-direction: column; }
+        .slider-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .presets-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .seo-section { background-color: #18181b; color: #f4f4f5; padding: 60px 20px; border-top: 1px solid #27272a; }
+        .seo-container { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #ffffff; text-align: left; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 36px 0 12px; color: #ffffff; }
+        .seo-container h3 { font-size: 16px; font-weight: 500; margin: 22px 0 6px; color: #ffffff; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #d4d4d8; margin-bottom: 14px; }
+        .seo-container code { background: #27272a; padding: 2px 6px; color: #ffffff; font-size: 13px; }
+        .seo-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .seo-table th, .seo-table td { border: 1px solid #3f3f46; padding: 10px 12px; text-align: left; }
+        .seo-table th { background-color: #27272a; color: #ffffff; font-weight: 500; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 760px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .optic-stage { flex-direction: column; min-height: 380px; }
+            .canvas-pane { min-height: 220px; }
+            .mix-sidebar { flex: 0 0 auto; flex-direction: row; }
+            .mix-note { display: none; }
+            .sliders-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left-block"><a href="/tools/" class="top-nav-btn">Tools</a></div>
+        <div class="top-nav-right-block"><a href="/" class="top-nav-btn">Download App</a></div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div class="optic-stage" aria-label="Optical Mixing and Bezold Assimilation Canvas">
+            <div class="canvas-pane">
+                <canvas id="optic-canvas"></canvas>
+                <div class="canvas-overlay">
+                    <div id="stage-left-badge" class="tool-text-box auto-width">CHEVREUL OPTICAL PATTERN</div>
+                    <button id="reveal-btn" class="tool-button auto-width" type="button" style="display:none;">REVEAL SAME COLOR</button>
+                </div>
+            </div>
+
+            <aside id="mix-sidebar" class="mix-sidebar" aria-label="Optical vs Paint vs sRGB Comparison">
+                <div id="card-optical" class="mix-card" role="button" tabindex="0">
+                    <div class="mix-card-top">
+                        <div class="tool-text-box auto-width">OPTICAL (LINEAR)</div>
+                        <div id="hex-optical" class="tool-text-box">#9BA863</div>
+                    </div>
+                    <div id="note-optical" class="mix-note">Retinal fusion of dots/threads (highest luminosity)</div>
+                </div>
+                <div id="card-paint" class="mix-card" role="button" tabindex="0">
+                    <div class="mix-card-top">
+                        <div class="tool-text-box auto-width">PAINT (SUBTRACTIVE)</div>
+                        <div id="hex-paint" class="tool-text-box">#4C6A34</div>
+                    </div>
+                    <div id="note-paint" class="mix-note">Physical pigment mixture on palette</div>
+                </div>
+                <div id="card-srgb" class="mix-card" role="button" tabindex="0">
+                    <div class="mix-card-top">
+                        <div class="tool-text-box auto-width">sRGB AVERAGE</div>
+                        <div id="hex-srgb" class="tool-text-box">#838B5A</div>
+                    </div>
+                    <div id="note-srgb" class="mix-note">Naive digital midpoint (darker than real light)</div>
+                </div>
+            </aside>
+        </div>
+
+        <section id="controls-section" class="controls-section" aria-label="Optical Mixing Controls">
+            <div class="controls-top-row">
+                <div class="control-group" role="group" aria-label="Mode and Pattern">
+                    <button id="mode-chevreul" class="tool-button auto-width is-active" type="button">CHEVREUL OPTICAL MIX</button>
+                    <button id="mode-bezold" class="tool-button auto-width" type="button">BEZOLD ASSIMILATION</button>
+                    <button id="pat-dots" class="tool-button auto-width is-active" type="button">DOTS</button>
+                    <button id="pat-stripes" class="tool-button auto-width" type="button">STRIPES</button>
+                    <button id="pat-weave" class="tool-button auto-width" type="button">WEAVE</button>
+                </div>
+                <div class="control-group" role="group" aria-label="Active Color Slot">
+                    <button id="slot-0" class="tool-button auto-width is-active" type="button">COLOR A</button>
+                    <button id="slot-1" class="tool-button auto-width" type="button">COLOR B</button>
+                    <button id="slot-2" class="tool-button auto-width" type="button" style="display:none;">GROUND B</button>
+                    <button id="copy-result-btn" class="tool-button auto-width" type="button">COPY OPTICAL HEX</button>
+                </div>
+            </div>
+
+            <div id="explain-text" class="explain-text"></div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Color A — Hue</div>
+                        <input type="text" id="hex-input" class="tool-text-field" aria-label="Active Slot HEX">
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="scale-label" class="tool-text-box auto-width">Pattern Scale — 10 px</div>
+                        <div id="ratio-box" class="tool-text-box auto-width">Ratio 50 : 50</div>
+                    </div>
+                    <input type="range" class="slider" id="scale-slider" min="3" max="42" step="1" value="10" aria-label="Pattern Scale">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation</div>
+                        <button id="copy-active-btn" class="tool-button" type="button">COPY</button>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness</div>
+                        <div id="blur-label" class="tool-text-box auto-width">Distance Blur: 0 px</div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                        <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                        <input type="range" class="slider" id="blur-slider" min="0" max="16" step="1" value="0" aria-label="Viewing Distance Optical Blur">
+                    </div>
+                </div>
+            </div>
+
+            <div class="presets-row">
+                <div class="tool-text-box auto-width">PRESETS</div>
+                <button class="tool-button auto-width preset-btn" data-mode="chevreul" data-pat="dots" data-c0="#1D4ED8" data-c1="#FACC15" data-c2="#FFFFFF" type="button">Seurat Blue + Yellow</button>
+                <button class="tool-button auto-width preset-btn" data-mode="chevreul" data-pat="weave" data-c0="#D92638" data-c1="#17B8A6" data-c2="#FFFFFF" type="button">Complementary Glow (Red/Cyan)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="chevreul" data-pat="weave" data-c0="#273B7A" data-c1="#D9943B" data-c2="#FFFFFF" type="button">Woven Indigo + Ochre</button>
+                <button class="tool-button auto-width preset-btn" data-mode="bezold" data-pat="stripes" data-c0="#D62828" data-c1="#121212" data-c2="#F7F7F7" type="button">Bezold Red (Black vs White)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="bezold" data-pat="stripes" data-c0="#4CC98A" data-c1="#1D3557" data-c2="#FFE066" type="button">Munker Green Assimilation</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Chevreul Optical Mixing &amp; Bezold Effect Simulator</h1>
+            <p>Two of the most influential color discoveries of the 19th century never lived inside standard color pickers: <strong>Michel Eugène Chevreul's Optical Mixture</strong> (<em>The Principles of Harmony and Contrast of Colors</em>, 1839), which inspired Georges Seurat's Pointillism, and <strong>Wilhelm von Bezold's Color Assimilation Effect</strong> (<em>The Theory of Color</em>, 1874).</p>
+
+            <h2>Optical Mixing vs. Subtractive Paint vs. Bezold Assimilation</h2>
+            <table class="seo-table">
+                <thead><tr><th>Phenomenon</th><th>Visual Mechanism</th><th>Real-World Application</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Chevreul Optical Mix</strong></td><td>Tiny adjacent hues fuse in <strong>linear light</strong> on the retina, staying brighter than mixed paint.</td><td>Impressionist broken color, pointillism, woven tweed/knitwear, halftone printing.</td></tr>
+                    <tr><td><strong>Subtractive Paint Mix</strong></td><td>Pigments absorb overlapping wavelengths, dropping luminance sharply for complements.</td><td>Traditional palette mixing—compare directly against optical luminosity above.</td></tr>
+                    <tr><td><strong>Bezold Assimilation</strong></td><td>Fine stripes or thin outlines pull a color <strong>toward</strong> its neighbor (opposite of simultaneous contrast).</td><td>Rug &amp; wallpaper patterns, line-art illustration, icon strokes, textile grids.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What does the Distance Blur slider demonstrate?</h3>
+            <p>Increasing <strong>Distance Blur</strong> simulates stepping back from a pointillist canvas or woven fabric until individual dots resolve into a single retinal color—matching the computed <strong>OPTICAL (LINEAR)</strong> swatch on the right.</p>
+            <h3>How is the Bezold Effect different from Simultaneous Contrast?</h3>
+            <p>In simultaneous contrast, a large dark surround makes a color look <em>lighter</em>. In the Bezold Effect, fine dark lines interlaced through the same color make it look <em>darker and richer</em>. Drag <strong>Pattern Scale</strong> from <code>4 px</code> up to <code>40 px</code> to watch assimilation transition toward contrast.</p>
+            <h3>Can I prove the left and right colors in Bezold mode are identical?</h3>
+            <p>Yes—click <strong>REVEAL SAME COLOR</strong> on the stage to hide the interlacing grounds and verify both halves share the exact same HEX value.</p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/albers-transparency/" class="link-button">Albers Transparency</a>
+                <a href="/tools/isoluminance-hk-calculator/" class="link-button">Isoluminance &amp; H–K Lab</a>
+                <a href="/tools/hue-shift-compensator/" class="link-button">Abney &amp; B–B Hue Shift</a>
+                <a href="/tools/simultaneous-contrast/" class="link-button">Simultaneous Contrast</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [h%360, max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=((h%360)+360)%360; s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function linearToSrgb(c) { c=clamp(c,0,1); return Math.round((c<=0.0031308 ? 12.92*c : 1.055*Math.pow(c, 1/2.4)-0.055)*255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+
+        // Kubelka-Munk K/S single-channel reflectance approximation for physical paint
+        function kmMix(rgbA, rgbB) {
+            const linA = rgbA.map(c => clamp(srgbToLinear(c), 0.004, 0.996));
+            const linB = rgbB.map(c => clamp(srgbToLinear(c), 0.004, 0.996));
+            return [0,1,2].map(i => {
+                const ksA = Math.pow(1 - linA[i], 2) / (2 * linA[i]);
+                const ksB = Math.pow(1 - linB[i], 2) / (2 * linB[i]);
+                const ks = 0.5 * ksA + 0.5 * ksB;
+                const R = 1 + ks - Math.sqrt(ks * ks + 2 * ks);
+                return linearToSrgb(R);
+            });
+        }
+        function opticalLinearMix(rgbA, rgbB) {
+            return [0,1,2].map(i => linearToSrgb(0.5 * srgbToLinear(rgbA[i]) + 0.5 * srgbToLinear(rgbB[i])));
+        }
+        function srgbAverage(rgbA, rgbB) {
+            return [0,1,2].map(i => Math.round(0.5 * rgbA[i] + 0.5 * rgbB[i]));
+        }
+
+        const state = {
+            mode: 'chevreul', // 'chevreul' | 'bezold'
+            pattern: 'dots',  // 'dots' | 'stripes' | 'weave'
+            activeSlot: 0,
+            scale: 10,
+            blur: 0,
+            reveal: false,
+            colors: [
+                rgbToHsb(parseHex('#1D4ED8')), // Chevreul Color A / Bezold Test Color
+                rgbToHsb(parseHex('#FACC15')), // Chevreul Color B / Bezold Ground A
+                rgbToHsb(parseHex('#F7F7F7'))  // Bezold Ground B
+            ]
+        };
+
+        const canvas = document.getElementById('optic-canvas');
+        const ctx = canvas.getContext('2d');
+        const mixSidebar = document.getElementById('mix-sidebar');
+        const stageLeftBadge = document.getElementById('stage-left-badge'), revealBtn = document.getElementById('reveal-btn');
+        const cardOptical = document.getElementById('card-optical'), cardPaint = document.getElementById('card-paint'), cardSrgb = document.getElementById('card-srgb');
+        const hexOptical = document.getElementById('hex-optical'), hexPaint = document.getElementById('hex-paint'), hexSrgb = document.getElementById('hex-srgb');
+        const noteOptical = document.getElementById('note-optical'), notePaint = document.getElementById('note-paint');
+        const controls = document.getElementById('controls-section'), explainText = document.getElementById('explain-text');
+        const modeChevreul = document.getElementById('mode-chevreul'), modeBezold = document.getElementById('mode-bezold');
+        const patDots = document.getElementById('pat-dots'), patStripes = document.getElementById('pat-stripes'), patWeave = document.getElementById('pat-weave');
+        const slot0 = document.getElementById('slot-0'), slot1 = document.getElementById('slot-1'), slot2 = document.getElementById('slot-2');
+        const copyResultBtn = document.getElementById('copy-result-btn');
+        const hueLabel = document.getElementById('hue-label'), satLabel = document.getElementById('sat-label'), briLabel = document.getElementById('bri-label');
+        const scaleLabel = document.getElementById('scale-label'), ratioBox = document.getElementById('ratio-box'), blurLabel = document.getElementById('blur-label');
+        const hexInput = document.getElementById('hex-input'), hueSlider = document.getElementById('hue-slider'), satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider'), scaleSlider = document.getElementById('scale-slider'), blurSlider = document.getElementById('blur-slider');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600); }
+        function copyText(txt, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); showToast(msg || ('Copied ' + txt)); }
+
+        function drawPattern(hex0, hex1, hex2) {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(100, Math.round(rect.width)), h = Math.max(100, Math.round(rect.height));
+            if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            canvas.style.filter = state.blur > 0 ? ('blur(' + state.blur + 'px)') : 'none';
+
+            const s = state.scale;
+            if (state.mode === 'chevreul') {
+                ctx.fillStyle = hex0;
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = hex1;
+                if (state.pattern === 'stripes') {
+                    for (let x = 0; x < w; x += s * 2) ctx.fillRect(x, 0, s, h);
+                } else if (state.pattern === 'weave') {
+                    for (let y = 0; y < h; y += s) {
+                        const rowShift = (Math.floor(y / s) % 2) * s;
+                        for (let x = rowShift; x < w; x += s * 2) ctx.fillRect(x, y, s, s);
+                    }
+                } else {
+                    // Pointillist staggered 50% area dots (r = s * sqrt(2 / pi) * 0.5 ≈ 0.40 * step)
+                    const step = s * 1.45;
+                    const r = step * 0.399;
+                    for (let row = 0, y = 0; y < h + step; row++, y += step) {
+                        const offset = (row % 2) * (step * 0.5);
+                        for (let x = -step + offset; x < w + step; x += step) {
+                            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                        }
+                    }
+                }
+            } else {
+                // Bezold Assimilation: Left half (Test hex0 interlaced with Ground A hex1), Right half (Test hex0 interlaced with Ground B hex2)
+                const half = Math.floor(w / 2);
+                ctx.fillStyle = hex0;
+                ctx.fillRect(0, 0, w, h);
+                if (!state.reveal) {
+                    const drawSide = (startX, endX, groundHex) => {
+                        ctx.fillStyle = groundHex;
+                        if (state.pattern === 'dots') {
+                            const step = s * 1.6, r = step * 0.36;
+                            for (let row = 0, y = 0; y < h + step; row++, y += step) {
+                                const off = (row % 2) * (step * 0.5);
+                                for (let x = startX + off; x < endX; x += step) {
+                                    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                                }
+                            }
+                        } else if (state.pattern === 'weave') {
+                            for (let y = 0; y < h; y += s * 2) ctx.fillRect(startX, y, endX - startX, s * 0.65);
+                            for (let x = startX; x < endX; x += s * 2) ctx.fillRect(x, 0, s * 0.65, h);
+                        } else {
+                            // Classic Bezold / Munker horizontal stripes
+                            for (let y = 0; y < h; y += s * 2) ctx.fillRect(startX, y, endX - startX, s);
+                        }
+                    };
+                    drawSide(0, half, hex1);
+                    drawSide(half, w, hex2);
+                    // Subtle center hairline
+                    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                    ctx.fillRect(half - 1, 0, 2, h);
+                }
+            }
+        }
+
+        function update(skipHex) {
+            const rgb0 = hsbToRgb(...state.colors[0]), rgb1 = hsbToRgb(...state.colors[1]), rgb2 = hsbToRgb(...state.colors[2]);
+            const hex0 = rgbToHex(rgb0), hex1 = rgbToHex(rgb1), hex2 = rgbToHex(rgb2);
+
+            const isBezold = state.mode === 'bezold';
+            if (!isBezold && state.activeSlot === 2) state.activeSlot = 0;
+
+            mixSidebar.classList.toggle('is-hidden', isBezold);
+            revealBtn.style.display = isBezold ? 'inline-block' : 'none';
+            revealBtn.classList.toggle('is-active', state.reveal);
+            revealBtn.textContent = state.reveal ? 'SHOW ASSIMILATION' : 'REVEAL SAME COLOR';
+            slot2.style.display = isBezold ? 'inline-block' : 'none';
+
+            slot0.textContent = isBezold ? ('TEST ' + hex0) : ('COLOR A ' + hex0);
+            slot1.textContent = isBezold ? ('GROUND A ' + hex1) : ('COLOR B ' + hex1);
+            slot2.textContent = 'GROUND B ' + hex2;
+            slot0.classList.toggle('is-active', state.activeSlot === 0);
+            slot1.classList.toggle('is-active', state.activeSlot === 1);
+            slot2.classList.toggle('is-active', state.activeSlot === 2);
+
+            modeChevreul.classList.toggle('is-active', !isBezold);
+            modeBezold.classList.toggle('is-active', isBezold);
+            patDots.classList.toggle('is-active', state.pattern === 'dots');
+            patStripes.classList.toggle('is-active', state.pattern === 'stripes');
+            patWeave.classList.toggle('is-active', state.pattern === 'weave');
+            copyResultBtn.textContent = isBezold ? 'COPY 3 HEX' : 'COPY OPTICAL HEX';
+
+            if (!isBezold) {
+                stageLeftBadge.textContent = 'CHEVREUL OPTICAL PATTERN (' + state.pattern.toUpperCase() + ')';
+                const optRgb = opticalLinearMix(rgb0, rgb1);
+                const paintRgb = kmMix(rgb0, rgb1);
+                const srgbRgb = srgbAverage(rgb0, rgb1);
+                const optHex = rgbToHex(optRgb), paintHex = rgbToHex(paintRgb), srgbHex = rgbToHex(srgbRgb);
+                const optLum = relativeLuminance(optRgb), paintLum = relativeLuminance(paintRgb), srgbLum = relativeLuminance(srgbRgb);
+
+                cardOptical.style.backgroundColor = optHex; cardOptical.style.color = optLum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                cardPaint.style.backgroundColor = paintHex; cardPaint.style.color = paintLum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                cardSrgb.style.backgroundColor = srgbHex; cardSrgb.style.color = srgbLum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+
+                hexOptical.textContent = optHex; hexPaint.textContent = paintHex; hexSrgb.textContent = srgbHex;
+                const gainPct = Math.round(((optLum - paintLum) / Math.max(0.01, paintLum)) * 100);
+                noteOptical.textContent = 'Retinal linear fusion · ' + (gainPct >= 0 ? ('+' + gainPct + '% brighter than paint') : (gainPct + '% vs paint'));
+                notePaint.textContent = 'Kubelka–Munk subtractive pigment mixture';
+                explainText.textContent = 'Chevreul Optical Mix (' + optHex + ') vs Subtractive Paint (' + paintHex + ') — drag Distance Blur to fuse the pattern optically.';
+            } else {
+                stageLeftBadge.textContent = state.reveal ? ('IDENTICAL TEST COLOR: ' + hex0) : ('BEZOLD ASSIMILATION · SAME ' + hex0 + ' ON BOTH SIDES');
+                explainText.textContent = 'Both halves use the exact same ' + hex0 + '. Fine ' + hex1 + ' vs ' + hex2 + ' interlacing pulls its perceived lightness & hue toward each ground.';
+            }
+
+            const activeRgb = state.activeSlot === 0 ? rgb0 : state.activeSlot === 1 ? rgb1 : rgb2;
+            const activeHex = state.activeSlot === 0 ? hex0 : state.activeSlot === 1 ? hex1 : hex2;
+            const activeLum = relativeLuminance(activeRgb);
+            const activeHsb = state.colors[state.activeSlot];
+
+            controls.style.backgroundColor = activeHex;
+            controls.style.color = activeLum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            controls.classList.toggle('on-white-surface', activeLum > 0.88);
+
+            const slotName = isBezold ? (state.activeSlot === 0 ? 'Test Color' : state.activeSlot === 1 ? 'Ground A' : 'Ground B') : (state.activeSlot === 0 ? 'Color A' : 'Color B');
+            hueLabel.textContent = slotName + ' — Hue (' + Math.round(activeHsb[0]) + '°)';
+            satLabel.textContent = 'Saturation — ' + Math.round(activeHsb[1]*100) + '%';
+            briLabel.textContent = 'Brightness — ' + Math.round(activeHsb[2]*100) + '%';
+            scaleLabel.textContent = 'Pattern Scale — ' + state.scale + ' px';
+            ratioBox.textContent = state.scale <= 10 ? 'Fine (Assimilation)' : state.scale <= 22 ? 'Medium Pitch' : 'Coarse (Contrast)';
+            blurLabel.textContent = 'Distance Blur: ' + state.blur + ' px';
+
+            if (!skipHex) hexInput.value = activeHex;
+            hueSlider.value = Math.round(activeHsb[0]);
+            satSlider.value = activeHsb[1].toFixed(2);
+            briSlider.value = activeHsb[2].toFixed(2);
+            scaleSlider.value = state.scale;
+            blurSlider.value = state.blur;
+
+            drawPattern(hex0, hex1, hex2);
+        }
+
+        modeChevreul.addEventListener('click', () => { state.mode = 'chevreul'; state.reveal = false; update(); });
+        modeBezold.addEventListener('click', () => { state.mode = 'bezold'; state.pattern = 'stripes'; state.blur = 0; state.reveal = false; update(); });
+        patDots.addEventListener('click', () => { state.pattern = 'dots'; update(); });
+        patStripes.addEventListener('click', () => { state.pattern = 'stripes'; update(); });
+        patWeave.addEventListener('click', () => { state.pattern = 'weave'; update(); });
+        slot0.addEventListener('click', () => { state.activeSlot = 0; update(); });
+        slot1.addEventListener('click', () => { state.activeSlot = 1; update(); });
+        slot2.addEventListener('click', () => { state.activeSlot = 2; update(); });
+        revealBtn.addEventListener('click', () => { state.reveal = !state.reveal; update(); });
+
+        hueSlider.addEventListener('input', () => { const c = state.colors[state.activeSlot]; state.colors[state.activeSlot] = [parseFloat(hueSlider.value), c[1], c[2]]; update(); });
+        satSlider.addEventListener('input', () => { const c = state.colors[state.activeSlot]; state.colors[state.activeSlot] = [c[0], parseFloat(satSlider.value), c[2]]; update(); });
+        briSlider.addEventListener('input', () => { const c = state.colors[state.activeSlot]; state.colors[state.activeSlot] = [c[0], c[1], parseFloat(briSlider.value)]; update(); });
+        scaleSlider.addEventListener('input', () => { state.scale = parseInt(scaleSlider.value, 10); update(); });
+        blurSlider.addEventListener('input', () => { state.blur = parseInt(blurSlider.value, 10); update(); });
+
+        hexInput.addEventListener('input', () => {
+            const p = parseHex(hexInput.value);
+            if (p) { const prev = state.colors[state.activeSlot], next = rgbToHsb(p); state.colors[state.activeSlot] = [next[1]===0?prev[0]:next[0], next[1], next[2]]; update(true); }
+        });
+        hexInput.addEventListener('blur', () => update());
+
+        cardOptical.addEventListener('click', () => copyText(hexOptical.textContent));
+        cardPaint.addEventListener('click', () => copyText(hexPaint.textContent));
+        cardSrgb.addEventListener('click', () => copyText(hexSrgb.textContent));
+        document.getElementById('copy-active-btn').addEventListener('click', () => copyText(hexInput.value));
+        copyResultBtn.addEventListener('click', () => {
+            if (state.mode === 'chevreul') { copyText(hexOptical.textContent, 'Copied Optical Mix ' + hexOptical.textContent); }
+            else { copyText(rgbToHex(hsbToRgb(...state.colors[0])) + ' | ' + rgbToHex(hsbToRgb(...state.colors[1])) + ' | ' + rgbToHex(hsbToRgb(...state.colors[2])), 'Copied 3 Bezold HEX codes'); }
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            state.mode = btn.dataset.mode;
+            state.pattern = btn.dataset.pat;
+            state.reveal = false;
+            state.blur = 0;
+            state.scale = state.mode === 'bezold' ? 8 : 10;
+            state.colors = [rgbToHsb(parseHex(btn.dataset.c0)), rgbToHsb(parseHex(btn.dataset.c1)), rgbToHsb(parseHex(btn.dataset.c2))];
+            state.activeSlot = 0;
+            update();
+        }));
+
+        window.addEventListener('resize', () => update(true));
+        update();
+    })();
+    </script>
+</body>
+</html>
