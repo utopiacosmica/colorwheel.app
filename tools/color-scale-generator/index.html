@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7MGSKM9BJX');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Color Scale Generator (50–950) – OKLCH &amp; Hue-Shift Ramp for UI &amp; Painting</title>
+    <meta name="description" content="Generate balanced 50–950 color scales and hue-shifted shading ramps from any HEX color using perceptual OKLCH math. Includes live WCAG contrast checks and one-click CSS, Tailwind, and JSON export.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-scale-generator/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-scale-generator/">
+    <meta property="og:title" content="Free Color Scale Generator (50–950) – OKLCH &amp; Hue-Shift Ramp">
+    <meta property="og:description" content="Create perceptual 11-step UI color scales (50–950) and hue-shifted painting ramps with live WCAG contrast and instant CSS/Tailwind export.">
+    <meta property="og:site_name" content="Color Wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free 50–950 Color Scale &amp; Hue-Shift Ramp Generator">
+    <meta name="twitter:description" content="Build perceptual OKLCH color scales with hue shifting, WCAG contrast ratios, and CSS/Tailwind export.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Color Scale & Hue-Shift Ramp Generator (50–950)",
+          "url": "https://colorwheel.app/tools/color-scale-generator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free online 50–950 color scale and hue-shifted shading ramp generator built in perceptual OKLCH with WCAG contrast readouts and CSS, Tailwind, and JSON token export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Color Scale Generator", "item": "https://colorwheel.app/tools/color-scale-generator/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "Why generate a 50–950 color scale in OKLCH instead of HSL?", "acceptedAnswer": { "@type": "Answer", "text": "HSL treats yellow and blue as equally bright at 50% lightness, causing uneven contrast across brand palettes. OKLCH aligns lightness steps with human vision so every 50–950 scale has predictable contrast and smooth saturation." } },
+            { "@type": "Question", "name": "What is hue shifting in a color ramp?", "acceptedAnswer": { "@type": "Answer", "text": "Hue shifting rotates lighter tints toward warmer or brighter neighboring hues and darker shades toward deeper cool hues (for example, yellow shifting toward amber-orange in shadow). Painters, pixel artists, and UI designers use it to prevent muddy darks and washed-out highlights." } },
+            { "@type": "Question", "name": "How do I use the generated scale in Tailwind CSS or CSS variables?", "acceptedAnswer": { "@type": "Answer", "text": "Click COPY TAILWIND to grab a ready-to-paste Tailwind v4 @theme block, or click COPY CSS for standard :root custom properties (--color-50 through --color-950)." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        :root { --color-bg: #FAECF6; --color-text: #1D1D1F; }
+        body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; background-color: var(--color-bg); padding-top: 50px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 50px; width: 100%; background-color: var(--color-text); position: fixed; top: 0; left: 0; z-index: 1000; }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: white; text-decoration: none; }
+        .link-button { font-size: 20px; font-weight: 300; display: inline-block; padding: 10px 20px; background-color: var(--color-text); color: white; text-decoration: none; cursor: pointer; }
+
+        .tool-button { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: pointer; font-weight: 500; font-size: 13px; width: 102px; transition: background-color 0.2s; text-align: center; user-select: none; box-sizing: border-box; }
+        .tool-button:hover { background-color: #f0f0f0; }
+        .tool-button.is-active { background-color: var(--color-text); color: white; }
+        .tool-button.auto-width { width: auto; padding: 7px 12px; }
+
+        .tool-text-box { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: default; font-weight: 600; font-size: 13px; width: 102px; text-align: center; box-sizing: border-box; }
+        .tool-text-box.auto-width { width: auto; padding: 7px 12px; font-weight: 500; }
+
+        .tool-text-field { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; font-weight: 500; font-size: 13px; width: 102px; text-align: center; cursor: text; box-sizing: border-box; }
+        .tool-text-field:focus { box-shadow: 0 0 0 2px var(--color-text); }
+
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: var(--color-text); color: white; padding: 10px 20px; z-index: 1000; opacity: 0; transition: opacity 0.35s; pointer-events: none; font-size: 14px; }
+
+        .slider { -webkit-appearance: none; appearance: none; height: 2px; background: white; border-radius: 1px; outline: none; width: 100%; margin: 9px 0; display: block; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; }
+        .slider::-moz-range-thumb { width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; border-color: white; }
+        .on-white-surface .slider, .on-white-surface .slider::-webkit-slider-thumb, .on-white-surface .slider::-moz-range-thumb { background: var(--color-text); border-color: var(--color-text); }
+
+        /* Exact Full-Screen Below Always-On 50px Header */
+        .tool-viewport { height: calc(100vh - 50px); height: calc(100dvh - 50px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+
+        .scale-stage { flex: 1 1 0%; min-height: 0; display: grid; grid-template-columns: repeat(11, 1fr); width: 100%; }
+        .scale-col { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 14px 6px; box-sizing: border-box; cursor: pointer; min-width: 0; overflow: hidden; transition: filter 0.12s ease; }
+        .scale-col:hover { filter: brightness(1.03); }
+        .scale-col.is-anchor::after { content: ''; position: absolute; inset: 0; border: 3px solid currentColor; opacity: 0.75; pointer-events: none; }
+
+        .col-top, .col-bottom { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; z-index: 2; }
+        .step-badge { background-color: white; color: var(--color-text); padding: 5px 8px; font-weight: 600; font-size: 12px; text-align: center; min-width: 44px; box-sizing: border-box; }
+        .anchor-tag { background-color: var(--color-text); color: white; padding: 3px 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; }
+        .hex-label { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+        .wcag-meta { font-size: 11px; font-weight: 400; opacity: 0.88; text-align: center; line-height: 1.35; }
+        .col-copy-hint { font-size: 10px; font-weight: 500; letter-spacing: 0.06em; opacity: 0; transition: opacity 0.15s; }
+        .scale-col:hover .col-copy-hint { opacity: 0.9; }
+
+        .controls-section { flex: 0 0 auto; padding: 10px 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; }
+        .controls-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .status-line { text-align: center; font-size: 13px; font-weight: 400; line-height: 1.35; }
+        .sliders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 22px; width: 100%; }
+        .slider-block { display: flex; flex-direction: column; }
+        .slider-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .presets-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .seo-section { background-color: #18181b; color: #f4f4f5; padding: 60px 20px; border-top: 1px solid #27272a; }
+        .seo-container { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #ffffff; text-align: left; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 36px 0 12px; color: #ffffff; }
+        .seo-container h3 { font-size: 16px; font-weight: 500; margin: 22px 0 6px; color: #ffffff; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #d4d4d8; margin-bottom: 14px; }
+        .seo-container code { background: #27272a; padding: 2px 6px; color: #ffffff; font-size: 13px; }
+        .seo-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .seo-table th, .seo-table td { border: 1px solid #3f3f46; padding: 10px 12px; text-align: left; }
+        .seo-table th { background-color: #27272a; color: #ffffff; font-weight: 500; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 960px) {
+            .sliders-grid { grid-template-columns: 1fr 1fr; }
+            .wcag-meta { font-size: 10px; }
+            .hex-label { font-size: 11px; }
+        }
+        @media (max-width: 760px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .scale-stage { grid-template-columns: 1fr; }
+            .scale-col { flex-direction: row; justify-content: space-between; padding: 12px 16px; }
+            .col-top, .col-bottom { flex-direction: row; width: auto; gap: 10px; }
+            .col-copy-hint { display: none; }
+            .sliders-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left-block"><a href="/tools/" class="top-nav-btn">Tools</a></div>
+        <div class="top-nav-right-block"><a href="/" class="top-nav-btn">Download App</a></div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div id="scale-stage" class="scale-stage" aria-label="11-Step 50 to 950 Perceptual Color Scale"></div>
+
+        <section id="controls-section" class="controls-section" aria-label="Color Scale Generator Controls">
+            <div class="controls-top-row">
+                <div class="control-group" role="group" aria-label="Scale Mode">
+                    <button id="mode-lock" class="tool-button auto-width is-active" type="button">LOCK BASE HEX</button>
+                    <button id="mode-center" class="tool-button auto-width" type="button">FORCE TO 500</button>
+                    <button id="auto-shift-btn" class="tool-button auto-width" type="button">OPTICAL SHIFT</button>
+                    <button id="reset-curve-btn" class="tool-button auto-width" type="button">RESET CURVE</button>
+                </div>
+                <div class="control-group" role="group" aria-label="Export Palette">
+                    <button id="copy-css-btn" class="tool-button auto-width" type="button">COPY CSS</button>
+                    <button id="copy-tw-btn" class="tool-button auto-width" type="button">COPY TAILWIND</button>
+                    <button id="copy-json-btn" class="tool-button auto-width" type="button">COPY JSON</button>
+                    <button id="copy-hex-list-btn" class="tool-button auto-width" type="button">COPY HEX LIST</button>
+                </div>
+            </div>
+
+            <div id="status-line" class="status-line"></div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Hue — 220°</div>
+                        <input type="text" id="hex-input" class="tool-text-field" aria-label="Base HEX Color">
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 78%</div>
+                        <button id="copy-base-btn" class="tool-button" type="button">COPY BASE</button>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 90%</div>
+                        <div id="oklch-box" class="tool-text-box auto-width">L 0.62 · C 0.19</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="shift-label" class="tool-text-box auto-width">Hue Shift — 0°</div>
+                        <div id="shift-dir-box" class="tool-text-box auto-width">Neutral</div>
+                    </div>
+                    <input type="range" class="slider" id="shift-slider" min="-45" max="45" step="1" value="0" aria-label="Hue Shift">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="chroma-label" class="tool-text-box auto-width">Chroma Curve — 100%</div>
+                        <div id="aa-count-box" class="tool-text-box auto-width">AA Steps: 6</div>
+                    </div>
+                    <input type="range" class="slider" id="chroma-slider" min="30" max="150" step="1" value="100" aria-label="Chroma Curve">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="spread-label" class="tool-text-box auto-width">Contrast Spread — 100%</div>
+                        <input type="text" id="token-name" class="tool-text-field" value="brand" aria-label="CSS Token Name">
+                    </div>
+                    <input type="range" class="slider" id="spread-slider" min="70" max="115" step="1" value="100" aria-label="Contrast Spread">
+                </div>
+            </div>
+
+            <div class="presets-row">
+                <div class="tool-text-box auto-width">PRESETS</div>
+                <button class="tool-button auto-width preset-btn" data-hex="#2563EB" data-shift="12" data-chroma="105" data-name="cobalt" type="button">UI Cobalt</button>
+                <button class="tool-button auto-width preset-btn" data-hex="#EAB308" data-shift="-28" data-chroma="110" data-name="ochre" type="button">Painter's Ochre</button>
+                <button class="tool-button auto-width preset-btn" data-hex="#10B981" data-shift="18" data-chroma="100" data-name="emerald" type="button">Emerald Ramp</button>
+                <button class="tool-button auto-width preset-btn" data-hex="#DC2626" data-shift="-20" data-chroma="105" data-name="vermilion" type="button">Vermilion Studio</button>
+                <button class="tool-button auto-width preset-btn" data-hex="#64748B" data-shift="8" data-chroma="85" data-name="slate" type="button">Neutral Slate</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free 50–950 Color Scale &amp; Hue-Shift Ramp Generator (OKLCH)</h1>
+            <p>Generate an optically even <strong>11-step color scale (50 to 950)</strong> from any HEX code in seconds. Unlike basic tint-and-shade tools that mix flat white and black in RGB, this generator calculates every swatch in <strong>perceptual OKLCH space</strong> with automatic sRGB gamut mapping, live <strong>WCAG contrast ratios</strong>, and <strong>painter's hue shifting</strong>.</p>
+
+            <h2>How Each Step in a 50–950 Scale Works</h2>
+            <table class="seo-table">
+                <thead><tr><th>Steps</th><th>UI &amp; Design System Role</th><th>Painting &amp; Illustration Role</th></tr></thead>
+                <tbody>
+                    <tr><td><code>50 – 100</code></td><td>Subtle backgrounds, hover surfaces, tinted banners</td><td>Specular light, paper highlights, pale atmospheric tints</td></tr>
+                    <tr><td><code>200 – 400</code></td><td>Borders, soft badges, secondary accents, dark-mode text</td><td>Lit planes, warm halftone transitions, luminous washes</td></tr>
+                    <tr><td><code>500 – 600</code></td><td>Primary brand fills, buttons, interactive controls</td><td>Local body color at full chromatic intensity</td></tr>
+                    <tr><td><code>700 – 800</code></td><td>Accessible body text on light backgrounds (WCAG AA/AAA)</td><td>Core shadows, halftone-to-shadow turn</td></tr>
+                    <tr><td><code>900 – 950</code></td><td>Headings, high-contrast ink, dark-mode surfaces</td><td>Deepest occlusion accents and chromatic darks</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Why Hue Shifting Makes Palettes Look Natural</h2>
+            <p>When a single hue gets darker or lighter in straight RGB, yellows turn muddy olive and reds look chalky pink. Clicking <strong>OPTICAL SHIFT</strong> (or dragging the <strong>Hue Shift</strong> slider) bends lighter steps toward luminous warm highlights and deeper steps toward richer cool shadows—a technique shared by oil painters, pixel artists, and modern design systems.</p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What is the difference between LOCK BASE HEX and FORCE TO 500?</h3>
+            <p><strong>LOCK BASE HEX</strong> places your exact input color at its true perceptual lightness (for instance, bright yellow locks at <code>400</code> and deep navy at <code>800</code>) so your exact brand hex stays unchanged. <strong>FORCE TO 500</strong> maps your base hue directly onto step <code>500</code> and builds the rest of the ramp symmetrically around it.</p>
+            <h3>How do I read the contrast ratios on each column?</h3>
+            <p>Every column shows its live WCAG 2.1 contrast ratio against pure white (<code>W</code>) and pure black (<code>B</code>). Look for <code>4.5+</code> for normal text (WCAG AA) and <code>7.0+</code> for enhanced legibility (WCAG AAA).</p>
+            <h3>Can I export directly to Tailwind CSS or CSS variables?</h3>
+            <p>Yes. Rename the token field (for example, <code>brand</code> or <code>cobalt</code>) and click <strong>COPY TAILWIND</strong> for a Tailwind v4 <code>@theme</code> snippet, <strong>COPY CSS</strong> for <code>:root</code> custom properties, or <strong>COPY JSON</strong> for Figma / Style Dictionary tokens.</p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/oklch-converter/" class="link-button">OKLCH Converter</a>
+                <a href="/tools/tint-tone-shade/" class="link-button">Tint, Tone &amp; Shade</a>
+                <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+                <a href="/tools/delta-e-calculator/" class="link-button">Delta E Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+        const TARGET_L = [0.974, 0.935, 0.865, 0.775, 0.675, 0.575, 0.485, 0.405, 0.328, 0.256, 0.178];
+        const CHROMA_ENV = [0.16, 0.34, 0.58, 0.80, 0.96, 1.00, 0.95, 0.84, 0.68, 0.50, 0.34];
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [h%360, max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=((h%360)+360)%360; s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function linearToSrgb(c) { c=clamp(c,0,1); return Math.round((c<=0.0031308 ? 12.92*c : 1.055*Math.pow(c,1/2.4)-0.055)*255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function contrastRatio(l1, l2) { const hi=Math.max(l1,l2), lo=Math.min(l1,l2); return (hi+0.05)/(lo+0.05); }
+
+        function rgbToOklch(rgb) {
+            const lr=srgbToLinear(rgb[0]), lg=srgbToLinear(rgb[1]), lb=srgbToLinear(rgb[2]);
+            const l=Math.cbrt(0.4122214708*lr+0.5363325363*lg+0.0514459929*lb);
+            const m=Math.cbrt(0.2119034982*lr+0.6806995451*lg+0.1073969566*lb);
+            const s=Math.cbrt(0.0883024619*lr+0.2817188376*lg+0.6299787005*lb);
+            const L=0.2104542553*l+0.7936177850*m-0.0040720468*s;
+            const a=1.9779984951*l-2.4285922050*m+0.4505937099*s;
+            const b=0.0259040371*l+0.7827717662*m-0.8086757660*s;
+            const C=Math.hypot(a,b);
+            let H=Math.atan2(b,a)*180/Math.PI; if(H<0) H+=360;
+            return { L, C, H };
+        }
+        function oklchToLinearRgb(L, C, H) {
+            const rad=H*Math.PI/180, a=C*Math.cos(rad), b=C*Math.sin(rad);
+            const l_=L+0.3963377774*a+0.2158037573*b;
+            const m_=L-0.1055613458*a-0.0638541728*b;
+            const s_=L-0.0894841775*a-1.2914855480*b;
+            const l=l_*l_*l_, m=m_*m_*m_, s=s_*s_*s_;
+            return [
+                +4.0767416621*l - 3.3077115913*m + 0.2309699292*s,
+                -1.2684380046*l + 2.6097574011*m - 0.3413193965*s,
+                -0.0041960863*l - 0.7034186147*m + 1.7076147010*s
+            ];
+        }
+        function inGamut(lin) { return lin[0]>=-0.0001 && lin[0]<=1.0001 && lin[1]>=-0.0001 && lin[1]<=1.0001 && lin[2]>=-0.0001 && lin[2]<=1.0001; }
+        function oklchToSrgbGamutMapped(L, C, H) {
+            L = clamp(L, 0, 1); C = Math.max(0, C);
+            let lin = oklchToLinearRgb(L, C, H);
+            if (!inGamut(lin)) {
+                let lo = 0, hi = C;
+                for (let i = 0; i < 16; i++) {
+                    const mid = (lo + hi) * 0.5;
+                    if (inGamut(oklchToLinearRgb(L, mid, H))) lo = mid; else hi = mid;
+                }
+                lin = oklchToLinearRgb(L, lo, H);
+            }
+            return [linearToSrgb(lin[0]), linearToSrgb(lin[1]), linearToSrgb(lin[2])];
+        }
+
+        const state = {
+            hsb: rgbToHsb(parseHex('#2563EB')),
+            lockMode: 'lock',
+            hueShift: 12,
+            chromaScale: 105,
+            spread: 100,
+            tokenName: 'cobalt'
+        };
+
+        const stage = document.getElementById('scale-stage');
+        const controlsSection = document.getElementById('controls-section');
+        const modeLockBtn = document.getElementById('mode-lock');
+        const modeCenterBtn = document.getElementById('mode-center');
+        const statusLine = document.getElementById('status-line');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const oklchBox = document.getElementById('oklch-box');
+        const shiftLabel = document.getElementById('shift-label');
+        const shiftDirBox = document.getElementById('shift-dir-box');
+        const chromaLabel = document.getElementById('chroma-label');
+        const aaCountBox = document.getElementById('aa-count-box');
+        const spreadLabel = document.getElementById('spread-label');
+        const hexInput = document.getElementById('hex-input');
+        const tokenInput = document.getElementById('token-name');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const shiftSlider = document.getElementById('shift-slider');
+        const chromaSlider = document.getElementById('chroma-slider');
+        const spreadSlider = document.getElementById('spread-slider');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600); }
+        function copyText(txt, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); showToast(msg || ('Copied ' + txt)); }
+
+        function buildScale() {
+            const baseRgb = hsbToRgb(...state.hsb);
+            const baseHex = rgbToHex(baseRgb);
+            const baseOk = rgbToOklch(baseRgb);
+            const spreadFactor = state.spread / 100;
+
+            const curvedL = TARGET_L.map(l => clamp(0.575 + (l - 0.575) * spreadFactor, 0.10, 0.985));
+
+            let anchorIdx = 5;
+            if (state.lockMode === 'lock') {
+                let bestDist = Infinity;
+                curvedL.forEach((l, i) => {
+                    const d = Math.abs(l - baseOk.L);
+                    if (d < bestDist) { bestDist = d; anchorIdx = i; }
+                });
+            }
+
+            const peakChroma = baseOk.C / Math.max(0.35, CHROMA_ENV[anchorIdx]);
+            const scale = STEPS.map((step, i) => {
+                if (i === anchorIdx && state.lockMode === 'lock') {
+                    const lum = relativeLuminance(baseRgb);
+                    return { step, rgb: baseRgb, hex: baseHex, lum, isAnchor: true, cWhite: contrastRatio(lum, 1), cBlack: contrastRatio(lum, 0) };
+                }
+                let L;
+                if (i < anchorIdx) {
+                    const ratio = anchorIdx === 0 ? 0 : i / anchorIdx;
+                    const topL = Math.max(curvedL[0], baseOk.L + 0.02);
+                    L = topL + (baseOk.L - topL) * Math.pow(ratio, 0.92);
+                } else if (i > anchorIdx) {
+                    const span = STEPS.length - 1 - anchorIdx;
+                    const ratio = span === 0 ? 1 : (i - anchorIdx) / span;
+                    const botL = Math.min(curvedL[curvedL.length - 1], baseOk.L - 0.02);
+                    L = baseOk.L + (botL - baseOk.L) * Math.pow(ratio, 0.95);
+                } else {
+                    L = baseOk.L;
+                }
+                const normDist = (i - anchorIdx) / 5;
+                const H = ((baseOk.H + state.hueShift * normDist) % 360 + 360) % 360;
+                const C = i === anchorIdx ? baseOk.C : peakChroma * CHROMA_ENV[i] * (state.chromaScale / 100);
+                const rgb = oklchToSrgbGamutMapped(L, C, H);
+                const hex = rgbToHex(rgb);
+                const lum = relativeLuminance(rgb);
+                return { step, rgb, hex, lum, isAnchor: i === anchorIdx, cWhite: contrastRatio(lum, 1), cBlack: contrastRatio(lum, 0) };
+            });
+
+            return { baseRgb, baseHex, baseOk, anchorIdx, scale };
+        }
+
+        function update(skipHex) {
+            const { baseRgb, baseHex, baseOk, anchorIdx, scale } = buildScale();
+            const baseLum = relativeLuminance(baseRgb);
+
+            stage.innerHTML = '';
+            let aaWhiteCount = 0;
+            scale.forEach(item => {
+                if (item.cWhite >= 4.5) aaWhiteCount++;
+                const col = document.createElement('div');
+                col.className = 'scale-col' + (item.isAnchor ? ' is-anchor' : '');
+                col.style.backgroundColor = item.hex;
+                col.style.color = item.lum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+                col.setAttribute('role', 'button');
+                col.setAttribute('tabindex', '0');
+                col.setAttribute('aria-label', 'Step ' + item.step + ' ' + item.hex + ', click to copy');
+
+                const wPass = item.cWhite >= 4.5 ? 'AA' : item.cWhite >= 3 ? 'Lg' : '—';
+                const bPass = item.cBlack >= 4.5 ? 'AA' : item.cBlack >= 3 ? 'Lg' : '—';
+                col.innerHTML =
+                    '<div class="col-top">' +
+                        '<div class="step-badge">' + item.step + '</div>' +
+                        (item.isAnchor ? '<div class="anchor-tag">BASE</div>' : '') +
+                    '</div>' +
+                    '<div class="col-bottom">' +
+                        '<div class="col-copy-hint">CLICK COPY</div>' +
+                        '<div class="hex-label">' + item.hex + '</div>' +
+                        '<div class="wcag-meta">W ' + item.cWhite.toFixed(1) + ' (' + wPass + ')<br>B ' + item.cBlack.toFixed(1) + ' (' + bPass + ')</div>' +
+                    '</div>';
+
+                col.addEventListener('click', () => copyText(item.hex, 'Copied ' + item.step + ' (' + item.hex + ')'));
+                col.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyText(item.hex, 'Copied ' + item.step + ' (' + item.hex + ')'); } });
+                stage.appendChild(col);
+            });
+
+            controlsSection.style.backgroundColor = baseHex;
+            controlsSection.style.color = baseLum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+            controlsSection.classList.toggle('on-white-surface', baseLum > 0.78);
+
+            modeLockBtn.classList.toggle('is-active', state.lockMode === 'lock');
+            modeCenterBtn.classList.toggle('is-active', state.lockMode === 'center');
+
+            hueLabel.textContent = 'Hue — ' + Math.round(state.hsb[0]) + '°';
+            satLabel.textContent = 'Saturation — ' + Math.round(state.hsb[1] * 100) + '%';
+            briLabel.textContent = 'Brightness — ' + Math.round(state.hsb[2] * 100) + '%';
+            oklchBox.textContent = 'L ' + baseOk.L.toFixed(2) + ' · C ' + baseOk.C.toFixed(2);
+            shiftLabel.textContent = 'Hue Shift — ' + (state.hueShift > 0 ? '+' : '') + state.hueShift + '°';
+            shiftDirBox.textContent = state.hueShift === 0 ? 'Neutral' : (state.hueShift > 0 ? 'CW Shadows' : 'CCW Shadows');
+            chromaLabel.textContent = 'Chroma Curve — ' + state.chromaScale + '%';
+            aaCountBox.textContent = 'AA on White: ' + aaWhiteCount;
+            spreadLabel.textContent = 'Contrast Spread — ' + state.spread + '%';
+
+            if (!skipHex) hexInput.value = baseHex;
+            hueSlider.value = Math.round(state.hsb[0]);
+            satSlider.value = state.hsb[1].toFixed(2);
+            briSlider.value = state.hsb[2].toFixed(2);
+            shiftSlider.value = state.hueShift;
+            chromaSlider.value = state.chromaScale;
+            spreadSlider.value = state.spread;
+
+            statusLine.textContent = 'OKLCH Perceptual Ramp · Anchored at ' + STEPS[anchorIdx] + ' (' + baseHex + ') · Click any swatch column to copy HEX';
+        }
+
+        function cleanToken() {
+            const raw = (tokenInput.value || 'brand').trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+            return raw || 'brand';
+        }
+
+        modeLockBtn.addEventListener('click', () => { state.lockMode = 'lock'; update(); });
+        modeCenterBtn.addEventListener('click', () => { state.lockMode = 'center'; update(); });
+        document.getElementById('auto-shift-btn').addEventListener('click', () => {
+            const ok = rgbToOklch(hsbToRgb(...state.hsb));
+            // Classic painter's optical shift: steer darks toward cool ultramarine (~265°) & lights toward warm yellow (~95°)
+            const targetDark = 265;
+            let diff = ((targetDark - ok.H + 540) % 360) - 180;
+            state.hueShift = clamp(Math.round(diff * 0.25), -35, 35);
+            if (Math.abs(state.hueShift) < 6) state.hueShift = 12;
+            update();
+            showToast('Applied optical hue shift (' + (state.hueShift > 0 ? '+' : '') + state.hueShift + '°)');
+        });
+        document.getElementById('reset-curve-btn').addEventListener('click', () => {
+            state.hueShift = 0; state.chromaScale = 100; state.spread = 100; update();
+        });
+
+        hueSlider.addEventListener('input', () => { state.hsb = [parseFloat(hueSlider.value), state.hsb[1], state.hsb[2]]; update(); });
+        satSlider.addEventListener('input', () => { state.hsb = [state.hsb[0], parseFloat(satSlider.value), state.hsb[2]]; update(); });
+        briSlider.addEventListener('input', () => { state.hsb = [state.hsb[0], state.hsb[1], parseFloat(briSlider.value)]; update(); });
+        shiftSlider.addEventListener('input', () => { state.hueShift = parseInt(shiftSlider.value, 10); update(); });
+        chromaSlider.addEventListener('input', () => { state.chromaScale = parseInt(chromaSlider.value, 10); update(); });
+        spreadSlider.addEventListener('input', () => { state.spread = parseInt(spreadSlider.value, 10); update(); });
+
+        hexInput.addEventListener('input', () => {
+            const p = parseHex(hexInput.value);
+            if (p) {
+                const next = rgbToHsb(p);
+                state.hsb = [next[1] === 0 ? state.hsb[0] : next[0], next[1], next[2]];
+                update(true);
+            }
+        });
+        hexInput.addEventListener('blur', () => update());
+        tokenInput.addEventListener('input', () => { state.tokenName = tokenInput.value; });
+
+        document.getElementById('copy-base-btn').addEventListener('click', () => copyText(hexInput.value));
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const { scale } = buildScale(), name = cleanToken();
+            const css = ':root {\n' + scale.map(s => '  --' + name + '-' + s.step + ': ' + s.hex + ';').join('\n') + '\n}';
+            copyText(css, 'Copied CSS variables');
+        });
+        document.getElementById('copy-tw-btn').addEventListener('click', () => {
+            const { scale } = buildScale(), name = cleanToken();
+            const tw = '@theme {\n' + scale.map(s => '  --color-' + name + '-' + s.step + ': ' + s.hex + ';').join('\n') + '\n}';
+            copyText(tw, 'Copied Tailwind v4 @theme');
+        });
+        document.getElementById('copy-json-btn').addEventListener('click', () => {
+            const { scale } = buildScale(), name = cleanToken();
+            const obj = {}; obj[name] = {};
+            scale.forEach(s => { obj[name][s.step] = s.hex; });
+            copyText(JSON.stringify(obj, null, 2), 'Copied JSON tokens');
+        });
+        document.getElementById('copy-hex-list-btn').addEventListener('click', () => {
+            const { scale } = buildScale();
+            copyText(scale.map(s => s.step + ': ' + s.hex).join('\n'), 'Copied HEX list');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            state.hsb = rgbToHsb(parseHex(btn.dataset.hex));
+            state.hueShift = parseInt(btn.dataset.shift, 10);
+            state.chromaScale = parseInt(btn.dataset.chroma, 10);
+            state.spread = 100;
+            state.tokenName = btn.dataset.name;
+            tokenInput.value = btn.dataset.name;
+            update();
+        }));
+
+        update();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7MGSKM9BJX');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Delta E (ΔE) Color Difference Calculator – CIEDE2000, CIE94 &amp; CIE76</title>
+    <meta name="description" content="Measure perceptual color difference between two HEX colors using CIEDE2000 (ΔE00), CIE94, and CIE76. Includes optical paint-dab comparison, ISO print tolerance checks, and Lab adjustment guidance.">
+    <link rel="canonical" href="https://colorwheel.app/tools/delta-e-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/delta-e-calculator/">
+    <meta property="og:title" content="Free Delta E (ΔE) Color Difference Calculator – CIEDE2000">
+    <meta property="og:description" content="Compare any two HEX colors visually and mathematically with CIEDE2000 ΔE, ISO print pass/fail tolerances, and lightness/chroma/hue correction tips.">
+    <meta property="og:site_name" content="Color Wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Delta E (ΔE) Color Difference Calculator">
+    <meta name="twitter:description" content="Calculate CIEDE2000, CIE94, and CIE76 color distance with optical inset preview and correction guidance.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Delta E (ΔE) Color Difference & Match Calculator",
+          "url": "https://colorwheel.app/tools/delta-e-calculator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free online Delta E color difference calculator computing CIEDE2000, CIE94, and CIE76 perceptual color distance between two HEX colors with visual inset comparison and Lab correction guidance."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Delta E Calculator", "item": "https://colorwheel.app/tools/delta-e-calculator/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is a good Delta E (ΔE) score for color matching?", "acceptedAnswer": { "@type": "Answer", "text": "A CIEDE2000 Delta E below 1.0 is imperceptible to the human eye. Between 1.0 and 2.0 is perceptible only on close side-by-side inspection and passes strict ISO printing tolerances. Between 2.0 and 3.5 is generally acceptable for commercial brand and packaging work." } },
+            { "@type": "Question", "name": "Why use CIEDE2000 instead of CIE76?", "acceptedAnswer": { "@type": "Answer", "text": "CIE76 computes simple Euclidean distance in CIELAB, which overestimates differences in saturated blues and greens. CIEDE2000 adds perceptual weighting for lightness, chroma, hue rotation, and neutral grays, making it the modern ISO standard." } },
+            { "@type": "Question", "name": "How can painters and designers fix a high Delta E mismatch?", "acceptedAnswer": { "@type": "Answer", "text": "Check the ΔL* (lightness), ΔC* (chroma/saturation), and ΔH* (hue) breakdown. Match value (ΔL*) first, adjust saturation (ΔC*) second, and refine hue temperature (ΔH*) last." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        :root { --color-bg: #FAECF6; --color-text: #1D1D1F; }
+        body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; background-color: var(--color-bg); padding-top: 50px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 50px; width: 100%; background-color: var(--color-text); position: fixed; top: 0; left: 0; z-index: 1000; }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: white; text-decoration: none; }
+        .link-button { font-size: 20px; font-weight: 300; display: inline-block; padding: 10px 20px; background-color: var(--color-text); color: white; text-decoration: none; cursor: pointer; }
+
+        .tool-button { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: pointer; font-weight: 500; font-size: 13px; width: 102px; transition: background-color 0.2s; text-align: center; user-select: none; box-sizing: border-box; }
+        .tool-button:hover { background-color: #f0f0f0; }
+        .tool-button.is-active { background-color: var(--color-text); color: white; }
+        .tool-button.auto-width { width: auto; padding: 7px 12px; }
+
+        .tool-text-box { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; cursor: default; font-weight: 600; font-size: 13px; width: 102px; text-align: center; box-sizing: border-box; }
+        .tool-text-box.auto-width { width: auto; padding: 7px 12px; font-weight: 500; }
+        .tool-text-box.is-strong { font-size: 15px; font-weight: 600; }
+
+        .tool-text-field { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; font-weight: 500; font-size: 13px; width: 102px; text-align: center; cursor: text; box-sizing: border-box; }
+        .tool-text-field:focus { box-shadow: 0 0 0 2px var(--color-text); }
+
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: var(--color-text); color: white; padding: 10px 20px; z-index: 1000; opacity: 0; transition: opacity 0.35s; pointer-events: none; font-size: 14px; }
+
+        .slider { -webkit-appearance: none; appearance: none; height: 2px; background: white; border-radius: 1px; outline: none; width: 100%; margin: 9px 0; display: block; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; }
+        .slider::-moz-range-thumb { width: 20px; height: 20px; background: white; cursor: pointer; border-radius: 0px; border-color: white; }
+        .on-white-surface .slider, .on-white-surface .slider::-webkit-slider-thumb, .on-white-surface .slider::-moz-range-thumb { background: var(--color-text); border-color: var(--color-text); }
+
+        /* Exact Full-Screen Below Always-On 50px Header */
+        .tool-viewport { height: calc(100vh - 50px); height: calc(100dvh - 50px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+
+        .optical-stage { position: relative; flex: 1 1 0%; min-height: 0; width: 100%; overflow: hidden; display: flex; }
+        .stage-overlay { position: absolute; inset: 0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 5; box-sizing: border-box; }
+        .overlay-col { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+        .overlay-col.right { align-items: flex-end; }
+        .overlay-center { max-width: 520px; text-align: center; pointer-events: none; padding: 4px 12px; }
+        .verdict-title { font-size: 16px; font-weight: 500; line-height: 1.35; margin-bottom: 4px; }
+        .guidance-text { font-size: 13px; font-weight: 400; line-height: 1.4; opacity: 0.94; }
+
+        /* View 1: Optical Dab / Inset */
+        .inset-surface { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .sample-dab { width: min(36vw, 320px); height: min(26vh, 175px); min-width: 150px; min-height: 92px; margin-top: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; position: relative; }
+        .dab-caption { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; opacity: 0.9; pointer-events: none; }
+        .dab-sub { font-size: 11px; font-weight: 400; opacity: 0.8; pointer-events: none; }
+
+        /* View 2: Seam Split */
+        .split-surface { display: flex; width: 100%; height: 100%; }
+        .split-half { flex: 1 1 50%; height: 100%; cursor: pointer; display: flex; align-items: flex-end; padding: 16px 20px; box-sizing: border-box; }
+        .split-half.right { justify-content: flex-end; }
+
+        /* View 3: Optical Checker */
+        .checker-surface { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); cursor: pointer; }
+        .checker-cell { width: 100%; height: 100%; }
+
+        .badge-strip { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; z-index: 6; }
+
+        .controls-section { flex: 0 0 auto; padding: 10px 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; }
+        .controls-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .sliders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 22px; width: 100%; }
+        .slider-block { display: flex; flex-direction: column; }
+        .slider-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .presets-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .seo-section { background-color: #18181b; color: #f4f4f5; padding: 60px 20px; border-top: 1px solid #27272a; }
+        .seo-container { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #ffffff; text-align: left; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 36px 0 12px; color: #ffffff; }
+        .seo-container h3 { font-size: 16px; font-weight: 500; margin: 22px 0 6px; color: #ffffff; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #d4d4d8; margin-bottom: 14px; }
+        .seo-container code { background: #27272a; padding: 2px 6px; color: #ffffff; font-size: 13px; }
+        .seo-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .seo-table th, .seo-table td { border: 1px solid #3f3f46; padding: 10px 12px; text-align: left; }
+        .seo-table th { background-color: #27272a; color: #ffffff; font-weight: 500; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 820px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .optical-stage { min-height: 350px; }
+            .overlay-center { display: none; }
+            .sliders-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left-block"><a href="/tools/" class="top-nav-btn">Tools</a></div>
+        <div class="top-nav-right-block"><a href="/" class="top-nav-btn">Download App</a></div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div id="optical-stage" class="optical-stage" aria-label="Optical Color Difference Comparison Stage">
+            <div id="stage-canvas" style="width:100%;height:100%;"></div>
+
+            <div class="stage-overlay">
+                <div class="overlay-col">
+                    <div id="de2000-box" class="tool-text-box auto-width is-strong">ΔE₀₀ 2.14</div>
+                    <div id="grade-box" class="tool-text-box auto-width">CLOSE MATCH</div>
+                    <div id="alt-de-box" class="tool-text-box auto-width">ΔE₇₆ 2.8 · ΔE₉₄ 2.2</div>
+                </div>
+
+                <div id="overlay-center" class="overlay-center">
+                    <div id="verdict-title" class="verdict-title"></div>
+                    <div id="guidance-text" class="guidance-text"></div>
+                </div>
+
+                <div class="overlay-col right">
+                    <input type="text" id="ref-hex-top" class="tool-text-field" aria-label="Reference HEX">
+                    <button id="copy-ref-btn" class="tool-button" type="button">COPY REF</button>
+                    <input type="text" id="smp-hex-top" class="tool-text-field" aria-label="Sample HEX">
+                    <button id="copy-smp-btn" class="tool-button" type="button">COPY SAMPLE</button>
+                </div>
+            </div>
+
+            <div class="badge-strip">
+                <div id="tol-print" class="tool-text-box auto-width">ISO Print (≤2): PASS</div>
+                <div id="tol-brand" class="tool-text-box auto-width">Brand (≤3.5): PASS</div>
+                <div id="tol-lab" class="tool-text-box auto-width">ΔL 0.0 · ΔC 0.0 · ΔH 0.0</div>
+            </div>
+        </div>
+
+        <section id="controls-section" class="controls-section" aria-label="Delta E Calculator Controls">
+            <div class="controls-top-row">
+                <div class="control-group" role="group" aria-label="Active Color Target">
+                    <button id="edit-ref-btn" class="tool-button auto-width" type="button">EDIT REFERENCE</button>
+                    <button id="edit-smp-btn" class="tool-button auto-width is-active" type="button">EDIT SAMPLE</button>
+                    <button id="swap-btn" class="tool-button auto-width" type="button">SWAP</button>
+                    <button id="match-btn" class="tool-button auto-width" type="button">MATCH EXACT</button>
+                </div>
+                <div class="control-group" role="group" aria-label="Comparison View & Export">
+                    <button id="view-inset" class="tool-button auto-width is-active" type="button">DAB INSET</button>
+                    <button id="view-split" class="tool-button auto-width" type="button">SEAM SPLIT</button>
+                    <button id="view-checker" class="tool-button auto-width" type="button">CHECKER</button>
+                    <button id="copy-report-btn" class="tool-button auto-width" type="button">COPY REPORT</button>
+                </div>
+            </div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Sample — Hue (212°)</div>
+                        <input type="text" id="active-hex-input" class="tool-text-field" aria-label="Active Color HEX">
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 74%</div>
+                        <div id="active-lab-box" class="tool-text-box auto-width">Lab 45, 5, −44</div>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 72%</div>
+                        <div id="ref-lab-box" class="tool-text-box auto-width">Ref Lab 44, 3, −42</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+            </div>
+
+            <div class="presets-row">
+                <div class="tool-text-box auto-width">PRESETS</div>
+                <button class="tool-button auto-width preset-btn" data-ref="#1E5AA8" data-smp="#1F5CA9" type="button">Imperceptible (ΔE &lt; 1)</button>
+                <button class="tool-button auto-width preset-btn" data-ref="#C84B31" data-smp="#C15137" type="button">ISO Print Pass (ΔE ~ 2)</button>
+                <button class="tool-button auto-width preset-btn" data-ref="#2D6A4F" data-smp="#387759" type="button">Brand Drift (ΔE ~ 4)</button>
+                <button class="tool-button auto-width preset-btn" data-ref="#D4A373" data-smp="#C28D67" type="button">Paint Mix Off (ΔE ~ 7)</button>
+                <button class="tool-button auto-width preset-btn" data-ref="#264653" data-smp="#E76F51" type="button">High Contrast</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Delta E (ΔE) Color Difference Calculator – CIEDE2000, CIE94 &amp; CIE76</h1>
+            <p>Measure the exact visual difference between any two HEX colors using the <strong>CIEDE2000 (ΔE₀₀)</strong> standard, alongside legacy <strong>CIE94</strong> and <strong>CIE76</strong> formulas. Test print proofs, brand tokens, or mixed paint swatches side-by-side with zero border separation in <strong>Dab Inset</strong>, <strong>Seam Split</strong>, or <strong>Checker</strong> view.</p>
+
+            <h2>Delta E (ΔE) Perception &amp; Industry Tolerance Scale</h2>
+            <table class="seo-table">
+                <thead><tr><th>CIEDE2000 Range</th><th>Human Perception</th><th>Typical Design / Print Standard</th></tr></thead>
+                <tbody>
+                    <tr><td><code>0.0 – 1.0</code></td><td>Imperceptible to the human eye</td><td>Reference-grade display calibration &amp; proofing</td></tr>
+                    <tr><td><code>1.0 – 2.0</code></td><td>Perceptible only on close side-by-side inspection</td><td><strong>PASS</strong> — Strict ISO 12647 offset print &amp; fine art matching</td></tr>
+                    <tr><td><code>2.0 – 3.5</code></td><td>Noticeable at a glance to trained eyes</td><td><strong>PASS</strong> — Commercial brand, packaging &amp; UI token QA</td></tr>
+                    <tr><td><code>3.5 – 10.0</code></td><td>Clearly different shades of the same hue</td><td><strong>FAIL</strong> — Visible drift; adjust lightness, chroma, or hue</td></tr>
+                    <tr><td><code>10.0 – 49.0</code></td><td>More similar than opposite</td><td>Distinct tonal steps or separate palette swatches</td></tr>
+                    <tr><td><code>50.0+</code></td><td>Two completely different or opposite colors</td><td>High-contrast accents or complementary pairs</td></tr>
+                </tbody>
+            </table>
+
+            <h2>How to Read the ΔL*, ΔC*, and ΔH* Adjustment Guide</h2>
+            <p>A single Delta E score tells you <em>how far apart</em> two colors are, while CIELAB components tell you <em>how to fix the sample</em>. Match <strong>Lightness (ΔL*)</strong> first, refine <strong>Chroma (ΔC*)</strong> second, and nudge <strong>Hue (ΔH*)</strong> last—whether you are calibrating CSS brand tokens, CMYK print conversions, or physical oil and acrylic mixtures.</p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why is the Dab Inset view helpful for painters and color matchers?</h3>
+            <p>Placing the sample directly inside the reference field with no dividing line mimics dabbing wet paint onto a target swatch card. Even a subtle <code>ΔE 1.5</code> lightness or temperature error immediately stands out against a seamless surround.</p>
+            <h3>What is the difference between CIEDE2000, CIE94, and CIE76?</h3>
+            <p><code>CIE76</code> measures straight-line distance in CIELAB space and can exaggerate errors in saturated blues or greens. <code>CIE94</code> adds graphic-arts weighting, and <code>CIEDE2000</code> adds hue rotation and neutral-gray corrections—making it the most accurate perceptual metric available today.</p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/pigment-finder/" class="link-button">Pigment &amp; RAL Finder</a>
+                <a href="/tools/munsell-converter/" class="link-button">Munsell Converter</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const DEG2RAD = Math.PI / 180;
+        const RAD2DEG = 180 / Math.PI;
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [h%360, max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=((h%360)+360)%360; s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+
+        function rgbToLab(rgb) {
+            const lr=srgbToLinear(rgb[0]), lg=srgbToLinear(rgb[1]), lb=srgbToLinear(rgb[2]);
+            const x = (0.4124564*lr + 0.3575761*lg + 0.1804375*lb) / 0.95047;
+            const y = (0.2126729*lr + 0.7151522*lg + 0.0721750*lb) / 1.00000;
+            const z = (0.0193339*lr + 0.1191920*lg + 0.9503041*lb) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116);
+            const fx=f(x), fy=f(y), fz=f(z);
+            const L = 116*fy - 16, a = 500*(fx - fy), b = 200*(fy - fz);
+            const C = Math.hypot(a, b);
+            let h = Math.atan2(b, a) * RAD2DEG; if (h < 0) h += 360;
+            return { L, a, b, C, h };
+        }
+
+        function deltaE76(lab1, lab2) {
+            return Math.hypot(lab2.L - lab1.L, lab2.a - lab1.a, lab2.b - lab1.b);
+        }
+
+        function deltaE94(lab1, lab2) {
+            const dL = lab1.L - lab2.L;
+            const da = lab1.a - lab2.a, db = lab1.b - lab2.b;
+            const dC = lab1.C - lab2.C;
+            const dH2 = Math.max(0, da*da + db*db - dC*dC);
+            const sC = 1 + 0.045 * lab1.C;
+            const sH = 1 + 0.015 * lab1.C;
+            return Math.sqrt(dL*dL + (dC/sC)*(dC/sC) + dH2/(sH*sH));
+        }
+
+        function deltaE2000(lab1, lab2) {
+            const avgC = (lab1.C + lab2.C) / 2;
+            const avgC7 = Math.pow(avgC, 7);
+            const G = 0.5 * (1 - Math.sqrt(avgC7 / (avgC7 + Math.pow(25, 7))));
+            const a1p = (1 + G) * lab1.a, a2p = (1 + G) * lab2.a;
+            const C1p = Math.hypot(a1p, lab1.b), C2p = Math.hypot(a2p, lab2.b);
+
+            const hp = (b, ap) => {
+                if (b === 0 && ap === 0) return 0;
+                let ang = Math.atan2(b, ap) * RAD2DEG;
+                return ang < 0 ? ang + 360 : ang;
+            };
+            const h1p = hp(lab1.b, a1p), h2p = hp(lab2.b, a2p);
+
+            const dLp = lab2.L - lab1.L;
+            const dCp = C2p - C1p;
+
+            let dhp = 0;
+            if (C1p * C2p !== 0) {
+                if (Math.abs(h2p - h1p) <= 180) dhp = h2p - h1p;
+                else if (h2p - h1p > 180) dhp = (h2p - h1p) - 360;
+                else dhp = (h2p - h1p) + 360;
+            }
+            const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin((dhp / 2) * DEG2RAD);
+
+            const avgLp = (lab1.L + lab2.L) / 2;
+            const avgCp = (C1p + C2p) / 2;
+            let avghp = h1p + h2p;
+            if (C1p * C2p !== 0) {
+                if (Math.abs(h1p - h2p) <= 180) avghp = (h1p + h2p) / 2;
+                else if (h1p + h2p < 360) avghp = (h1p + h2p + 360) / 2;
+                else avghp = (h1p + h2p - 360) / 2;
+            }
+
+            const T = 1
+                - 0.17 * Math.cos((avghp - 30) * DEG2RAD)
+                + 0.24 * Math.cos((2 * avghp) * DEG2RAD)
+                + 0.32 * Math.cos((3 * avghp + 6) * DEG2RAD)
+                - 0.20 * Math.cos((4 * avghp - 63) * DEG2RAD);
+
+            const dTheta = 30 * Math.exp(-Math.pow((avghp - 275) / 25, 2));
+            const avgCp7 = Math.pow(avgCp, 7);
+            const RC = 2 * Math.sqrt(avgCp7 / (avgCp7 + Math.pow(25, 7)));
+            const L50sq = Math.pow(avgLp - 50, 2);
+            const SL = 1 + (0.015 * L50sq) / Math.sqrt(20 + L50sq);
+            const SC = 1 + 0.045 * avgCp;
+            const SH = 1 + 0.015 * avgCp * T;
+            const RT = -Math.sin(2 * dTheta * DEG2RAD) * RC;
+
+            const tL = dLp / SL, tC = dCp / SC, tH = dHp / SH;
+            return {
+                de: Math.sqrt(Math.max(0, tL*tL + tC*tC + tH*tH + RT * tC * tH)),
+                dL: dLp, dC: dCp, dH: dHp, dhDeg: dhp
+            };
+        }
+
+        function describeMatch(de) {
+            if (de < 1.0) return { grade: 'IMPERCEPTIBLE', title: 'Exact Visual Match — Indistinguishable to the human eye (ΔE < 1.0).' };
+            if (de <= 2.0) return { grade: 'ISO PRINT PASS', title: 'Very Close Match — Noticeable only on close inspection (ΔE 1.0–2.0).' };
+            if (de <= 3.5) return { grade: 'BRAND PASS', title: 'Acceptable Commercial Match — Slight shift visible side-by-side (ΔE 2.0–3.5).' };
+            if (de <= 10.0) return { grade: 'VISIBLE DRIFT', title: 'Noticeable Difference — Same color family, clearly distinct at a glance.' };
+            if (de < 50.0) return { grade: 'DIFFERENT SHADE', title: 'Distinct Colors — More similar than opposite, outside matching tolerances.' };
+            return { grade: 'OPPOSITE COLORS', title: 'High Contrast Pair — Perceived as completely different hues or values.' };
+        }
+
+        function buildGuidance(res) {
+            if (res.de < 0.8) return 'No correction needed — Sample matches Reference within perceptual threshold.';
+            const tips = [];
+            if (Math.abs(res.dL) >= 1.2) tips.push(res.dL > 0 ? 'darken sample (ΔL +' + res.dL.toFixed(1) + ')' : 'lighten sample (ΔL ' + res.dL.toFixed(1) + ')');
+            if (Math.abs(res.dC) >= 1.5) tips.push(res.dC > 0 ? 'reduce saturation (ΔC +' + res.dC.toFixed(1) + ')' : 'boost chroma (ΔC ' + res.dC.toFixed(1) + ')');
+            if (Math.abs(res.dH) >= 1.5) tips.push('shift hue ' + (res.dhDeg > 0 ? 'counter-clockwise' : 'clockwise') + ' (' + Math.abs(res.dhDeg).toFixed(0) + '°)');
+            return tips.length ? ('To match Reference: ' + tips.join(' · ') + '.') : 'Micro-adjustment only — value, chroma, and hue are nearly aligned.';
+        }
+
+        const state = {
+            ref: rgbToHsb(parseHex('#C84B31')),
+            smp: rgbToHsb(parseHex('#C15137')),
+            active: 'smp',
+            view: 'inset'
+        };
+
+        const stageCanvas = document.getElementById('stage-canvas');
+        const overlayCenter = document.getElementById('overlay-center');
+        const controlsSection = document.getElementById('controls-section');
+        const de2000Box = document.getElementById('de2000-box');
+        const gradeBox = document.getElementById('grade-box');
+        const altDeBox = document.getElementById('alt-de-box');
+        const verdictTitle = document.getElementById('verdict-title');
+        const guidanceText = document.getElementById('guidance-text');
+        const refHexTop = document.getElementById('ref-hex-top');
+        const smpHexTop = document.getElementById('smp-hex-top');
+        const tolPrint = document.getElementById('tol-print');
+        const tolBrand = document.getElementById('tol-brand');
+        const tolLab = document.getElementById('tol-lab');
+        const editRefBtn = document.getElementById('edit-ref-btn');
+        const editSmpBtn = document.getElementById('edit-smp-btn');
+        const viewInsetBtn = document.getElementById('view-inset');
+        const viewSplitBtn = document.getElementById('view-split');
+        const viewCheckerBtn = document.getElementById('view-checker');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const activeHexInput = document.getElementById('active-hex-input');
+        const activeLabBox = document.getElementById('active-lab-box');
+        const refLabBox = document.getElementById('ref-lab-box');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600); }
+        function copyText(txt, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); showToast(msg || ('Copied ' + txt)); }
+
+        function fmtLab(l) { return Math.round(l.L) + ', ' + Math.round(l.a) + ', ' + Math.round(l.b); }
+
+        function update(skipField) {
+            const refRgb = hsbToRgb(...state.ref), smpRgb = hsbToRgb(...state.smp);
+            const refHex = rgbToHex(refRgb), smpHex = rgbToHex(smpRgb);
+            const refLum = relativeLuminance(refRgb), smpLum = relativeLuminance(smpRgb);
+            const refLab = rgbToLab(refRgb), smpLab = rgbToLab(smpRgb);
+
+            const res00 = deltaE2000(refLab, smpLab);
+            const de76 = deltaE76(refLab, smpLab);
+            const de94 = deltaE94(refLab, smpLab);
+            const match = describeMatch(res00.de);
+
+            // Render Optical Comparison Stage
+            stageCanvas.innerHTML = '';
+            if (state.view === 'inset') {
+                const bg = document.createElement('div');
+                bg.className = 'inset-surface';
+                bg.style.backgroundColor = refHex;
+                bg.addEventListener('click', () => { state.active = 'ref'; update(); });
+
+                const dab = document.createElement('div');
+                dab.className = 'sample-dab';
+                dab.style.backgroundColor = smpHex;
+                dab.style.color = smpLum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+                dab.innerHTML = '<div class="dab-caption">SAMPLE · ' + smpHex + '</div><div class="dab-sub">Inside Reference (' + refHex + ')</div>';
+                dab.addEventListener('click', e => { e.stopPropagation(); state.active = 'smp'; update(); });
+
+                bg.appendChild(dab);
+                stageCanvas.appendChild(bg);
+            } else if (state.view === 'split') {
+                const wrap = document.createElement('div');
+                wrap.className = 'split-surface';
+                const left = document.createElement('div');
+                left.className = 'split-half';
+                left.style.backgroundColor = refHex;
+                left.style.color = refLum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+                left.innerHTML = '<div class="dab-caption">REFERENCE · ' + refHex + '</div>';
+                left.addEventListener('click', () => { state.active = 'ref'; update(); });
+
+                const right = document.createElement('div');
+                right.className = 'split-half right';
+                right.style.backgroundColor = smpHex;
+                right.style.color = smpLum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+                right.innerHTML = '<div class="dab-caption">SAMPLE · ' + smpHex + '</div>';
+                right.addEventListener('click', () => { state.active = 'smp'; update(); });
+
+                wrap.appendChild(left); wrap.appendChild(right);
+                stageCanvas.appendChild(wrap);
+            } else {
+                const grid = document.createElement('div');
+                grid.className = 'checker-surface';
+                for (let r = 0; r < 4; r++) {
+                    for (let c = 0; c < 8; c++) {
+                        const cell = document.createElement('div');
+                        const isRef = (r + c) % 2 === 0;
+                        cell.className = 'checker-cell';
+                        cell.style.backgroundColor = isRef ? refHex : smpHex;
+                        cell.addEventListener('click', () => { state.active = isRef ? 'ref' : 'smp'; update(); });
+                        grid.appendChild(cell);
+                    }
+                }
+                stageCanvas.appendChild(grid);
+            }
+
+            // Center text legibility against primary stage background
+            const centerLum = state.view === 'inset' ? refLum : (refLum + smpLum) / 2;
+            overlayCenter.style.color = centerLum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+
+            // Readouts
+            de2000Box.textContent = 'ΔE₀₀ ' + res00.de.toFixed(2);
+            gradeBox.textContent = match.grade;
+            altDeBox.textContent = 'ΔE₇₆ ' + de76.toFixed(1) + ' · ΔE₉₄ ' + de94.toFixed(1);
+            verdictTitle.textContent = match.title;
+            guidanceText.textContent = buildGuidance(res00);
+
+            tolPrint.textContent = 'ISO Print (≤2): ' + (res00.de <= 2.0 ? 'PASS' : 'FAIL');
+            tolBrand.textContent = 'Brand (≤3.5): ' + (res00.de <= 3.5 ? 'PASS' : 'FAIL');
+            tolLab.textContent = 'ΔL ' + (res00.dL >= 0 ? '+' : '') + res00.dL.toFixed(1) + ' · ΔC ' + (res00.dC >= 0 ? '+' : '') + res00.dC.toFixed(1) + ' · ΔH ' + (res00.dH >= 0 ? '+' : '') + res00.dH.toFixed(1);
+
+            if (skipField !== 'refTop') refHexTop.value = refHex;
+            if (skipField !== 'smpTop') smpHexTop.value = smpHex;
+
+            // Active controls tinted to edited color
+            const isRef = state.active === 'ref';
+            const actHsb = isRef ? state.ref : state.smp;
+            const actHex = isRef ? refHex : smpHex;
+            const actLum = isRef ? refLum : smpLum;
+            const actLab = isRef ? refLab : smpLab;
+            const otherLab = isRef ? smpLab : refLab;
+
+            controlsSection.style.backgroundColor = actHex;
+            controlsSection.style.color = actLum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+            controlsSection.classList.toggle('on-white-surface', actLum > 0.78);
+
+            editRefBtn.classList.toggle('is-active', isRef);
+            editSmpBtn.classList.toggle('is-active', !isRef);
+            viewInsetBtn.classList.toggle('is-active', state.view === 'inset');
+            viewSplitBtn.classList.toggle('is-active', state.view === 'split');
+            viewCheckerBtn.classList.toggle('is-active', state.view === 'checker');
+
+            hueLabel.textContent = (isRef ? 'Reference' : 'Sample') + ' — Hue (' + Math.round(actHsb[0]) + '°)';
+            satLabel.textContent = 'Saturation — ' + Math.round(actHsb[1] * 100) + '%';
+            briLabel.textContent = 'Brightness — ' + Math.round(actHsb[2] * 100) + '%';
+            activeLabBox.textContent = (isRef ? 'Ref Lab ' : 'Smp Lab ') + fmtLab(actLab);
+            refLabBox.textContent = (isRef ? 'Smp Lab ' : 'Ref Lab ') + fmtLab(otherLab);
+
+            if (skipField !== 'activeHex') activeHexInput.value = actHex;
+            hueSlider.value = Math.round(actHsb[0]);
+            satSlider.value = actHsb[1].toFixed(2);
+            briSlider.value = actHsb[2].toFixed(2);
+        }
+
+        function setColorFromHex(which, raw, fieldKey) {
+            const p = parseHex(raw);
+            if (!p) return;
+            const prev = state[which], next = rgbToHsb(p);
+            state[which] = [next[1] === 0 ? prev[0] : next[0], next[1], next[2]];
+            update(fieldKey);
+        }
+
+        editRefBtn.addEventListener('click', () => { state.active = 'ref'; update(); });
+        editSmpBtn.addEventListener('click', () => { state.active = 'smp'; update(); });
+        viewInsetBtn.addEventListener('click', () => { state.view = 'inset'; update(); });
+        viewSplitBtn.addEventListener('click', () => { state.view = 'split'; update(); });
+        viewCheckerBtn.addEventListener('click', () => { state.view = 'checker'; update(); });
+
+        document.getElementById('swap-btn').addEventListener('click', () => {
+            const tmp = state.ref; state.ref = state.smp; state.smp = tmp; update();
+        });
+        document.getElementById('match-btn').addEventListener('click', () => {
+            state.smp = [...state.ref]; update(); showToast('Sample matched to Reference (ΔE 0.00)');
+        });
+
+        hueSlider.addEventListener('input', () => { const c = state[state.active]; state[state.active] = [parseFloat(hueSlider.value), c[1], c[2]]; update(); });
+        satSlider.addEventListener('input', () => { const c = state[state.active]; state[state.active] = [c[0], parseFloat(satSlider.value), c[2]]; update(); });
+        briSlider.addEventListener('input', () => { const c = state[state.active]; state[state.active] = [c[0], c[1], parseFloat(briSlider.value)]; update(); });
+
+        activeHexInput.addEventListener('input', () => setColorFromHex(state.active, activeHexInput.value, 'activeHex'));
+        activeHexInput.addEventListener('blur', () => update());
+        refHexTop.addEventListener('input', () => setColorFromHex('ref', refHexTop.value, 'refTop'));
+        refHexTop.addEventListener('blur', () => update());
+        smpHexTop.addEventListener('input', () => setColorFromHex('smp', smpHexTop.value, 'smpTop'));
+        smpHexTop.addEventListener('blur', () => update());
+
+        document.getElementById('copy-ref-btn').addEventListener('click', () => copyText(refHexTop.value));
+        document.getElementById('copy-smp-btn').addEventListener('click', () => copyText(smpHexTop.value));
+        document.getElementById('copy-report-btn').addEventListener('click', () => {
+            const refLab = rgbToLab(hsbToRgb(...state.ref)), smpLab = rgbToLab(hsbToRgb(...state.smp));
+            const r00 = deltaE2000(refLab, smpLab);
+            const report = [
+                'Delta E Color Difference Report (colorwheel.app)',
+                'Reference: ' + refHexTop.value + ' (Lab ' + fmtLab(refLab) + ')',
+                'Sample:    ' + smpHexTop.value + ' (Lab ' + fmtLab(smpLab) + ')',
+                'CIEDE2000: ' + r00.de.toFixed(2) + ' (' + describeMatch(r00.de).grade + ')',
+                'CIE94: ' + deltaE94(refLab, smpLab).toFixed(2) + ' | CIE76: ' + deltaE76(refLab, smpLab).toFixed(2),
+                'Components: ΔL ' + r00.dL.toFixed(2) + ', ΔC ' + r00.dC.toFixed(2) + ', ΔH ' + r00.dH.toFixed(2),
+                buildGuidance(r00)
+            ].join('\n');
+            copyText(report, 'Copied Delta E report');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            state.ref = rgbToHsb(parseHex(btn.dataset.ref));
+            state.smp = rgbToHsb(parseHex(btn.dataset.smp));
+            state.active = 'smp';
+            update();
+        }));
+
+        update();
+    })();
+    </script>
+</body>
+</html>

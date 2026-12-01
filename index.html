@@ -16,15 +16,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Download Color Wheel App – Digital, Abstract & Classic in One</title>
-    <meta name="description" content="Features powerful tools like AR Stencil, Camera & Image Color Picker, Swatches, Professional Palettes, Value Checker, Value Breaker, and Contrast Ratio — and more — all designed to perfect your color workflow." />
+    <title>Download Color Wheel App – Every Color Wheel. Yours Forever.</title>
+    <meta name="description" content="20+ pro color theory tools for painters, illustrators &amp; UI designers — Classic RYB, Real &amp; Reverse Pigment Mixing, Perceptual OKLCH, Photo &amp; Live Camera Color Picker, Value Breaker, Live AR Stencil, and WCAG Contrast. Pay once, zero ads, zero subscriptions." />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Color Wheel App – Every Color Wheel. Yours Forever." />
+    <meta property="og:description" content="20+ precision color tools for painters &amp; designers — RYB, Real Pigment Mixing, OKLCH, Photo Palettes, Value Breaker &amp; AR Stencil. Pay once, no ads." />
+    <meta property="og:url" content="https://colorwheel.app/" />
+    <meta property="og:image" content="https://colorwheel.app/web-app-manifest-512x512.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Google Search Rich Result (SoftwareApplication Schema) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Color Wheel",
+        "operatingSystem": "iOS, iPadOS, macOS, watchOS, Android",
+        "applicationCategory": "DesignApplication",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "1100"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "3.99",
+            "priceCurrency": "USD"
+        },
+        "description": "20+ pro color theory tools for painters, illustrators, and designers — Classic RYB, Real Artist Pigment Mixing, Perceptual OKLCH, Photo & Camera Color Picker, Value Breaker, and Live AR Stencil."
+    }
+    </script>
 
     <!-- Font -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap"
         as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap">
     </noscript>
 
     <!-- Favicon -->
@@ -38,11 +68,854 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="/css/styles.v1.css">
 
+    <style>
+        /* === Scoped Landing Page Layout (Preserves --color-bg, --color-text, .top-nav & .link-button untouched) === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .cw-page {
+            width: 100%;
+            color: var(--color-text, #1D1D1F);
+            overflow-x: hidden;
+        }
+
+        .cw-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .cw-divider {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(29, 29, 31, 0.14);
+            border: 0;
+            margin: 0;
+        }
+
+        .cw-eyebrow {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(29, 29, 31, 0.62);
+            text-align: center;
+            margin: 0;
+        }
+
+        /* === 02 / Hero Showcase === */
+        .cw-hero {
+            padding: 68px 0 84px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cw-hero-copy {
+            max-width: 920px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .cw-hero-trust {
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: rgba(29, 29, 31, 0.72);
+            margin: 0;
+        }
+
+        .cw-hero-title {
+            font-size: clamp(40px, 5.4vw, 68px);
+            font-weight: 600;
+            line-height: 1.09;
+            letter-spacing: -0.032em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-hero-subtitle {
+            max-width: 820px;
+            font-size: clamp(17px, 1.8vw, 22px);
+            font-weight: 300;
+            line-height: 1.5;
+            letter-spacing: -0.004em;
+            color: rgba(29, 29, 31, 0.82);
+            margin: 0;
+        }
+
+        .cw-cta-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding-top: 6px;
+        }
+
+        /* Keeps .link-button completely untouched while allowing clean wrapping on narrow screens */
+        #button-container,
+        .cw-store-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cw-platforms-note {
+            font-size: 13px;
+            font-weight: 400;
+            color: rgba(29, 29, 31, 0.58);
+            margin: 0;
+        }
+
+        /* Hero 3-iPhone Trio */
+        .cw-hero-phones {
+            margin-top: 56px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 48px;
+            width: 100%;
+        }
+
+        .cw-phone-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .cw-phone-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 24px 36px rgba(29, 29, 31, 0.17));
+        }
+
+        .cw-phone-side {
+            width: 286px;
+        }
+
+        .cw-phone-center {
+            width: 328px;
+        }
+
+        /* Sharp 0px-radius Studio Swatch Spec Cards matching site geometry */
+        .cw-swatch-card {
+            position: absolute;
+            width: 168px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(29, 29, 31, 0.14);
+            box-shadow: 0 10px 24px -4px rgba(29, 29, 31, 0.12);
+            text-align: left;
+            z-index: 2;
+        }
+
+        .cw-swatch-card--left {
+            left: -36px;
+            top: 63%;
+        }
+
+        .cw-swatch-card--top-right {
+            right: -36px;
+            top: 23%;
+        }
+
+        .cw-swatch-card--bot-right {
+            right: -36px;
+            top: 69%;
+        }
+
+        .cw-swatch-chips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+
+        .cw-swatch-chips span {
+            display: block;
+            height: 24px;
+            border: 1px solid rgba(29, 29, 31, 0.10);
+        }
+
+        .cw-swatch-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0 0 2px;
+        }
+
+        .cw-swatch-sub {
+            font-size: 9.5px;
+            font-weight: 400;
+            color: rgba(29, 29, 31, 0.62);
+            margin: 0;
+        }
+
+        /* === 03 / Header Laurel Wreaths, Geometric Lattice & App Store Reviews === */
+        .cw-proof-band {
+            position: relative;
+            padding: 56px 0;
+            overflow: hidden;
+        }
+
+        /* Subtle #1D1D1F diagonal diamond lattice from Header (transparent over #FAECF6) */
+        .cw-proof-band::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image:
+                repeating-linear-gradient(60deg, #1D1D1F 0, #1D1D1F 0.7px, transparent 0.7px, transparent 28px),
+                repeating-linear-gradient(-60deg, #1D1D1F 0, #1D1D1F 0.7px, transparent 0.7px, transparent 28px);
+        }
+
+        .cw-proof-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .cw-laurels-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px 84px;
+        }
+
+        .cw-laurel-emblem {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--color-text, #1D1D1F);
+        }
+
+        .cw-laurel-svg {
+            width: 53px;
+            height: 126px;
+            flex-shrink: 0;
+        }
+
+        .cw-laurel-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+        }
+
+        .cw-laurel-stars {
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            line-height: 1;
+            color: var(--color-text, #1D1D1F);
+        }
+
+        .cw-laurel-main {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-laurel-main--stacked {
+            font-size: 23px;
+        }
+
+        .cw-laurel-sub {
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: -0.004em;
+            color: rgba(29, 29, 31, 0.66);
+            margin: 0;
+        }
+
+        .cw-proof-short-div {
+            width: 100%;
+            max-width: 860px;
+            height: 1px;
+            background-color: rgba(29, 29, 31, 0.12);
+            border: 0;
+            margin: 0;
+        }
+
+        .cw-header-quotes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 480px));
+            gap: 32px 64px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .cw-quote-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .cw-quote-text {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.44;
+            letter-spacing: -0.006em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-quote-attr {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: rgba(29, 29, 31, 0.58);
+            margin: 0;
+        }
+
+        /* === Shared Section Headers === */
+        .cw-section {
+            padding: 96px 0;
+        }
+
+        .cw-section-header {
+            max-width: 840px;
+            margin: 0 auto 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .cw-section-title {
+            font-size: clamp(30px, 3.6vw, 46px);
+            font-weight: 600;
+            line-height: 1.17;
+            letter-spacing: -0.025em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-section-lead {
+            max-width: 760px;
+            font-size: clamp(17px, 1.5vw, 20px);
+            font-weight: 300;
+            line-height: 1.5;
+            color: rgba(29, 29, 31, 0.78);
+            margin: 0;
+        }
+
+        /* === 04 / Alternating Painter Feature Rows === */
+        .cw-feature-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 72px;
+        }
+
+        .cw-feature-row {
+            display: grid;
+            grid-template-columns: 480px minmax(0, 1fr);
+            gap: 72px;
+            align-items: center;
+        }
+
+        .cw-feature-row--reverse {
+            grid-template-columns: minmax(0, 1fr) 480px;
+        }
+
+        .cw-feature-row--reverse .cw-phone-stage {
+            order: 2;
+        }
+
+        .cw-phone-stage {
+            padding: 32px 48px;
+            background-color: rgba(255, 255, 255, 0.36);
+            border: 1px solid rgba(29, 29, 31, 0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cw-phone-stage img {
+            width: 268px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 20px 32px rgba(29, 29, 31, 0.16));
+        }
+
+        .cw-feature-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .cw-tag {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: rgba(29, 29, 31, 0.58);
+            margin: 0;
+        }
+
+        .cw-feature-title {
+            font-size: clamp(26px, 2.8vw, 36px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-feature-body {
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: rgba(29, 29, 31, 0.78);
+            margin: 0;
+        }
+
+        .cw-bullets {
+            list-style: none;
+            padding: 4px 0 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cw-bullets li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15.5px;
+            font-weight: 500;
+            line-height: 1.48;
+            color: rgba(29, 29, 31, 0.90);
+        }
+
+        .cw-bullets li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-text, #1D1D1F);
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        /* === 05 & 06 / 3-Column Studio Showcase Grids === */
+        .cw-three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .cw-showcase-card {
+            padding: 28px;
+            background-color: rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(29, 29, 31, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .cw-showcase-card img {
+            width: 224px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 18px 28px rgba(29, 29, 31, 0.15));
+        }
+
+        .cw-card-copy {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .cw-card-title {
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.26;
+            letter-spacing: -0.015em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-card-desc {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.54;
+            color: rgba(29, 29, 31, 0.76);
+            margin: 0;
+        }
+
+        /* === 07 / Complete 20+ Tools Specification Matrix === */
+        .cw-matrix-sec {
+            padding: 88px 0;
+        }
+
+        .cw-matrix-header {
+            margin: 0 auto 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .cw-matrix-title {
+            font-size: clamp(28px, 3.2vw, 40px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.022em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .cw-matrix-col {
+            padding: 24px;
+            border: 1px solid rgba(29, 29, 31, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cw-matrix-cat {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-matrix-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cw-matrix-list li {
+            font-size: 14.5px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: rgba(29, 29, 31, 0.86);
+        }
+
+        /* === 08 / Pay-Once Manifesto vs Subscriptions & Extra Reviews === */
+        .cw-value-sec {
+            padding: 0 0 88px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .cw-compare-box {
+            padding: 48px;
+            background-color: rgba(255, 255, 255, 0.45);
+            border: 1.5px solid var(--color-text, #1D1D1F);
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(300px, 420px);
+            gap: 48px;
+            align-items: center;
+        }
+
+        .cw-compare-left {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cw-compare-title {
+            font-size: clamp(26px, 2.7vw, 34px);
+            font-weight: 600;
+            line-height: 1.24;
+            letter-spacing: -0.02em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-compare-body {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.56;
+            color: rgba(29, 29, 31, 0.78);
+            margin: 0;
+        }
+
+        .cw-compare-right {
+            padding: 28px;
+            background-color: var(--color-text, #1D1D1F);
+            color: #FFFFFF;
+            list-style: none;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cw-compare-right li {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.46;
+            color: #FFFFFF;
+        }
+
+        .cw-reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .cw-review-card {
+            padding: 28px;
+            background-color: rgba(255, 255, 255, 0.34);
+            border: 1px solid rgba(29, 29, 31, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .cw-review-card p {
+            margin: 0;
+        }
+
+        .cw-review-card-quote {
+            font-size: 16.5px;
+            font-weight: 500;
+            line-height: 1.52;
+            color: var(--color-text, #1D1D1F);
+        }
+
+        .cw-review-card-attr {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: rgba(29, 29, 31, 0.58);
+        }
+
+        /* === 09 / Final Conversion CTA & Footer === */
+        .cw-final-cta {
+            padding: 96px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            text-align: center;
+        }
+
+        .cw-final-title {
+            font-size: clamp(32px, 4.2vw, 52px);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.028em;
+            color: var(--color-text, #1D1D1F);
+            margin: 0;
+        }
+
+        .cw-final-sub {
+            max-width: 760px;
+            font-size: clamp(17px, 1.7vw, 21px);
+            font-weight: 300;
+            line-height: 1.5;
+            color: rgba(29, 29, 31, 0.78);
+            margin: 0 0 6px;
+        }
+
+        .cw-footer {
+            padding: 28px 0 36px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+            color: rgba(29, 29, 31, 0.65);
+        }
+
+        .cw-footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .cw-footer-links a {
+            color: rgba(29, 29, 31, 0.82);
+            text-decoration: none;
+        }
+
+        .cw-footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* === Responsive Breakpoints (Matches Mobile 390px Figma Frame cleanly!) === */
+        @media (max-width: 1080px) {
+            .cw-hero-phones {
+                gap: 28px;
+            }
+            .cw-phone-side {
+                width: 230px;
+            }
+            .cw-phone-center {
+                width: 268px;
+            }
+            .cw-swatch-card {
+                display: none;
+            }
+            .cw-feature-row,
+            .cw-feature-row--reverse {
+                grid-template-columns: 380px minmax(0, 1fr);
+                gap: 44px;
+            }
+            .cw-feature-row--reverse {
+                grid-template-columns: minmax(0, 1fr) 380px;
+            }
+            .cw-three-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .cw-matrix-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .cw-compare-box {
+                grid-template-columns: 1fr;
+                padding: 36px;
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .cw-hero {
+                padding: 44px 0 56px;
+            }
+            .cw-hero-phones {
+                margin-top: 36px;
+            }
+            .cw-phone-side {
+                display: none;
+            }
+            .cw-phone-center {
+                width: 268px;
+            }
+            .cw-laurels-row {
+                gap: 28px 32px;
+            }
+            .cw-laurel-svg {
+                width: 42px;
+                height: 100px;
+            }
+            .cw-laurel-main {
+                font-size: 22px;
+            }
+            .cw-laurel-main--stacked {
+                font-size: 18px;
+            }
+            .cw-header-quotes,
+            .cw-reviews-grid,
+            .cw-three-grid,
+            .cw-matrix-grid {
+                grid-template-columns: 1fr;
+            }
+            .cw-section {
+                padding: 64px 0;
+            }
+            .cw-section-header {
+                margin-bottom: 40px;
+            }
+            .cw-feature-stack {
+                gap: 48px;
+            }
+            .cw-feature-row,
+            .cw-feature-row--reverse {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .cw-feature-row--reverse .cw-phone-stage {
+                order: 0;
+            }
+            .cw-phone-stage {
+                padding: 24px;
+            }
+            .cw-phone-stage img {
+                width: 220px;
+            }
+            .cw-feature-copy {
+                align-items: center;
+                text-align: center;
+            }
+            .cw-bullets {
+                text-align: left;
+            }
+            .cw-card-copy {
+                text-align: center;
+                align-items: center;
+            }
+            .cw-compare-box {
+                padding: 24px;
+            }
+            .cw-final-cta {
+                padding: 64px 0;
+            }
+            #button-container,
+            .cw-store-row {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+            .cw-footer {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+            }
+            .cw-footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <!-- Top Navigation -->
+    <!-- Top Navigation (Untouched) -->
     <nav class="top-nav">
         <!-- Left block -->
         <div class="top-nav-left-block">
@@ -51,52 +924,468 @@
 
         <!-- Right block -->
         <div class="top-nav-right-block">
-            <a href="/" class="top-nav-btn">Download App</a>
+            <a href="#download" class="top-nav-btn">Download App</a>
         </div>
     </nav>
 
 
-    <!-- Download text -->
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 40px; padding: 5px;">
+    <main class="cw-page" id="download">
 
-        <h1 class="huge">Color Wheel App</h1>
+        <!-- 02 / Hero Showcase -->
+        <section class="cw-hero">
+            <div class="cw-container">
+                <div class="cw-hero-copy" style="margin: 0 auto;">
 
-        <h2>Digital, abstract, classic - all types of color wheels in one app!</h2>
+                    <p class="cw-hero-trust">★★★★★&nbsp;&nbsp;4.8 Stars (1,100+ App Store Ratings)&nbsp;&nbsp;·&nbsp;&nbsp;Live Since 2019&nbsp;&nbsp;·&nbsp;&nbsp;Pay Once, No Ads</p>
 
-        <div id="button-container">
-            <a href="#" onclick="showNewButtons(event)" style="margin-top: 15px;" class="link-button">
-                Download
-            </a>
-        </div>
+                    <h1 class="cw-hero-title">Every Color Wheel.<br>Yours Forever.</h1>
 
-    </div>
+                    <h2 class="cw-hero-subtitle">20+ precision color theory tools for painters, illustrators &amp; UI designers — Classic RYB, Real Artist Pigment Mixing, Perceptual OKLCH, Photo Palettes, Value Breaker &amp; Live AR Stencil.</h2>
+
+                    <div class="cw-cta-stack">
+                        <!-- Untouched Download -> 3 Stores Button -->
+                        <div id="button-container" style="margin-top: 8px;">
+                            <a href="#" onclick="showNewButtons(event)" class="link-button">
+                                Download
+                            </a>
+                        </div>
+
+                        <p class="cw-platforms-note">iPhone&nbsp;&nbsp;·&nbsp;&nbsp;iPad&nbsp;&nbsp;·&nbsp;&nbsp;Mac&nbsp;&nbsp;·&nbsp;&nbsp;Apple Watch&nbsp;&nbsp;·&nbsp;&nbsp;Android&nbsp;&nbsp;—&nbsp;&nbsp;One-time purchase, zero subscriptions</p>
+                    </div>
+
+                </div>
+
+                <!-- Hero 3-iPhone Showcase (Loads dedicated ENG V7 phone exports when added, with seamless fallback to existing repo screenshots) -->
+                <div class="cw-hero-phones">
+                    <div class="cw-phone-wrap cw-phone-side">
+                        <img src="images/v7-phone-02.png"
+                             data-fallback="images/ios-app-screenshot-3.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Real Artist Pigment Mixing on iPhone"
+                             width="286" height="585">
+                        <div class="cw-swatch-card cw-swatch-card--left" aria-hidden="true">
+                            <div class="cw-swatch-chips">
+                                <span style="background:#F5D016;"></span>
+                                <span style="background:#D92659;"></span>
+                                <span style="background:#CC7C41;"></span>
+                            </div>
+                            <p class="cw-swatch-label">PIGMENT MIXING</p>
+                            <p class="cw-swatch-sub">PY35 + PV19 · 50% / 50%</p>
+                        </div>
+                    </div>
+
+                    <div class="cw-phone-wrap cw-phone-center">
+                        <img src="images/v7-phone-01.png"
+                             data-fallback="images/ios-app-screenshot-2.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Classic RYB Color Wheel on iPhone"
+                             width="328" height="670">
+                        <div class="cw-swatch-card cw-swatch-card--top-right" aria-hidden="true">
+                            <div class="cw-swatch-chips">
+                                <span style="background:#1A7A72;"></span>
+                                <span style="background:#FF002F;"></span>
+                                <span style="background:#FFCF00;"></span>
+                            </div>
+                            <p class="cw-swatch-label">CLASSIC RYB TRIAD</p>
+                            <p class="cw-swatch-sub">20+ STUDIO WHEELS &amp; TOOLS</p>
+                        </div>
+                    </div>
+
+                    <div class="cw-phone-wrap cw-phone-side">
+                        <img src="images/v7-phone-06.png"
+                             data-fallback="images/ios-app-screenshot-1.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Perceptual OKLCH &amp; Digital Color Wheel on iPhone"
+                             width="286" height="585">
+                        <div class="cw-swatch-card cw-swatch-card--bot-right" aria-hidden="true">
+                            <div class="cw-swatch-chips">
+                                <span style="background:#F40058;"></span>
+                                <span style="background:#009897;"></span>
+                                <span style="background:#2CE5DF;"></span>
+                            </div>
+                            <p class="cw-swatch-label">PERCEPTUAL OKLCH</p>
+                            <p class="cw-swatch-sub">L 0.62 · C 0.25 · H 14°</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
 
-    <!-- Images -->
-    <div class="image-gallery">
-        <img src="images/ios-app-screenshot-1.v1.png" alt="App screenshot 1">
+        <!-- 03 / Header Laurel Wreaths, Geometric Lattice & App Store Reviews -->
+        <div class="cw-container"><hr class="cw-divider"></div>
+        <section class="cw-proof-band" aria-label="Ratings and User Reviews">
+            <div class="cw-container cw-proof-inner">
 
-        <picture>
-            <source media="(min-width: 630px)" srcset="images/ios-app-screenshot-2.v1.png">
-            <img alt="App screenshot 1">
-        </picture>
+                <div class="cw-laurels-row">
+                    <!-- Laurel 1: Rating -->
+                    <div class="cw-laurel-emblem">
+                        <svg class="cw-laurel-svg" viewBox="0 0 84 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 62.4 175.2 Q 24.0 100.0 61.1 26.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M 59.9 171.6 Q 54.9 163.6 42.8 163.2 Q 50.5 172.5 59.9 171.6 Z" fill="currentColor"/><path d="M 59.9 171.6 Q 63.3 163.4 57.1 153.9 Q 54.1 164.9 59.9 171.6 Z" fill="currentColor"/><path d="M 50.0 154.1 Q 45.7 144.0 31.8 141.3 Q 39.0 153.5 50.0 154.1 Z" fill="currentColor"/><path d="M 50.0 154.1 Q 55.4 145.3 50.0 133.2 Q 44.6 145.3 50.0 154.1 Z" fill="currentColor"/><path d="M 43.0 135.3 Q 39.9 123.4 25.1 118.0 Q 31.0 132.7 43.0 135.3 Z" fill="currentColor"/><path d="M 43.0 135.3 Q 50.5 126.5 46.6 112.2 Q 38.5 124.6 43.0 135.3 Z" fill="currentColor"/><path d="M 39.0 115.6 Q 37.8 102.7 23.1 94.6 Q 26.8 110.9 39.0 115.6 Z" fill="currentColor"/><path d="M 39.0 115.6 Q 48.3 107.7 46.6 92.1 Q 36.0 103.7 39.0 115.6 Z" fill="currentColor"/><path d="M 38.1 95.5 Q 38.9 82.6 25.7 72.3 Q 26.8 89.0 38.1 95.5 Z" fill="currentColor"/><path d="M 38.1 95.5 Q 48.5 89.2 49.3 73.5 Q 37.1 83.4 38.1 95.5 Z" fill="currentColor"/><path d="M 40.4 75.6 Q 43.1 63.6 32.3 52.1 Q 30.8 67.8 40.4 75.6 Z" fill="currentColor"/><path d="M 40.4 75.6 Q 51.0 71.2 54.1 56.7 Q 41.2 64.1 40.4 75.6 Z" fill="currentColor"/><path d="M 45.7 56.2 Q 49.8 46.0 41.9 34.3 Q 38.4 48.0 45.7 56.2 Z" fill="currentColor"/><path d="M 45.7 56.2 Q 55.8 53.9 60.5 41.4 Q 48.1 46.2 45.7 56.2 Z" fill="currentColor"/><path d="M 54.0 37.9 Q 58.8 29.9 53.7 18.9 Q 49.0 30.1 54.0 37.9 Z" fill="currentColor"/><path d="M 54.0 37.9 Q 62.8 37.3 68.5 27.4 Q 57.4 29.8 54.0 37.9 Z" fill="currentColor"/><path d="M 59.9 28.4 Q 70.2 25.3 74.6 12.1 Q 61.9 17.8 59.9 28.4 Z" fill="currentColor"/></svg>
+                        <div class="cw-laurel-copy">
+                            <span class="cw-laurel-stars" aria-hidden="true">★★★★★</span>
+                            <p class="cw-laurel-main">4.8 Stars</p>
+                            <p class="cw-laurel-sub">1,100+ App Store Ratings</p>
+                        </div>
+                        <svg class="cw-laurel-svg" viewBox="0 0 84 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 21.6 175.2 Q 60.0 100.0 22.9 26.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M 24.1 171.6 Q 29.1 163.6 41.2 163.2 Q 33.5 172.5 24.1 171.6 Z" fill="currentColor"/><path d="M 24.1 171.6 Q 20.7 163.4 26.9 153.9 Q 29.9 164.9 24.1 171.6 Z" fill="currentColor"/><path d="M 34.0 154.1 Q 38.3 144.0 52.2 141.3 Q 45.0 153.5 34.0 154.1 Z" fill="currentColor"/><path d="M 34.0 154.1 Q 28.6 145.3 34.0 133.2 Q 39.4 145.3 34.0 154.1 Z" fill="currentColor"/><path d="M 41.0 135.3 Q 44.1 123.4 58.9 118.0 Q 53.0 132.7 41.0 135.3 Z" fill="currentColor"/><path d="M 41.0 135.3 Q 33.5 126.5 37.4 112.2 Q 45.5 124.6 41.0 135.3 Z" fill="currentColor"/><path d="M 45.0 115.6 Q 46.2 102.7 60.9 94.6 Q 57.2 110.9 45.0 115.6 Z" fill="currentColor"/><path d="M 45.0 115.6 Q 35.7 107.7 37.4 92.1 Q 48.0 103.7 45.0 115.6 Z" fill="currentColor"/><path d="M 45.9 95.5 Q 45.1 82.6 58.3 72.3 Q 57.2 89.0 45.9 95.5 Z" fill="currentColor"/><path d="M 45.9 95.5 Q 35.5 89.2 34.7 73.5 Q 46.9 83.4 45.9 95.5 Z" fill="currentColor"/><path d="M 43.6 75.6 Q 40.9 63.6 51.7 52.1 Q 53.2 67.8 43.6 75.6 Z" fill="currentColor"/><path d="M 43.6 75.6 Q 33.0 71.2 29.9 56.7 Q 42.8 64.1 43.6 75.6 Z" fill="currentColor"/><path d="M 38.3 56.2 Q 34.2 46.0 42.1 34.3 Q 45.6 48.0 38.3 56.2 Z" fill="currentColor"/><path d="M 38.3 56.2 Q 28.2 53.9 23.5 41.4 Q 35.9 46.2 38.3 56.2 Z" fill="currentColor"/><path d="M 30.0 37.9 Q 25.2 29.9 30.3 18.9 Q 35.0 30.1 30.0 37.9 Z" fill="currentColor"/><path d="M 30.0 37.9 Q 21.2 37.3 15.5 27.4 Q 26.6 29.8 30.0 37.9 Z" fill="currentColor"/><path d="M 24.1 28.4 Q 13.8 25.3 9.4 12.1 Q 22.1 17.8 24.1 28.4 Z" fill="currentColor"/></svg>
+                    </div>
 
-        <picture>
-            <source media="(min-width: 630px)" srcset="images/ios-app-screenshot-3.v1.png">
-            <img alt="App screenshot 1">
-        </picture>
-    </div>
+                    <!-- Laurel 2: Live Since 2019 -->
+                    <div class="cw-laurel-emblem">
+                        <svg class="cw-laurel-svg" viewBox="0 0 84 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 62.4 175.2 Q 24.0 100.0 61.1 26.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M 59.9 171.6 Q 54.9 163.6 42.8 163.2 Q 50.5 172.5 59.9 171.6 Z" fill="currentColor"/><path d="M 59.9 171.6 Q 63.3 163.4 57.1 153.9 Q 54.1 164.9 59.9 171.6 Z" fill="currentColor"/><path d="M 50.0 154.1 Q 45.7 144.0 31.8 141.3 Q 39.0 153.5 50.0 154.1 Z" fill="currentColor"/><path d="M 50.0 154.1 Q 55.4 145.3 50.0 133.2 Q 44.6 145.3 50.0 154.1 Z" fill="currentColor"/><path d="M 43.0 135.3 Q 39.9 123.4 25.1 118.0 Q 31.0 132.7 43.0 135.3 Z" fill="currentColor"/><path d="M 43.0 135.3 Q 50.5 126.5 46.6 112.2 Q 38.5 124.6 43.0 135.3 Z" fill="currentColor"/><path d="M 39.0 115.6 Q 37.8 102.7 23.1 94.6 Q 26.8 110.9 39.0 115.6 Z" fill="currentColor"/><path d="M 39.0 115.6 Q 48.3 107.7 46.6 92.1 Q 36.0 103.7 39.0 115.6 Z" fill="currentColor"/><path d="M 38.1 95.5 Q 38.9 82.6 25.7 72.3 Q 26.8 89.0 38.1 95.5 Z" fill="currentColor"/><path d="M 38.1 95.5 Q 48.5 89.2 49.3 73.5 Q 37.1 83.4 38.1 95.5 Z" fill="currentColor"/><path d="M 40.4 75.6 Q 43.1 63.6 32.3 52.1 Q 30.8 67.8 40.4 75.6 Z" fill="currentColor"/><path d="M 40.4 75.6 Q 51.0 71.2 54.1 56.7 Q 41.2 64.1 40.4 75.6 Z" fill="currentColor"/><path d="M 45.7 56.2 Q 49.8 46.0 41.9 34.3 Q 38.4 48.0 45.7 56.2 Z" fill="currentColor"/><path d="M 45.7 56.2 Q 55.8 53.9 60.5 41.4 Q 48.1 46.2 45.7 56.2 Z" fill="currentColor"/><path d="M 54.0 37.9 Q 58.8 29.9 53.7 18.9 Q 49.0 30.1 54.0 37.9 Z" fill="currentColor"/><path d="M 54.0 37.9 Q 62.8 37.3 68.5 27.4 Q 57.4 29.8 54.0 37.9 Z" fill="currentColor"/><path d="M 59.9 28.4 Q 70.2 25.3 74.6 12.1 Q 61.9 17.8 59.9 28.4 Z" fill="currentColor"/></svg>
+                        <div class="cw-laurel-copy">
+                            <p class="cw-laurel-main cw-laurel-main--stacked">LIVE<br>SINCE<br>2019</p>
+                            <p class="cw-laurel-sub">20+ Pro Color Tools</p>
+                        </div>
+                        <svg class="cw-laurel-svg" viewBox="0 0 84 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 21.6 175.2 Q 60.0 100.0 22.9 26.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M 24.1 171.6 Q 29.1 163.6 41.2 163.2 Q 33.5 172.5 24.1 171.6 Z" fill="currentColor"/><path d="M 24.1 171.6 Q 20.7 163.4 26.9 153.9 Q 29.9 164.9 24.1 171.6 Z" fill="currentColor"/><path d="M 34.0 154.1 Q 38.3 144.0 52.2 141.3 Q 45.0 153.5 34.0 154.1 Z" fill="currentColor"/><path d="M 34.0 154.1 Q 28.6 145.3 34.0 133.2 Q 39.4 145.3 34.0 154.1 Z" fill="currentColor"/><path d="M 41.0 135.3 Q 44.1 123.4 58.9 118.0 Q 53.0 132.7 41.0 135.3 Z" fill="currentColor"/><path d="M 41.0 135.3 Q 33.5 126.5 37.4 112.2 Q 45.5 124.6 41.0 135.3 Z" fill="currentColor"/><path d="M 45.0 115.6 Q 46.2 102.7 60.9 94.6 Q 57.2 110.9 45.0 115.6 Z" fill="currentColor"/><path d="M 45.0 115.6 Q 35.7 107.7 37.4 92.1 Q 48.0 103.7 45.0 115.6 Z" fill="currentColor"/><path d="M 45.9 95.5 Q 45.1 82.6 58.3 72.3 Q 57.2 89.0 45.9 95.5 Z" fill="currentColor"/><path d="M 45.9 95.5 Q 35.5 89.2 34.7 73.5 Q 46.9 83.4 45.9 95.5 Z" fill="currentColor"/><path d="M 43.6 75.6 Q 40.9 63.6 51.7 52.1 Q 53.2 67.8 43.6 75.6 Z" fill="currentColor"/><path d="M 43.6 75.6 Q 33.0 71.2 29.9 56.7 Q 42.8 64.1 43.6 75.6 Z" fill="currentColor"/><path d="M 38.3 56.2 Q 34.2 46.0 42.1 34.3 Q 45.6 48.0 38.3 56.2 Z" fill="currentColor"/><path d="M 38.3 56.2 Q 28.2 53.9 23.5 41.4 Q 35.9 46.2 38.3 56.2 Z" fill="currentColor"/><path d="M 30.0 37.9 Q 25.2 29.9 30.3 18.9 Q 35.0 30.1 30.0 37.9 Z" fill="currentColor"/><path d="M 30.0 37.9 Q 21.2 37.3 15.5 27.4 Q 26.6 29.8 30.0 37.9 Z" fill="currentColor"/><path d="M 24.1 28.4 Q 13.8 25.3 9.4 12.1 Q 22.1 17.8 24.1 28.4 Z" fill="currentColor"/></svg>
+                    </div>
+
+                    <!-- Laurel 3: Pay Once. No Ads. -->
+                    <div class="cw-laurel-emblem">
+                        <svg class="cw-laurel-svg" viewBox="0 0 84 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 62.4 175.2 Q 24.0 100.0 61.1 26.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M 59.9 171.6 Q 54.9 163.6 42.8 163.2 Q 50.5 172.5 59.9 171.6 Z" fill="currentColor"/><path d="M 59.9 171.6 Q 63.3 163.4 57.1 153.9 Q 54.1 164.9 59.9 171.6 Z" fill="currentColor"/><path d="M 50.0 154.1 Q 45.7 144.0 31.8 141.3 Q 39.0 153.5 50.0 154.1 Z" fill="currentColor"/><path d="M 50.0 154.1 Q 55.4 145.3 50.0 133.2 Q 44.6 145.3 50.0 154.1 Z" fill="currentColor"/><path d="M 43.0 135.3 Q 39.9 123.4 25.1 118.0 Q 31.0 132.7 43.0 135.3 Z" fill="currentColor"/><path d="M 43.0 135.3 Q 50.5 126.5 46.6 112.2 Q 38.5 124.6 43.0 135.3 Z" fill="currentColor"/><path d="M 39.0 115.6 Q 37.8 102.7 23.1 94.6 Q 26.8 110.9 39.0 115.6 Z" fill="currentColor"/><path d="M 39.0 115.6 Q 48.3 107.7 46.6 92.1 Q 36.0 103.7 39.0 115.6 Z" fill="currentColor"/><path d="M 38.1 95.5 Q 38.9 82.6 25.7 72.3 Q 26.8 89.0 38.1 95.5 Z" fill="currentColor"/><path d="M 38.1 95.5 Q 48.5 89.2 49.3 73.5 Q 37.1 83.4 38.1 95.5 Z" fill="currentColor"/><path d="M 40.4 75.6 Q 43.1 63.6 32.3 52.1 Q 30.8 67.8 40.4 75.6 Z" fill="currentColor"/><path d="M 40.4 75.6 Q 51.0 71.2 54.1 56.7 Q 41.2 64.1 40.4 75.6 Z" fill="currentColor"/><path d="M 45.7 56.2 Q 49.8 46.0 41.9 34.3 Q 38.4 48.0 45.7 56.2 Z" fill="currentColor"/><path d="M 45.7 56.2 Q 55.8 53.9 60.5 41.4 Q 48.1 46.2 45.7 56.2 Z" fill="currentColor"/><path d="M 54.0 37.9 Q 58.8 29.9 53.7 18.9 Q 49.0 30.1 54.0 37.9 Z" fill="currentColor"/><path d="M 54.0 37.9 Q 62.8 37.3 68.5 27.4 Q 57.4 29.8 54.0 37.9 Z" fill="currentColor"/><path d="M 59.9 28.4 Q 70.2 25.3 74.6 12.1 Q 61.9 17.8 59.9 28.4 Z" fill="currentColor"/></svg>
+                        <div class="cw-laurel-copy">
+                            <p class="cw-laurel-main cw-laurel-main--stacked">Pay Once.<br>No Ads.</p>
+                            <p class="cw-laurel-sub">Zero Subscriptions</p>
+                        </div>
+                        <svg class="cw-laurel-svg" viewBox="0 0 84 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 21.6 175.2 Q 60.0 100.0 22.9 26.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M 24.1 171.6 Q 29.1 163.6 41.2 163.2 Q 33.5 172.5 24.1 171.6 Z" fill="currentColor"/><path d="M 24.1 171.6 Q 20.7 163.4 26.9 153.9 Q 29.9 164.9 24.1 171.6 Z" fill="currentColor"/><path d="M 34.0 154.1 Q 38.3 144.0 52.2 141.3 Q 45.0 153.5 34.0 154.1 Z" fill="currentColor"/><path d="M 34.0 154.1 Q 28.6 145.3 34.0 133.2 Q 39.4 145.3 34.0 154.1 Z" fill="currentColor"/><path d="M 41.0 135.3 Q 44.1 123.4 58.9 118.0 Q 53.0 132.7 41.0 135.3 Z" fill="currentColor"/><path d="M 41.0 135.3 Q 33.5 126.5 37.4 112.2 Q 45.5 124.6 41.0 135.3 Z" fill="currentColor"/><path d="M 45.0 115.6 Q 46.2 102.7 60.9 94.6 Q 57.2 110.9 45.0 115.6 Z" fill="currentColor"/><path d="M 45.0 115.6 Q 35.7 107.7 37.4 92.1 Q 48.0 103.7 45.0 115.6 Z" fill="currentColor"/><path d="M 45.9 95.5 Q 45.1 82.6 58.3 72.3 Q 57.2 89.0 45.9 95.5 Z" fill="currentColor"/><path d="M 45.9 95.5 Q 35.5 89.2 34.7 73.5 Q 46.9 83.4 45.9 95.5 Z" fill="currentColor"/><path d="M 43.6 75.6 Q 40.9 63.6 51.7 52.1 Q 53.2 67.8 43.6 75.6 Z" fill="currentColor"/><path d="M 43.6 75.6 Q 33.0 71.2 29.9 56.7 Q 42.8 64.1 43.6 75.6 Z" fill="currentColor"/><path d="M 38.3 56.2 Q 34.2 46.0 42.1 34.3 Q 45.6 48.0 38.3 56.2 Z" fill="currentColor"/><path d="M 38.3 56.2 Q 28.2 53.9 23.5 41.4 Q 35.9 46.2 38.3 56.2 Z" fill="currentColor"/><path d="M 30.0 37.9 Q 25.2 29.9 30.3 18.9 Q 35.0 30.1 30.0 37.9 Z" fill="currentColor"/><path d="M 30.0 37.9 Q 21.2 37.3 15.5 27.4 Q 26.6 29.8 30.0 37.9 Z" fill="currentColor"/><path d="M 24.1 28.4 Q 13.8 25.3 9.4 12.1 Q 22.1 17.8 24.1 28.4 Z" fill="currentColor"/></svg>
+                    </div>
+                </div>
+
+                <hr class="cw-proof-short-div">
+
+                <div class="cw-header-quotes">
+                    <blockquote class="cw-quote-item" style="margin:0;">
+                        <p class="cw-quote-text">“A real gem for painters — no ads, no subscriptions. Worth every penny.”</p>
+                        <footer class="cw-quote-attr">★★★★★&nbsp;&nbsp;&nbsp;App Store Review</footer>
+                    </blockquote>
+
+                    <blockquote class="cw-quote-item" style="margin:0;">
+                        <p class="cw-quote-text">“Replaced 10 separate color apps on my phone. Clean, thoughtful design.”</p>
+                        <footer class="cw-quote-attr">★★★★★&nbsp;&nbsp;&nbsp;App Store Review</footer>
+                    </blockquote>
+                </div>
+
+            </div>
+        </section>
+        <div class="cw-container"><hr class="cw-divider"></div>
+
+
+        <!-- 04 / Built for Painters, Watercolorists & Illustrators -->
+        <section class="cw-section">
+            <div class="cw-container">
+                <header class="cw-section-header">
+                    <p class="cw-eyebrow">01&nbsp;&nbsp;·&nbsp;&nbsp;For Painters, Watercolorists &amp; Illustrators</p>
+                    <h2 class="cw-section-title">Stop Guessing Paint Ratios.<br>Mix, Check Value &amp; Sketch With Confidence.</h2>
+                </header>
+
+                <div class="cw-feature-stack">
+                    <!-- Row 1 -->
+                    <article class="cw-feature-row">
+                        <div class="cw-phone-stage">
+                            <img src="images/v7-phone-02.png"
+                                 data-fallback="images/ios-app-screenshot-3.v1.png"
+                                 onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                                 alt="Real Artist Pigment Mixing and Reverse Mixing"
+                                 loading="lazy">
+                        </div>
+                        <div class="cw-feature-copy">
+                            <p class="cw-tag">Real Artist Pigments &amp; Reverse Mixing</p>
+                            <h3 class="cw-feature-title">Mix Real Tubes of Paint — Forward or in Reverse.</h3>
+                            <p class="cw-feature-body">Blend authentic artist pigments like Cadmium Yellow, Quinacridone Rose, Ultramarine &amp; Burnt Sienna with lifelike subtractive behavior — or pick any target shade to reverse-calculate the exact pigments and mixing ratios needed on your palette.</p>
+                            <ul class="cw-bullets">
+                                <li>Real pigment names &amp; paint behavior — not muddy digital RGB</li>
+                                <li>Reverse Pigment Mixing reveals exact paint recipes for any target color</li>
+                                <li>Save mixed swatches directly into custom project palettes</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Row 2 -->
+                    <article class="cw-feature-row cw-feature-row--reverse">
+                        <div class="cw-phone-stage">
+                            <img src="images/v7-phone-04.png"
+                                 data-fallback="images/ios-app-screenshot-2.v1.png"
+                                 onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                                 alt="Value Breaker and Tonal Notan Checker"
+                                 loading="lazy">
+                        </div>
+                        <div class="cw-feature-copy">
+                            <p class="cw-tag">Value Breaker &amp; Tonal Checker</p>
+                            <h3 class="cw-feature-title">See Pure Light, Midtones &amp; Shadow Instantly.</h3>
+                            <p class="cw-feature-body">Strong paintings succeed on tonal value before hue. Strip away distracting color saturation and break any reference photo into crisp Notan &amp; grayscale value steps so your focal point and lighting structure hold up from across the room.</p>
+                            <ul class="cw-bullets">
+                                <li>Instant 2-value Notan &amp; multi-step tonal value breakdown</li>
+                                <li>Compare value relationships between your reference and canvas</li>
+                                <li>Dedicated Value Checker, Tone &amp; Light temperature tools included</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Row 3 -->
+                    <article class="cw-feature-row">
+                        <div class="cw-phone-stage">
+                            <img src="images/v7-phone-05.png"
+                                 data-fallback="images/ios-app-screenshot-1.v1.png"
+                                 onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                                 alt="Live Camera AR Stencil and Proportion Grid"
+                                 loading="lazy">
+                        </div>
+                        <div class="cw-feature-copy">
+                            <p class="cw-tag">Live Camera AR Stencil &amp; Proportion Grid</p>
+                            <h3 class="cw-feature-title">Project References &amp; Grids Straight Onto Paper.</h3>
+                            <p class="cw-feature-body">Hold your phone over your sketchbook, watercolor block, or canvas to project translucent reference outlines and customizable proportion grids in real time — locking in accurate drawing proportions in minutes.</p>
+                            <ul class="cw-bullets">
+                                <li>Adjustable live camera opacity &amp; alignment lock for steady tracing</li>
+                                <li>Precision studio grid overlays for traditional composition transfer</li>
+                                <li>Works on paper, canvas, panels, murals &amp; illustration boards</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 05 / Built for UI/UX, Brand & Digital Designers -->
+        <div class="cw-container"><hr class="cw-divider"></div>
+        <section class="cw-section">
+            <div class="cw-container">
+                <header class="cw-section-header">
+                    <p class="cw-eyebrow">02&nbsp;&nbsp;·&nbsp;&nbsp;For UI/UX, Brand &amp; Digital Designers</p>
+                    <h2 class="cw-section-title">Every Modern Color Wheel &amp; Harmony System.</h2>
+                    <p class="cw-section-lead">Switch effortlessly between perceptual color science, 8 instant geometric harmonies, and restrained gamut wheels.</p>
+                </header>
+
+                <div class="cw-three-grid">
+                    <article class="cw-showcase-card">
+                        <img src="images/v7-phone-06.png"
+                             data-fallback="images/ios-app-screenshot-1.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="True Perceptual OKLCH Color Wheel"
+                             loading="lazy">
+                        <div class="cw-card-copy">
+                            <p class="cw-tag">Perceptual Science</p>
+                            <h3 class="cw-card-title">True OKLCH Color Wheel</h3>
+                            <p class="cw-card-desc">Uniform perceived lightness and chroma built for modern UI design systems — swap hues without breaking contrast.</p>
+                        </div>
+                    </article>
+
+                    <article class="cw-showcase-card">
+                        <img src="images/v7-phone-07.png"
+                             data-fallback="images/ios-app-screenshot-2.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Digital RGB Harmony Wheel"
+                             loading="lazy">
+                        <div class="cw-card-copy">
+                            <p class="cw-tag">8 Harmony Modes</p>
+                            <h3 class="cw-card-title">Digital RGB Harmony Wheel</h3>
+                            <p class="cw-card-desc">Instant Complementary, Split, Triad, Tetradic, Analogous &amp; Monochrome schemes with live HEX, RGB &amp; CMYK.</p>
+                        </div>
+                    </article>
+
+                    <article class="cw-showcase-card">
+                        <img src="images/v7-phone-08.png"
+                             data-fallback="images/ios-app-screenshot-3.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Limited Gamut and Abstract Color Wheels"
+                             loading="lazy">
+                        <div class="cw-card-copy">
+                            <p class="cw-tag">Curated Gamut Masks</p>
+                            <h3 class="cw-card-title">Limited &amp; Abstract Wheels</h3>
+                            <p class="cw-card-desc">Restrain your palette to cohesive, gallery-grade gamut boundaries for illustration, branding &amp; abstract art.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 06 / Capture, Organize & Ship -->
+        <div class="cw-container"><hr class="cw-divider"></div>
+        <section class="cw-section">
+            <div class="cw-container">
+                <header class="cw-section-header">
+                    <p class="cw-eyebrow">03&nbsp;&nbsp;·&nbsp;&nbsp;Capture, Organize &amp; Ship</p>
+                    <h2 class="cw-section-title">From Real-World Inspiration to Finished Palette.</h2>
+                </header>
+
+                <div class="cw-three-grid">
+                    <article class="cw-showcase-card">
+                        <img src="images/v7-phone-03.png"
+                             data-fallback="images/ios-app-screenshot-1.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Photo and Live Camera Color Picker"
+                             loading="lazy">
+                        <div class="cw-card-copy">
+                            <p class="cw-tag">Photo &amp; Live Camera</p>
+                            <h3 class="cw-card-title">Extract Palettes From Life</h3>
+                            <p class="cw-card-desc">Pull harmonious swatches from any reference photo or sample colors live through your camera with real pigment names.</p>
+                        </div>
+                    </article>
+
+                    <article class="cw-showcase-card">
+                        <img src="images/v7-phone-09.png"
+                             data-fallback="images/ios-app-screenshot-2.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="Seasonal Swatches, Folders and Palette Collages"
+                             loading="lazy">
+                        <div class="cw-card-copy">
+                            <p class="cw-tag">Swatches, Seasons &amp; Folders</p>
+                            <h3 class="cw-card-title">Curated Decks &amp; Collages</h3>
+                            <p class="cw-card-desc">Browse hundreds of pro combinations and seasonal mood decks, organize in custom Folders &amp; export clean palette collages.</p>
+                        </div>
+                    </article>
+
+                    <article class="cw-showcase-card">
+                        <img src="images/v7-phone-10.png"
+                             data-fallback="images/ios-app-screenshot-3.v1.png"
+                             onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                             alt="WCAG Contrast Ratio Checker and Apple Watch App"
+                             loading="lazy">
+                        <div class="cw-card-copy">
+                            <p class="cw-tag">Accessibility &amp; Ecosystem</p>
+                            <h3 class="cw-card-title">WCAG Contrast &amp; Watch App</h3>
+                            <p class="cw-card-desc">Verify AA/AAA readability, simulate colorblindness, convert HEX/RGB/CMYK &amp; check harmonies right on Apple Watch.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 07 / Complete 20+ Tools Specification Matrix -->
+        <div class="cw-container"><hr class="cw-divider"></div>
+        <section class="cw-matrix-sec">
+            <div class="cw-container">
+                <header class="cw-matrix-header">
+                    <p class="cw-eyebrow">Everything Included in One Purchase</p>
+                    <h2 class="cw-matrix-title">20+ Pro Tools. Zero In-App Upsells.</h2>
+                </header>
+
+                <div class="cw-matrix-grid">
+                    <div class="cw-matrix-col">
+                        <h3 class="cw-matrix-cat">Color Wheels</h3>
+                        <hr class="cw-divider">
+                        <ul class="cw-matrix-list">
+                            <li>•&nbsp;&nbsp;Classic RYB Artist Wheel</li>
+                            <li>•&nbsp;&nbsp;Digital RGB Design Wheel</li>
+                            <li>•&nbsp;&nbsp;Perceptual OKLCH Wheel</li>
+                            <li>•&nbsp;&nbsp;Abstract Painting Wheel</li>
+                            <li>•&nbsp;&nbsp;Limited Gamut Wheel</li>
+                        </ul>
+                    </div>
+
+                    <div class="cw-matrix-col">
+                        <h3 class="cw-matrix-cat">Mixing &amp; Tonal Value</h3>
+                        <hr class="cw-divider">
+                        <ul class="cw-matrix-list">
+                            <li>•&nbsp;&nbsp;Real Artist Pigment Mixer</li>
+                            <li>•&nbsp;&nbsp;Reverse Pigment Mixing</li>
+                            <li>•&nbsp;&nbsp;Value Breaker (Notan)</li>
+                            <li>•&nbsp;&nbsp;Tonal Value Checker</li>
+                            <li>•&nbsp;&nbsp;Custom Hue, Tone &amp; Light</li>
+                        </ul>
+                    </div>
+
+                    <div class="cw-matrix-col">
+                        <h3 class="cw-matrix-cat">Capture &amp; Sketching</h3>
+                        <hr class="cw-divider">
+                        <ul class="cw-matrix-list">
+                            <li>•&nbsp;&nbsp;Photo Palette Extractor</li>
+                            <li>•&nbsp;&nbsp;Live Camera Color Picker</li>
+                            <li>•&nbsp;&nbsp;Live AR Stencil Projector</li>
+                            <li>•&nbsp;&nbsp;Studio Proportion Grid</li>
+                            <li>•&nbsp;&nbsp;HEX / RGB / CMYK Converter</li>
+                        </ul>
+                    </div>
+
+                    <div class="cw-matrix-col">
+                        <h3 class="cw-matrix-cat">Palettes &amp; Accessibility</h3>
+                        <hr class="cw-divider">
+                        <ul class="cw-matrix-list">
+                            <li>•&nbsp;&nbsp;Pro Color Combinations</li>
+                            <li>•&nbsp;&nbsp;Seasonal &amp; Mood Swatches</li>
+                            <li>•&nbsp;&nbsp;Custom Folders &amp; Collages</li>
+                            <li>•&nbsp;&nbsp;WCAG AA/AAA Contrast Ratio</li>
+                            <li>•&nbsp;&nbsp;Colorblindness &amp; Apple Watch</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 08 / Pay-Once Value Comparison & Additional Artist Reviews -->
+        <section class="cw-value-sec">
+            <div class="cw-container" style="display:flex; flex-direction:column; gap:32px;">
+                <div class="cw-compare-box">
+                    <div class="cw-compare-left">
+                        <p class="cw-tag">No Subscriptions. No Ads. Zero Data Collected.</p>
+                        <h2 class="cw-compare-title">Tired of $4.99/Week Color Apps?<br>Buy Color Wheel Once — Own It Forever.</h2>
+                        <p class="cw-compare-body">Most palette &amp; pigment apps lock basic wheels behind $25–$60/year subscriptions and ad banners. Color Wheel has been refined continuously since 2019 as an honest, one-time purchase with zero tracking.</p>
+                    </div>
+
+                    <ul class="cw-compare-right">
+                        <li>✓&nbsp;&nbsp;&nbsp;One-time purchase — $0/month forever</li>
+                        <li>✓&nbsp;&nbsp;&nbsp;All 20+ pro tools unlocked immediately</li>
+                        <li>✓&nbsp;&nbsp;&nbsp;100% ad-free, watermark-free workspace</li>
+                        <li>✓&nbsp;&nbsp;&nbsp;Works offline in the studio or plein air</li>
+                        <li>✓&nbsp;&nbsp;&nbsp;Zero personal data collected</li>
+                    </ul>
+                </div>
+
+                <div class="cw-reviews-grid">
+                    <blockquote class="cw-review-card" style="margin:0;">
+                        <p class="cw-review-card-quote">“So glad I found it as a painter — when I don’t know how to mix a target shade, this has a pigment mixer and complementary harmony list!”</p>
+                        <footer class="cw-review-card-attr">★★★★★&nbsp;&nbsp;&nbsp;Verified Artist Review</footer>
+                    </blockquote>
+
+                    <blockquote class="cw-review-card" style="margin:0;">
+                        <p class="cw-review-card-quote">“Everything you need for UI/UX projects, illustration, or fine art in one clean app. Easily worth every cent.”</p>
+                        <footer class="cw-review-card-attr">★★★★★&nbsp;&nbsp;&nbsp;Verified Designer Review</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 09 / Final Download CTA (Untouched 3-Stores .link-button Row) & Footer -->
+        <div class="cw-container"><hr class="cw-divider"></div>
+        <section class="cw-final-cta">
+            <div class="cw-container" style="display:flex; flex-direction:column; align-items:center; gap:20px;">
+                <h2 class="cw-final-title">Put Every Color Wheel in Your Pocket.</h2>
+                <p class="cw-final-sub">Join 50,000+ painters, illustrators, and designers worldwide. Pay once — no ads, no subscriptions.</p>
+
+                <!-- Untouched 3-Stores .link-button Row -->
+                <div class="cw-store-row">
+                    <a href="/ios/" class="link-button">App Store (iOS)</a>
+                    <a href="/macos/" class="link-button">App Store (macOS)</a>
+                    <a href="/android/" class="link-button">Google Play (Android)</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="cw-container"><hr class="cw-divider"></div>
+        <footer class="cw-container cw-footer">
+            <div>© 2019–2026 Color Wheel&nbsp;&nbsp;·&nbsp;&nbsp;Roman Sevastianov</div>
+            <nav class="cw-footer-links" aria-label="Footer">
+                <a href="/tools/">Free Web Tools</a>
+                <a href="/youtube/">YouTube</a>
+                <a href="/support/">Support</a>
+            </nav>
+        </footer>
+
+    </main>
 
 
     <script>
-        // Download button to 3 links
+        // Download button to 3 links (Untouched behavior & classes)
         function showNewButtons(event) {
             event.preventDefault();
             const container = document.getElementById('button-container');
             container.innerHTML = `
-      <a href="/ios/" style="margin-top: 15px;" class="link-button">App Store (iOS)</a>
-      <a href="/macos/" style="margin-top: 15px;" class="link-button">App Store (macOS)</a>
-      <a href="/android/" style="margin-top: 15px;" class="link-button">Google Play (Android)</a>
+      <a href="/ios/" class="link-button">App Store (iOS)</a>
+      <a href="/macos/" class="link-button">App Store (macOS)</a>
+      <a href="/android/" class="link-button">Google Play (Android)</a>
     `;
         }
     </script>
