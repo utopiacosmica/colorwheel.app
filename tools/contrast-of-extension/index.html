@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Contrast of Extension Calculator – Itten, Goethe &amp; Munsell Color Proportions</title>
+    <meta name="description" content="Calculate harmonic canvas and UI area percentages for 2 to 4 HEX colors using Johannes Itten's Contrast of Extension, Goethe's light-value ratios, and Albert Munsell's Law of Area (Value × Chroma).">
+    <link rel="canonical" href="https://colorwheel.app/tools/contrast-of-extension/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/contrast-of-extension/">
+    <meta property="og:title" content="Free Contrast of Extension Calculator – Itten, Goethe &amp; Munsell Color Proportions">
+    <meta property="og:description" content="Calculate exact visual balance area ratios for 2–4 HEX colors using Goethe's light values, Itten's Contrast of Extension, and Munsell's Value × Chroma Law of Area.">
+    <meta property="og:site_name" content="Color Wheel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Contrast of Extension Calculator – Itten, Goethe &amp; Munsell">
+    <meta name="twitter:description" content="Turn classic book color proportion theory into exact area percentages for painting and UI design.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Contrast of Extension & Color Weight Calculator",
+          "url": "https://colorwheel.app/tools/contrast-of-extension/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online Contrast of Extension calculator that computes harmonic surface area percentages for 2 to 4 HEX colors using Goethe's luminosity ratios, Johannes Itten's Contrast of Extension, and Albert Munsell's Law of Area Balance."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Contrast of Extension Calculator",
+              "item": "https://colorwheel.app/tools/contrast-of-extension/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Contrast of Extension in color theory?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Contrast of Extension (also called Contrast of Proportion), codified by Johannes Itten in The Art of Color (1961) from Goethe's luminosity studies, defines the relative area two or more colors should occupy to achieve optical equilibrium. Brighter, more intense colors need less area than darker, quieter colors."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Goethe/Itten ratios and Munsell's Law of Area?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Goethe and Itten weight colors primarily by intrinsic brilliance (light value), producing classic ratios such as 1:3 for Yellow to Violet and 1:2 for Orange to Blue. Albert Munsell's Law of Area (Area proportional to 1 / (Value × Chroma)) also accounts for saturation, giving muted backgrounds large resting areas and vivid accents small focal areas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is Contrast of Extension better than the 60-30-10 rule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The 60-30-10 rule uses fixed percentages regardless of which hues you pick. Contrast of Extension calculates custom area shares directly from the perceptual lightness and chroma of your exact HEX colors so high-energy accents never overpower a painting or user interface."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When should artists intentionally break harmonic color proportions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Itten noted that inverting harmonic ratios creates expressive tension and focal drama—such as flooding a composition with luminous yellow against a small accent of deep violet. The Tension slider lets you move smoothly from 0% Harmonic Equilibrium through 50% Equal Split to 100% Inverted Dominance."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        /* === Global ColorWheel.app Styles (Inlined styles.v1.css) === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 200;
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+        }
+
+        p {
+            color: var(--color-text);
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            width: 120px;
+            transition: background-color 0.2s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.auto-width {
+            width: auto;
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 10px;
+            cursor: default;
+            font-weight: 600;
+            width: 120px;
+            transition: background-color 0.2s;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .tool-text-box.auto-width {
+            width: auto;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 10px;
+            font-weight: 500;
+            width: 120px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 18px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider {
+            background: var(--color-text);
+        }
+
+        .on-white-surface .slider::-webkit-slider-thumb {
+            background: var(--color-text);
+        }
+
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* === Contrast of Extension Tool Layout === */
+        .tool-viewport {
+            min-height: calc(100vh - 50px);
+            min-height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proportion-stage {
+            flex: 1 1 auto;
+            min-height: 46vh;
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+        }
+
+        .proportion-stage.vertical {
+            flex-direction: column;
+        }
+
+        .color-band {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+            cursor: pointer;
+            min-width: 72px;
+            min-height: 76px;
+            overflow: hidden;
+            transition: flex-grow 0.15s ease;
+        }
+
+        .color-band.is-selected::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid currentColor;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .band-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .band-weight-label {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            opacity: 0.92;
+        }
+
+        .controls-section {
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .controls-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explain-text {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.45;
+            max-width: 820px;
+            margin: 4px auto 0;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 28px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        /* === Below-the-fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin-top: 36px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 22px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 720px) {
+            .proportion-stage {
+                flex-direction: column;
+                min-height: 360px;
+            }
+            .color-band {
+                flex-direction: row;
+                align-items: center;
+                padding: 14px;
+            }
+            .band-stack {
+                flex-direction: row;
+                align-items: center;
+            }
+            .band-weight-label {
+                display: none;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+            .explain-text {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div id="proportion-stage" class="proportion-stage" aria-label="Proportional Color Balance Canvas"></div>
+
+        <section id="controls-section" class="controls-section" aria-label="Color Proportion Controls">
+            <div class="controls-top-row">
+                <div class="control-group" role="group" aria-label="Proportion Formula">
+                    <button id="mode-itten" class="tool-button auto-width is-active" type="button">ITTEN / GOETHE</button>
+                    <button id="mode-munsell" class="tool-button auto-width" type="button">MUNSELL V × C</button>
+                    <button id="layout-btn" class="tool-button auto-width" type="button">VERTICAL</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Palette Actions">
+                    <button id="add-color-btn" class="tool-button auto-width" type="button">+ ADD COLOR</button>
+                    <button id="remove-color-btn" class="tool-button auto-width" type="button">− REMOVE</button>
+                    <button id="copy-ratios-btn" class="tool-button auto-width" type="button">COPY RATIOS</button>
+                    <button id="copy-css-btn" class="tool-button auto-width" type="button">COPY CSS</button>
+                </div>
+            </div>
+
+            <div id="explain-text" class="explain-text"></div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Color 1 — Hue</div>
+                        <input type="text" id="hex-input" class="tool-text-field" aria-label="Active HEX Color">
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Active Color Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="tension-label" class="tool-text-box auto-width">Harmony Equilibrium (0%)</div>
+                        <button id="reset-tension-btn" class="tool-button" type="button">RESET</button>
+                    </div>
+                    <input type="range" class="slider" id="tension-slider" min="0" max="100" step="1" value="0" aria-label="Expressive Tension">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation</div>
+                        <button id="copy-hex-btn" class="tool-button" type="button">COPY</button>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Active Color Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness</div>
+                        <div id="weight-box" class="tool-text-box auto-width">Light Value: 9.0</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Active Color Brightness">
+                </div>
+            </div>
+
+            <div class="presets-row">
+                <div class="tool-text-box auto-width">BOOK PRESETS</div>
+                <button class="tool-button auto-width preset-btn" data-mode="itten" data-colors="#FFD400,#4B1E78" type="button">Goethe Yellow : Violet (1:3)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="itten" data-colors="#FF6D00,#1746A2" type="button">Goethe Orange : Blue (1:2)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="itten" data-colors="#D92626,#1B8A4B" type="button">Goethe Red : Green (1:1)</button>
+                <button class="tool-button auto-width preset-btn" data-mode="munsell" data-colors="#4E5B66,#D8CBB8,#E34424" type="button">Munsell Neutral + Accent</button>
+                <button class="tool-button auto-width preset-btn" data-mode="munsell" data-colors="#263238,#607D8B,#ECEFF1,#F5A623" type="button">4-Color UI Balance</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Contrast of Extension Calculator – Itten, Goethe &amp; Munsell Color Proportions</h1>
+            <p>
+                Picking harmonious hues is only half of color composition—deciding <strong>how much area each color should occupy</strong> determines whether a painting, poster, or UI layout feels balanced or visually overwhelming. Click any color band above, paste your HEX codes or drag the HSB sliders, and calculate exact area shares using <strong>Goethe's Light-Value Ratios</strong>, <strong>Johannes Itten's Contrast of Extension</strong>, and <strong>Albert Munsell's Law of Area</strong>.
+            </p>
+
+            <h2>Goethe's Light Values &amp; Itten's Contrast of Extension</h2>
+            <p>
+                In <em>Theory of Colours</em> (1810), Johann Wolfgang von Goethe assigned luminosity weights to pure spectrum colors. Bauhaus teacher Johannes Itten turned those weights into <strong>Contrast of Extension</strong> (<em>The Art of Color</em>, 1961): because bright hues radiate more visual force than dark hues, their canvas areas must be <strong>inversely proportional</strong> to their brilliance to reach quiet optical equilibrium.
+            </p>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Complementary Pair</th>
+                        <th>Goethe Light Value</th>
+                        <th>Harmonic Area Ratio</th>
+                        <th>Canvas / Layout Split</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Yellow &amp; Violet</strong></td>
+                        <td>9 : 3</td>
+                        <td>1 : 3</td>
+                        <td>25% Yellow · 75% Violet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Orange &amp; Blue</strong></td>
+                        <td>8 : 4</td>
+                        <td>1 : 2</td>
+                        <td>33% Orange · 67% Blue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Red &amp; Green</strong></td>
+                        <td>6 : 6</td>
+                        <td>1 : 1</td>
+                        <td>50% Red · 50% Green</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Albert Munsell's Law of Area Balance (Value × Chroma)</h2>
+            <p>
+                While Goethe focused on pure spectrum brightness, painter and color theorist Albert Munsell showed in <em>A Grammar of Color</em> (1921) that <strong>Chroma (saturation)</strong> carries equal visual weight alongside Value (lightness). Munsell's Law of Area states that colors balance around middle gray when their areas are inversely proportional to <code>Value × Chroma</code>:
+            </p>
+            <ul>
+                <li><strong>Formula:</strong> <code>Area₁ × (Value₁ × Chroma₁) = Area₂ × (Value₂ × Chroma₂)</code></li>
+                <li><strong>Why It Beats 60-30-10:</strong> Instead of guessing generic percentages, switching to <strong>MUNSELL V × C</strong> computes exact optical percentages from your actual HEX codes—giving muted neutrals broad resting space and high-chroma accents tight focal area.</li>
+                <li><strong>Perceptual Precision:</strong> This tool measures perceptual lightness and chroma in <strong>Oklab</strong> space so it works seamlessly on any 2, 3, or 4 custom HEX colors, including tints, tones, and shades.</li>
+            </ul>
+
+            <h2>Breaking Harmony Intentionally with the Tension Slider</h2>
+            <p>
+                Master painters often reverse harmonic proportions on purpose for emotional electricity—for example, letting luminous yellow dominate 75% of a canvas against a small slice of deep violet. Drag the <strong>Tension</strong> slider from <code>0%</code> (Harmonic Equilibrium) through <code>50%</code> (Equal Split) to <code>100%</code> (Inverted Dominance) to test focal drama before painting or shipping CSS tokens.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What is Contrast of Extension in color theory?</h3>
+            <p>
+                Contrast of Extension (or Contrast of Proportion) is one of Johannes Itten's seven color contrasts. It defines the relative surface areas two or more colors should occupy so no single color visually overpowers another.
+            </p>
+
+            <h3>When should I use Itten/Goethe vs. Munsell Value × Chroma?</h3>
+            <p>
+                Use <strong>ITTEN / GOETHE</strong> for bold chromatic harmonies, posters, and classical Bauhaus exercises. Use <strong>MUNSELL V × C</strong> for naturalistic painting palettes, interior design, and digital UI systems mixing neutrals with vivid accents.
+            </p>
+
+            <h3>Can I export these area proportions for web and UI design?</h3>
+            <p>
+                Yes. Click <strong>COPY CSS</strong> to copy CSS custom properties with exact percentage area variables, or <strong>COPY RATIOS</strong> for a concise palette specification.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/simultaneous-contrast/" class="link-button">Simultaneous Contrast Lab</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
+                <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/tools/hex-editor/" class="link-button">HEX Editor</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) {
+            return Math.max(min, Math.min(max, v));
+        }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            const d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [h % 360, max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = ((h % 360) + 360) % 360;
+            s = clamp(s, 0, 1);
+            v = clamp(v, 0, 1);
+            const c = v * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        function srgbToLinear(c) {
+            c = c / 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function relativeLuminance(rgb) {
+            return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+        }
+
+        function rgbToOklab(rgb) {
+            const lr = srgbToLinear(rgb[0]);
+            const lg = srgbToLinear(rgb[1]);
+            const lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+            const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+            const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+            const b = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+            return { L: L, a: a, b: b, C: Math.hypot(a, b) };
+        }
+
+        function getOpticalWeight(rgb, mode) {
+            const ok = rgbToOklab(rgb);
+            const goethe = clamp(1.1 + 8.9 * Math.pow(clamp(ok.L, 0, 1), 1.38), 1.1, 10);
+            const munsellV = clamp(ok.L * 10, 0.5, 10);
+            const munsellC = clamp(ok.C * 52, 0.85, 16);
+            if (mode === 'munsell') {
+                const vc = munsellV * munsellC;
+                return {
+                    energy: vc,
+                    bandLabel: 'V ' + munsellV.toFixed(1) + ' × C ' + munsellC.toFixed(1) + ' = ' + vc.toFixed(1),
+                    shortLabel: 'V × C: ' + vc.toFixed(1)
+                };
+            }
+            return {
+                energy: goethe,
+                bandLabel: 'Goethe Light Value: ' + goethe.toFixed(1) + ' / 10',
+                shortLabel: 'Light Value: ' + goethe.toFixed(1)
+            };
+        }
+
+        const state = {
+            mode: 'itten',
+            vertical: false,
+            tension: 0,
+            activeIndex: 0,
+            colors: [
+                rgbToHsb(parseHex('#FFD400')),
+                rgbToHsb(parseHex('#4B1E78'))
+            ]
+        };
+
+        const addDefaults = ['#D92626', '#2A6F97', '#E6CCB2', '#264653'];
+
+        const stage = document.getElementById('proportion-stage');
+        const controlsSection = document.getElementById('controls-section');
+        const modeItten = document.getElementById('mode-itten');
+        const modeMunsell = document.getElementById('mode-munsell');
+        const layoutBtn = document.getElementById('layout-btn');
+        const addBtn = document.getElementById('add-color-btn');
+        const removeBtn = document.getElementById('remove-color-btn');
+        const copyRatiosBtn = document.getElementById('copy-ratios-btn');
+        const copyCssBtn = document.getElementById('copy-css-btn');
+        const explainText = document.getElementById('explain-text');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const tensionLabel = document.getElementById('tension-label');
+        const weightBox = document.getElementById('weight-box');
+        const hexInput = document.getElementById('hex-input');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const tensionSlider = document.getElementById('tension-slider');
+        const resetTensionBtn = document.getElementById('reset-tension-btn');
+        const copyHexBtn = document.getElementById('copy-hex-btn');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600);
+        }
+
+        function copyText(txt, msg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(() => {});
+            }
+            showToast(msg || ('Copied ' + txt));
+        }
+
+        function computeBands() {
+            const exponent = 1 - state.tension / 50;
+            const items = state.colors.map(hsb => {
+                const rgb = hsbToRgb(hsb[0], hsb[1], hsb[2]);
+                const hex = rgbToHex(rgb);
+                const lum = relativeLuminance(rgb);
+                const weight = getOpticalWeight(rgb, state.mode);
+                const raw = Math.pow(1 / weight.energy, exponent);
+                return { hsb, rgb, hex, lum, weight, raw };
+            });
+
+            const total = items.reduce((s, it) => s + it.raw, 0);
+            const exact = items.map(it => (it.raw / total) * 100);
+            const rounded = exact.map(v => Math.round(v));
+            const diff = 100 - rounded.reduce((a, b) => a + b, 0);
+            if (diff !== 0) {
+                const maxIdx = exact.indexOf(Math.max(...exact));
+                rounded[maxIdx] += diff;
+            }
+            items.forEach((it, idx) => {
+                it.pctExact = exact[idx];
+                it.pct = Math.max(1, rounded[idx]);
+            });
+            return items;
+        }
+
+        function update(skipHexInput) {
+            const items = computeBands();
+            stage.className = 'proportion-stage' + (state.vertical ? ' vertical' : '');
+            stage.innerHTML = '';
+
+            items.forEach((it, idx) => {
+                const band = document.createElement('div');
+                band.className = 'color-band' + (idx === state.activeIndex ? ' is-selected' : '');
+                band.style.backgroundColor = it.hex;
+                band.style.color = it.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                band.style.flex = it.pctExact + ' 1 0%';
+                band.setAttribute('role', 'button');
+                band.setAttribute('tabindex', '0');
+                band.setAttribute('aria-label', 'Color ' + (idx + 1) + ' ' + it.hex + ' ' + it.pct + ' percent');
+
+                band.innerHTML =
+                    '<div class="band-stack">' +
+                        '<div class="tool-text-box">' + it.pct + '%</div>' +
+                        '<div class="tool-text-box">' + it.hex + '</div>' +
+                    '</div>' +
+                    '<div class="band-stack">' +
+                        '<div class="band-weight-label">' + it.weight.bandLabel + '</div>' +
+                        '<button class="tool-button band-copy" type="button">COPY</button>' +
+                    '</div>';
+
+                band.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('band-copy')) {
+                        e.stopPropagation();
+                        copyText(it.hex);
+                        return;
+                    }
+                    state.activeIndex = idx;
+                    update();
+                });
+
+                band.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        state.activeIndex = idx;
+                        update();
+                    }
+                });
+
+                stage.appendChild(band);
+            });
+
+            const active = items[state.activeIndex];
+            controlsSection.style.backgroundColor = active.hex;
+            controlsSection.style.color = active.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            controlsSection.classList.toggle('on-white-surface', active.lum > 0.90);
+
+            modeItten.classList.toggle('is-active', state.mode === 'itten');
+            modeMunsell.classList.toggle('is-active', state.mode === 'munsell');
+            layoutBtn.textContent = state.vertical ? 'HORIZONTAL' : 'VERTICAL';
+            addBtn.disabled = state.colors.length >= 4;
+            removeBtn.disabled = state.colors.length <= 2;
+
+            hueLabel.textContent = 'Color ' + (state.activeIndex + 1) + ' — Hue (' + Math.round(active.hsb[0]) + '°)';
+            satLabel.textContent = 'Saturation — ' + Math.round(active.hsb[1] * 100) + '%';
+            briLabel.textContent = 'Brightness — ' + Math.round(active.hsb[2] * 100) + '%';
+            weightBox.textContent = active.weight.shortLabel;
+
+            if (!skipHexInput) hexInput.value = active.hex;
+            hueSlider.value = Math.round(active.hsb[0]);
+            satSlider.value = active.hsb[1].toFixed(2);
+            briSlider.value = active.hsb[2].toFixed(2);
+            tensionSlider.value = state.tension;
+
+            if (state.tension === 0) {
+                tensionLabel.textContent = 'Harmony Equilibrium (0%)';
+            } else if (state.tension < 40) {
+                tensionLabel.textContent = 'Mild Tension (' + state.tension + '%)';
+            } else if (state.tension <= 60) {
+                tensionLabel.textContent = 'Equal Area Split (' + state.tension + '%)';
+            } else {
+                tensionLabel.textContent = 'Inverted Dominance (' + state.tension + '%)';
+            }
+
+            const modeTitle = state.mode === 'itten' ? 'Goethe–Itten Luminosity' : 'Munsell Value × Chroma';
+            const splitStr = items.map(it => it.pct + '% ' + it.hex).join(' · ');
+            const note = state.tension === 0
+                ? 'Balanced optical equilibrium.'
+                : state.tension > 60
+                ? 'Expressive inverted tension — bright/vivid hues intentionally dominate.'
+                : 'Shifted away from strict equilibrium toward equal distribution.';
+            explainText.textContent = modeTitle + ' — ' + splitStr + ' · ' + note;
+        }
+
+        modeItten.addEventListener('click', () => { state.mode = 'itten'; update(); });
+        modeMunsell.addEventListener('click', () => { state.mode = 'munsell'; update(); });
+        layoutBtn.addEventListener('click', () => { state.vertical = !state.vertical; update(); });
+
+        addBtn.addEventListener('click', () => {
+            if (state.colors.length >= 4) return;
+            const nextHex = addDefaults[state.colors.length % addDefaults.length];
+            state.colors.push(rgbToHsb(parseHex(nextHex)));
+            state.activeIndex = state.colors.length - 1;
+            update();
+        });
+
+        removeBtn.addEventListener('click', () => {
+            if (state.colors.length <= 2) return;
+            state.colors.splice(state.activeIndex, 1);
+            state.activeIndex = Math.min(state.activeIndex, state.colors.length - 1);
+            update();
+        });
+
+        hueSlider.addEventListener('input', () => {
+            const c = state.colors[state.activeIndex];
+            state.colors[state.activeIndex] = [parseFloat(hueSlider.value), c[1], c[2]];
+            update();
+        });
+
+        satSlider.addEventListener('input', () => {
+            const c = state.colors[state.activeIndex];
+            state.colors[state.activeIndex] = [c[0], parseFloat(satSlider.value), c[2]];
+            update();
+        });
+
+        briSlider.addEventListener('input', () => {
+            const c = state.colors[state.activeIndex];
+            state.colors[state.activeIndex] = [c[0], c[1], parseFloat(briSlider.value)];
+            update();
+        });
+
+        tensionSlider.addEventListener('input', () => {
+            state.tension = parseInt(tensionSlider.value, 10);
+            update();
+        });
+
+        resetTensionBtn.addEventListener('click', () => {
+            state.tension = 0;
+            update();
+        });
+
+        hexInput.addEventListener('input', () => {
+            const parsed = parseHex(hexInput.value);
+            if (parsed) {
+                const prev = state.colors[state.activeIndex];
+                const next = rgbToHsb(parsed);
+                state.colors[state.activeIndex] = [next[1] === 0 ? prev[0] : next[0], next[1], next[2]];
+                update(true);
+            }
+        });
+        hexInput.addEventListener('blur', () => update());
+
+        copyHexBtn.addEventListener('click', () => copyText(hexInput.value));
+
+        copyRatiosBtn.addEventListener('click', () => {
+            const items = computeBands();
+            copyText(items.map(it => it.pct + '% ' + it.hex).join(' | '), 'Copied ratios');
+        });
+
+        copyCssBtn.addEventListener('click', () => {
+            const items = computeBands();
+            const lines = [':root {'];
+            items.forEach((it, idx) => {
+                lines.push('  --color-' + (idx + 1) + ': ' + it.hex + ';');
+                lines.push('  --area-' + (idx + 1) + ': ' + it.pct + '%;');
+            });
+            lines.push('}');
+            copyText(lines.join('\n'), 'Copied CSS variables');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.mode = btn.dataset.mode;
+                state.colors = btn.dataset.colors.split(',').map(h => rgbToHsb(parseHex(h)));
+                state.activeIndex = 0;
+                state.tension = 0;
+                update();
+            });
+        });
+
+        update();
+    })();
+    </script>
+</body>
+</html>
