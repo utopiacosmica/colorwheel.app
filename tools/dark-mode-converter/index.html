@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Dark Mode Color Converter – Light to Dark Theme Palette</title>
+    <meta name="description" content="Convert any light-mode color palette into an accessible, WCAG-verified Dark Mode theme using perceptual OKLCH math. Choose Charcoal, Pure OLED, Slate, or Brand-Tinted surfaces and export CSS or Tailwind.">
+    <link rel="canonical" href="https://colorwheel.app/tools/dark-mode-converter/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/dark-mode-converter/">
+    <meta property="og:title" content="Free Dark Mode Color Converter &amp; Theme Generator">
+    <meta property="og:description" content="Transform light-mode HEX palettes into balanced, halation-free dark mode themes with live side-by-side UI preview, WCAG contrast checks, and prefers-color-scheme CSS export.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Dark Mode Color Converter – Light to Dark Palette">
+    <meta name="twitter:description" content="Convert light UI palettes into accessible dark mode themes in OKLCH with Charcoal, OLED, Slate, and Tinted modes.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Dark Mode Color Converter & Theme Generator",
+          "url": "https://colorwheel.app/tools/dark-mode-converter/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online Light-to-Dark Mode color converter using perceptual OKLCH lightness mapping and chroma softening to generate WCAG-accessible dark UI themes with live side-by-side preview and CSS/Tailwind/JSON export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Dark Mode Converter",
+              "item": "https://colorwheel.app/tools/dark-mode-converter/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why shouldn't you simply invert HEX colors to make a dark mode theme?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Naive RGB inversion flips hue as well as brightness—turning a blue brand button into yellow—and leaves overly saturated hues vibrating against black surfaces (optical halation). Converting in perceptual OKLCH preserves brand hue while lifting lightness and gently reducing chroma for comfortable reading."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should dark mode backgrounds use pure black (#000000) or dark charcoal (#121214)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dark charcoal (#121214) or dark slate (#0F172A) reduces harsh white-on-black halation and makes elevated cards and subtle shadows easier to distinguish. Pure OLED black (#000000) saves battery on OLED displays and delivers maximum contrast when paired with softer off-white typography."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I export both Light and Dark mode CSS variables at once?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click COPY CSS to copy a complete :root block for Light Mode paired with a @media (prefers-color-scheme: dark) override block ready to drop straight into your stylesheet."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 8px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 86px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Below 50px Fixed Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Side-by-Side Light vs Dark Theme Preview Stage */
+        .compare-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+        }
+
+        .theme-pane {
+            flex: 1 1 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 22px 14px;
+            box-sizing: border-box;
+            overflow: hidden;
+            transition: background-color 0.15s ease;
+        }
+
+        .pane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pane-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.82;
+        }
+
+        .wcag-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border: 1px solid currentColor;
+            opacity: 0.9;
+        }
+
+        /* Live UI Mock Card inside each half */
+        .ui-preview-card {
+            padding: 20px;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .ui-card-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .ui-card-title {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .ui-card-body {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5;
+            margin: 0;
+            opacity: 0.84;
+        }
+
+        .ui-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .ui-cta-btn {
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            user-select: none;
+        }
+
+        .ui-accent-tag {
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            user-select: none;
+        }
+
+        /* 5-Token Clickable Swatch Strip per Theme */
+        .token-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+
+        .token-chip {
+            padding: 8px 6px;
+            cursor: pointer;
+            border: 1px solid rgba(128, 128, 128, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 2px;
+            box-sizing: border-box;
+            transition: transform 0.12s ease;
+        }
+
+        .token-chip:hover {
+            transform: translateY(-2px);
+        }
+
+        .token-role {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .token-hex {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Bottom Control Deck */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: background-color 0.15s ease;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .token-input-pair {
+            display: inline-flex;
+            align-items: stretch;
+        }
+
+        .token-input-label {
+            background-color: var(--color-text);
+            color: white;
+            padding: 7px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            user-select: none;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .compare-stage {
+                flex-direction: column;
+            }
+            .theme-pane {
+                min-height: 310px;
+            }
+            .token-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Dark Mode Converter -->
+    <main class="tool-viewport">
+
+        <!-- Side-by-Side Live Light vs Dark UI Comparison -->
+        <section class="compare-stage" aria-label="Light Mode vs Dark Mode Live Preview">
+
+            <!-- Left: Light Mode -->
+            <div id="light-pane" class="theme-pane">
+                <div class="pane-header">
+                    <span class="pane-label">LIGHT MODE INPUT</span>
+                    <span id="light-wcag" class="wcag-pill">Text 15.8:1 · AAA</span>
+                </div>
+
+                <div id="light-card" class="ui-preview-card">
+                    <div id="light-eyebrow" class="ui-card-eyebrow">DESIGN SYSTEM PREVIEW</div>
+                    <h2 class="ui-card-title">Balanced light &amp; dark hierarchy</h2>
+                    <p class="ui-card-body">Paste your light-mode brand colors below to generate a perceptually calibrated dark theme with legible text and zero optical halation.</p>
+                    <div class="ui-card-actions">
+                        <span id="light-cta" class="ui-cta-btn">Primary Action</span>
+                        <span id="light-badge" class="ui-accent-tag">Accent Badge</span>
+                    </div>
+                </div>
+
+                <div id="light-tokens" class="token-strip" aria-label="Light Mode HEX Swatches"></div>
+            </div>
+
+            <!-- Right: Dark Mode -->
+            <div id="dark-pane" class="theme-pane">
+                <div class="pane-header">
+                    <span class="pane-label">GENERATED DARK MODE</span>
+                    <span id="dark-wcag" class="wcag-pill">Text 14.2:1 · AAA</span>
+                </div>
+
+                <div id="dark-card" class="ui-preview-card">
+                    <div id="dark-eyebrow" class="ui-card-eyebrow">DARK MODE PREVIEW</div>
+                    <h2 class="ui-card-title">Balanced light &amp; dark hierarchy</h2>
+                    <p class="ui-card-body">Surfaces step upward in luminance for elevation while brand hues lift in OKLCH lightness and soften slightly to eliminate screen vibration.</p>
+                    <div class="ui-card-actions">
+                        <span id="dark-cta" class="ui-cta-btn">Primary Action</span>
+                        <span id="dark-badge" class="ui-accent-tag">Accent Badge</span>
+                    </div>
+                </div>
+
+                <div id="dark-tokens" class="token-strip" aria-label="Dark Mode HEX Swatches"></div>
+            </div>
+
+        </section>
+
+        <!-- Bottom Controls -->
+        <section id="controls-section" class="controls-section" aria-label="Dark Mode Converter Controls">
+
+            <!-- Row 1: Dark Ground Style & Export -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Dark Ground Style">
+                    <div class="tool-text-box">GROUND</div>
+                    <button class="tool-button style-btn is-active" data-style="charcoal" type="button">CHARCOAL</button>
+                    <button class="tool-button style-btn" data-style="oled" type="button">PURE OLED</button>
+                    <button class="tool-button style-btn" data-style="slate" type="button">SLATE</button>
+                    <button class="tool-button style-btn" data-style="tinted" type="button">BRAND TINTED</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Export Theme">
+                    <button id="copy-css-btn" class="tool-button" type="button">COPY CSS</button>
+                    <button id="copy-tw-btn" class="tool-button" type="button">COPY TAILWIND</button>
+                    <button id="copy-json-btn" class="tool-button" type="button">COPY JSON</button>
+                    <button id="copy-dark-hex-btn" class="tool-button" type="button">COPY DARK HEX</button>
+                </div>
+            </div>
+
+            <!-- Row 2: Editable Light Mode Tokens & Presets -->
+            <div class="controls-row">
+                <div class="control-group" aria-label="Light Mode HEX Inputs">
+                    <div class="token-input-pair"><span class="token-input-label">BG</span><input type="text" id="in-bg" class="tool-text-field" aria-label="Light Background HEX"></div>
+                    <div class="token-input-pair"><span class="token-input-label">CARD</span><input type="text" id="in-surface" class="tool-text-field" aria-label="Light Surface HEX"></div>
+                    <div class="token-input-pair"><span class="token-input-label">PRIMARY</span><input type="text" id="in-primary" class="tool-text-field" aria-label="Light Primary HEX"></div>
+                    <div class="token-input-pair"><span class="token-input-label">ACCENT</span><input type="text" id="in-accent" class="tool-text-field" aria-label="Light Accent HEX"></div>
+                    <div class="token-input-pair"><span class="token-input-label">TEXT</span><input type="text" id="in-text" class="tool-text-field" aria-label="Light Text HEX"></div>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Theme Presets">
+                    <button class="tool-button preset-btn" data-bg="#F8FAFC" data-surface="#FFFFFF" data-primary="#2563EB" data-accent="#0EA5E9" data-text="#0F172A" type="button">SaaS Blue</button>
+                    <button class="tool-button preset-btn" data-bg="#FAF6F1" data-surface="#FFFFFF" data-primary="#C85A32" data-accent="#2A9D8F" data-text="#261C15" type="button">Editorial</button>
+                    <button class="tool-button preset-btn" data-bg="#F4F7F5" data-surface="#FFFFFF" data-primary="#15803D" data-accent="#D97706" data-text="#14261C" type="button">Forest</button>
+                    <button class="tool-button preset-btn" data-bg="#FAF8FF" data-surface="#FFFFFF" data-primary="#6D28D9" data-accent="#EC4899" data-text="#1E1B2E" type="button">Violet</button>
+                </div>
+            </div>
+
+            <!-- Row 3: Perceptual OKLCH Dark Mode Sliders -->
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div id="elev-label" class="tool-text-box" style="text-align:left;">Surface Elevation — 50%</div>
+                    <input type="range" class="slider" id="elev-slider" min="15" max="100" step="1" value="50" aria-label="Dark Surface Elevation">
+                </div>
+                <div class="slider-block">
+                    <div id="desat-label" class="tool-text-box" style="text-align:left;">Chroma Softening — 18%</div>
+                    <input type="range" class="slider" id="desat-slider" min="0" max="45" step="1" value="18" aria-label="Dark Mode Chroma Softening">
+                </div>
+                <div class="slider-block">
+                    <div id="lift-label" class="tool-text-box" style="text-align:left;">Brand Lightness Lift — 16%</div>
+                    <input type="range" class="slider" id="lift-slider" min="0" max="35" step="1" value="16" aria-label="Dark Brand Lightness Lift">
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Dark Mode Color Converter – Light Palette to Accessible Dark Theme</h1>
+            <p>
+                Convert any <strong>light-mode color palette</strong> into a balanced, readable <strong>Dark Mode theme</strong> in seconds. Instead of crude RGB inversion that ruins brand colors, this converter remaps your background, card surfaces, primary buttons, accents, and typography in <strong>perceptual OKLCH space</strong>—complete with live side-by-side UI preview and instant <strong>WCAG 2.1 contrast verification</strong>.
+            </p>
+
+            <h2>Choosing the Right Dark Mode Ground Style</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Dark Ground Style</th>
+                        <th>Canvas Base</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CHARCOAL</strong></td>
+                        <td>Neutral dark gray (<code>#121214</code>)</td>
+                        <td>General apps, macOS/iOS interfaces, long-form reading with minimal eye strain</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PURE OLED</strong></td>
+                        <td>True black (<code>#000000</code>)</td>
+                        <td>OLED mobile apps, media galleries, photography &amp; painting viewers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SLATE</strong></td>
+                        <td>Cool blue-tinted dark (<code>#0F172A</code>)</td>
+                        <td>Developer tools, SaaS dashboards, Tailwind CSS web applications</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BRAND TINTED</strong></td>
+                        <td>Subtle low-chroma tint derived from your Primary Brand Hue</td>
+                        <td>Cohesive editorial websites, luxury brands, bespoke creative portfolios</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3 Rules of Great Dark Mode Color Design</h2>
+            <ul>
+                <li><strong>Elevate with Lightness, Not Drop Shadows:</strong> Dark shadows vanish on dark canvases—elevated cards and modals should be subtly lighter than the base background.</li>
+                <li><strong>Soften High Chroma (Prevent Halation):</strong> Saturated primaries that look crisp on white paper often glow or vibrate on dark screens. Dialing <strong>Chroma Softening</strong> to 15–25% restores visual comfort.</li>
+                <li><strong>Lift Dark Brand Accents:</strong> Deep blues, reds, and purples lose legibility on dark surfaces. Raising OKLCH lightness keeps your brand hue recognizable while passing <strong>WCAG AA (4.5:1)</strong>.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Can I copy ready-to-use CSS with prefers-color-scheme?</h3>
+            <p>
+                Yes. Click <strong>COPY CSS</strong> to copy both your light <code>:root</code> custom properties and a matching <code>@media (prefers-color-scheme: dark)</code> block ready for production.
+            </p>
+
+            <h3>How do I copy an individual Light or Dark HEX color?</h3>
+            <p>
+                Click any of the 5 swatch chips at the bottom of either the Light Mode or Dark Mode preview panel to copy its HEX code immediately.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/color-inverter/" class="link-button">Color Inverter</a>
+                <a href="/tools/tailwind-color-finder/" class="link-button">Tailwind Color Finder</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/opacity-calculator/" class="link-button">HEX Opacity Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [parseInt(clean[0]+clean[0],16), parseInt(clean[1]+clean[1],16), parseInt(clean[2]+clean[2],16)];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [parseInt(clean.slice(0,2),16), parseInt(clean.slice(2,4),16), parseInt(clean.slice(4,6),16)];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function srgbToLinear(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+        function linearToSrgb(c) { c = clamp(c, 0, 1); return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function contrastRatio(l1, l2) { return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+
+        function rgbToOklch(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708*lr + 0.5363325363*lg + 0.0514459929*lb);
+            const m = Math.cbrt(0.2119034982*lr + 0.6806995451*lg + 0.1073969566*lb);
+            const s = Math.cbrt(0.0883024619*lr + 0.2817188376*lg + 0.6299787005*lb);
+            const L = 0.2104542553*l + 0.7936177850*m - 0.0040720468*s;
+            const a = 1.9779984951*l - 2.4285922050*m + 0.4505937099*s;
+            const b = 0.0259040371*l + 0.7827717662*m - 0.8086757660*s;
+            return [L, Math.hypot(a, b), mod360(Math.atan2(b, a) * 180 / Math.PI)];
+        }
+
+        function oklchToRgb(L, C, H) {
+            L = clamp(L, 0, 1); C = Math.max(0, C);
+            const rad = H * Math.PI / 180, cosH = Math.cos(rad), sinH = Math.sin(rad);
+            const toLin = (c) => {
+                const a = c * cosH, b = c * sinH;
+                const l_ = L + 0.3963377774*a + 0.2158037573*b;
+                const m_ = L - 0.1055613458*a - 0.0638541728*b;
+                const s_ = L - 0.0894841775*a - 1.2914855480*b;
+                const l = l_*l_*l_, m = m_*m_*m_, s = s_*s_*s_;
+                return [
+                    +4.0767416621*l - 3.3077115913*m + 0.2309699292*s,
+                    -1.2684380046*l + 2.6097574011*m - 0.3413193965*s,
+                    -0.0041960863*l - 0.7034186147*m + 1.7076147010*s
+                ];
+            };
+            const inGamut = (c) => {
+                const lin = toLin(c);
+                return lin[0] >= -0.001 && lin[0] <= 1.001 && lin[1] >= -0.001 && lin[1] <= 1.001 && lin[2] >= -0.001 && lin[2] <= 1.001;
+            };
+            let lo = 0, hi = C;
+            if (!inGamut(C)) {
+                for (let i = 0; i < 14; i++) {
+                    const mid = (lo + hi) * 0.5;
+                    if (inGamut(mid)) lo = mid; else hi = mid;
+                }
+                C = lo;
+            }
+            const lin = toLin(C);
+            return [linearToSrgb(lin[0]), linearToSrgb(lin[1]), linearToSrgb(lin[2])];
+        }
+
+        function bestInk(rgb) {
+            return relativeLuminance(rgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-darkmode-v1';
+        const state = {
+            bg: '#F8FAFC',
+            surface: '#FFFFFF',
+            primary: '#2563EB',
+            accent: '#0EA5E9',
+            text: '#0F172A',
+            style: 'charcoal', // 'charcoal' | 'oled' | 'slate' | 'tinted'
+            elevation: 50,     // 15..100
+            desat: 18,         // 0..45
+            lift: 16           // 0..35
+        };
+
+        /* === Dark Mode Perceptual Conversion Engine === */
+        function generateDarkTheme() {
+            const pRgb = parseHex(state.primary) || [37, 99, 235];
+            const aRgb = parseHex(state.accent) || [14, 165, 233];
+            const tRgb = parseHex(state.text) || [15, 23, 42];
+
+            const [pL, pC, pH] = rgbToOklch(pRgb);
+            const [aL, aC, aH] = rgbToOklch(aRgb);
+            const [tL, tC, tH] = rgbToOklch(tRgb);
+
+            const elevDelta = 0.035 + (state.elevation / 100) * 0.075;
+            let darkBgRgb, darkSurfaceRgb, darkBorderRgb;
+
+            if (state.style === 'oled') {
+                darkBgRgb = [0, 0, 0];
+                darkSurfaceRgb = oklchToRgb(0.14 + (state.elevation / 100) * 0.08, 0.004, pH);
+                darkBorderRgb = oklchToRgb(0.24 + (state.elevation / 100) * 0.08, 0.006, pH);
+            } else if (state.style === 'slate') {
+                darkBgRgb = oklchToRgb(0.19, 0.024, 258);
+                darkSurfaceRgb = oklchToRgb(0.19 + elevDelta, 0.028, 258);
+                darkBorderRgb = oklchToRgb(0.27 + elevDelta, 0.026, 258);
+            } else if (state.style === 'tinted') {
+                const tintC = clamp(pC * 0.14, 0.008, 0.028);
+                darkBgRgb = oklchToRgb(0.175, tintC, pH);
+                darkSurfaceRgb = oklchToRgb(0.175 + elevDelta, tintC * 1.15, pH);
+                darkBorderRgb = oklchToRgb(0.265 + elevDelta, tintC * 1.1, pH);
+            } else {
+                // Charcoal
+                darkBgRgb = oklchToRgb(0.175, 0.004, 260);
+                darkSurfaceRgb = oklchToRgb(0.175 + elevDelta, 0.005, 260);
+                darkBorderRgb = oklchToRgb(0.265 + elevDelta, 0.006, 260);
+            }
+
+            // Soften chroma & lift lightness on dark primary & accent to prevent halation and keep AA contrast
+            const desatFactor = 1 - (state.desat / 100);
+            const liftAmt = state.lift / 100;
+
+            const darkPrimaryL = clamp(Math.max(pL + liftAmt, 0.62), 0.56, 0.84);
+            const darkPrimaryRgb = oklchToRgb(darkPrimaryL, pC * desatFactor, pH);
+
+            const darkAccentL = clamp(Math.max(aL + liftAmt * 0.85, 0.66), 0.60, 0.86);
+            const darkAccentRgb = oklchToRgb(darkAccentL, aC * desatFactor, aH);
+
+            // Soft off-white text (avoids harsh glare on dark surfaces while keeping AAA contrast)
+            const darkTextL = state.style === 'oled' ? 0.93 : 0.95;
+            const darkTextC = Math.min(tC * 0.25, 0.012);
+            const darkTextRgb = oklchToRgb(darkTextL, darkTextC, tH);
+
+            return {
+                bg: rgbToHex(darkBgRgb),
+                surface: rgbToHex(darkSurfaceRgb),
+                border: rgbToHex(darkBorderRgb),
+                primary: rgbToHex(darkPrimaryRgb),
+                accent: rgbToHex(darkAccentRgb),
+                text: rgbToHex(darkTextRgb),
+                bgRgb: darkBgRgb,
+                surfaceRgb: darkSurfaceRgb,
+                primaryRgb: darkPrimaryRgb,
+                accentRgb: darkAccentRgb,
+                textRgb: darkTextRgb
+            };
+        }
+
+        /* === DOM === */
+        const lightPane = document.getElementById('light-pane');
+        const darkPane = document.getElementById('dark-pane');
+        const lightCard = document.getElementById('light-card');
+        const darkCard = document.getElementById('dark-card');
+        const lightEyebrow = document.getElementById('light-eyebrow');
+        const darkEyebrow = document.getElementById('dark-eyebrow');
+        const lightCta = document.getElementById('light-cta');
+        const darkCta = document.getElementById('dark-cta');
+        const lightBadge = document.getElementById('light-badge');
+        const darkBadge = document.getElementById('dark-badge');
+        const lightWcag = document.getElementById('light-wcag');
+        const darkWcag = document.getElementById('dark-wcag');
+        const lightTokens = document.getElementById('light-tokens');
+        const darkTokens = document.getElementById('dark-tokens');
+        const controlsEl = document.getElementById('controls-section');
+
+        const inBg = document.getElementById('in-bg');
+        const inSurface = document.getElementById('in-surface');
+        const inPrimary = document.getElementById('in-primary');
+        const inAccent = document.getElementById('in-accent');
+        const inText = document.getElementById('in-text');
+
+        const elevSlider = document.getElementById('elev-slider');
+        const desatSlider = document.getElementById('desat-slider');
+        const liftSlider = document.getElementById('lift-slider');
+        const elevLabel = document.getElementById('elev-label');
+        const desatLabel = document.getElementById('desat-label');
+        const liftLabel = document.getElementById('lift-label');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || ('Copied ' + text)))
+                    .catch(() => fallbackCopy(text, label));
+            } else { fallbackCopy(text, label); }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || ('Copied ' + text)); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        function renderTokenStrip(container, pairs) {
+            container.innerHTML = '';
+            pairs.forEach(([role, hex, rgb]) => {
+                const chip = document.createElement('div');
+                chip.className = 'token-chip';
+                chip.style.backgroundColor = hex;
+                chip.style.color = bestInk(rgb);
+                chip.title = 'Click to copy ' + hex;
+                chip.innerHTML = `<span class="token-role">${role}</span><span class="token-hex">${hex}</span>`;
+                chip.addEventListener('click', () => copyText(hex, `Copied ${role}: ${hex}`));
+                container.appendChild(chip);
+            });
+        }
+
+        let lastDark = null;
+
+        function updateUI() {
+            const lBg = parseHex(state.bg) || [248, 250, 252];
+            const lSurf = parseHex(state.surface) || [255, 255, 255];
+            const lPri = parseHex(state.primary) || [37, 99, 235];
+            const lAcc = parseHex(state.accent) || [14, 165, 233];
+            const lTxt = parseHex(state.text) || [15, 23, 42];
+
+            const dark = generateDarkTheme();
+            lastDark = dark;
+
+            // Light Pane Styling
+            lightPane.style.backgroundColor = state.bg;
+            lightPane.style.color = state.text;
+            lightCard.style.backgroundColor = state.surface;
+            lightCard.style.borderColor = 'rgba(0,0,0,0.12)';
+            lightEyebrow.style.color = state.primary;
+            lightCta.style.backgroundColor = state.primary;
+            lightCta.style.color = bestInk(lPri);
+            lightBadge.style.backgroundColor = state.accent;
+            lightBadge.style.color = bestInk(lAcc);
+
+            const lRatio = contrastRatio(relativeLuminance(lTxt), relativeLuminance(lSurf));
+            lightWcag.textContent = `Text ${lRatio.toFixed(1)}:1 · ${lRatio >= 7 ? 'AAA' : lRatio >= 4.5 ? 'AA' : 'Low'}`;
+
+            // Dark Pane Styling
+            darkPane.style.backgroundColor = dark.bg;
+            darkPane.style.color = dark.text;
+            darkCard.style.backgroundColor = dark.surface;
+            darkCard.style.borderColor = dark.border;
+            darkEyebrow.style.color = dark.primary;
+            darkCta.style.backgroundColor = dark.primary;
+            darkCta.style.color = bestInk(dark.primaryRgb);
+            darkBadge.style.backgroundColor = dark.accent;
+            darkBadge.style.color = bestInk(dark.accentRgb);
+
+            const dRatio = contrastRatio(relativeLuminance(dark.textRgb), relativeLuminance(dark.surfaceRgb));
+            darkWcag.textContent = `Text ${dRatio.toFixed(1)}:1 · ${dRatio >= 7 ? 'AAA' : dRatio >= 4.5 ? 'AA' : 'Low'}`;
+
+            // Token Swatches
+            renderTokenStrip(lightTokens, [
+                ['BG', state.bg, lBg],
+                ['CARD', state.surface, lSurf],
+                ['PRIMARY', state.primary, lPri],
+                ['ACCENT', state.accent, lAcc],
+                ['TEXT', state.text, lTxt]
+            ]);
+
+            renderTokenStrip(darkTokens, [
+                ['BG', dark.bg, dark.bgRgb],
+                ['CARD', dark.surface, dark.surfaceRgb],
+                ['PRIMARY', dark.primary, dark.primaryRgb],
+                ['ACCENT', dark.accent, dark.accentRgb],
+                ['TEXT', dark.text, dark.textRgb]
+            ]);
+
+            // Bottom Control Surface tinted with Light Primary Brand Color
+            controlsEl.style.backgroundColor = state.primary;
+            controlsEl.classList.toggle('on-white-surface', relativeLuminance(lPri) > 0.72);
+
+            if (document.activeElement !== inBg) inBg.value = state.bg;
+            if (document.activeElement !== inSurface) inSurface.value = state.surface;
+            if (document.activeElement !== inPrimary) inPrimary.value = state.primary;
+            if (document.activeElement !== inAccent) inAccent.value = state.accent;
+            if (document.activeElement !== inText) inText.value = state.text;
+
+            elevSlider.value = state.elevation;
+            desatSlider.value = state.desat;
+            liftSlider.value = state.lift;
+            elevLabel.textContent = `Surface Elevation — ${state.elevation}%`;
+            desatLabel.textContent = `Chroma Softening — ${state.desat}%`;
+            liftLabel.textContent = `Brand Lightness Lift — ${state.lift}%`;
+
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.style === state.style);
+            });
+
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function bindHexInput(el, key) {
+            el.addEventListener('input', () => {
+                const parsed = parseHex(el.value);
+                if (parsed) { state[key] = rgbToHex(parsed); updateUI(); }
+            });
+            el.addEventListener('blur', updateUI);
+        }
+
+        bindHexInput(inBg, 'bg');
+        bindHexInput(inSurface, 'surface');
+        bindHexInput(inPrimary, 'primary');
+        bindHexInput(inAccent, 'accent');
+        bindHexInput(inText, 'text');
+
+        elevSlider.addEventListener('input', () => { state.elevation = parseInt(elevSlider.value, 10); updateUI(); });
+        desatSlider.addEventListener('input', () => { state.desat = parseInt(desatSlider.value, 10); updateUI(); });
+        liftSlider.addEventListener('input', () => { state.lift = parseInt(liftSlider.value, 10); updateUI(); });
+
+        document.querySelectorAll('.style-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.style = btn.dataset.style; updateUI(); });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.bg = btn.dataset.bg;
+                state.surface = btn.dataset.surface;
+                state.primary = btn.dataset.primary;
+                state.accent = btn.dataset.accent;
+                state.text = btn.dataset.text;
+                updateUI();
+            });
+        });
+
+        /* === Exports === */
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const d = lastDark;
+            const css = `:root {\n  --bg: ${state.bg};\n  --surface: ${state.surface};\n  --primary: ${state.primary};\n  --accent: ${state.accent};\n  --text: ${state.text};\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --bg: ${d.bg};\n    --surface: ${d.surface};\n    --border: ${d.border};\n    --primary: ${d.primary};\n    --accent: ${d.accent};\n    --text: ${d.text};\n  }\n}`;
+            copyText(css, 'Copied Light + Dark CSS variables!');
+        });
+
+        document.getElementById('copy-tw-btn').addEventListener('click', () => {
+            const d = lastDark;
+            const tw = `@theme {\n  --color-dark-bg: ${d.bg};\n  --color-dark-surface: ${d.surface};\n  --color-dark-border: ${d.border};\n  --color-dark-primary: ${d.primary};\n  --color-dark-accent: ${d.accent};\n  --color-dark-text: ${d.text};\n}`;
+            copyText(tw, 'Copied Tailwind v4 dark tokens!');
+        });
+
+        document.getElementById('copy-json-btn').addEventListener('click', () => {
+            const d = lastDark;
+            const json = JSON.stringify({
+                light: { bg: state.bg, surface: state.surface, primary: state.primary, accent: state.accent, text: state.text },
+                dark: { bg: d.bg, surface: d.surface, border: d.border, primary: d.primary, accent: d.accent, text: d.text }
+            }, null, 2);
+            copyText(json, 'Copied Light + Dark JSON tokens!');
+        });
+
+        document.getElementById('copy-dark-hex-btn').addEventListener('click', () => {
+            const d = lastDark;
+            const list = [d.bg, d.surface, d.primary, d.accent, d.text].join(', ');
+            copyText(list, 'Copied Dark HEX list: ' + list);
+        });
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                ['bg','surface','primary','accent','text'].forEach(k => { if (parseHex(saved[k])) state[k] = saved[k]; });
+                if (['charcoal','oled','slate','tinted'].includes(saved.style)) state.style = saved.style;
+                if (typeof saved.elevation === 'number') state.elevation = clamp(saved.elevation, 15, 100);
+                if (typeof saved.desat === 'number') state.desat = clamp(saved.desat, 0, 45);
+                if (typeof saved.lift === 'number') state.lift = clamp(saved.lift, 0, 35);
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>

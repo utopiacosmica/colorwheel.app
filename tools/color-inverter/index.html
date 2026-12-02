@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Color Inverter – Invert HEX, RGB &amp; Find Negative Colors</title>
+    <meta name="description" content="Invert any HEX or RGB color instantly. Compare classic RGB Negative (255−RGB), Perceptual OKLCH Opposite, Lightness-Only Dark Mode Flip, and Hue-Only 180° Complement with live WCAG contrast.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-inverter/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-inverter/">
+    <meta property="og:title" content="Free Color Inverter &amp; Negative Color Generator (HEX &amp; RGB)">
+    <meta property="og:description" content="Find the exact negative or opposite of any HEX color in RGB Negative, Perceptual OKLCH, Lightness Flip, or Hue Flip mode with live WCAG contrast.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Color Inverter – Invert Any HEX or RGB Color">
+    <meta name="twitter:description" content="Instant RGB Negative, Perceptual OKLCH, Dark Mode Lightness Flip, and Hue Opposite color inverter with live readability preview.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Color Inverter & Negative Color Generator",
+          "url": "https://colorwheel.app/tools/color-inverter/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online color inverter and negative color calculator supporting RGB Negative (255-RGB), Perceptual OKLCH inversion, Lightness-only Dark Mode flip, and Hue-only 180-degree inversion with live WCAG contrast checks."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Inverter",
+              "item": "https://colorwheel.app/tools/color-inverter/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is an RGB negative / inverted color calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Classic RGB inversion subtracts each 8-bit channel from 255: Inverted R = 255 − R, Inverted G = 255 − G, and Inverted B = 255 − B. For example, pure blue (#0000FF) inverts to pure yellow (#FFFF00), and pure white (#FFFFFF) inverts to pure black (#000000)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between RGB Negative and Lightness Flip?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "RGB Negative flips both brightness and hue (turning dark blue into bright yellow), just like a film photo negative. Lightness Flip inverts only perceptual lightness in OKLCH while preserving your exact brand hue—turning dark navy into soft sky blue for dark-mode UI themes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does inverting mid-gray (#808080) barely change the color?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Because 255 − 128 equals 127 (#7F7F7F), mid-gray sits right at the center of the RGB cube. If you need high visual contrast against a mid-tone color, check the live WCAG contrast readout or switch to Hue Flip for chromatic separation."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app UI Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            width: 112px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.auto-width {
+            width: auto;
+            padding: 8px 12px;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 13px;
+            width: 112px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-box.auto-width {
+            width: auto;
+            padding: 8px 12px;
+            font-weight: 500;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 112px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Full-Viewport Below Fixed 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Split Original vs Inverted Stage */
+        .invert-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            position: relative;
+        }
+
+        .color-half {
+            flex: 1 1 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            transition: background-color 0.12s ease;
+        }
+
+        .half-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .half-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .half-stack.right {
+            align-items: flex-end;
+        }
+
+        .half-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            padding: 0 16px;
+        }
+
+        .pair-headline {
+            font-size: clamp(22px, 3vw, 34px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+        }
+
+        .pair-subline {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 380px;
+            line-height: 1.4;
+        }
+
+        .half-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .center-badge-bar {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        /* Bottom Controls */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: background-color 0.12s ease;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .invert-stage {
+                flex-direction: column;
+            }
+            .color-half {
+                min-height: 240px;
+            }
+            .center-badge-bar {
+                position: static;
+                transform: none;
+                flex-direction: row;
+                justify-content: center;
+                padding: 8px;
+                background-color: var(--color-text);
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Color Inverter -->
+    <main class="tool-viewport">
+
+        <!-- Original vs Inverted Live Split Stage -->
+        <section class="invert-stage" aria-label="Original vs Inverted Color Preview">
+
+            <div class="center-badge-bar">
+                <div id="contrast-box" class="tool-text-box auto-width">Contrast 8.42:1 · WCAG AAA</div>
+                <div id="mode-formula-box" class="tool-text-box auto-width">255 − RGB Negative</div>
+            </div>
+
+            <!-- Left: Original Color -->
+            <div id="orig-half" class="color-half">
+                <div class="half-top">
+                    <div class="half-stack">
+                        <div class="tool-text-box">ORIGINAL</div>
+                        <input type="text" id="orig-hex-input" class="tool-text-field" aria-label="Original HEX Color">
+                        <button id="copy-orig-btn" class="tool-button" type="button">COPY</button>
+                    </div>
+                </div>
+
+                <div id="orig-center" class="half-center">
+                    <div class="pair-headline">Inverted Text Preview</div>
+                    <div id="orig-subline" class="pair-subline">Original ground with inverted ink on top.</div>
+                </div>
+
+                <div class="half-bottom">
+                    <div id="orig-rgb-box" class="tool-text-box auto-width">RGB 26, 54, 148</div>
+                    <div id="orig-hsl-box" class="tool-text-box auto-width">HSL 226°, 70%, 34%</div>
+                    <div id="orig-val-box" class="tool-text-box auto-width">Value 2.8 / 10</div>
+                </div>
+            </div>
+
+            <!-- Right: Inverted Color -->
+            <div id="inv-half" class="color-half">
+                <div class="half-top">
+                    <div></div>
+                    <div class="half-stack right">
+                        <div id="inv-title-box" class="tool-text-box">INVERTED</div>
+                        <div id="inv-hex-box" class="tool-text-box">#E5C96B</div>
+                        <button id="copy-inv-btn" class="tool-button" type="button">COPY</button>
+                    </div>
+                </div>
+
+                <div id="inv-center" class="half-center">
+                    <div class="pair-headline">Original Text Preview</div>
+                    <div id="inv-subline" class="pair-subline">Inverted ground with original ink on top.</div>
+                </div>
+
+                <div class="half-bottom">
+                    <div id="inv-rgb-box" class="tool-text-box auto-width">RGB 229, 201, 107</div>
+                    <div id="inv-hsl-box" class="tool-text-box auto-width">HSL 46°, 70%, 66%</div>
+                    <div id="inv-val-box" class="tool-text-box auto-width">Value 8.1 / 10</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bottom Controls -->
+        <section id="controls-section" class="controls-section" aria-label="Color Inverter Controls">
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Inversion Mode">
+                    <div class="tool-text-box auto-width">MODE</div>
+                    <button class="tool-button auto-width mode-btn is-active" data-mode="rgb" type="button">RGB NEGATIVE</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="oklch" type="button">PERCEPTUAL OKLCH</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="lightness" type="button">LIGHTNESS FLIP</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="hue" type="button">HUE FLIP (180°)</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Actions and Export">
+                    <button id="swap-btn" class="tool-button auto-width" type="button">SWAP</button>
+                    <button id="random-btn" class="tool-button auto-width" type="button">RANDOM</button>
+                    <button id="copy-css-btn" class="tool-button auto-width" type="button">COPY CSS</button>
+                    <button id="copy-svg-btn" class="tool-button auto-width" type="button">COPY SVG</button>
+                </div>
+            </div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div id="hue-label" class="tool-text-box auto-width">Original · Hue — 226°</div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+                <div class="slider-block">
+                    <div id="sat-label" class="tool-text-box auto-width">Saturation — 82%</div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+                <div class="slider-block">
+                    <div id="bri-label" class="tool-text-box auto-width">Brightness — 58%</div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Color Inverter &amp; Negative Color Generator – Invert Any HEX or RGB</h1>
+            <p>
+                Paste any <strong>HEX code</strong> or adjust the Hue, Saturation, and Brightness sliders to calculate its exact <strong>inverted / negative color</strong> in real time. Preview both colors as live text-on-background pairs, check their <strong>WCAG 2.1 contrast ratio</strong>, and compare four distinct inversion models for photography, UI dark mode, and painting studies.
+            </p>
+
+            <h2>4 Ways to Invert a Color</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Inversion Mode</th>
+                        <th>Mathematical Formula</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RGB NEGATIVE</strong></td>
+                        <td><code>255 − R</code>, <code>255 − G</code>, <code>255 − B</code></td>
+                        <td>Film photo negatives, CSS <code>filter: invert(1)</code>, exact binary opposites</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PERCEPTUAL OKLCH</strong></td>
+                        <td>Flips OKLCH Lightness <code>1 − L</code> and rotates Hue <code>+180°</code></td>
+                        <td>Balanced optical opposites where yellow and blue feel perceptually mirrored</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LIGHTNESS FLIP</strong></td>
+                        <td>Flips OKLCH Lightness <code>1 − L</code> while locking Hue &amp; Chroma</td>
+                        <td>Converting light-mode brand colors to dark-mode equivalents without changing hue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HUE FLIP (180°)</strong></td>
+                        <td>Rotates OKLCH Hue <code>+180°</code> while keeping identical Lightness</td>
+                        <td>Isoluminant complementary accents, poster graphics, vibrant painting contrasts</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I invert a HEX color manually?</h3>
+            <p>
+                Convert each 2-digit hexadecimal pair (Red, Green, Blue) into decimal (0–255), subtract each value from <code>255</code>, and convert back to hex. For example, <code>#1A3694</code> (RGB 26, 54, 148) becomes RGB 229, 201, 107 — which is <code>#E5C96B</code>.
+            </p>
+
+            <h3>When should I use Lightness Flip instead of RGB Negative?</h3>
+            <p>
+                In UI design, inverting a dark brand blue with <strong>RGB Negative</strong> turns it into bright yellow. Using <strong>Lightness Flip</strong> keeps your blue brand identity intact while flipping its perceptual brightness cleanly for dark or light surfaces.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/dark-mode-converter/" class="link-button">Dark Mode Converter</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/complementary-finder/" class="link-button">Complementary Finder</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/opacity-calculator/" class="link-button">HEX Opacity Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [parseInt(clean[0]+clean[0],16), parseInt(clean[1]+clean[1],16), parseInt(clean[2]+clean[2],16)];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [parseInt(clean.slice(0,2),16), parseInt(clean.slice(2,4),16), parseInt(clean.slice(4,6),16)];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0]/255, g = rgb[1]/255, b = rgb[2]/255;
+            const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = mod360(h); s = clamp(s,0,1); v = clamp(v,0,1);
+            const c = v*s, x = c*(1-Math.abs(((h/60)%2)-1)), m = v-c;
+            let r=0,g=0,b=0;
+            if (h<60){r=c;g=x;} else if (h<120){r=x;g=c;} else if (h<180){g=c;b=x;}
+            else if (h<240){g=x;b=c;} else if (h<300){r=x;b=c;} else {r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+
+        function rgbToHsl(rgb) {
+            const [h, s, v] = rgbToHsb(rgb);
+            const l = v * (1 - s / 2);
+            const sl = (l === 0 || l === 1) ? 0 : (v - l) / Math.min(l, 1 - l);
+            return [Math.round(h), Math.round(sl * 100), Math.round(l * 100)];
+        }
+
+        function srgbToLinear(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+        function linearToSrgb(c) { c = clamp(c, 0, 1); return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function contrastRatio(l1, l2) { return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+
+        function rgbToLabL(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const y = 0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb;
+            const fy = y > 0.008856 ? Math.cbrt(y) : (7.787 * y) + (16 / 116);
+            return clamp((116 * fy - 16) / 10, 0, 10);
+        }
+
+        function rgbToOklch(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708*lr + 0.5363325363*lg + 0.0514459929*lb);
+            const m = Math.cbrt(0.2119034982*lr + 0.6806995451*lg + 0.1073969566*lb);
+            const s = Math.cbrt(0.0883024619*lr + 0.2817188376*lg + 0.6299787005*lb);
+            const L = 0.2104542553*l + 0.7936177850*m - 0.0040720468*s;
+            const a = 1.9779984951*l - 2.4285922050*m + 0.4505937099*s;
+            const b = 0.0259040371*l + 0.7827717662*m - 0.8086757660*s;
+            return [L, Math.hypot(a, b), mod360(Math.atan2(b, a) * 180 / Math.PI)];
+        }
+
+        function oklchToRgbGamutSafe(L, C, H) {
+            L = clamp(L, 0, 1);
+            const rad = H * Math.PI / 180, cosH = Math.cos(rad), sinH = Math.sin(rad);
+            const toLin = (c) => {
+                const a = c * cosH, b = c * sinH;
+                const l_ = L + 0.3963377774*a + 0.2158037573*b;
+                const m_ = L - 0.1055613458*a - 0.0638541728*b;
+                const s_ = L - 0.0894841775*a - 1.2914855480*b;
+                const l = l_*l_*l_, m = m_*m_*m_, s = s_*s_*s_;
+                return [
+                    +4.0767416621*l - 3.3077115913*m + 0.2309699292*s,
+                    -1.2684380046*l + 2.6097574011*m - 0.3413193965*s,
+                    -0.0041960863*l - 0.7034186147*m + 1.7076147010*s
+                ];
+            };
+            const inGamut = (c) => {
+                const lin = toLin(c);
+                return lin[0] >= -0.001 && lin[0] <= 1.001 && lin[1] >= -0.001 && lin[1] <= 1.001 && lin[2] >= -0.001 && lin[2] <= 1.001;
+            };
+            let hi = C, lo = 0;
+            if (!inGamut(C)) {
+                for (let i = 0; i < 14; i++) {
+                    const mid = (lo + hi) * 0.5;
+                    if (inGamut(mid)) lo = mid; else hi = mid;
+                }
+                C = lo;
+            }
+            const lin = toLin(C);
+            return [linearToSrgb(lin[0]), linearToSrgb(lin[1]), linearToSrgb(lin[2])];
+        }
+
+        function computeInverted(rgb, mode) {
+            if (mode === 'rgb') {
+                return [255 - rgb[0], 255 - rgb[1], 255 - rgb[2]];
+            }
+            const [L, C, H] = rgbToOklch(rgb);
+            if (mode === 'oklch') {
+                return oklchToRgbGamutSafe(1 - L, C, mod360(H + 180));
+            }
+            if (mode === 'lightness') {
+                return oklchToRgbGamutSafe(1 - L, C, H);
+            }
+            // 'hue'
+            return oklchToRgbGamutSafe(L, C, mod360(H + 180));
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-inverter-v1';
+        const state = {
+            h: 226,
+            s: 0.82,
+            v: 0.58,
+            mode: 'rgb'
+        };
+
+        /* === DOM === */
+        const origHalf = document.getElementById('orig-half');
+        const invHalf = document.getElementById('inv-half');
+        const origCenter = document.getElementById('orig-center');
+        const invCenter = document.getElementById('inv-center');
+        const origHexInput = document.getElementById('orig-hex-input');
+        const invHexBox = document.getElementById('inv-hex-box');
+        const invTitleBox = document.getElementById('inv-title-box');
+        const origRgbBox = document.getElementById('orig-rgb-box');
+        const origHslBox = document.getElementById('orig-hsl-box');
+        const origValBox = document.getElementById('orig-val-box');
+        const invRgbBox = document.getElementById('inv-rgb-box');
+        const invHslBox = document.getElementById('inv-hsl-box');
+        const invValBox = document.getElementById('inv-val-box');
+        const contrastBox = document.getElementById('contrast-box');
+        const modeFormulaBox = document.getElementById('mode-formula-box');
+        const controlsEl = document.getElementById('controls-section');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || ('Copied ' + text)))
+                    .catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || ('Copied ' + text)); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        const MODE_META = {
+            rgb: { title: 'RGB NEGATIVE', formula: 'Formula: 255 − R, 255 − G, 255 − B' },
+            oklch: { title: 'OKLCH OPPOSITE', formula: 'Formula: OKLCH (1 − L, H + 180°)' },
+            lightness: { title: 'LIGHTNESS FLIP', formula: 'Formula: OKLCH (1 − L, Same Hue)' },
+            hue: { title: 'HUE FLIP (180°)', formula: 'Formula: OKLCH (Same L, H + 180°)' }
+        };
+
+        let lastOrigHex = '#1A3694';
+        let lastInvHex = '#E5C96B';
+
+        function updateUI() {
+            const origRgb = hsbToRgb(state.h, state.s, state.v);
+            const invRgb = computeInverted(origRgb, state.mode);
+            const origHex = rgbToHex(origRgb);
+            const invHex = rgbToHex(invRgb);
+            lastOrigHex = origHex;
+            lastInvHex = invHex;
+
+            const origHsl = rgbToHsl(origRgb);
+            const invHsl = rgbToHsl(invRgb);
+            const origLum = relativeLuminance(origRgb);
+            const invLum = relativeLuminance(invRgb);
+            const ratio = contrastRatio(origLum, invLum);
+            const grade = ratio >= 7 ? 'WCAG AAA' : ratio >= 4.5 ? 'WCAG AA' : ratio >= 3 ? 'AA Large' : 'Low Contrast';
+
+            origHalf.style.backgroundColor = origHex;
+            invHalf.style.backgroundColor = invHex;
+            origCenter.style.color = invHex;
+            invCenter.style.color = origHex;
+
+            controlsEl.style.backgroundColor = origHex;
+            controlsEl.classList.toggle('on-white-surface', origLum > 0.72);
+
+            if (document.activeElement !== origHexInput) origHexInput.value = origHex;
+            invHexBox.textContent = invHex;
+            invTitleBox.textContent = MODE_META[state.mode].title;
+            modeFormulaBox.textContent = MODE_META[state.mode].formula;
+            contrastBox.textContent = `Contrast ${ratio.toFixed(2)}:1 · ${grade}`;
+
+            origRgbBox.textContent = `RGB ${origRgb[0]}, ${origRgb[1]}, ${origRgb[2]}`;
+            origHslBox.textContent = `HSL ${origHsl[0]}°, ${origHsl[1]}%, ${origHsl[2]}%`;
+            origValBox.textContent = `Value ${rgbToLabL(origRgb).toFixed(1)} / 10`;
+
+            invRgbBox.textContent = `RGB ${invRgb[0]}, ${invRgb[1]}, ${invRgb[2]}`;
+            invHslBox.textContent = `HSL ${invHsl[0]}°, ${invHsl[1]}%, ${invHsl[2]}%`;
+            invValBox.textContent = `Value ${rgbToLabL(invRgb).toFixed(1)} / 10`;
+
+            hueSlider.value = Math.round(state.h);
+            satSlider.value = state.s.toFixed(2);
+            briSlider.value = state.v.toFixed(2);
+            hueLabel.textContent = `Original · Hue — ${Math.round(state.h)}°`;
+            satLabel.textContent = `Saturation — ${Math.round(state.s * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(state.v * 100)}%`;
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.mode === state.mode);
+            });
+
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        origHexInput.addEventListener('input', () => {
+            const parsed = parseHex(origHexInput.value);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                state.h = hsb[1] === 0 ? state.h : hsb[0];
+                state.s = hsb[1];
+                state.v = hsb[2];
+                updateUI();
+            }
+        });
+        origHexInput.addEventListener('blur', updateUI);
+
+        hueSlider.addEventListener('input', () => { state.h = parseFloat(hueSlider.value); updateUI(); });
+        satSlider.addEventListener('input', () => { state.s = parseFloat(satSlider.value); updateUI(); });
+        briSlider.addEventListener('input', () => { state.v = parseFloat(briSlider.value); updateUI(); });
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.mode = btn.dataset.mode; updateUI(); });
+        });
+
+        document.getElementById('swap-btn').addEventListener('click', () => {
+            const parsed = parseHex(lastInvHex);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                state.h = hsb[1] === 0 ? state.h : hsb[0];
+                state.s = hsb[1];
+                state.v = hsb[2];
+                updateUI();
+            }
+        });
+
+        document.getElementById('random-btn').addEventListener('click', () => {
+            state.h = Math.floor(Math.random() * 360);
+            state.s = +(0.30 + Math.random() * 0.65).toFixed(2);
+            state.v = +(0.25 + Math.random() * 0.70).toFixed(2);
+            updateUI();
+        });
+
+        document.getElementById('copy-orig-btn').addEventListener('click', () => copyText(lastOrigHex));
+        document.getElementById('copy-inv-btn').addEventListener('click', () => copyText(lastInvHex));
+
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            copyText(`:root {\n  --color-original: ${lastOrigHex};\n  --color-inverted: ${lastInvHex};\n}`, 'Copied CSS variables!');
+        });
+
+        document.getElementById('copy-svg-btn').addEventListener('click', () => {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">\n  <rect x="0" y="0" width="160" height="200" fill="${lastOrigHex}"/>\n  <rect x="160" y="0" width="160" height="200" fill="${lastInvHex}"/>\n</svg>`;
+            copyText(svg, 'Copied SVG swatches!');
+        });
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (typeof saved.h === 'number') state.h = mod360(saved.h);
+                if (typeof saved.s === 'number') state.s = clamp(saved.s, 0, 1);
+                if (typeof saved.v === 'number') state.v = clamp(saved.v, 0, 1);
+                if (MODE_META[saved.mode]) state.mode = saved.mode;
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>
