@@ -39,6 +39,77 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="../css/styles.v1.css" />
 
+    <style>
+        .tools-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 20px;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+
+        .tools-grid[hidden] {
+            display: none;
+        }
+
+        .tool-item {
+            display: inline-flex;
+            align-items: stretch;
+            background-color: var(--color-text);
+            color: white;
+            max-width: 100%;
+        }
+
+        .tool-item .link-button {
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 6px 10px 20px;
+            background-color: transparent;
+        }
+
+        .tool-star-btn {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px 6px 6px;
+            cursor: pointer;
+            color: #6E6E73;
+            transition: color 0.15s ease;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tool-star-btn:hover {
+            color: #A1A1A6;
+        }
+
+        .tool-star-btn:focus-visible {
+            outline: 2px solid white;
+            outline-offset: -3px;
+        }
+
+        .tool-star-btn.is-starred,
+        .tool-star-btn.is-starred:hover {
+            color: white;
+        }
+
+        .tool-star-btn svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            fill: currentColor;
+        }
+    </style>
+
 </head>
 
 <body class="color-bg">
@@ -58,41 +129,171 @@
 
 
     <!-- Tools grid -->
-    <div
-        style="display: flex; flex-wrap: wrap; justify-content: left; gap: 10px; margin-top: 40px; margin-left: 20px; margin-right: 20px;">
-        <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
-        <a href="/tools/color-converter/" class="link-button">Color Converter</a>
-        <a href="/tools/hex-editor/" class="link-button">HEX Editor</a>
-        <a href="/tools/value-checker/" class="link-button">Value Checker</a>
-        <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
-        <a href="/tools/complementary-finder/" class="link-button">Complementary Finder</a>
-        <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
-        <a href="/tools/tint-tone-shade/" class="link-button">Tint, Tone &amp; Shade</a>
-        <a href="/tools/munsell-converter/" class="link-button">Munsell Converter</a>
-        <a href="/tools/atmospheric-perspective/" class="link-button">Atmospheric Perspective</a>
-        <a href="/tools/simultaneous-contrast/" class="link-button">Simultaneous Contrast</a>
-        <a href="/tools/oklch-converter/" class="link-button">OKLCH Converter</a>
-        <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
-        <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
-        <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
-        <a href="/tools/pigment-finder/" class="link-button">Pigment &amp; RAL Finder</a>
-        <a href="/tools/color-blindness-simulator/" class="link-button">Color Blindness Simulator</a>
-        <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
-        <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
-        <a href="/tools/kelvin-light-calculator/" class="link-button">Kelvin &amp; Purkinje Calculator</a>
-        <a href="/tools/chromatic-black-mixer/" class="link-button">Chromatic Black Mixer</a>
-        <a href="/tools/contrast-of-extension/" class="link-button">Contrast of Extension Calculator</a>
-        <a href="/tools/glazing-scumbling-simulator/" class="link-button">Optical Glazing & Turbid Medium (Scumbling) Simulator</a>
-        <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
-        <a href="/tools/helmholtz-kohlrausch-calculator/" class="link-button">Helmholtz–Kohlrausch & Abney Effect Calculator</a>
-        <a href="/tools/albers-transparency/" class="link-button">Albers Illusion of Transparency Calculator</a>
-        <a href="/tools/isoluminance-hk-calculator/" class="link-button">Helmholtz–Kohlrausch & Isoluminance Lab</a>
-        <a href="/tools/hue-shift-compensator/" class="link-button">Abney Effect & Bezold–Brücke Hue-Shift Lab</a>
-        <a href="/tools/optical-mixing-bezold/" class="link-button">Chevreul Optical Mixing & Bezold Effect Simulator</a>
-        <a href="/tools/color-scale-generator/" class="link-button">Perceptual Color Scale & Hue-Shift Ramp Generator</a>
-        <a href="/tools/delta-e-calculator/" class="link-button">Delta E Color Difference & Match Calculator</a>
-        <a href="/tools/color-mood-calculator/" class="link-button">Color Mood & Emotion Palette Studio</a>
-    </div>
+    <main class="tools-container">
+        <div id="starred-tools" class="tools-grid" aria-label="Bookmarked tools" hidden></div>
+
+        <div id="all-tools" class="tools-grid" aria-label="All tools">
+            <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+            <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+            <a href="/tools/hex-editor/" class="link-button">HEX Editor</a>
+            <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+            <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
+            <a href="/tools/complementary-finder/" class="link-button">Complementary Finder</a>
+            <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+            <a href="/tools/tint-tone-shade/" class="link-button">Tint, Tone &amp; Shade</a>
+            <a href="/tools/munsell-converter/" class="link-button">Munsell Converter</a>
+            <a href="/tools/atmospheric-perspective/" class="link-button">Atmospheric Perspective</a>
+            <a href="/tools/simultaneous-contrast/" class="link-button">Simultaneous Contrast</a>
+            <a href="/tools/oklch-converter/" class="link-button">OKLCH Converter</a>
+            <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+            <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+            <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
+            <a href="/tools/pigment-finder/" class="link-button">Pigment &amp; RAL Finder</a>
+            <a href="/tools/color-blindness-simulator/" class="link-button">Color Blindness Simulator</a>
+            <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
+            <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
+            <a href="/tools/kelvin-light-calculator/" class="link-button">Kelvin &amp; Purkinje Calculator</a>
+            <a href="/tools/chromatic-black-mixer/" class="link-button">Chromatic Black Mixer</a>
+            <a href="/tools/contrast-of-extension/" class="link-button">Contrast of Extension Calculator</a>
+            <a href="/tools/glazing-scumbling-simulator/" class="link-button">Optical Glazing &amp; Turbid Medium (Scumbling) Simulator</a>
+            <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
+            <a href="/tools/helmholtz-kohlrausch-calculator/" class="link-button">Helmholtz–Kohlrausch &amp; Abney Effect Calculator</a>
+            <a href="/tools/albers-transparency/" class="link-button">Albers Illusion of Transparency Calculator</a>
+            <a href="/tools/isoluminance-hk-calculator/" class="link-button">Helmholtz–Kohlrausch &amp; Isoluminance Lab</a>
+            <a href="/tools/hue-shift-compensator/" class="link-button">Abney Effect &amp; Bezold–Brücke Hue-Shift Lab</a>
+            <a href="/tools/optical-mixing-bezold/" class="link-button">Chevreul Optical Mixing &amp; Bezold Effect Simulator</a>
+            <a href="/tools/color-scale-generator/" class="link-button">Perceptual Color Scale &amp; Hue-Shift Ramp Generator</a>
+            <a href="/tools/delta-e-calculator/" class="link-button">Delta E Color Difference &amp; Match Calculator</a>
+            <a href="/tools/color-mood-calculator/" class="link-button">Color Mood &amp; Emotion Palette Studio</a>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'tools-starred';
+            const BOOKMARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3h13v18L12 16.5 5.5 21V3z"/></svg>';
+
+            const starredGrid = document.getElementById('starred-tools');
+            const allGrid = document.getElementById('all-tools');
+            const originalLinks = Array.from(allGrid.querySelectorAll('a.link-button'));
+
+            const itemsById = new Map();
+            const originalOrder = [];
+
+            function loadStarred() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return [];
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveStarred(ids) {
+                try {
+                    if (ids.length === 0) {
+                        localStorage.removeItem(STORAGE_KEY);
+                    } else {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+                    }
+                } catch (e) {
+                    // Ignore storage errors (e.g. private mode or disabled storage)
+                }
+            }
+
+            let starredIds = loadStarred();
+
+            function buildToolItem(link) {
+                const id = link.getAttribute('href');
+                const label = link.textContent.trim();
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'tool-item';
+                wrapper.dataset.toolId = id;
+
+                const starBtn = document.createElement('button');
+                starBtn.type = 'button';
+                starBtn.className = 'tool-star-btn';
+                starBtn.innerHTML = BOOKMARK_SVG;
+                starBtn.addEventListener('click', () => toggleStar(id));
+
+                wrapper.appendChild(link);
+                wrapper.appendChild(starBtn);
+
+                return { id, label, wrapper, starBtn };
+            }
+
+            originalLinks.forEach((link) => {
+                const item = buildToolItem(link);
+                itemsById.set(item.id, item);
+                originalOrder.push(item);
+            });
+
+            function updateStarButton(item, isStarred) {
+                item.starBtn.classList.toggle('is-starred', isStarred);
+                item.starBtn.setAttribute('aria-pressed', String(isStarred));
+                const actionLabel = isStarred ? `Remove ${item.label} from bookmarks` : `Bookmark ${item.label}`;
+                item.starBtn.setAttribute('aria-label', actionLabel);
+                item.starBtn.title = isStarred ? 'Remove bookmark' : 'Bookmark';
+            }
+
+            function render() {
+                const validStarred = [];
+                const starredSet = new Set();
+
+                for (const id of starredIds) {
+                    if (itemsById.has(id) && !starredSet.has(id)) {
+                        validStarred.push(id);
+                        starredSet.add(id);
+                    }
+                }
+
+                const starredFragment = document.createDocumentFragment();
+                const allFragment = document.createDocumentFragment();
+
+                for (const id of validStarred) {
+                    const item = itemsById.get(id);
+                    updateStarButton(item, true);
+                    starredFragment.appendChild(item.wrapper);
+                }
+
+                for (const item of originalOrder) {
+                    if (!starredSet.has(item.id)) {
+                        updateStarButton(item, false);
+                        allFragment.appendChild(item.wrapper);
+                    }
+                }
+
+                starredGrid.replaceChildren(starredFragment);
+                allGrid.replaceChildren(allFragment);
+
+                starredGrid.hidden = validStarred.length === 0;
+                allGrid.hidden = allGrid.children.length === 0;
+            }
+
+            function toggleStar(id) {
+                const idx = starredIds.indexOf(id);
+                if (idx >= 0) {
+                    starredIds.splice(idx, 1);
+                } else {
+                    starredIds.push(id);
+                }
+                saveStarred(starredIds);
+                render();
+            }
+
+            window.addEventListener('storage', (event) => {
+                if (event.key === STORAGE_KEY) {
+                    starredIds = loadStarred();
+                    render();
+                }
+            });
+
+            render();
+        })();
+    </script>
 
 </body>
 
