@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Color Palette Generator – Spacebar Color Scheme Creator</title>
+    <meta name="description" content="Press Spacebar to generate harmonious color palettes instantly. Lock favorite colors, fine-tune HSB &amp; HEX, check WCAG contrast and painter value, and export CSS, Tailwind, or SVG.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-palette-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-palette-generator/">
+    <meta property="og:title" content="Free Color Palette Generator – Spacebar Color Scheme Creator">
+    <meta property="og:description" content="Generate balanced 2 to 7 color palettes with Spacebar. Lock colors, pick Analogous, Earthy, Pastel, or Triadic modes, and export CSS, Tailwind, or SVG in one click.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Color Palette Generator – Spacebar Color Scheme Studio">
+    <meta name="twitter:description" content="Instant harmonious color palettes for UI designers, illustrators, and painters with lockable swatches and CSS/Tailwind/SVG export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Color Palette Generator",
+          "url": "https://colorwheel.app/tools/color-palette-generator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free interactive Spacebar color palette generator for designers and painters. Lock individual colors, switch between harmonious generation styles, fine-tune HSB values, check WCAG contrast and artist values, and export CSS, Tailwind, or SVG palettes."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Palette Generator",
+              "item": "https://colorwheel.app/tools/color-palette-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I generate a new color palette while keeping colors I like?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click LOCK on any swatch you want to keep, then press Spacebar or click GENERATE. The generator reads your locked colors as harmonic anchors and builds new unlocked swatches that match their hue and value balance."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many colors can I include in a generated palette?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can build palettes from 2 up to 7 colors. Start with the classic 5-color layout, click + ADD to expand, or click the remove button on any column to narrow down to a focused 3-color triad or 2-color pair."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export my color palette to CSS, Tailwind CSS, or Figma?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click COPY CSS for :root custom properties, COPY TAILWIND for a Tailwind v4 @theme block, COPY SVG to paste editable vector swatches directly into Figma, Illustrator, or Sketch, or COPY LINK to share a permanent palette URL."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What makes the Earthy and Painterly palette modes useful for traditional artists?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Traditional oil, watercolor, and gouache palettes rely on muted mineral pigments and clear value hierarchy rather than neon screen RGB. Each swatch also shows an Artist Value (0 to 10) and natural color name so painters can translate digital studies directly to physical paint."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            width: 104px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.auto-width {
+            width: auto;
+            padding: 7px 12px;
+        }
+
+        .tool-button.mini {
+            width: 30px;
+            padding: 7px 0;
+            font-size: 13px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 13px;
+            width: 104px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-box.auto-width {
+            width: auto;
+            padding: 7px 12px;
+            font-weight: 500;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 104px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Palette Columns Stage */
+        .palette-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+        }
+
+        .swatch-col {
+            flex: 1 1 0%;
+            min-width: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 10px 16px;
+            box-sizing: border-box;
+            cursor: pointer;
+            overflow: hidden;
+            transition: background-color 0.14s ease;
+        }
+
+        .swatch-col.is-selected::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 5px;
+            background-color: currentColor;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .swatch-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .swatch-mini-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .swatch-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 4px;
+            width: 100%;
+            z-index: 2;
+            padding: 0 4px;
+            box-sizing: border-box;
+        }
+
+        .swatch-name {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.25;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .swatch-meta {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.86;
+            line-height: 1.35;
+        }
+
+        .swatch-selected-hint {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            opacity: 0;
+            transition: opacity 0.15s;
+            margin-top: 2px;
+        }
+
+        .swatch-col.is-selected .swatch-selected-hint {
+            opacity: 0.92;
+        }
+
+        /* Bottom Control Deck */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: background-color 0.14s ease;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .swatch-col {
+                padding: 14px 6px 12px;
+            }
+            .tool-text-field,
+            .swatch-col .tool-button:not(.mini) {
+                width: 88px;
+                font-size: 12px;
+            }
+            .swatch-name {
+                font-size: 14px;
+            }
+            .swatch-meta {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .palette-stage {
+                flex-direction: column;
+            }
+            .swatch-col {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 14px 16px;
+                min-height: 92px;
+            }
+            .swatch-top {
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: auto;
+                justify-content: flex-start;
+            }
+            .swatch-bottom {
+                align-items: flex-end;
+                text-align: right;
+                width: auto;
+            }
+            .swatch-col.is-selected::after {
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: auto;
+                width: 5px;
+                height: auto;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Color Palette Generator -->
+    <main class="tool-viewport">
+
+        <!-- Live Color Columns -->
+        <section id="palette-stage" class="palette-stage" aria-label="Interactive Color Palette Swatches"></section>
+
+        <!-- Bottom Control Panel -->
+        <section id="controls-section" class="controls-section" aria-label="Palette Generator Controls">
+
+            <!-- Primary Actions & Export Row -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Palette Actions">
+                    <button id="generate-btn" class="tool-button auto-width is-active" type="button">GENERATE (SPACE)</button>
+                    <button id="undo-btn" class="tool-button auto-width" type="button" disabled>UNDO</button>
+                    <button id="redo-btn" class="tool-button auto-width" type="button" disabled>REDO</button>
+                    <button id="add-btn" class="tool-button auto-width" type="button">+ ADD</button>
+                    <button id="unlock-all-btn" class="tool-button auto-width" type="button">UNLOCK ALL</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Export Palette">
+                    <button id="copy-css-btn" class="tool-button auto-width" type="button">COPY CSS</button>
+                    <button id="copy-tw-btn" class="tool-button auto-width" type="button">COPY TAILWIND</button>
+                    <button id="copy-svg-btn" class="tool-button auto-width" type="button">COPY SVG</button>
+                    <button id="copy-hex-btn" class="tool-button auto-width" type="button">COPY HEX</button>
+                    <button id="copy-link-btn" class="tool-button auto-width" type="button">COPY LINK</button>
+                </div>
+            </div>
+
+            <!-- Generation Style & Global Shift Row -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Generation Style">
+                    <div class="tool-text-box auto-width">STYLE</div>
+                    <button class="tool-button auto-width mode-btn is-active" data-mode="auto" type="button">AUTO</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="analogous" type="button">ANALOGOUS</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="complementary" type="button">COMPLEMENTARY</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="triadic" type="button">TRIADIC</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="pastel" type="button">PASTEL</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="earthy" type="button">EARTHY</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="vibrant" type="button">VIBRANT</button>
+                    <button class="tool-button auto-width mode-btn" data-mode="monochrome" type="button">MONOCHROME</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Global Palette Shift">
+                    <button id="shift-lighter" class="tool-button auto-width" type="button">LIGHTER</button>
+                    <button id="shift-darker" class="tool-button auto-width" type="button">DARKER</button>
+                    <button id="shift-warmer" class="tool-button auto-width" type="button">WARMER</button>
+                    <button id="shift-cooler" class="tool-button auto-width" type="button">COOLER</button>
+                </div>
+            </div>
+
+            <!-- Selected Swatch HSB Sliders -->
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Color 1 · Hue — 197°</div>
+                        <div id="active-name-box" class="tool-text-box auto-width">Deep Slate Teal</div>
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Selected Color Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 54%</div>
+                        <div id="active-rgb-box" class="tool-text-box auto-width">RGB 38, 70, 83</div>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Selected Color Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 33%</div>
+                        <div id="active-val-box" class="tool-text-box auto-width">Value 2.6 / 10</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Selected Color Brightness">
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Color Palette Generator – Instant Spacebar Color Scheme Studio</h1>
+            <p>
+                Create balanced, ready-to-use color palettes in one keypress. Press <strong>Spacebar</strong> (or click <strong>GENERATE</strong>) to explore fresh color schemes crafted with color-theory harmony and perceptual value rhythm—then click <strong>LOCK</strong> on any swatch you love to regenerate matching companions around it.
+            </p>
+            <p>
+                Built for both <strong>UI/brand designers</strong> and <strong>painters or illustrators</strong>, every column displays its editable <strong>HEX code</strong>, nearest traditional <strong>color name</strong>, <strong>Artist Value (0–10)</strong>, and live <strong>WCAG contrast ratios</strong> against white (<code>W</code>) and black (<code>B</code>).
+            </p>
+
+            <h2>8 Palette Generation Styles for Design &amp; Painting</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Style Mode</th>
+                        <th>Color Theory Logic</th>
+                        <th>Best Use Cases</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AUTO</strong></td>
+                        <td>Rotates smartly across split-complementary, analogous-accent, triadic, and tonal palettes with balanced light-to-dark value steps</td>
+                        <td>Fast creative exploration, brand identities, websites, illustration concepts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ANALOGOUS</strong></td>
+                        <td>Adjacent hues within ±35° paired with crisp dark anchors and airy light tints</td>
+                        <td>Calm UI systems, atmospheric landscapes, editorial branding</td>
+                    </tr>
+                    <tr>
+                        <td><strong>COMPLEMENTARY</strong></td>
+                        <td>Opposing hues across the color wheel balanced with neutral bridging tones</td>
+                        <td>High-impact call-to-action accents, poster design, warm-vs-cool light paintings</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TRIADIC</strong></td>
+                        <td>Three evenly spaced hues (~120° apart) with varied chroma so one hue dominates</td>
+                        <td>Playful product UI, packaging, vibrant character illustrations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PASTEL</strong></td>
+                        <td>High brightness, low-to-medium saturation with subtle hue warmth variation</td>
+                        <td>Minimalist web apps, children's illustration, gentle gouache studies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EARTHY</strong></td>
+                        <td>Mineral ochre, terracotta, olive, umber, and slate ranges inspired by classic studio pigments</td>
+                        <td>Oil &amp; watercolor painting palettes, organic brands, interior design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VIBRANT</strong></td>
+                        <td>High-chroma expressive primaries balanced against deep ink darks</td>
+                        <td>Modern digital art, music/event graphics, bold SaaS landing pages</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MONOCHROME</strong></td>
+                        <td>Single hue family with subtle optical hue drift across light, mid, and deep shadow values</td>
+                        <td>Design systems, tonal value studies, luxury minimal branding</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>How to Apply a 5-Color Palette Using the 60–30–10 Rule</h2>
+            <ul>
+                <li><strong>60% Dominant Surface / Background:</strong> Choose your lightest neutral tint or deepest moody ground to establish visual breathing room.</li>
+                <li><strong>30% Secondary Structure:</strong> Use a mid-value supporting hue for cards, secondary brushwork, shadows, or navigation blocks.</li>
+                <li><strong>10% Focal Accent:</strong> Reserve your highest-chroma contrasting swatch for buttons, key highlights, or the compositional focal point.</li>
+            </ul>
+
+            <h2>Keyboard Shortcuts &amp; Export Formats</h2>
+            <p>
+                Tap <code>Spacebar</code> to generate a new palette, <code>Ctrl/Cmd + Z</code> to undo, and <code>Ctrl/Cmd + Shift + Z</code> to redo. Use the global <strong>LIGHTER</strong>, <strong>DARKER</strong>, <strong>WARMER</strong>, and <strong>COOLER</strong> controls to shift every unlocked swatch simultaneously while preserving your locked anchor colors. Export directly as <code>:root</code> CSS variables, Tailwind v4 <code>@theme</code> tokens, editable SVG swatches for Figma/Illustrator, or a permanent shareable link.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I generate a new color palette while keeping colors I like?</h3>
+            <p>
+                Click <strong>LOCK</strong> on one or more swatches, then press <code>Spacebar</code>. The generator automatically detects your locked hues and generates unlocked colors that harmonize with them instead of random clashing shades.
+            </p>
+
+            <h3>How many colors can I include in my palette?</h3>
+            <p>
+                Start with 5 columns and add up to <strong>7 colors</strong> with <strong>+ ADD</strong>, or trim down to as few as <strong>2 colors</strong> using the <code>×</code> button on any swatch. You can also reorder swatches left or right with <code>&lt;</code> and <code>&gt;</code>.
+            </p>
+
+            <h3>Can I paste the exported SVG directly into Figma or Illustrator?</h3>
+            <p>
+                Yes. Click <strong>COPY SVG</strong> to copy clean vector rectangles labeled with their HEX codes, then paste directly onto any Figma, Illustrator, Affinity, or Sketch canvas.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Curated Designer & Painter Color Name Dictionary === */
+        const COLOR_NAMES = [
+            ['Ivory White', '#FFFFF0'], ['Porcelain', '#F7F5F0'], ['Warm Linen', '#F5EFE6'], ['Snow', '#FAFAFA'],
+            ['Alabaster', '#EDEAE0'], ['Cream', '#FFF8DC'], ['Champagne', '#F3E5AB'], ['Soft Peach', '#FFDAB9'],
+            ['Blush Pink', '#F4C2C2'], ['Rose Quartz', '#F7CAC9'], ['Dusty Rose', '#C08081'], ['Coral', '#FF7F50'],
+            ['Salmon', '#FA8072'], ['Terracotta', '#C85A32'], ['Burnt Sienna', '#A0522D'], ['Rust Red', '#B7410E'],
+            ['Vermilion', '#E34234'], ['Crimson', '#DC143C'], ['Scarlet', '#FF2400'], ['Ruby Red', '#9B111E'],
+            ['Burgundy', '#722F37'], ['Oxblood', '#4A181D'], ['Mahogany', '#4E2728'], ['Raw Umber', '#5B4636'],
+            ['Burnt Umber', '#4A2C2A'], ['Warm Espresso', '#3B2720'], ['Sepia', '#704214'], ['Cinnamon', '#9E5B40'],
+            ['Caramel', '#C68642'], ['Copper', '#B87333'], ['Warm Sand', '#D6B892'], ['Ochre', '#CC7722'],
+            ['Yellow Ochre', '#C89D3C'], ['Amber', '#FFBF00'], ['Marigold', '#EAA221'], ['Tangerine', '#F28500'],
+            ['Apricot', '#FBCEB1'], ['Goldenrod', '#DAA520'], ['Mustard', '#D4A017'], ['Naples Yellow', '#FADA5E'],
+            ['Lemon Yellow', '#FFF44F'], ['Buttercream', '#FFF1A8'], ['Chartreuse', '#BFFF00'], ['Lime', '#84CC16'],
+            ['Moss Green', '#6B8E23'], ['Olive', '#808000'], ['Dark Olive', '#556B2F'], ['Sage Green', '#9CAF88'],
+            ['Eucalyptus', '#739582'], ['Celadon', '#ACE1AF'], ['Mint', '#98FF98'], ['Seafoam', '#71EEB8'],
+            ['Viridian', '#40826D'], ['Emerald', '#10B981'], ['Jade', '#00A86B'], ['Forest Green', '#228B22'],
+            ['Pine Green', '#1B4D3E'], ['Hunter Green', '#21421E'], ['Deep Spruce', '#1A3A3A'], ['Teal', '#008080'],
+            ['Persian Green', '#2A9D8F'], ['Turquoise', '#40E0D0'], ['Cyan', '#06B6D4'], ['Aqua', '#7FDBFF'],
+            ['Ice Blue', '#D6F0F5'], ['Powder Blue', '#B0E0E6'], ['Sky Blue', '#7DD3FC'], ['Cerulean', '#007BA7'],
+            ['Steel Blue', '#4682B4'], ['Slate Blue', '#64748B'], ['Deep Slate Teal', '#264653'], ['Prussian Blue', '#003153'],
+            ['Midnight Navy', '#191970'], ['Navy Blue', '#1E3A8A'], ['Cobalt Blue', '#0047AB'], ['Royal Blue', '#2563EB'],
+            ['Ultramarine', '#3F00FF'], ['Cornflower', '#6495ED'], ['Periwinkle', '#9999FF'], ['Indigo', '#4F46E5'],
+            ['Iris', '#5A4FCF'], ['Lavender', '#C4B5FD'], ['Lilac', '#C8A2C8'], ['Wisteria', '#B39EB5'],
+            ['Amethyst', '#9966CC'], ['Violet', '#7C3AED'], ['Royal Purple', '#6B21A8'], ['Plum', '#673147'],
+            ['Eggplant', '#3B1E3D'], ['Mauve', '#B784A7'], ['Orchid', '#DA70D6'], ['Magenta', '#D946EF'],
+            ['Fuchsia', '#FF00AA'], ['Hot Pink', '#EC4899'], ['Raspberry', '#B31B54'], ['Flamingo', '#FC8EAC'],
+            ['Cloud Gray', '#E5E7EB'], ['Silver', '#C0C0C0'], ['Warm Taupe', '#A89F91'], ['Pewter', '#8E9299'],
+            ['Graphite', '#4B5563'], ['Charcoal', '#2D3035'], ['Obsidian', '#18181B'], ['Pure Black', '#000000'],
+            ['Pure White', '#FFFFFF'], ['Raw Sienna', '#C47E3A'], ['Cadmium Orange', '#ED872D'], ['Cadmium Red', '#E30022'],
+            ['Alizarin Crimson', '#9A1B2F'], ['Phthalo Blue', '#0F2C67'], ['Phthalo Green', '#123524'], ['Payne Gray', '#536878'],
+            ['Warm Gray', '#9CA3AF'], ['Sandstone', '#C2B280'], ['Khaki', '#BDB76B'], ['Amber Glow', '#F4A261'],
+            ['Burnt Coral', '#E76F51'], ['Saffron Gold', '#E9C46A'], ['Deep Forest', '#1E3A2F'], ['Soft Sage', '#D8E2DC']
+        ];
+
+        const NAMED_LAB = [];
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            const d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = mod360(h);
+            s = clamp(s, 0, 1);
+            v = clamp(v, 0, 1);
+            const c = v * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [
+                Math.round((r + m) * 255),
+                Math.round((g + m) * 255),
+                Math.round((b + m) * 255)
+            ];
+        }
+
+        function srgbToLinear(c) {
+            c /= 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function relativeLuminance(rgb) {
+            return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+        }
+
+        function contrastRatio(l1, l2) {
+            const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+            return (hi + 0.05) / (lo + 0.05);
+        }
+
+        function rgbToLab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const x = (0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb) / 0.95047;
+            const y = (0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb);
+            const z = (0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116);
+            const fx = f(x), fy = f(y), fz = f(z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        // Precompute LAB for fast nearest-name lookup
+        COLOR_NAMES.forEach(([name, hex]) => {
+            const rgb = parseHex(hex);
+            if (rgb) NAMED_LAB.push({ name, lab: rgbToLab(rgb) });
+        });
+
+        function nearestColorName(rgb) {
+            const lab = rgbToLab(rgb);
+            let bestName = 'Custom Color';
+            let bestDist = Infinity;
+            for (let i = 0; i < NAMED_LAB.length; i++) {
+                const n = NAMED_LAB[i];
+                const dL = lab[0] - n.lab[0];
+                const da = lab[1] - n.lab[1];
+                const db = lab[2] - n.lab[2];
+                const d = dL * dL + da * da + db * db;
+                if (d < bestDist) {
+                    bestDist = d;
+                    bestName = n.name;
+                }
+            }
+            return bestName;
+        }
+
+        function artistValue10(rgb) {
+            const lab = rgbToLab(rgb);
+            return clamp(lab[0] / 10, 0, 10);
+        }
+
+        function randRange(min, max) {
+            return min + Math.random() * (max - min);
+        }
+
+        function makeSwatchFromHex(hex, locked = false) {
+            const rgb = parseHex(hex) || [38, 70, 83];
+            const hsb = rgbToHsb(rgb);
+            return { h: hsb[0], s: hsb[1], v: hsb[2], locked };
+        }
+
+        function swatchToHex(sw) {
+            return rgbToHex(hsbToRgb(sw.h, sw.s, sw.v));
+        }
+
+        /* === Application State === */
+        const STORAGE_KEY = 'colorwheel-palette-generator-v1';
+        let mode = 'auto';
+        let selectedIdx = 0;
+        let palette = [
+            makeSwatchFromHex('#264653'),
+            makeSwatchFromHex('#2A9D8F'),
+            makeSwatchFromHex('#E9C46A'),
+            makeSwatchFromHex('#F4A261'),
+            makeSwatchFromHex('#E76F51')
+        ];
+
+        const undoStack = [];
+        const redoStack = [];
+        const MAX_HISTORY = 40;
+
+        function clonePalette(p) {
+            return p.map(s => ({ h: s.h, s: s.s, v: s.v, locked: s.locked }));
+        }
+
+        function pushHistory() {
+            undoStack.push(clonePalette(palette));
+            if (undoStack.length > MAX_HISTORY) undoStack.shift();
+            redoStack.length = 0;
+            updateHistoryButtons();
+        }
+
+        function updateHistoryButtons() {
+            document.getElementById('undo-btn').disabled = undoStack.length === 0;
+            document.getElementById('redo-btn').disabled = redoStack.length === 0;
+        }
+
+        /* === Smart Harmonious Palette Generator === */
+        function generateHarmoniousPalette(targetMode) {
+            const n = palette.length;
+            const lockedSwatches = palette.filter(s => s.locked);
+            const anchorHue = lockedSwatches.length > 0
+                ? lockedSwatches[Math.floor(Math.random() * lockedSwatches.length)].h
+                : Math.random() * 360;
+
+            let activeMode = targetMode;
+            if (activeMode === 'auto') {
+                const autoPool = ['analogous', 'complementary', 'triadic', 'earthy', 'split', 'modern'];
+                activeMode = autoPool[Math.floor(Math.random() * autoPool.length)];
+            }
+
+            // Build a pleasing value progression across columns
+            const valueProfiles = [
+                [0.24, 0.48, 0.72, 0.88, 0.96, 0.62, 0.36],
+                [0.95, 0.82, 0.64, 0.44, 0.24, 0.56, 0.76],
+                [0.20, 0.58, 0.94, 0.78, 0.46, 0.86, 0.32]
+            ];
+            const profile = valueProfiles[Math.floor(Math.random() * valueProfiles.length)];
+
+            const next = palette.map((sw, idx) => {
+                if (sw.locked) return { ...sw };
+
+                const t = n > 1 ? idx / (n - 1) : 0.5;
+                let h = anchorHue;
+                let s = 0.55;
+                let v = profile[idx % profile.length];
+
+                if (activeMode === 'analogous') {
+                    h = mod360(anchorHue + (t - 0.5) * randRange(45, 78) + randRange(-6, 6));
+                    s = clamp(randRange(0.32, 0.78) * (v > 0.88 ? 0.55 : 1), 0.14, 0.85);
+                    v = clamp(v + randRange(-0.07, 0.07), 0.16, 0.97);
+                } else if (activeMode === 'complementary') {
+                    const useComp = idx >= Math.ceil(n * 0.55);
+                    h = mod360(anchorHue + (useComp ? 180 + randRange(-14, 14) : randRange(-16, 16)));
+                    const isBridge = idx === Math.floor(n / 2);
+                    s = isBridge ? randRange(0.12, 0.32) : randRange(0.42, 0.82);
+                    v = isBridge ? randRange(0.84, 0.96) : clamp(v + randRange(-0.08, 0.08), 0.18, 0.95);
+                } else if (activeMode === 'split') {
+                    const offsets = [0, 14, 150, 210, 180, -18, 165];
+                    h = mod360(anchorHue + offsets[idx % offsets.length] + randRange(-8, 8));
+                    s = idx === 2 ? randRange(0.16, 0.34) : randRange(0.45, 0.82);
+                    v = clamp(v + randRange(-0.07, 0.07), 0.18, 0.96);
+                } else if (activeMode === 'triadic') {
+                    const triad = [0, 120, 240];
+                    h = mod360(anchorHue + triad[idx % 3] + randRange(-10, 10));
+                    s = (idx % 3 === 0) ? randRange(0.55, 0.84) : randRange(0.34, 0.68);
+                    v = clamp(v + randRange(-0.08, 0.08), 0.20, 0.95);
+                } else if (activeMode === 'pastel') {
+                    h = mod360(anchorHue + idx * randRange(24, 52) + randRange(-10, 10));
+                    s = randRange(0.16, 0.38);
+                    v = randRange(0.84, 0.98);
+                } else if (activeMode === 'earthy') {
+                    const earthHues = [14, 28, 40, 52, 84, 148, 198, 22];
+                    const baseIdx = Math.floor(Math.random() * earthHues.length);
+                    h = lockedSwatches.length > 0 && idx % 2 === 0
+                        ? mod360(anchorHue + randRange(-25, 25))
+                        : mod360(earthHues[(baseIdx + idx) % earthHues.length] + randRange(-10, 10));
+                    s = randRange(0.22, 0.58);
+                    v = clamp(v + randRange(-0.06, 0.06), 0.20, 0.93);
+                } else if (activeMode === 'vibrant') {
+                    const step = randRange(40, 110);
+                    h = mod360(anchorHue + idx * step + randRange(-12, 12));
+                    const isDarkAnchor = idx === 0 && Math.random() > 0.35;
+                    s = isDarkAnchor ? randRange(0.35, 0.65) : randRange(0.72, 0.96);
+                    v = isDarkAnchor ? randRange(0.14, 0.28) : randRange(0.76, 0.98);
+                } else if (activeMode === 'monochrome') {
+                    h = mod360(anchorHue + (t - 0.5) * 14);
+                    s = clamp(randRange(0.22, 0.80) * (1 - Math.abs(t - 0.5) * 0.6), 0.10, 0.88);
+                    v = clamp(0.16 + t * 0.80 + randRange(-0.03, 0.03), 0.14, 0.98);
+                } else {
+                    // 'modern' balanced studio palette: 1 dark ink, 1 light surface, 1-2 mid supports, 1 accent
+                    const modernOffsets = [0, 22, 195, 36, 165, -24, 120];
+                    h = mod360(anchorHue + modernOffsets[idx % modernOffsets.length] + randRange(-8, 8));
+                    if (idx === 0) { s = randRange(0.35, 0.65); v = randRange(0.16, 0.30); }
+                    else if (idx === n - 1) { s = randRange(0.08, 0.24); v = randRange(0.90, 0.98); }
+                    else { s = randRange(0.45, 0.82); v = randRange(0.48, 0.88); }
+                }
+
+                return { h, s, v, locked: false };
+            });
+
+            return next;
+        }
+
+        /* === DOM Elements === */
+        const stageEl = document.getElementById('palette-stage');
+        const controlsEl = document.getElementById('controls-section');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const activeNameBox = document.getElementById('active-name-box');
+        const activeRgbBox = document.getElementById('active-rgb-box');
+        const activeValBox = document.getElementById('active-val-box');
+        const addBtn = document.getElementById('add-btn');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(label || ('Copied ' + text));
+                }).catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(label || ('Copied ' + text));
+            } catch (e) {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function syncUrlAndStorage() {
+            const hexes = palette.map(swatchToHex);
+            const hash = '#' + hexes.map(h => h.slice(1)).join('-');
+            if (window.location.hash !== hash) {
+                history.replaceState(null, '', hash);
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ palette, mode }));
+            } catch (e) {}
+        }
+
+        /* === Render Functions === */
+        function renderStage() {
+            if (selectedIdx >= palette.length) selectedIdx = palette.length - 1;
+            if (selectedIdx < 0) selectedIdx = 0;
+
+            stageEl.innerHTML = '';
+
+            palette.forEach((sw, idx) => {
+                const rgb = hsbToRgb(sw.h, sw.s, sw.v);
+                const hex = rgbToHex(rgb);
+                const lum = relativeLuminance(rgb);
+                const ink = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const cWhite = contrastRatio(lum, 1).toFixed(1);
+                const cBlack = contrastRatio(lum, 0).toFixed(1);
+                const name = nearestColorName(rgb);
+                const val10 = artistValue10(rgb).toFixed(1);
+
+                const col = document.createElement('div');
+                col.className = 'swatch-col' + (idx === selectedIdx ? ' is-selected' : '');
+                col.style.backgroundColor = hex;
+                col.style.color = ink;
+                col.dataset.index = String(idx);
+
+                col.addEventListener('click', (e) => {
+                    if (e.target.closest('button, input')) return;
+                    selectedIdx = idx;
+                    renderAll();
+                });
+
+                const top = document.createElement('div');
+                top.className = 'swatch-top';
+
+                const hexInput = document.createElement('input');
+                hexInput.type = 'text';
+                hexInput.className = 'tool-text-field';
+                hexInput.value = hex;
+                hexInput.setAttribute('aria-label', `Color ${idx + 1} HEX`);
+                hexInput.addEventListener('focus', () => {
+                    if (selectedIdx !== idx) {
+                        selectedIdx = idx;
+                        updateSelectionVisuals();
+                        renderControls();
+                    }
+                });
+                hexInput.addEventListener('change', () => {
+                    const parsed = parseHex(hexInput.value);
+                    if (parsed) {
+                        pushHistory();
+                        const newHsb = rgbToHsb(parsed);
+                        palette[idx].h = newHsb[1] === 0 ? palette[idx].h : newHsb[0];
+                        palette[idx].s = newHsb[1];
+                        palette[idx].v = newHsb[2];
+                        renderAll();
+                    } else {
+                        hexInput.value = hex;
+                    }
+                });
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'tool-button';
+                copyBtn.textContent = 'COPY';
+                copyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyText(hex, 'Copied ' + hex);
+                });
+
+                const lockBtn = document.createElement('button');
+                lockBtn.type = 'button';
+                lockBtn.className = 'tool-button' + (sw.locked ? ' is-active' : '');
+                lockBtn.textContent = sw.locked ? 'LOCKED' : 'LOCK';
+                lockBtn.setAttribute('aria-pressed', String(sw.locked));
+                lockBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    palette[idx].locked = !palette[idx].locked;
+                    renderAll();
+                });
+
+                const miniRow = document.createElement('div');
+                miniRow.className = 'swatch-mini-row';
+
+                const leftBtn = document.createElement('button');
+                leftBtn.type = 'button';
+                leftBtn.className = 'tool-button mini';
+                leftBtn.textContent = '<';
+                leftBtn.title = 'Move Left';
+                leftBtn.disabled = idx === 0;
+                leftBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (idx > 0) {
+                        pushHistory();
+                        const tmp = palette[idx - 1];
+                        palette[idx - 1] = palette[idx];
+                        palette[idx] = tmp;
+                        selectedIdx = idx - 1;
+                        renderAll();
+                    }
+                });
+
+                const rightBtn = document.createElement('button');
+                rightBtn.type = 'button';
+                rightBtn.className = 'tool-button mini';
+                rightBtn.textContent = '>';
+                rightBtn.title = 'Move Right';
+                rightBtn.disabled = idx === palette.length - 1;
+                rightBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (idx < palette.length - 1) {
+                        pushHistory();
+                        const tmp = palette[idx + 1];
+                        palette[idx + 1] = palette[idx];
+                        palette[idx] = tmp;
+                        selectedIdx = idx + 1;
+                        renderAll();
+                    }
+                });
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'tool-button mini';
+                removeBtn.textContent = '×';
+                removeBtn.title = 'Remove Swatch';
+                removeBtn.disabled = palette.length <= 2;
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (palette.length > 2) {
+                        pushHistory();
+                        palette.splice(idx, 1);
+                        if (selectedIdx >= palette.length) selectedIdx = palette.length - 1;
+                        renderAll();
+                    }
+                });
+
+                miniRow.appendChild(leftBtn);
+                miniRow.appendChild(rightBtn);
+                miniRow.appendChild(removeBtn);
+
+                top.appendChild(hexInput);
+                top.appendChild(copyBtn);
+                top.appendChild(lockBtn);
+                top.appendChild(miniRow);
+
+                const bottom = document.createElement('div');
+                bottom.className = 'swatch-bottom';
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'swatch-name';
+                nameEl.textContent = name;
+
+                const metaEl = document.createElement('div');
+                metaEl.className = 'swatch-meta';
+                metaEl.textContent = `V ${val10} · W ${cWhite}:1 · B ${cBlack}:1`;
+
+                const hintEl = document.createElement('div');
+                hintEl.className = 'swatch-selected-hint';
+                hintEl.textContent = 'EDITING BELOW';
+
+                bottom.appendChild(nameEl);
+                bottom.appendChild(metaEl);
+                bottom.appendChild(hintEl);
+
+                col.appendChild(top);
+                col.appendChild(bottom);
+                stageEl.appendChild(col);
+            });
+
+            addBtn.disabled = palette.length >= 7;
+        }
+
+        function updateSelectionVisuals() {
+            const cols = stageEl.querySelectorAll('.swatch-col');
+            cols.forEach((col, i) => col.classList.toggle('is-selected', i === selectedIdx));
+        }
+
+        function updateSingleColumnInPlace(idx) {
+            const col = stageEl.children[idx];
+            if (!col) { renderStage(); return; }
+            const sw = palette[idx];
+            const rgb = hsbToRgb(sw.h, sw.s, sw.v);
+            const hex = rgbToHex(rgb);
+            const lum = relativeLuminance(rgb);
+            const ink = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            const cWhite = contrastRatio(lum, 1).toFixed(1);
+            const cBlack = contrastRatio(lum, 0).toFixed(1);
+
+            col.style.backgroundColor = hex;
+            col.style.color = ink;
+            const input = col.querySelector('.tool-text-field');
+            if (input && document.activeElement !== input) input.value = hex;
+            const nameEl = col.querySelector('.swatch-name');
+            if (nameEl) nameEl.textContent = nearestColorName(rgb);
+            const metaEl = col.querySelector('.swatch-meta');
+            if (metaEl) metaEl.textContent = `V ${artistValue10(rgb).toFixed(1)} · W ${cWhite}:1 · B ${cBlack}:1`;
+        }
+
+        function renderControls() {
+            const sw = palette[selectedIdx];
+            const rgb = hsbToRgb(sw.h, sw.s, sw.v);
+            const hex = rgbToHex(rgb);
+            const lum = relativeLuminance(rgb);
+
+            controlsEl.style.backgroundColor = hex;
+            controlsEl.classList.toggle('on-white-surface', lum > 0.72);
+
+            hueSlider.value = Math.round(sw.h);
+            satSlider.value = sw.s.toFixed(2);
+            briSlider.value = sw.v.toFixed(2);
+
+            hueLabel.textContent = `Color ${selectedIdx + 1} · Hue — ${Math.round(sw.h)}°`;
+            satLabel.textContent = `Saturation — ${Math.round(sw.s * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(sw.v * 100)}%`;
+
+            activeNameBox.textContent = nearestColorName(rgb);
+            activeRgbBox.textContent = `RGB ${rgb[0]}, ${rgb[1]}, ${rgb[2]}`;
+            activeValBox.textContent = `Value ${artistValue10(rgb).toFixed(1)} / 10`;
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.mode === mode);
+            });
+        }
+
+        function renderAll() {
+            renderStage();
+            renderControls();
+            syncUrlAndStorage();
+        }
+
+        /* === Event Handlers === */
+        function triggerGenerate() {
+            if (palette.every(s => s.locked)) {
+                showToast('All colors are locked — unlock at least one to generate.');
+                return;
+            }
+            pushHistory();
+            palette = generateHarmoniousPalette(mode);
+            renderAll();
+        }
+
+        document.getElementById('generate-btn').addEventListener('click', triggerGenerate);
+
+        document.getElementById('undo-btn').addEventListener('click', () => {
+            if (undoStack.length === 0) return;
+            redoStack.push(clonePalette(palette));
+            palette = undoStack.pop();
+            updateHistoryButtons();
+            renderAll();
+        });
+
+        document.getElementById('redo-btn').addEventListener('click', () => {
+            if (redoStack.length === 0) return;
+            undoStack.push(clonePalette(palette));
+            palette = redoStack.pop();
+            updateHistoryButtons();
+            renderAll();
+        });
+
+        addBtn.addEventListener('click', () => {
+            if (palette.length >= 7) return;
+            pushHistory();
+            const last = palette[palette.length - 1];
+            const first = palette[0];
+            const h = mod360((last.h + first.h) / 2 + 30);
+            const s = clamp((last.s + first.s) / 2, 0.25, 0.80);
+            const v = clamp(1.05 - last.v, 0.25, 0.92);
+            palette.push({ h, s, v, locked: false });
+            selectedIdx = palette.length - 1;
+            renderAll();
+        });
+
+        document.getElementById('unlock-all-btn').addEventListener('click', () => {
+            palette.forEach(s => { s.locked = false; });
+            renderAll();
+            showToast('Unlocked all swatches');
+        });
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                mode = btn.dataset.mode;
+                triggerGenerate();
+            });
+        });
+
+        // Global Unlocked Palette Adjustments
+        function shiftUnlocked(fn, msg) {
+            if (palette.every(s => s.locked)) {
+                showToast('Unlock at least one swatch to shift.');
+                return;
+            }
+            pushHistory();
+            palette.forEach(sw => {
+                if (!sw.locked) fn(sw);
+            });
+            renderAll();
+            showToast(msg);
+        }
+
+        document.getElementById('shift-lighter').addEventListener('click', () => {
+            shiftUnlocked(sw => {
+                sw.v = clamp(sw.v + 0.08, 0.05, 1);
+                sw.s = clamp(sw.s - 0.04, 0, 1);
+            }, 'Shifted unlocked colors lighter');
+        });
+
+        document.getElementById('shift-darker').addEventListener('click', () => {
+            shiftUnlocked(sw => {
+                sw.v = clamp(sw.v - 0.08, 0.05, 1);
+                sw.s = clamp(sw.s + 0.03, 0, 1);
+            }, 'Shifted unlocked colors darker');
+        });
+
+        document.getElementById('shift-warmer').addEventListener('click', () => {
+            shiftUnlocked(sw => {
+                // Nudge hue toward warm golden-orange (~35°)
+                const diff = ((35 - sw.h + 540) % 360) - 180;
+                sw.h = mod360(sw.h + clamp(diff * 0.16, -14, 14));
+            }, 'Shifted unlocked colors warmer');
+        });
+
+        document.getElementById('shift-cooler').addEventListener('click', () => {
+            shiftUnlocked(sw => {
+                // Nudge hue toward cool cerulean-blue (~215°)
+                const diff = ((215 - sw.h + 540) % 360) - 180;
+                sw.h = mod360(sw.h + clamp(diff * 0.16, -14, 14));
+            }, 'Shifted unlocked colors cooler');
+        });
+
+        // Fine-Tuning HSB Sliders (smooth live updates)
+        let sliderHistoryPending = false;
+        function handleSliderStart() {
+            if (!sliderHistoryPending) {
+                pushHistory();
+                sliderHistoryPending = true;
+            }
+        }
+        function handleSliderEnd() {
+            sliderHistoryPending = false;
+            syncUrlAndStorage();
+        }
+
+        [hueSlider, satSlider, briSlider].forEach(el => {
+            el.addEventListener('pointerdown', handleSliderStart);
+            el.addEventListener('change', handleSliderEnd);
+        });
+
+        hueSlider.addEventListener('input', () => {
+            palette[selectedIdx].h = parseFloat(hueSlider.value);
+            updateSingleColumnInPlace(selectedIdx);
+            renderControls();
+        });
+
+        satSlider.addEventListener('input', () => {
+            palette[selectedIdx].s = parseFloat(satSlider.value);
+            updateSingleColumnInPlace(selectedIdx);
+            renderControls();
+        });
+
+        briSlider.addEventListener('input', () => {
+            palette[selectedIdx].v = parseFloat(briSlider.value);
+            updateSingleColumnInPlace(selectedIdx);
+            renderControls();
+        });
+
+        // Exports
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const lines = palette.map((sw, i) => `  --palette-${i + 1}: ${swatchToHex(sw)};`).join('\n');
+            copyText(`:root {\n${lines}\n}`, 'Copied CSS variables!');
+        });
+
+        document.getElementById('copy-tw-btn').addEventListener('click', () => {
+            const lines = palette.map((sw, i) => `  --color-palette-${i + 1}: ${swatchToHex(sw)};`).join('\n');
+            copyText(`@theme {\n${lines}\n}`, 'Copied Tailwind v4 @theme block!');
+        });
+
+        document.getElementById('copy-svg-btn').addEventListener('click', () => {
+            const w = 160;
+            const totalW = w * palette.length;
+            const rects = palette.map((sw, i) => {
+                const hex = swatchToHex(sw);
+                const lum = relativeLuminance(hsbToRgb(sw.h, sw.s, sw.v));
+                const txt = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                return `  <rect x="${i * w}" y="0" width="${w}" height="240" fill="${hex}"/>\n  <text x="${i * w + w / 2}" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="${txt}">${hex}</text>`;
+            }).join('\n');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="240" viewBox="0 0 ${totalW} 240">\n${rects}\n</svg>`;
+            copyText(svg, 'Copied SVG swatches — paste into Figma or Illustrator!');
+        });
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => {
+            const list = palette.map(swatchToHex).join(', ');
+            copyText(list, 'Copied HEX list: ' + list);
+        });
+
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            syncUrlAndStorage();
+            copyText(window.location.href, 'Copied shareable palette link!');
+        });
+
+        // Keyboard Shortcuts (Spacebar to generate, Cmd/Ctrl+Z undo/redo)
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement && document.activeElement.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                triggerGenerate();
+            } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+                e.preventDefault();
+                if (e.shiftKey) {
+                    document.getElementById('redo-btn').click();
+                } else {
+                    document.getElementById('undo-btn').click();
+                }
+            }
+        });
+
+        /* === Initialize from URL Hash or localStorage === */
+        function init() {
+            const hash = window.location.hash.replace(/^#/, '');
+            if (hash) {
+                const parts = hash.split('-').map(p => parseHex(p)).filter(Boolean);
+                if (parts.length >= 2 && parts.length <= 7) {
+                    palette = parts.map(rgb => {
+                        const hsb = rgbToHsb(rgb);
+                        return { h: hsb[0], s: hsb[1], v: hsb[2], locked: false };
+                    });
+                    renderAll();
+                    return;
+                }
+            }
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (saved && Array.isArray(saved.palette) && saved.palette.length >= 2 && saved.palette.length <= 7) {
+                    palette = saved.palette.map(s => ({
+                        h: mod360(Number(s.h) || 0),
+                        s: clamp(Number(s.s) || 0, 0, 1),
+                        v: clamp(Number(s.v) || 0, 0, 1),
+                        locked: Boolean(s.locked)
+                    }));
+                    if (typeof saved.mode === 'string') mode = saved.mode;
+                }
+            } catch (e) {}
+
+            renderAll();
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>

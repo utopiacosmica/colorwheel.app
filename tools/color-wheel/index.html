@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Color Wheel &amp; HEX Color Picker – RYB &amp; RGB</title>
+    <meta name="description" content="Interactive online Color Wheel and HEX Color Picker for designers and painters. Switch between RYB artist and RGB digital color wheels, explore harmonies, copy HEX/RGB/HSL/HSB/CMYK, and check WCAG contrast.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-wheel/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-wheel/">
+    <meta property="og:title" content="Free Online Color Wheel &amp; HEX Color Picker – RYB Painter &amp; RGB">
+    <meta property="og:description" content="Pick any color on an interactive RYB or RGB color wheel. Instantly get Complementary, Analogous, Triadic, Split-Complementary, and Tetradic HEX palettes plus RGB, HSB, HSL, CMYK, and Artist Value.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Color Wheel &amp; HEX Color Picker">
+    <meta name="twitter:description" content="Interactive RYB artist and RGB digital color wheel with harmony pins, HEX/RGB/HSL/CMYK copy, and CSS/Tailwind/SVG export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Online Color Wheel & HEX Color Picker",
+          "url": "https://colorwheel.app/tools/color-wheel/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Interactive online RYB painter and RGB digital color wheel and HEX color picker with live harmony pins, HEX/RGB/HSB/HSL/CMYK conversion, WCAG contrast checks, artist value 0-10 readouts, and CSS/Tailwind/SVG export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Wheel & Picker",
+              "item": "https://colorwheel.app/tools/color-wheel/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the difference between the RYB Painter color wheel and the RGB Digital color wheel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The traditional RYB (Red-Yellow-Blue) painter's color wheel places Red opposite Green, Yellow opposite Violet, and Blue opposite Orange—matching subtractive pigment theory taught in art schools. The RGB (Red-Green-Blue) digital color wheel models additive screen light, placing Red opposite Cyan, Green opposite Magenta, and Blue opposite Yellow."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I pick a color and copy its HEX, RGB, HSL, or CMYK code?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Drag directly on the interactive color wheel or adjust the Hue, Saturation, and Brightness sliders at the bottom. Every code format (HEX, RGB, HSB, HSL, and CMYK) updates live at the top—click COPY under any format to copy it instantly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which color harmony should I pick for UI design or painting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Analogous schemes create calm, cohesive palettes ideal for backgrounds and atmospheric landscapes. Complementary and Split-Complementary schemes create strong focal contrast for buttons, logos, and warm-light vs cool-shadow painting studies. Triadic and Tetradic schemes provide vibrant multi-color balance when one color dominates."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export the color wheel harmonies to CSS, Tailwind, or Figma?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click COPY CSS for :root custom properties, COPY TAILWIND for a Tailwind v4 @theme snippet, or COPY SVG to paste clean vector swatches directly into Figma, Illustrator, or Sketch."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            width: 112px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.auto-width {
+            width: auto;
+            padding: 7px 12px;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 13px;
+            width: 112px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-box.auto-width {
+            width: auto;
+            padding: 7px 12px;
+            font-weight: 500;
+        }
+
+        .tool-text-box.label-strip {
+            padding: 5px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 112px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Full-Viewport Color Wheel Workspace Below 50px Fixed Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 20px 14px;
+            box-sizing: border-box;
+            overflow: hidden;
+            gap: 10px;
+        }
+
+        /* Top Formats + Actions Bar */
+        .top-bar-row {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .formats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-start;
+        }
+
+        .format-card {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .format-card .tool-text-field,
+        .format-card .tool-button,
+        .format-card .tool-text-box {
+            width: 124px;
+        }
+
+        .format-card.wide .tool-text-field,
+        .format-card.wide .tool-button,
+        .format-card.wide .tool-text-box {
+            width: 184px;
+        }
+
+        .top-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        /* Center Interactive Stage */
+        .wheel-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .wheel-wrapper {
+            flex: 0 0 auto;
+            height: 100%;
+            max-height: 360px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        #color-wheel-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* Right Side Harmony & Inspector Panel */
+        .side-panel {
+            flex: 1 1 340px;
+            max-width: 560px;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 100%;
+        }
+
+        .harmony-modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .harmony-swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+            gap: 8px;
+            width: 100%;
+        }
+
+        .harmony-swatch {
+            min-height: 106px;
+            padding: 10px 8px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: transform 0.12s ease;
+            position: relative;
+        }
+
+        .on-white-surface .harmony-swatch {
+            border-color: var(--color-text);
+        }
+
+        .harmony-swatch:hover {
+            transform: translateY(-2px);
+        }
+
+        .harmony-swatch-role {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .harmony-swatch-hex {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .harmony-swatch-name {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .inspector-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .export-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        /* Bottom HSB + Spread Sliders */
+        .sliders-section {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px 22px;
+            width: 100%;
+        }
+
+        .sliders-grid.has-spread {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-block.is-hidden {
+            display: none;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 1060px) {
+            .format-card .tool-text-field,
+            .format-card .tool-button,
+            .format-card .tool-text-box {
+                width: 106px;
+                font-size: 12px;
+            }
+            .format-card.wide .tool-text-field,
+            .format-card.wide .tool-button,
+            .format-card.wide .tool-text-box {
+                width: 164px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+                gap: 18px;
+            }
+            .wheel-stage {
+                flex-direction: column;
+                overflow: visible;
+                gap: 18px;
+            }
+            .wheel-wrapper {
+                width: min(82vw, 310px);
+                height: min(82vw, 310px);
+            }
+            .side-panel {
+                width: 100%;
+                max-width: none;
+            }
+            .top-actions {
+                align-items: flex-start;
+            }
+            .action-row {
+                justify-content: flex-start;
+            }
+            .sliders-grid,
+            .sliders-grid.has-spread {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Interactive Color Wheel & Color Picker -->
+    <main id="tool-viewport" class="tool-viewport">
+
+        <!-- Top Color Codes & Wheel Model Controls -->
+        <div class="top-bar-row">
+            <div class="formats-grid">
+                <div class="format-card">
+                    <span class="tool-text-box label-strip">HEX</span>
+                    <input type="text" id="hex-input" class="tool-text-field" aria-label="HEX Code">
+                    <button id="copy-hex" class="tool-button" type="button">COPY</button>
+                </div>
+                <div class="format-card">
+                    <span class="tool-text-box label-strip">RGB</span>
+                    <input type="text" id="rgb-input" class="tool-text-field" aria-label="RGB Code">
+                    <button id="copy-rgb" class="tool-button" type="button">COPY</button>
+                </div>
+                <div class="format-card">
+                    <span class="tool-text-box label-strip">HSB / HSV</span>
+                    <input type="text" id="hsb-input" class="tool-text-field" aria-label="HSB Code">
+                    <button id="copy-hsb" class="tool-button" type="button">COPY</button>
+                </div>
+                <div class="format-card">
+                    <span class="tool-text-box label-strip">HSL</span>
+                    <input type="text" id="hsl-input" class="tool-text-field" aria-label="HSL Code">
+                    <button id="copy-hsl" class="tool-button" type="button">COPY</button>
+                </div>
+                <div class="format-card wide">
+                    <span class="tool-text-box label-strip">CMYK</span>
+                    <input type="text" id="cmyk-input" class="tool-text-field" aria-label="CMYK Code" readonly>
+                    <button id="copy-cmyk" class="tool-button" type="button">COPY</button>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <div class="action-row" role="group" aria-label="Color Wheel Model">
+                    <button id="model-ryb" class="tool-button auto-width is-active" type="button">RYB PAINTER WHEEL</button>
+                    <button id="model-rgb" class="tool-button auto-width" type="button">RGB DIGITAL WHEEL</button>
+                </div>
+                <div class="action-row">
+                    <button id="eyedropper-btn" class="tool-button auto-width" type="button" hidden>EYEDROPPER</button>
+                    <button id="random-btn" class="tool-button auto-width" type="button">RANDOM COLOR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Interactive Color Wheel + Harmony Swatches -->
+        <section class="wheel-stage" aria-label="Interactive Color Wheel Stage">
+            <div class="wheel-wrapper">
+                <canvas id="color-wheel-canvas" aria-label="Interactive Color Wheel Picker"></canvas>
+            </div>
+
+            <div class="side-panel">
+                <div class="harmony-modes" role="group" aria-label="Color Harmony Rules">
+                    <button class="tool-button auto-width harmony-btn" data-harmony="single" type="button">SINGLE</button>
+                    <button class="tool-button auto-width harmony-btn is-active" data-harmony="complementary" type="button">COMPLEMENTARY</button>
+                    <button class="tool-button auto-width harmony-btn" data-harmony="analogous" type="button">ANALOGOUS</button>
+                    <button class="tool-button auto-width harmony-btn" data-harmony="triadic" type="button">TRIADIC</button>
+                    <button class="tool-button auto-width harmony-btn" data-harmony="split" type="button">SPLIT-COMP</button>
+                    <button class="tool-button auto-width harmony-btn" data-harmony="tetradic" type="button">TETRADIC</button>
+                    <button class="tool-button auto-width harmony-btn" data-harmony="square" type="button">SQUARE</button>
+                </div>
+
+                <div id="harmony-swatches" class="harmony-swatches" aria-label="Calculated Harmony Swatches"></div>
+
+                <div class="inspector-strip">
+                    <div id="info-name" class="tool-text-box auto-width">Name: Cobalt Blue</div>
+                    <div id="info-value" class="tool-text-box auto-width">Artist Value: 4.5 / 10</div>
+                    <div id="info-temp" class="tool-text-box auto-width">Cool</div>
+                    <div id="info-wcag" class="tool-text-box auto-width">vs White 6.2:1 (AA) · vs Black 3.4:1</div>
+                </div>
+
+                <div class="export-strip">
+                    <button id="export-css" class="tool-button auto-width" type="button">COPY CSS</button>
+                    <button id="export-tw" class="tool-button auto-width" type="button">COPY TAILWIND</button>
+                    <button id="export-svg" class="tool-button auto-width" type="button">COPY SVG</button>
+                    <button id="export-hex" class="tool-button auto-width" type="button">COPY PALETTE HEX</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Minimalist ColorWheel.app Sliders -->
+        <section class="sliders-section" aria-label="Hue Saturation Brightness Sliders">
+            <div id="sliders-grid" class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Hue — 218°</div>
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 78%</div>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 86%</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+
+                <div id="spread-block" class="slider-block is-hidden">
+                    <div class="slider-header">
+                        <div id="spread-label" class="tool-text-box auto-width">Harmony Spread — 30°</div>
+                    </div>
+                    <input type="range" class="slider" id="spread-slider" min="15" max="60" step="1" value="30" aria-label="Harmony Spread Angle">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Online Color Wheel &amp; HEX Color Picker (RYB Painter &amp; RGB Digital)</h1>
+            <p>
+                Pick any color smoothly on an interactive, high-resolution <strong>Color Wheel</strong> and instantly copy its <strong>HEX</strong>, <strong>RGB</strong>, <strong>HSB/HSV</strong>, <strong>HSL</strong>, and <strong>CMYK</strong> codes. Unlike ordinary HTML color pickers, you can toggle directly between the traditional <strong>RYB Painter's Color Wheel</strong> and the modern <strong>RGB Digital Color Wheel</strong> while previewing live geometric color harmonies.
+            </p>
+
+            <h2>RYB Painter's Wheel vs. RGB Digital Color Wheel</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>RYB Painter Wheel (Traditional)</th>
+                        <th>RGB Digital Wheel (Additive Screen)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Primary Colors</strong></td>
+                        <td>Red, Yellow, Blue</td>
+                        <td>Red, Green, Blue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Complementary Pairs</strong></td>
+                        <td>Red ↔ Green · Yellow ↔ Violet · Blue ↔ Orange</td>
+                        <td>Red ↔ Cyan · Green ↔ Magenta · Blue ↔ Yellow</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Warm / Cool Balance</strong></td>
+                        <td>Expands warm yellows, oranges, and reds across half the wheel—matching human pigment mixing</td>
+                        <td>Even mathematical spacing of screen light primaries for CSS, web UI, and LED displays</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best For</strong></td>
+                        <td>Oil, acrylic, watercolor, gouache, illustration, interior &amp; fashion color theory</td>
+                        <td>Web design, CSS variables, UI design systems, digital screen branding</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Color Harmony Rules Explained</h2>
+            <ul>
+                <li><strong>Complementary:</strong> Two opposite hues on the wheel (180° apart) delivering maximum visual contrast and vibrancy.</li>
+                <li><strong>Analogous:</strong> Three neighboring hues around your base color (adjustable from 15° to 60° spread) for cohesive, serene palettes.</li>
+                <li><strong>Triadic:</strong> Three colors spaced evenly at 120° intervals for lively, balanced multi-color compositions.</li>
+                <li><strong>Split-Complementary:</strong> Your base color paired with the two colors flanking its direct complement—high contrast with less visual tension.</li>
+                <li><strong>Tetradic &amp; Square:</strong> Four-color schemes forming a rectangle or square on the wheel, ideal for rich brand systems and complex illustrations.</li>
+            </ul>
+
+            <h2>Artist Value, Temperature &amp; WCAG Contrast Included</h2>
+            <p>
+                Every color you select is automatically evaluated for both studios and screens: painters get an instant <strong>Artist Value (0–10 Munsell lightness scale)</strong>, nearest traditional <strong>Color Name</strong>, and <strong>Warm/Cool Temperature</strong> label, while web and product designers get live <strong>WCAG 2.1 contrast ratios</strong> against pure white and pure black alongside one-click <strong>CSS</strong>, <strong>Tailwind v4</strong>, and <strong>SVG</strong> export.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why does Red oppose Green on the RYB wheel but Cyan on the RGB wheel?</h3>
+            <p>
+                Traditional artists mix subtractive pigments where Red, Yellow, and Blue act as visual primaries, putting Red directly across from Green. Computer screens mix additive light (Red, Green, Blue), where Red + Green light produces Yellow and Green + Blue produces Cyan—placing Red opposite Cyan.
+            </p>
+
+            <h3>How do I pick a color from anywhere on my screen?</h3>
+            <p>
+                In supported desktop browsers (Chrome, Edge, Opera), an <strong>EYEDROPPER</strong> button automatically appears in the top-right controls so you can sample any pixel on your monitor straight onto the Color Wheel.
+            </p>
+
+            <h3>Can I click a harmony swatch to copy or make it my main color?</h3>
+            <p>
+                Click any harmony swatch on the right to copy its HEX code immediately. Double-click any harmony swatch (or paste its HEX into the HEX field) to rotate the wheel directly to that color.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Curated Color Names === */
+        const COLOR_NAMES = [
+            ['Pure White', '#FFFFFF'], ['Ivory', '#FFFFF0'], ['Porcelain', '#F7F5F0'], ['Warm Linen', '#F5EFE6'],
+            ['Cream', '#FFF8DC'], ['Champagne', '#F3E5AB'], ['Soft Peach', '#FFDAB9'], ['Blush Pink', '#F4C2C2'],
+            ['Dusty Rose', '#C08081'], ['Coral', '#FF7F50'], ['Salmon', '#FA8072'], ['Terracotta', '#C85A32'],
+            ['Burnt Sienna', '#A0522D'], ['Rust Red', '#B7410E'], ['Vermilion', '#E34234'], ['Crimson', '#DC143C'],
+            ['Cadmium Red', '#E30022'], ['Alizarin Crimson', '#9A1B2F'], ['Ruby Red', '#9B111E'], ['Burgundy', '#722F37'],
+            ['Oxblood', '#4A181D'], ['Raw Umber', '#5B4636'], ['Burnt Umber', '#4A2C2A'], ['Espresso', '#3B2720'],
+            ['Caramel', '#C68642'], ['Copper', '#B87333'], ['Warm Sand', '#D6B892'], ['Yellow Ochre', '#C89D3C'],
+            ['Amber', '#FFBF00'], ['Marigold', '#EAA221'], ['Tangerine', '#F28500'], ['Cadmium Orange', '#ED872D'],
+            ['Goldenrod', '#DAA520'], ['Naples Yellow', '#FADA5E'], ['Lemon Yellow', '#FFF44F'], ['Chartreuse', '#BFFF00'],
+            ['Lime Green', '#84CC16'], ['Moss Green', '#6B8E23'], ['Olive', '#808000'], ['Sage Green', '#9CAF88'],
+            ['Celadon', '#ACE1AF'], ['Mint', '#98FF98'], ['Viridian', '#40826D'], ['Emerald', '#10B981'],
+            ['Jade', '#00A86B'], ['Forest Green', '#228B22'], ['Pine Green', '#1B4D3E'], ['Teal', '#008080'],
+            ['Persian Green', '#2A9D8F'], ['Turquoise', '#40E0D0'], ['Cyan', '#06B6D4'], ['Sky Blue', '#7DD3FC'],
+            ['Cerulean', '#007BA7'], ['Steel Blue', '#4682B4'], ['Slate Blue', '#64748B'], ['Prussian Blue', '#003153'],
+            ['Midnight Navy', '#191970'], ['Cobalt Blue', '#0047AB'], ['Royal Blue', '#2563EB'], ['Ultramarine', '#3F00FF'],
+            ['Cornflower', '#6495ED'], ['Periwinkle', '#9999FF'], ['Indigo', '#4F46E5'], ['Lavender', '#C4B5FD'],
+            ['Lilac', '#C8A2C8'], ['Amethyst', '#9966CC'], ['Violet', '#7C3AED'], ['Royal Purple', '#6B21A8'],
+            ['Plum', '#673147'], ['Mauve', '#B784A7'], ['Orchid', '#DA70D6'], ['Magenta', '#D946EF'],
+            ['Hot Pink', '#EC4899'], ['Raspberry', '#B31B54'], ['Cloud Gray', '#E5E7EB'], ['Silver', '#C0C0C0'],
+            ['Warm Taupe', '#A89F91'], ['Graphite', '#4B5563'], ['Charcoal', '#2D3035'], ['Obsidian', '#18181B'],
+            ['Pure Black', '#000000']
+        ];
+
+        const NAMED_LAB = [];
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        /* === RYB <-> RGB Hue Piecewise Interpolation (Traditional Painter's Wheel) === */
+        // Wheel angle (RYB deg) -> RGB HSV hue (deg)
+        const RYB_TO_RGB_STOPS = [
+            [0, 0],     // Red
+            [60, 30],   // Orange
+            [120, 60],  // Yellow
+            [150, 90],  // Yellow-Green
+            [180, 120], // Green
+            [210, 180], // Blue-Green / Cyan
+            [240, 225], // Blue
+            [270, 260], // Blue-Violet
+            [300, 285], // Violet / Purple
+            [330, 325], // Red-Violet
+            [360, 360]  // Red
+        ];
+
+        function rybAngleToRgbHue(rybDeg) {
+            const a = mod360(rybDeg);
+            for (let i = 0; i < RYB_TO_RGB_STOPS.length - 1; i++) {
+                const [x0, y0] = RYB_TO_RGB_STOPS[i];
+                const [x1, y1] = RYB_TO_RGB_STOPS[i + 1];
+                if (a >= x0 && a <= x1) {
+                    const t = (a - x0) / (x1 - x0);
+                    return mod360(y0 + t * (y1 - y0));
+                }
+            }
+            return a;
+        }
+
+        function rgbHueToRybAngle(rgbDeg) {
+            const h = mod360(rgbDeg);
+            for (let i = 0; i < RYB_TO_RGB_STOPS.length - 1; i++) {
+                const [x0, y0] = RYB_TO_RGB_STOPS[i];
+                const [x1, y1] = RYB_TO_RGB_STOPS[i + 1];
+                if (h >= y0 && h <= y1) {
+                    const t = (h - y0) / (y1 - y0);
+                    return mod360(x0 + t * (x1 - x0));
+                }
+            }
+            return h;
+        }
+
+        /* === Color Math === */
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = mod360(h); s = clamp(s, 0, 1); v = clamp(v, 0, 1);
+            const c = v * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        function hsbToHsl(h, s, v) {
+            const l = v * (1 - s / 2);
+            const sl = (l === 0 || l === 1) ? 0 : (v - l) / Math.min(l, 1 - l);
+            return [Math.round(mod360(h)), Math.round(sl * 100), Math.round(l * 100)];
+        }
+
+        function hslToHsb(h, sl, l) {
+            sl = clamp(sl, 0, 1); l = clamp(l, 0, 1);
+            const v = l + sl * Math.min(l, 1 - l);
+            const s = v === 0 ? 0 : 2 * (1 - l / v);
+            return [mod360(h), s, v];
+        }
+
+        function rgbToCmyk(rgb) {
+            let c = 1 - rgb[0] / 255;
+            let m = 1 - rgb[1] / 255;
+            let y = 1 - rgb[2] / 255;
+            const k = Math.min(c, m, y);
+            if (k >= 1) return [0, 0, 0, 100];
+            return [
+                Math.round(((c - k) / (1 - k)) * 100),
+                Math.round(((m - k) / (1 - k)) * 100),
+                Math.round(((y - k) / (1 - k)) * 100),
+                Math.round(k * 100)
+            ];
+        }
+
+        function srgbToLinear(c) {
+            c /= 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function relativeLuminance(rgb) {
+            return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+        }
+
+        function contrastRatio(l1, l2) {
+            const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+            return (hi + 0.05) / (lo + 0.05);
+        }
+
+        function rgbToLab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const x = (0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb) / 0.95047;
+            const y = (0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb);
+            const z = (0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116);
+            const fx = f(x), fy = f(y), fz = f(z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        COLOR_NAMES.forEach(([name, hex]) => {
+            const rgb = parseHex(hex);
+            if (rgb) NAMED_LAB.push({ name, lab: rgbToLab(rgb) });
+        });
+
+        function nearestColorName(rgb) {
+            const lab = rgbToLab(rgb);
+            let best = 'Custom Color', bestD = Infinity;
+            for (let i = 0; i < NAMED_LAB.length; i++) {
+                const n = NAMED_LAB[i];
+                const d = (lab[0] - n.lab[0]) ** 2 + (lab[1] - n.lab[1]) ** 2 + (lab[2] - n.lab[2]) ** 2;
+                if (d < bestD) { bestD = d; best = n.name; }
+            }
+            return best;
+        }
+
+        function colorTemperature(h, s) {
+            if (s < 0.09) return 'Neutral';
+            if ((h >= 335 || h < 68)) return 'Warm';
+            if (h >= 68 && h < 155) return 'Warm-Neutral';
+            if (h >= 155 && h < 270) return 'Cool';
+            return 'Cool-Warm';
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-picker-v1';
+        const state = {
+            h: 215,       // RGB HSV hue (0..360)
+            s: 0.78,      // Saturation (0..1)
+            v: 0.86,      // Brightness (0..1)
+            model: 'ryb', // 'ryb' | 'rgb'
+            harmony: 'complementary',
+            spread: 30
+        };
+
+        /* === DOM References === */
+        const viewportEl = document.getElementById('tool-viewport');
+        const canvas = document.getElementById('color-wheel-canvas');
+        const ctx = canvas.getContext('2d');
+        const hexInput = document.getElementById('hex-input');
+        const rgbInput = document.getElementById('rgb-input');
+        const hsbInput = document.getElementById('hsb-input');
+        const hslInput = document.getElementById('hsl-input');
+        const cmykInput = document.getElementById('cmyk-input');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const spreadSlider = document.getElementById('spread-slider');
+        const slidersGrid = document.getElementById('sliders-grid');
+        const spreadBlock = document.getElementById('spread-block');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const spreadLabel = document.getElementById('spread-label');
+        const swatchesEl = document.getElementById('harmony-swatches');
+        const infoName = document.getElementById('info-name');
+        const infoValue = document.getElementById('info-value');
+        const infoTemp = document.getElementById('info-temp');
+        const infoWcag = document.getElementById('info-wcag');
+        const modelRybBtn = document.getElementById('model-ryb');
+        const modelRgbBtn = document.getElementById('model-rgb');
+        const eyedropperBtn = document.getElementById('eyedropper-btn');
+        const toastEl = document.getElementById('toast');
+
+        if ('EyeDropper' in window) {
+            eyedropperBtn.hidden = false;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(label || ('Copied ' + text));
+                }).catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(label || ('Copied ' + text));
+            } catch (e) {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* === Harmony Angle Computation === */
+        function getBaseWheelAngle() {
+            return state.model === 'ryb' ? rgbHueToRybAngle(state.h) : state.h;
+        }
+
+        function wheelAngleToRgbHue(angle) {
+            return state.model === 'ryb' ? rybAngleToRgbHue(angle) : mod360(angle);
+        }
+
+        function getHarmonySpecs() {
+            const sp = state.spread;
+            switch (state.harmony) {
+                case 'single':
+                    return [{ role: 'Base', offset: 0 }];
+                case 'complementary':
+                    return [
+                        { role: 'Base', offset: 0 },
+                        { role: 'Complement', offset: 180 }
+                    ];
+                case 'analogous':
+                    return [
+                        { role: 'Analogous −', offset: -sp },
+                        { role: 'Base', offset: 0 },
+                        { role: 'Analogous +', offset: sp }
+                    ];
+                case 'triadic':
+                    return [
+                        { role: 'Base', offset: 0 },
+                        { role: 'Triad 2', offset: 120 },
+                        { role: 'Triad 3', offset: 240 }
+                    ];
+                case 'split':
+                    return [
+                        { role: 'Base', offset: 0 },
+                        { role: 'Split Left', offset: 180 - sp },
+                        { role: 'Split Right', offset: 180 + sp }
+                    ];
+                case 'tetradic':
+                    return [
+                        { role: 'Base', offset: 0 },
+                        { role: 'Adjacent', offset: sp * 2 },
+                        { role: 'Complement', offset: 180 },
+                        { role: 'Comp Adj', offset: 180 + sp * 2 }
+                    ];
+                case 'square':
+                    return [
+                        { role: 'Base', offset: 0 },
+                        { role: 'Square 2', offset: 90 },
+                        { role: 'Complement', offset: 180 },
+                        { role: 'Square 4', offset: 270 }
+                    ];
+                default:
+                    return [{ role: 'Base', offset: 0 }];
+            }
+        }
+
+        function getHarmonyColors() {
+            const baseAngle = getBaseWheelAngle();
+            return getHarmonySpecs().map(spec => {
+                const wheelAngle = mod360(baseAngle + spec.offset);
+                const rgbHue = wheelAngleToRgbHue(wheelAngle);
+                const rgb = hsbToRgb(rgbHue, state.s, state.v);
+                const hex = rgbToHex(rgb);
+                return {
+                    role: spec.role,
+                    isBase: spec.offset === 0,
+                    wheelAngle,
+                    rgbHue,
+                    rgb,
+                    hex,
+                    name: nearestColorName(rgb)
+                };
+            });
+        }
+
+        /* === Offscreen Cached Wheel Bitmap for 60fps Dragging === */
+        const wheelCache = document.createElement('canvas');
+        const wheelCacheCtx = wheelCache.getContext('2d');
+        let cachedModel = null;
+        let cachedV = -1;
+        let cachedSize = 0;
+
+        function ensureWheelCache(pxSize) {
+            const vQuant = Math.round(state.v * 100) / 100;
+            if (cachedModel === state.model && cachedV === vQuant && cachedSize === pxSize) return;
+
+            wheelCache.width = pxSize;
+            wheelCache.height = pxSize;
+            const img = wheelCacheCtx.createImageData(pxSize, pxSize);
+            const data = img.data;
+            const cx = pxSize / 2;
+            const cy = pxSize / 2;
+            const radius = pxSize * 0.44;
+            const isRyb = state.model === 'ryb';
+
+            for (let y = 0; y < pxSize; y++) {
+                const dy = y - cy;
+                for (let x = 0; x < pxSize; x++) {
+                    const dx = x - cx;
+                    const dist = Math.hypot(dx, dy);
+                    const idx = (y * pxSize + x) * 4;
+                    if (dist <= radius + 1) {
+                        const s = clamp(dist / radius, 0, 1);
+                        let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90; // 0° at top (12 o'clock)
+                        if (angle < 0) angle += 360;
+                        const hue = isRyb ? rybAngleToRgbHue(angle) : angle;
+                        const rgb = hsbToRgb(hue, s, vQuant);
+                        const alpha = dist > radius ? clamp(1 - (dist - radius), 0, 1) : 1;
+                        data[idx] = rgb[0];
+                        data[idx + 1] = rgb[1];
+                        data[idx + 2] = rgb[2];
+                        data[idx + 3] = Math.round(alpha * 255);
+                    } else {
+                        data[idx + 3] = 0;
+                    }
+                }
+            }
+            wheelCacheCtx.putImageData(img, 0, 0);
+            cachedModel = state.model;
+            cachedV = vQuant;
+            cachedSize = pxSize;
+        }
+
+        function drawWheel(harmonies, onLightBg) {
+            const rect = canvas.getBoundingClientRect();
+            const cssSize = Math.max(180, Math.round(Math.min(rect.width, rect.height)));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const pxSize = Math.round(cssSize * dpr);
+
+            if (canvas.width !== pxSize || canvas.height !== pxSize) {
+                canvas.width = pxSize;
+                canvas.height = pxSize;
+            }
+
+            ensureWheelCache(pxSize);
+            ctx.clearRect(0, 0, pxSize, pxSize);
+
+            const cx = pxSize / 2;
+            const cy = pxSize / 2;
+            const radius = pxSize * 0.44;
+            const ringStroke = onLightBg ? '#1D1D1F' : '#FFFFFF';
+
+            // Outer crisp architectural border
+            ctx.save();
+            ctx.drawImage(wheelCache, 0, 0);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.lineWidth = Math.max(2, 2.5 * dpr);
+            ctx.strokeStyle = ringStroke;
+            ctx.stroke();
+
+            // Helper for wheel polar -> canvas x,y (0° at 12 o'clock, clockwise)
+            const toXY = (deg, sat) => {
+                const rad = (deg - 90) * (Math.PI / 180);
+                return [cx + Math.cos(rad) * radius * sat, cy + Math.sin(rad) * radius * sat];
+            };
+
+            // Draw harmony spokes from center & connecting polygon
+            if (harmonies.length > 1) {
+                ctx.beginPath();
+                harmonies.forEach(item => {
+                    const [hx, hy] = toXY(item.wheelAngle, state.s);
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(hx, hy);
+                });
+                ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                ctx.lineWidth = 1.6 * dpr;
+                ctx.stroke();
+
+                if (harmonies.length >= 3) {
+                    ctx.beginPath();
+                    harmonies.forEach((item, i) => {
+                        const [hx, hy] = toXY(item.wheelAngle, state.s);
+                        if (i === 0) ctx.moveTo(hx, hy);
+                        else ctx.lineTo(hx, hy);
+                    });
+                    ctx.closePath();
+                    ctx.strokeStyle = 'rgba(29,29,31,0.45)';
+                    ctx.lineWidth = 1.2 * dpr;
+                    ctx.stroke();
+                }
+            }
+
+            // Center dot
+            ctx.beginPath();
+            ctx.arc(cx, cy, 3 * dpr, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+
+            // Draw secondary pins first, then base pin on top
+            const sorted = [...harmonies].sort((a, b) => (a.isBase ? 1 : 0) - (b.isBase ? 1 : 0));
+            sorted.forEach(item => {
+                const [px, py] = toXY(item.wheelAngle, state.s);
+                const r = (item.isBase ? 10.5 : 7.5) * dpr;
+
+                ctx.beginPath();
+                ctx.arc(px, py, r + 2 * dpr, 0, Math.PI * 2);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(px, py, r, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(px, py, r - 2.5 * dpr, 0, Math.PI * 2);
+                ctx.fillStyle = item.hex;
+                ctx.fill();
+            });
+
+            ctx.restore();
+        }
+
+        /* === Render Entire UI === */
+        function updateUI() {
+            const rgb = hsbToRgb(state.h, state.s, state.v);
+            const hex = rgbToHex(rgb);
+            const hsl = hsbToHsl(state.h, state.s, state.v);
+            const cmyk = rgbToCmyk(rgb);
+            const lum = relativeLuminance(rgb);
+            const onLight = lum > 0.72;
+
+            viewportEl.style.backgroundColor = hex;
+            viewportEl.classList.toggle('on-white-surface', onLight);
+
+            if (document.activeElement !== hexInput) hexInput.value = hex;
+            if (document.activeElement !== rgbInput) rgbInput.value = `${rgb[0]}, ${rgb[1]}, ${rgb[2]}`;
+            if (document.activeElement !== hsbInput) hsbInput.value = `${Math.round(state.h)}°, ${Math.round(state.s * 100)}%, ${Math.round(state.v * 100)}%`;
+            if (document.activeElement !== hslInput) hslInput.value = `${hsl[0]}°, ${hsl[1]}%, ${hsl[2]}%`;
+            cmykInput.value = `${cmyk[0]}%, ${cmyk[1]}%, ${cmyk[2]}%, ${cmyk[3]}%`;
+
+            hueSlider.value = Math.round(state.h);
+            satSlider.value = state.s.toFixed(2);
+            briSlider.value = state.v.toFixed(2);
+            spreadSlider.value = state.spread;
+
+            hueLabel.textContent = `Hue — ${Math.round(state.h)}°`;
+            satLabel.textContent = `Saturation — ${Math.round(state.s * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(state.v * 100)}%`;
+            spreadLabel.textContent = `Harmony Spread — ${state.spread}°`;
+
+            const showSpread = state.harmony === 'analogous' || state.harmony === 'split' || state.harmony === 'tetradic';
+            spreadBlock.classList.toggle('is-hidden', !showSpread);
+            slidersGrid.classList.toggle('has-spread', showSpread);
+
+            modelRybBtn.classList.toggle('is-active', state.model === 'ryb');
+            modelRgbBtn.classList.toggle('is-active', state.model === 'rgb');
+
+            document.querySelectorAll('.harmony-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.harmony === state.harmony);
+            });
+
+            // Inspector badges
+            const name = nearestColorName(rgb);
+            const val10 = clamp(rgbToLab(rgb)[0] / 10, 0, 10).toFixed(1);
+            const temp = colorTemperature(state.h, state.s);
+            const cWhite = contrastRatio(lum, 1);
+            const cBlack = contrastRatio(lum, 0);
+            const wGrade = cWhite >= 7 ? 'AAA' : cWhite >= 4.5 ? 'AA' : cWhite >= 3 ? 'AA Lg' : 'Fail';
+            const bGrade = cBlack >= 7 ? 'AAA' : cBlack >= 4.5 ? 'AA' : cBlack >= 3 ? 'AA Lg' : 'Fail';
+
+            infoName.textContent = `Name: ${name}`;
+            infoValue.textContent = `Artist Value: ${val10} / 10`;
+            infoTemp.textContent = temp;
+            infoWcag.textContent = `W ${cWhite.toFixed(1)}:1 (${wGrade}) · B ${cBlack.toFixed(1)}:1 (${bGrade})`;
+
+            // Harmonies
+            const harmonies = getHarmonyColors();
+            renderHarmonySwatches(harmonies);
+            drawWheel(harmonies, onLight);
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function renderHarmonySwatches(harmonies) {
+            swatchesEl.innerHTML = '';
+            harmonies.forEach(item => {
+                const lum = relativeLuminance(item.rgb);
+                const ink = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const card = document.createElement('div');
+                card.className = 'harmony-swatch';
+                card.style.backgroundColor = item.hex;
+                card.style.color = ink;
+                card.title = 'Click to copy HEX · Double-click to select on wheel';
+
+                const role = document.createElement('div');
+                role.className = 'harmony-swatch-role';
+                role.textContent = item.role;
+
+                const bottom = document.createElement('div');
+                const hexEl = document.createElement('div');
+                hexEl.className = 'harmony-swatch-hex';
+                hexEl.textContent = item.hex;
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'harmony-swatch-name';
+                nameEl.textContent = item.name;
+
+                bottom.appendChild(hexEl);
+                bottom.appendChild(nameEl);
+
+                card.appendChild(role);
+                card.appendChild(bottom);
+
+                card.addEventListener('click', () => {
+                    copyText(item.hex, 'Copied ' + item.hex + ' (' + item.role + ')');
+                });
+                card.addEventListener('dblclick', () => {
+                    state.h = item.rgbHue;
+                    updateUI();
+                    showToast('Selected ' + item.hex + ' as base color');
+                });
+
+                swatchesEl.appendChild(card);
+            });
+        }
+
+        /* === Wheel Pointer Interaction === */
+        let isDraggingWheel = false;
+
+        function pickFromWheelEvent(e) {
+            const rect = canvas.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const radius = Math.min(rect.width, rect.height) * 0.44;
+            const dx = e.clientX - cx;
+            const dy = e.clientY - cy;
+            const dist = Math.hypot(dx, dy);
+
+            let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+            if (angle < 0) angle += 360;
+
+            state.h = wheelAngleToRgbHue(angle);
+            state.s = clamp(dist / radius, 0, 1);
+            updateUI();
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            isDraggingWheel = true;
+            canvas.setPointerCapture(e.pointerId);
+            pickFromWheelEvent(e);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDraggingWheel) return;
+            pickFromWheelEvent(e);
+        });
+
+        canvas.addEventListener('pointerup', (e) => {
+            isDraggingWheel = false;
+            try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+
+        canvas.addEventListener('pointercancel', () => {
+            isDraggingWheel = false;
+        });
+
+        /* === Slider & Text Input Listeners === */
+        hueSlider.addEventListener('input', () => { state.h = parseFloat(hueSlider.value); updateUI(); });
+        satSlider.addEventListener('input', () => { state.s = parseFloat(satSlider.value); updateUI(); });
+        briSlider.addEventListener('input', () => { state.v = parseFloat(briSlider.value); updateUI(); });
+        spreadSlider.addEventListener('input', () => { state.spread = parseInt(spreadSlider.value, 10); updateUI(); });
+
+        hexInput.addEventListener('input', () => {
+            const parsed = parseHex(hexInput.value);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                state.h = hsb[1] === 0 ? state.h : hsb[0];
+                state.s = hsb[1];
+                state.v = hsb[2];
+                updateUI();
+            }
+        });
+        hexInput.addEventListener('blur', updateUI);
+
+        rgbInput.addEventListener('change', () => {
+            const nums = rgbInput.value.match(/\d+/g);
+            if (nums && nums.length >= 3) {
+                const hsb = rgbToHsb([
+                    clamp(parseInt(nums[0], 10), 0, 255),
+                    clamp(parseInt(nums[1], 10), 0, 255),
+                    clamp(parseInt(nums[2], 10), 0, 255)
+                ]);
+                state.h = hsb[1] === 0 ? state.h : hsb[0];
+                state.s = hsb[1];
+                state.v = hsb[2];
+            }
+            updateUI();
+        });
+
+        hsbInput.addEventListener('change', () => {
+            const nums = hsbInput.value.match(/\d+(\.\d+)?/g);
+            if (nums && nums.length >= 3) {
+                state.h = mod360(parseFloat(nums[0]));
+                state.s = clamp(parseFloat(nums[1]), 0, 100) / 100;
+                state.v = clamp(parseFloat(nums[2]), 0, 100) / 100;
+            }
+            updateUI();
+        });
+
+        hslInput.addEventListener('change', () => {
+            const nums = hslInput.value.match(/\d+(\.\d+)?/g);
+            if (nums && nums.length >= 3) {
+                const hsb = hslToHsb(
+                    parseFloat(nums[0]),
+                    clamp(parseFloat(nums[1]), 0, 100) / 100,
+                    clamp(parseFloat(nums[2]), 0, 100) / 100
+                );
+                state.h = hsb[0];
+                state.s = hsb[1];
+                state.v = hsb[2];
+            }
+            updateUI();
+        });
+
+        /* === Copy & Model Buttons === */
+        document.getElementById('copy-hex').addEventListener('click', () => copyText(hexInput.value));
+        document.getElementById('copy-rgb').addEventListener('click', () => copyText(`rgb(${rgbInput.value})`));
+        document.getElementById('copy-hsb').addEventListener('click', () => copyText(`hsb(${hsbInput.value})`));
+        document.getElementById('copy-hsl').addEventListener('click', () => copyText(`hsl(${hslInput.value})`));
+        document.getElementById('copy-cmyk').addEventListener('click', () => copyText(`cmyk(${cmykInput.value})`));
+
+        modelRybBtn.addEventListener('click', () => { state.model = 'ryb'; updateUI(); });
+        modelRgbBtn.addEventListener('click', () => { state.model = 'rgb'; updateUI(); });
+
+        document.querySelectorAll('.harmony-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.harmony = btn.dataset.harmony;
+                updateUI();
+            });
+        });
+
+        document.getElementById('random-btn').addEventListener('click', () => {
+            state.h = Math.floor(Math.random() * 360);
+            state.s = +(0.35 + Math.random() * 0.58).toFixed(2);
+            state.v = +(0.45 + Math.random() * 0.50).toFixed(2);
+            updateUI();
+        });
+
+        eyedropperBtn.addEventListener('click', async () => {
+            if (!('EyeDropper' in window)) return;
+            try {
+                const dropper = new window.EyeDropper();
+                const res = await dropper.open();
+                const parsed = parseHex(res.sRGBHex);
+                if (parsed) {
+                    const hsb = rgbToHsb(parsed);
+                    state.h = hsb[1] === 0 ? state.h : hsb[0];
+                    state.s = hsb[1];
+                    state.v = hsb[2];
+                    updateUI();
+                    showToast('Picked ' + res.sRGBHex.toUpperCase());
+                }
+            } catch (err) {}
+        });
+
+        /* === Palette Export Actions === */
+        document.getElementById('export-css').addEventListener('click', () => {
+            const list = getHarmonyColors();
+            const lines = list.map((c, i) => `  --wheel-${i + 1}: ${c.hex}; /* ${c.role} */`).join('\n');
+            copyText(`:root {\n${lines}\n}`, 'Copied CSS variables!');
+        });
+
+        document.getElementById('export-tw').addEventListener('click', () => {
+            const list = getHarmonyColors();
+            const lines = list.map((c, i) => `  --color-wheel-${i + 1}: ${c.hex};`).join('\n');
+            copyText(`@theme {\n${lines}\n}`, 'Copied Tailwind v4 @theme block!');
+        });
+
+        document.getElementById('export-svg').addEventListener('click', () => {
+            const list = getHarmonyColors();
+            const w = 160;
+            const totalW = w * list.length;
+            const rects = list.map((c, i) => {
+                const txt = relativeLuminance(c.rgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                return `  <rect x="${i * w}" y="0" width="${w}" height="220" fill="${c.hex}"/>\n  <text x="${i * w + w / 2}" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="${txt}">${c.hex}</text>`;
+            }).join('\n');
+            copyText(`<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="220" viewBox="0 0 ${totalW} 220">\n${rects}\n</svg>`, 'Copied SVG swatches for Figma/Illustrator!');
+        });
+
+        document.getElementById('export-hex').addEventListener('click', () => {
+            const list = getHarmonyColors().map(c => c.hex).join(', ');
+            copyText(list, 'Copied HEX list: ' + list);
+        });
+
+        window.addEventListener('resize', updateUI);
+
+        /* === Init === */
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (typeof saved.h === 'number') state.h = mod360(saved.h);
+                if (typeof saved.s === 'number') state.s = clamp(saved.s, 0, 1);
+                if (typeof saved.v === 'number') state.v = clamp(saved.v, 0, 1);
+                if (saved.model === 'ryb' || saved.model === 'rgb') state.model = saved.model;
+                if (typeof saved.harmony === 'string') state.harmony = saved.harmony;
+                if (typeof saved.spread === 'number') state.spread = clamp(saved.spread, 15, 60);
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>

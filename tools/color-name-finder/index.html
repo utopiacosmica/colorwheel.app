@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Color Name Finder – What Color Is This? (HEX to Color Name)</title>
+    <meta name="description" content="Find the exact or closest color name for any HEX code using perceptual CIEDE2000 matching. Search 300+ CSS, Fine Art, and Design color names, generate CSS token names, and compare top 5 matches live.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-name-finder/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-name-finder/">
+    <meta property="og:title" content="Free Color Name Finder – What Color Is This? (HEX to Name)">
+    <meta property="og:description" content="Identify any HEX color instantly with 300+ CSS, artist, and design color names ranked by perceptual CIEDE2000 accuracy, plus two-way name search and CSS token generation.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Color Name Finder – HEX to Color Name">
+    <meta name="twitter:description" content="Paste any HEX code or search 300+ CSS, Fine Art, and Design color names with live side-by-side color match chips and CIEDE2000 scores.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Color Name Finder (HEX to Color Name)",
+          "url": "https://colorwheel.app/tools/color-name-finder/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online color name finder and identifier. Convert any HEX code to its closest CSS, Fine Art, or Design color name using CIEDE2000 perceptual matching, or search 300+ named colors to get their HEX, RGB, HSL, and CSS variable token."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Name Finder",
+              "item": "https://colorwheel.app/tools/color-name-finder/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I find out what color name matches a HEX code?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Type or paste any 3-digit or 6-digit HEX code into the HEX input box (or drag the Hue, Saturation, and Brightness sliders). The Color Name Finder computes perceptual CIEDE2000 color distance against 300+ CSS, Fine Art, and Design color names and shows the closest match plus the top 5 runner-up color chips."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I search by color name to find its HEX code?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Type any name—such as Terracotta, Sage, Cerulean, Periwinkle, CornflowerBlue, or Burnt Sienna—into the search box at the top to filter the dictionary and jump straight to its exact HEX, RGB, and HSL codes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this tool include standard CSS / HTML named colors?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Switch the filter to CSS / HTML to match strictly against standard W3C CSS color keywords, or leave it on ALL to include traditional painter pigment names and modern design & botanical color names."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why use CIEDE2000 instead of RGB distance to name colors?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Simple RGB distance treats numeric differences in red, green, and blue equally even though human vision is far more sensitive to subtle lightness and green-yellow shifts. CIEDE2000 matches colors the way human eyes actually perceive them."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: default;
+            font-weight: 500;
+            font-size: 13px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-box.is-strong {
+            font-weight: 600;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 112px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 20px 14px;
+            box-sizing: border-box;
+            overflow: hidden;
+            gap: 12px;
+            transition: background-color 0.14s ease;
+        }
+
+        /* Top Bar: HEX + Reverse Name Search + Filters */
+        .top-controls {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-input {
+            width: 240px;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 290px;
+            max-height: 280px;
+            overflow-y: auto;
+            background-color: white;
+            color: var(--color-text);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            display: none;
+        }
+
+        .search-dropdown.is-open {
+            display: block;
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-item:hover {
+            background-color: #f4f4f5;
+        }
+
+        .search-item-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .search-swatch {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .search-name {
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .search-meta {
+            font-size: 11px;
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        /* Center Hero Name & Top-5 Matches Stage */
+        .center-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .hero-readout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .hero-kicker {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .hero-name {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.92;
+            max-width: 620px;
+            line-height: 1.4;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        /* Top 5 Closest Named Matches Grid */
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .match-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 126px;
+            padding: 12px 10px;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: transform 0.12s ease;
+            position: relative;
+        }
+
+        .on-white-surface .match-card {
+            border-color: var(--color-text);
+        }
+
+        .match-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .match-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        .match-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .match-name {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.25;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .match-hex {
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .match-score {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.84;
+        }
+
+        /* Bottom Sliders */
+        .sliders-section {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+                gap: 20px;
+            }
+            .matches-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .search-input {
+                width: 190px;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Color Name Finder -->
+    <main id="tool-viewport" class="tool-viewport">
+
+        <!-- Top Controls: HEX + Reverse Name Search + Filter + Quick Actions -->
+        <div class="top-controls">
+            <div class="control-group">
+                <input type="text" id="hex-input" class="tool-text-field" aria-label="HEX Color Code" value="#C85A32">
+                <button id="copy-hex-btn" class="tool-button" type="button">COPY HEX</button>
+
+                <div class="search-wrap">
+                    <input type="text" id="name-search" class="tool-text-field search-input" placeholder="Search 300+ color names..." autocomplete="off" aria-label="Search Color Names">
+                    <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Matching Color Names"></div>
+                </div>
+            </div>
+
+            <div class="control-group" role="group" aria-label="Dictionary Filter">
+                <button class="tool-button filter-btn is-active" data-filter="all" type="button">ALL</button>
+                <button class="tool-button filter-btn" data-filter="css" type="button">CSS / HTML</button>
+                <button class="tool-button filter-btn" data-filter="art" type="button">FINE ART</button>
+                <button class="tool-button filter-btn" data-filter="design" type="button">DESIGN</button>
+                <button id="eyedropper-btn" class="tool-button" type="button" hidden>EYEDROPPER</button>
+                <button id="random-btn" class="tool-button" type="button">RANDOM</button>
+            </div>
+        </div>
+
+        <!-- Center Hero Color Name + Top 5 Closest Chips -->
+        <section class="center-stage" aria-label="Matched Color Name and Closest Swatches">
+            <div class="hero-readout">
+                <div id="hero-kicker" class="hero-kicker">EXACT MATCH · DESIGN &amp; NATURE</div>
+                <div id="hero-name" class="hero-name" title="Click to copy color name">Terracotta</div>
+                <div id="hero-desc" class="hero-desc">Warm Mid-Tone Earth Red-Orange · Artist Value 4.9 / 10</div>
+
+                <div class="hero-badges">
+                    <button id="copy-name-btn" class="tool-button" type="button">COPY NAME</button>
+                    <button id="copy-token-btn" class="tool-button" type="button">COPY CSS TOKEN</button>
+                    <div id="badge-match" class="tool-text-box is-strong">100% Match · ΔE 0.0</div>
+                    <div id="badge-css" class="tool-text-box">Closest CSS: Sienna</div>
+                    <div id="badge-rgb" class="tool-text-box">RGB 200, 90, 50</div>
+                </div>
+            </div>
+
+            <div id="matches-grid" class="matches-grid" aria-label="Top 5 Closest Named Color Matches"></div>
+        </section>
+
+        <!-- Bottom Minimalist ColorWheel.app HSB Sliders -->
+        <section class="sliders-section" aria-label="Color Adjustment Sliders">
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box">Hue — 16°</div>
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box">Saturation — 75%</div>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box">Brightness — 78%</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Color Name Finder – What Color Is This? (HEX to Color Name)</h1>
+            <p>
+                Paste any <strong>HEX color code</strong>, sample a pixel with the eyedropper, or drag the Hue, Saturation, and Brightness sliders to immediately identify its <strong>exact or closest color name</strong>. Using perceptual <strong>CIEDE2000 (ΔE₀₀)</strong> color-matching math, this finder compares your color against over <strong>300 named colors</strong> spanning all <strong>148 official CSS / HTML named colors</strong>, classic <strong>Fine Art studio pigments</strong>, and modern <strong>Design &amp; Botanical palettes</strong>.
+            </p>
+
+            <h2>Two-Way Lookup: HEX to Name &amp; Name to HEX</h2>
+            <p>
+                Need a clean human name for a brand token like <code>#2A9D8F</code>? Enter the HEX and click <strong>COPY CSS TOKEN</strong> to grab <code>--color-persian-green: #2A9D8F;</code>. Already know the name—such as <em>Cerulean</em>, <em>Terracotta</em>, <em>Chartreuse</em>, <em>Periwinkle</em>, or <em>Burnt Sienna</em>—and need its HEX code? Type it into the search bar at the top to jump directly to that color and compare its 5 nearest neighbors side-by-side.
+            </p>
+
+            <h2>Popular Color Names &amp; Reference HEX Codes</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Color Family</th>
+                        <th>Popular Named Shades</th>
+                        <th>Typical Design &amp; Painting Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Reds &amp; Earths</strong></td>
+                        <td>Terracotta <code>#C85A32</code>, Vermilion <code>#E34234</code>, Burnt Sienna <code>#A0522D</code>, Burgundy <code>#722F37</code>, Crimson <code>#DC143C</code></td>
+                        <td>Warm focal accents, portraiture earth bases, bold CTAs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Oranges &amp; Yellows</strong></td>
+                        <td>Yellow Ochre <code>#C89D3C</code>, Amber <code>#FFBF00</code>, Marigold <code>#EAA221</code>, Naples Yellow <code>#FADA5E</code>, Coral <code>#FF7F50</code></td>
+                        <td>Sunlight highlights, warning badges, warm undertones</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Greens &amp; Teals</strong></td>
+                        <td>Sage <code>#9CAF88</code>, Viridian <code>#40826D</code>, Emerald <code>#10B981</code>, Celadon <code>#ACE1AF</code>, Persian Green <code>#2A9D8F</code></td>
+                        <td>Botanical palettes, success states, landscape foliage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Blues &amp; Indigos</strong></td>
+                        <td>Cerulean <code>#007BA7</code>, Cobalt Blue <code>#0047AB</code>, Prussian Blue <code>#003153</code>, CornflowerBlue <code>#6495ED</code>, Periwinkle <code>#9999FF</code></td>
+                        <td>Primary UI brand hues, cool shadows, sky &amp; water washes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purples &amp; Pinks</strong></td>
+                        <td>Lavender <code>#E6E6FA</code>, Mauve <code>#B784A7</code>, Dusty Rose <code>#C08081</code>, Amethyst <code>#9966CC</code>, Plum <code>#DDA0DD</code></td>
+                        <td>Editorial branding, atmospheric twilight, soft highlights</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neutrals &amp; Darks</strong></td>
+                        <td>Alabaster <code>#EDEAE0</code>, Warm Linen <code>#F5EFE6</code>, Payne's Gray <code>#536878</code>, Charcoal <code>#2D3035</code>, Obsidian <code>#18181B</code></td>
+                        <td>UI surfaces, typography ink, chromatic dark grounds</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How accurate is the color name match percentage?</h3>
+            <p>
+                Match accuracy is calculated from the ISO-standard <strong>CIEDE2000 (ΔE₀₀)</strong> perceptual distance between your HEX color and each named color in CIELAB space. A score of <code>ΔE 0.0</code> is an exact HEX match; <code>ΔE &lt; 2.0</code> is nearly indistinguishable side-by-side to the human eye.
+            </p>
+
+            <h3>Does the finder include all standard CSS / HTML color names?</h3>
+            <p>
+                Yes. Click <strong>CSS / HTML</strong> in the top filter bar to restrict matches strictly to standard W3C CSS keywords (like <code>CornflowerBlue</code>, <code>MediumSeaGreen</code>, or <code>RebeccaPurple</code>), or keep <strong>ALL</strong> selected to see the closest CSS keyword in the summary bar alongside Fine Art and Design names.
+            </p>
+
+            <h3>How do I use the 5 color match chips in the center?</h3>
+            <p>
+                The 5 chips sit directly on your live color field so you can judge visual similarity like physical paint swatches. Click any chip to load that exact named color onto the canvas and inspect or copy its HEX code.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-blender/" class="link-button">Color Blender</a>
+                <a href="/tools/pigment-finder/" class="link-button">Pigment &amp; RAL Finder</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/tools/delta-e-calculator/" class="link-button">Delta E Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Official W3C CSS / HTML Named Colors === */
+        const CSS_COLORS = [
+            ['AliceBlue','#F0F8FF'],['AntiqueWhite','#FAEBD7'],['Aqua','#00FFFF'],['Aquamarine','#7FFFD4'],
+            ['Azure','#F0FFFF'],['Beige','#F5F5DC'],['Bisque','#FFE4C4'],['Black','#000000'],
+            ['BlanchedAlmond','#FFEBCD'],['Blue','#0000FF'],['BlueViolet','#8A2BE2'],['Brown','#A52A2A'],
+            ['BurlyWood','#DEB887'],['CadetBlue','#5F9EA0'],['Chartreuse','#7FFF00'],['Chocolate','#D2691E'],
+            ['Coral','#FF7F50'],['CornflowerBlue','#6495ED'],['Cornsilk','#FFF8DC'],['Crimson','#DC143C'],
+            ['Cyan','#00FFFF'],['DarkBlue','#00008B'],['DarkCyan','#008B8B'],['DarkGoldenRod','#B8860B'],
+            ['DarkGray','#A9A9A9'],['DarkGreen','#006400'],['DarkKhaki','#BDB76B'],['DarkMagenta','#8B008B'],
+            ['DarkOliveGreen','#556B2F'],['DarkOrange','#FF8C00'],['DarkOrchid','#9932CC'],['DarkRed','#8B0000'],
+            ['DarkSalmon','#E9967A'],['DarkSeaGreen','#8FBC8F'],['DarkSlateBlue','#483D8B'],['DarkSlateGray','#2F4F4F'],
+            ['DarkTurquoise','#00CED1'],['DarkViolet','#9400D3'],['DeepPink','#FF1493'],['DeepSkyBlue','#00BFFF'],
+            ['DimGray','#696969'],['DodgerBlue','#1E90FF'],['FireBrick','#B22222'],['FloralWhite','#FFFAF0'],
+            ['ForestGreen','#228B22'],['Fuchsia','#FF00FF'],['Gainsboro','#DCDCDC'],['GhostWhite','#F8F8FF'],
+            ['Gold','#FFD700'],['GoldenRod','#DAA520'],['Gray','#808080'],['Green','#008000'],
+            ['GreenYellow','#ADFF2F'],['HoneyDew','#F0FFF0'],['HotPink','#FF69B4'],['IndianRed','#CD5C5C'],
+            ['Indigo','#4B0082'],['Ivory','#FFFFF0'],['Khaki','#F0E68C'],['Lavender','#E6E6FA'],
+            ['LavenderBlush','#FFF0F5'],['LawnGreen','#7CFC00'],['LemonChiffon','#FFFACD'],['LightBlue','#ADD8E6'],
+            ['LightCoral','#F08080'],['LightCyan','#E0FFFF'],['LightGoldenRodYellow','#FAFAD2'],['LightGray','#D3D3D3'],
+            ['LightGreen','#90EE90'],['LightPink','#FFB6C1'],['LightSalmon','#FFA07A'],['LightSeaGreen','#20B2AA'],
+            ['LightSkyBlue','#87CEFA'],['LightSlateGray','#778899'],['LightSteelBlue','#B0C4DE'],['LightYellow','#FFFFE0'],
+            ['Lime','#00FF00'],['LimeGreen','#32CD32'],['Linen','#FAF0E6'],['Magenta','#FF00FF'],
+            ['Maroon','#800000'],['MediumAquaMarine','#66CDAA'],['MediumBlue','#0000CD'],['MediumOrchid','#BA55D3'],
+            ['MediumPurple','#9370DB'],['MediumSeaGreen','#3CB371'],['MediumSlateBlue','#7B68EE'],['MediumSpringGreen','#00FA9A'],
+            ['MediumTurquoise','#48D1CC'],['MediumVioletRed','#C71585'],['MidnightBlue','#191970'],['MintCream','#F5FFFA'],
+            ['MistyRose','#FFE4E1'],['Moccasin','#FFE4B5'],['NavajoWhite','#FFDEAD'],['Navy','#000080'],
+            ['OldLace','#FDF5E6'],['Olive','#808000'],['OliveDrab','#6B8E23'],['Orange','#FFA500'],
+            ['OrangeRed','#FF4500'],['Orchid','#DA70D6'],['PaleGoldenRod','#EEE8AA'],['PaleGreen','#98FB98'],
+            ['PaleTurquoise','#AFEEEE'],['PaleVioletRed','#DB7093'],['PapayaWhip','#FFEFD5'],['PeachPuff','#FFDAB9'],
+            ['Peru','#CD853F'],['Pink','#FFC0CB'],['Plum','#DDA0DD'],['PowderBlue','#B0E0E6'],
+            ['Purple','#800080'],['RebeccaPurple','#663399'],['Red','#FF0000'],['RosyBrown','#BC8F8F'],
+            ['RoyalBlue','#4169E1'],['SaddleBrown','#8B4513'],['Salmon','#FA8072'],['SandyBrown','#F4A460'],
+            ['SeaGreen','#2E8B57'],['SeaShell','#FFF5EE'],['Sienna','#A0522D'],['Silver','#C0C0C0'],
+            ['SkyBlue','#87CEEB'],['SlateBlue','#6A5ACD'],['SlateGray','#708090'],['Snow','#FFFAFA'],
+            ['SpringGreen','#00FF7F'],['SteelBlue','#4682B4'],['Tan','#D2B48C'],['Teal','#008080'],
+            ['Thistle','#D8BFD8'],['Tomato','#FF6347'],['Turquoise','#40E0D0'],['Violet','#EE82EE'],
+            ['Wheat','#F5DEB3'],['White','#FFFFFF'],['WhiteSmoke','#F5F5F5'],['Yellow','#FFFF00'],
+            ['YellowGreen','#9ACD32']
+        ].map(([name, hex]) => ({ name, hex, cat: 'css', catLabel: 'CSS' }));
+
+        /* === Curated Fine Art & Traditional Painter Color Names === */
+        const ART_COLORS = [
+            ['Titanium White','#FBFBF9'],['Titanium Buff','#DFD3B9'],['Zinc White','#F4F6F7'],['Naples Yellow','#FADA5E'],
+            ['Cadmium Lemon','#FFF44F'],['Cadmium Yellow Light','#FFE600'],['Cadmium Yellow Deep','#FFAE00'],['Indian Yellow','#E3A857'],
+            ['Yellow Ochre','#C89D3C'],['Raw Sienna','#C47E3A'],['Burnt Sienna','#9C4A2B'],['Transparent Oxide Red','#7D2E20'],
+            ['Venetian Red','#A53629'],['Caput Mortuum','#592720'],['Raw Umber','#5B4636'],['Burnt Umber','#4A2C2A'],
+            ['Van Dyke Brown','#3A261E'],['Sepia','#5C4028'],['Cadmium Orange','#ED872D'],['Vermilion','#E34234'],
+            ['Cadmium Red Light','#E62E2D'],['Pyrrole Red','#D61F26'],['Alizarin Crimson','#9A1B2F'],['Quinacridone Rose','#C92A6D'],
+            ['Quinacridone Magenta','#8E285E'],['Opera Rose','#FF4F9A'],['Potter Pink','#C48385'],['Madder Lake','#A5243D'],
+            ['Dioxazine Purple','#3E1F47'],['Cobalt Violet','#7D4E7B'],['Ultramarine Violet','#55437D'],['French Ultramarine','#2640A8'],
+            ['Cobalt Blue','#0047AB'],['Cerulean Blue','#007BA7'],['Phthalo Blue','#0F2C67'],['Prussian Blue','#003153'],
+            ['Indanthrone Blue','#1C2841'],['Manganese Blue','#2997C4'],['Cobalt Teal','#27A6A4'],['Viridian','#40826D'],
+            ['Phthalo Green','#123524'],['Sap Green','#507D2A'],['Hooker Green','#49796B'],['Terre Verte','#5D7357'],
+            ['Chromium Oxide Green','#4F6D45'],['Permanent Green Light','#5EC747'],['Payne Gray','#536878'],['Davy Gray','#555555'],
+            ['Ivory Black','#202022'],['Mars Black','#1B1B1B'],['Lamp Black','#26272B'],['Smalt Blue','#4A669C'],
+            ['Egyptian Blue','#1034A6'],['Lapis Lazuli','#26619C'],['Verdigris','#43B3AE'],['Cinnabar','#E34234'],
+            ['Gamboge','#E49B0F'],['Orpiment Gold','#F2C12E'],['Tyrian Purple','#66023C'],['Carmine','#960018'],
+            ['Aureolin Yellow','#FDEE00'],['Hansa Yellow','#E9D66B'],['Nickel Azo Yellow','#C78D18'],['Quinacridone Gold','#C67D19'],
+            ['Perylene Green','#1E2B25'],['Shadow Green','#2A4036'],['Neutral Tint','#3E3F47'],['Warm Sepia','#523B2B']
+        ].map(([name, hex]) => ({ name, hex, cat: 'art', catLabel: 'FINE ART' }));
+
+        /* === Curated Design, Interior, Fashion & Botanical Color Names === */
+        const DESIGN_COLORS = [
+            ['Terracotta','#C85A32'],['Rust','#B7410E'],['Clay Red','#B66A50'],['Cinnamon','#9E5B40'],
+            ['Caramel','#C68642'],['Copper','#B87333'],['Bronze','#8C5A2B'],['Amber','#FFBF00'],
+            ['Marigold','#EAA221'],['Saffron','#E9C46A'],['Mustard','#D4A017'],['Honey Gold','#E6A817'],
+            ['Buttercream','#FFF1A8'],['Champagne','#F3E5AB'],['Warm Sand','#D6B892'],['Sandstone','#C2B280'],
+            ['Warm Linen','#F5EFE6'],['Alabaster','#EDEAE0'],['Porcelain','#F7F5F0'],['Oatmeal','#DDD5C7'],
+            ['Warm Taupe','#A89F91'],['Greige','#B5AEA2'],['Mushroom','#9E8F81'],['Espresso','#3B2720'],
+            ['Mocha','#6F4E37'],['Latte','#C5A582'],['Apricot','#FBCEB1'],['Peach Fuzz','#FFBE98'],
+            ['Blush Pink','#F4C2C2'],['Rose Quartz','#F7CAC9'],['Dusty Rose','#C08081'],['Mauve','#B784A7'],
+            ['Old Rose','#C08081'],['Raspberry','#B31B54'],['Berry Wine','#7A1F3D'],['Burgundy','#722F37'],
+            ['Oxblood','#4A181D'],['Mahogany','#4E2728'],['Ruby','#9B111E'],['Scarlet','#FF2400'],
+            ['Flamingo','#FC8EAC'],['Bubblegum','#FF85B3'],['Hot Magenta','#D946EF'],['Electric Pink','#EC4899'],
+            ['Mulberry','#6B2D5C'],['Aubergine','#3D1C3A'],['Plum Wine','#673147'],['Amethyst','#9966CC'],
+            ['Wisteria','#B39EB5'],['Lilac','#C8A2C8'],['Periwinkle','#9999FF'],['Soft Iris','#818CF8'],
+            ['Electric Indigo','#4F46E5'],['Vibrant Violet','#7C3AED'],['Royal Purple','#6B21A8'],['Midnight Navy','#191970'],
+            ['Deep Slate Teal','#264653'],['Ocean Navy','#1E3A8A'],['Cobalt UI','#2563EB'],['Electric Blue','#0EA5E9'],
+            ['Sky Mist','#7DD3FC'],['Ice Blue','#D6F0F5'],['Denim Blue','#4A6B8A'],['Nordic Slate','#64748B'],
+            ['Persian Green','#2A9D8F'],['Peacock Teal','#0E7490'],['Cyan Bright','#06B6D4'],['Seafoam','#71EEB8'],
+            ['Mint Leaf','#6EE7B7'],['Celadon','#ACE1AF'],['Pistachio','#93C572'],['Matcha','#88A054'],
+            ['Sage Green','#9CAF88'],['Soft Sage','#D8E2DC'],['Eucalyptus','#739582'],['Moss Green','#6B8E23'],
+            ['Fern Green','#4F7942'],['Emerald','#10B981'],['Jade','#00A86B'],['Pine Green','#1B4D3E'],
+            ['Deep Forest','#1E3A2F'],['Hunter Green','#21421E'],['Deep Spruce','#1A3A3A'],['Lime Zest','#84CC16'],
+            ['Cloud Gray','#E5E7EB'],['Cool Gray','#9CA3AF'],['Pewter','#8E9299'],['Graphite','#4B5563'],
+            ['Charcoal','#2D3035'],['Obsidian','#18181B'],['Burnt Coral','#E76F51'],['Amber Glow','#F4A261']
+        ].map(([name, hex]) => ({ name, hex, cat: 'design', catLabel: 'DESIGN' }));
+
+        /* === Color Math & CIEDE2000 === */
+        const DEG2RAD = Math.PI / 180;
+        const RAD2DEG = 180 / Math.PI;
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = mod360(h); s = clamp(s, 0, 1); v = clamp(v, 0, 1);
+            const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        function srgbToLinear(c) {
+            c /= 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function relativeLuminance(rgb) {
+            return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+        }
+
+        function rgbToLab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const x = (0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb) / 0.95047;
+            const y = (0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb);
+            const z = (0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116);
+            const fx = f(x), fy = f(y), fz = f(z);
+            return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+        }
+
+        function deltaE2000(lab1, lab2) {
+            const L1 = lab1.L, a1 = lab1.a, b1 = lab1.b;
+            const L2 = lab2.L, a2 = lab2.a, b2 = lab2.b;
+            const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2);
+            const Cbar = (C1 + C2) * 0.5;
+            const Cbar7 = Math.pow(Cbar, 7);
+            const G = 0.5 * (1 - Math.sqrt(Cbar7 / (Cbar7 + 6103515625)));
+            const a1p = (1 + G) * a1, a2p = (1 + G) * a2;
+            const C1p = Math.hypot(a1p, b1), C2p = Math.hypot(a2p, b2);
+            const h1p = (C1p === 0) ? 0 : mod360(Math.atan2(b1, a1p) * RAD2DEG);
+            const h2p = (C2p === 0) ? 0 : mod360(Math.atan2(b2, a2p) * RAD2DEG);
+
+            const dLp = L2 - L1;
+            const dCp = C2p - C1p;
+            let dhp = 0;
+            if (C1p * C2p !== 0) {
+                if (Math.abs(h2p - h1p) <= 180) dhp = h2p - h1p;
+                else if (h2p - h1p > 180) dhp = h2p - h1p - 360;
+                else dhp = h2p - h1p + 360;
+            }
+            const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp * 0.5 * DEG2RAD);
+
+            const Lbarp = (L1 + L2) * 0.5;
+            const Cbarp = (C1p + C2p) * 0.5;
+            let Hbarp = h1p + h2p;
+            if (C1p * C2p !== 0) {
+                if (Math.abs(h1p - h2p) <= 180) Hbarp = (h1p + h2p) * 0.5;
+                else if (h1p + h2p < 360) Hbarp = (h1p + h2p + 360) * 0.5;
+                else Hbarp = (h1p + h2p - 360) * 0.5;
+            }
+
+            const T = 1 - 0.17 * Math.cos((Hbarp - 30) * DEG2RAD)
+                        + 0.24 * Math.cos((2 * Hbarp) * DEG2RAD)
+                        + 0.32 * Math.cos((3 * Hbarp + 6) * DEG2RAD)
+                        - 0.20 * Math.cos((4 * Hbarp - 63) * DEG2RAD);
+            const dTheta = 30 * Math.exp(-Math.pow((Hbarp - 275) / 25, 2));
+            const Cbarp7 = Math.pow(Cbarp, 7);
+            const RC = 2 * Math.sqrt(Cbarp7 / (Cbarp7 + 6103515625));
+            const L50 = Lbarp - 50;
+            const SL = 1 + (0.015 * L50 * L50) / Math.sqrt(20 + L50 * L50);
+            const SC = 1 + 0.045 * Cbarp;
+            const SH = 1 + 0.015 * Cbarp * T;
+            const RT = -Math.sin(2 * dTheta * DEG2RAD) * RC;
+
+            const tL = dLp / SL, tC = dCp / SC, tH = dHp / SH;
+            return Math.sqrt(tL * tL + tC * tC + tH * tH + RT * tC * tH);
+        }
+
+        // Build unified precomputed catalog (deduplicated by exact name+hex)
+        const ALL_COLORS = [];
+        const seen = new Set();
+        [...DESIGN_COLORS, ...ART_COLORS, ...CSS_COLORS].forEach(entry => {
+            const key = entry.name.toLowerCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            const rgb = parseHex(entry.hex);
+            if (!rgb) return;
+            ALL_COLORS.push({
+                ...entry,
+                rgb,
+                lum: relativeLuminance(rgb),
+                lab: rgbToLab(rgb)
+            });
+        });
+
+        function describeColorNaturally(h, s, v, labL) {
+            const val10 = clamp(labL / 10, 0, 10);
+            const lightnessWord = labL > 86 ? 'Very Light' : labL > 68 ? 'Light' : labL > 44 ? 'Mid-Tone' : labL > 24 ? 'Deep' : 'Very Dark';
+            if (s < 0.08) {
+                const neutral = labL > 92 ? 'White' : labL > 72 ? 'Pale Gray' : labL > 40 ? 'Neutral Gray' : labL > 15 ? 'Charcoal' : 'Near Black';
+                return `Neutral ${neutral} · Artist Value ${val10.toFixed(1)} / 10`;
+            }
+            const chromaWord = s < 0.25 ? 'Muted' : s < 0.55 ? 'Soft' : s < 0.80 ? 'Rich' : 'Vivid';
+            const tempWord = (h >= 335 || h < 70) ? 'Warm' : (h >= 155 && h < 270) ? 'Cool' : 'Balanced';
+            const family =
+                h < 12 || h >= 345 ? 'Red' :
+                h < 28 ? 'Red-Orange' :
+                h < 46 ? 'Orange' :
+                h < 66 ? 'Yellow' :
+                h < 95 ? 'Yellow-Green' :
+                h < 155 ? 'Green' :
+                h < 185 ? 'Teal' :
+                h < 208 ? 'Cyan-Blue' :
+                h < 245 ? 'Blue' :
+                h < 275 ? 'Indigo' :
+                h < 308 ? 'Violet' : 'Magenta-Rose';
+            return `${tempWord} ${lightnessWord} ${chromaWord} ${family} · Artist Value ${val10.toFixed(1)} / 10`;
+        }
+
+        function slugifyName(name) {
+            return name
+                .replace(/([a-z])([A-Z])/g, '$1-$2')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '');
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-name-finder-v1';
+        const state = {
+            h: 16,
+            s: 0.75,
+            v: 0.784,
+            filter: 'all' // 'all' | 'css' | 'art' | 'design'
+        };
+
+        /* === DOM Elements === */
+        const viewportEl = document.getElementById('tool-viewport');
+        const hexInput = document.getElementById('hex-input');
+        const nameSearch = document.getElementById('name-search');
+        const searchDropdown = document.getElementById('search-dropdown');
+        const eyedropperBtn = document.getElementById('eyedropper-btn');
+        const heroKicker = document.getElementById('hero-kicker');
+        const heroName = document.getElementById('hero-name');
+        const heroDesc = document.getElementById('hero-desc');
+        const badgeMatch = document.getElementById('badge-match');
+        const badgeCss = document.getElementById('badge-css');
+        const badgeRgb = document.getElementById('badge-rgb');
+        const matchesGrid = document.getElementById('matches-grid');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const toastEl = document.getElementById('toast');
+
+        if ('EyeDropper' in window) eyedropperBtn.hidden = false;
+
+        let currentBestName = 'Terracotta';
+        let currentHex = '#C85A32';
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(label || ('Copied ' + text));
+                }).catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(label || ('Copied ' + text));
+            } catch (e) {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function findNearest(rgb, filter) {
+            const lab = rgbToLab(rgb);
+            const pool = filter === 'all' ? ALL_COLORS : ALL_COLORS.filter(c => c.cat === filter);
+            const scored = pool.map(c => ({ ...c, de: deltaE2000(lab, c.lab) }));
+            scored.sort((a, b) => a.de - b.de);
+
+            // Also always find closest official CSS name
+            let bestCss = null, bestCssDe = Infinity;
+            for (let i = 0; i < ALL_COLORS.length; i++) {
+                const c = ALL_COLORS[i];
+                if (c.cat !== 'css') continue;
+                const d = deltaE2000(lab, c.lab);
+                if (d < bestCssDe) { bestCssDe = d; bestCss = c; }
+            }
+
+            return { top: scored.slice(0, 5), bestCss, lab };
+        }
+
+        function updateUI() {
+            const rgb = hsbToRgb(state.h, state.s, state.v);
+            const hex = rgbToHex(rgb);
+            currentHex = hex;
+            const lum = relativeLuminance(rgb);
+            const ink = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            const onLight = lum > 0.72;
+
+            viewportEl.style.backgroundColor = hex;
+            viewportEl.style.color = ink;
+            viewportEl.classList.toggle('on-white-surface', onLight);
+
+            if (document.activeElement !== hexInput) hexInput.value = hex;
+
+            hueSlider.value = Math.round(state.h);
+            satSlider.value = state.s.toFixed(2);
+            briSlider.value = state.v.toFixed(2);
+
+            hueLabel.textContent = `Hue — ${Math.round(state.h)}°`;
+            satLabel.textContent = `Saturation — ${Math.round(state.s * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(state.v * 100)}%`;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.filter === state.filter);
+            });
+
+            const { top, bestCss, lab } = findNearest(rgb, state.filter);
+            const best = top[0];
+            currentBestName = best.name;
+
+            const isExact = best.hex === hex || best.de < 0.35;
+            const matchPct = clamp(100 - best.de * 1.85, 0, 100);
+
+            heroKicker.textContent = `${isExact ? 'EXACT MATCH' : 'CLOSEST MATCH'} · ${best.catLabel}`;
+            heroName.textContent = best.name;
+            heroDesc.textContent = describeColorNaturally(state.h, state.s, state.v, lab.L);
+
+            badgeMatch.textContent = isExact ? '100% Exact · ΔE 0.0' : `${matchPct.toFixed(1)}% Match · ΔE ${best.de.toFixed(1)}`;
+            badgeCss.textContent = bestCss ? `Closest CSS: ${bestCss.name}` : 'CSS Keyword';
+            badgeRgb.textContent = `RGB ${rgb[0]}, ${rgb[1]}, ${rgb[2]}`;
+
+            // Render Top 5 Closest Swatches
+            matchesGrid.innerHTML = '';
+            top.forEach((item, idx) => {
+                const cardInk = item.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const cardPct = clamp(100 - item.de * 1.85, 0, 100);
+
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                card.style.backgroundColor = item.hex;
+                card.style.color = cardInk;
+                card.title = 'Click to load ' + item.name + ' (' + item.hex + ')';
+
+                card.innerHTML = `
+                    <div class="match-top">
+                        <span>#${idx + 1} · ${item.catLabel}</span>
+                        <span>ΔE ${item.de.toFixed(1)}</span>
+                    </div>
+                    <div class="match-bottom">
+                        <div class="match-name">${item.name}</div>
+                        <div class="match-hex">${item.hex}</div>
+                        <div class="match-score">${item.de < 0.35 ? 'Exact Match' : cardPct.toFixed(1) + '% Match'}</div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    const hsb = rgbToHsb(item.rgb);
+                    state.h = hsb[1] === 0 ? state.h : hsb[0];
+                    state.s = hsb[1];
+                    state.v = hsb[2];
+                    updateUI();
+                    showToast(`Selected ${item.name} (${item.hex})`);
+                });
+
+                matchesGrid.appendChild(card);
+            });
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        /* === Reverse Color Name Search === */
+        function renderSearchResults(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                searchDropdown.classList.remove('is-open');
+                searchDropdown.innerHTML = '';
+                return;
+            }
+            const pool = state.filter === 'all' ? ALL_COLORS : ALL_COLORS.filter(c => c.cat === state.filter);
+            const matches = pool
+                .filter(c => c.name.toLowerCase().includes(q) || c.hex.toLowerCase().includes(q))
+                .sort((a, b) => {
+                    const aStart = a.name.toLowerCase().startsWith(q) ? 0 : 1;
+                    const bStart = b.name.toLowerCase().startsWith(q) ? 0 : 1;
+                    return aStart - bStart || a.name.localeCompare(b.name);
+                })
+                .slice(0, 14);
+
+            searchDropdown.innerHTML = '';
+            if (matches.length === 0) {
+                searchDropdown.innerHTML = '<div class="search-item"><span class="search-meta">No matching color names</span></div>';
+            } else {
+                matches.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'search-item';
+                    row.setAttribute('role', 'option');
+                    row.innerHTML = `
+                        <div class="search-item-left">
+                            <span class="search-swatch" style="background:${item.hex}"></span>
+                            <span class="search-name">${item.name}</span>
+                        </div>
+                        <span class="search-meta">${item.hex} · ${item.catLabel}</span>
+                    `;
+                    row.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        selectColorEntry(item);
+                    });
+                    searchDropdown.appendChild(row);
+                });
+            }
+            searchDropdown.classList.add('is-open');
+        }
+
+        function selectColorEntry(item) {
+            const hsb = rgbToHsb(item.rgb);
+            state.h = hsb[1] === 0 ? state.h : hsb[0];
+            state.s = hsb[1];
+            state.v = hsb[2];
+            nameSearch.value = '';
+            searchDropdown.classList.remove('is-open');
+            updateUI();
+            showToast(`Loaded ${item.name} (${item.hex})`);
+        }
+
+        nameSearch.addEventListener('input', () => renderSearchResults(nameSearch.value));
+        nameSearch.addEventListener('focus', () => { if (nameSearch.value.trim()) renderSearchResults(nameSearch.value); });
+        nameSearch.addEventListener('blur', () => setTimeout(() => searchDropdown.classList.remove('is-open'), 150));
+        nameSearch.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const q = nameSearch.value.trim().toLowerCase();
+                if (!q) return;
+                const pool = state.filter === 'all' ? ALL_COLORS : ALL_COLORS.filter(c => c.cat === state.filter);
+                const first = pool.find(c => c.name.toLowerCase().startsWith(q)) || pool.find(c => c.name.toLowerCase().includes(q));
+                if (first) selectColorEntry(first);
+            } else if (e.key === 'Escape') {
+                searchDropdown.classList.remove('is-open');
+            }
+        });
+
+        /* === Input, Slider & Action Events === */
+        hexInput.addEventListener('input', () => {
+            const parsed = parseHex(hexInput.value);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                state.h = hsb[1] === 0 ? state.h : hsb[0];
+                state.s = hsb[1];
+                state.v = hsb[2];
+                updateUI();
+            }
+        });
+        hexInput.addEventListener('blur', updateUI);
+
+        hueSlider.addEventListener('input', () => { state.h = parseFloat(hueSlider.value); updateUI(); });
+        satSlider.addEventListener('input', () => { state.s = parseFloat(satSlider.value); updateUI(); });
+        briSlider.addEventListener('input', () => { state.v = parseFloat(briSlider.value); updateUI(); });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.filter = btn.dataset.filter;
+                updateUI();
+            });
+        });
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => copyText(currentHex));
+        document.getElementById('copy-name-btn').addEventListener('click', () => copyText(currentBestName, 'Copied "' + currentBestName + '"'));
+        heroName.addEventListener('click', () => copyText(currentBestName, 'Copied "' + currentBestName + '"'));
+
+        document.getElementById('copy-token-btn').addEventListener('click', () => {
+            const token = `--color-${slugifyName(currentBestName)}: ${currentHex};`;
+            copyText(token, 'Copied ' + token);
+        });
+
+        document.getElementById('random-btn').addEventListener('click', () => {
+            const pool = state.filter === 'all' ? ALL_COLORS : ALL_COLORS.filter(c => c.cat === state.filter);
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            selectColorEntry(pick);
+        });
+
+        eyedropperBtn.addEventListener('click', async () => {
+            if (!('EyeDropper' in window)) return;
+            try {
+                const dropper = new window.EyeDropper();
+                const res = await dropper.open();
+                const parsed = parseHex(res.sRGBHex);
+                if (parsed) {
+                    const hsb = rgbToHsb(parsed);
+                    state.h = hsb[1] === 0 ? state.h : hsb[0];
+                    state.s = hsb[1];
+                    state.v = hsb[2];
+                    updateUI();
+                    showToast('Picked ' + res.sRGBHex.toUpperCase());
+                }
+            } catch (err) {}
+        });
+
+        /* === Init === */
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (typeof saved.h === 'number') state.h = mod360(saved.h);
+                if (typeof saved.s === 'number') state.s = clamp(saved.s, 0, 1);
+                if (typeof saved.v === 'number') state.v = clamp(saved.v, 0, 1);
+                if (['all', 'css', 'art', 'design'].includes(saved.filter)) state.filter = saved.filter;
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>

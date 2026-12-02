@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Color Blender &amp; Midpoint Calculator – Mix Two HEX Colors</title>
+    <meta name="description" content="Blend any two HEX colors and generate 1 to 12 exact midpoint steps in OKLAB, OKLCH, Subtractive Pigment, CIELAB, or RGB. Avoid muddy gray dead zones and export CSS, Tailwind, or SVG.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-blender/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-blender/">
+    <meta property="og:title" content="Free Color Blender &amp; Midpoint Calculator – OKLAB, Pigment &amp; RGB">
+    <meta property="og:description" content="Calculate smooth color steps and exact midpoints between any two HEX colors using perceptual OKLAB, OKLCH, subtractive artist pigment, CIELAB, or RGB.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Color Blender &amp; Midpoint Calculator">
+    <meta name="twitter:description" content="Create stepped color transitions between any two HEX colors in OKLAB, OKLCH, Pigment, LAB, or RGB with one-click CSS, Tailwind, and SVG export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Color Blender & Midpoint Calculator",
+          "url": "https://colorwheel.app/tools/color-blender/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online color blender and midpoint calculator that interpolates 1 to 12 discrete steps between any two HEX colors using OKLAB, OKLCH, Subtractive Pigment, CIELAB, Linear RGB, or sRGB, with WCAG contrast, artist values, and CSS/Tailwind/SVG export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Blender",
+              "item": "https://colorwheel.app/tools/color-blender/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I find the exact midpoint color between two HEX codes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter your Start and End HEX codes, set Midpoints to 1 (or any odd number like 3 or 5), and look at the column tagged MIDPOINT (50%). Click that column to copy its HEX code immediately."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do two vibrant colors turn muddy gray in standard RGB blending?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Standard sRGB interpolation averages gamma-encoded Red, Green, and Blue numbers directly, causing complementary pairs like blue and yellow or red and cyan to drop in saturation and perceived brightness in the middle. Switching to OKLAB, OKLCH, or Subtractive Pigment preserves vibrancy across every step."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When should I use Pigment mode vs. OKLAB or OKLCH?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use Pigment (Subtractive) when planning physical oil, acrylic, or watercolor mixes—for example, blending Cobalt Blue and Cadmium Yellow cleanly through green. Use OKLAB for smooth, perceptually even UI and data-visualization ramps, and OKLCH when you want saturated rainbow-arc transitions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export the blended steps to CSS, Tailwind, or Figma?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click COPY CSS for :root variables, COPY TAILWIND for a Tailwind v4 @theme block, COPY SVG to paste editable vector swatches directly into Figma or Illustrator, or COPY HEX LIST for a comma-separated list."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            width: 104px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.auto-width {
+            width: auto;
+            padding: 7px 12px;
+        }
+
+        .tool-button.mini {
+            width: 32px;
+            padding: 7px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 13px;
+            width: 104px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-box.auto-width {
+            width: auto;
+            padding: 7px 12px;
+            font-weight: 500;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 96px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Blended Color Steps Stage */
+        .blend-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+        }
+
+        .blend-col {
+            flex: 1 1 0%;
+            min-width: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6px 14px;
+            box-sizing: border-box;
+            cursor: pointer;
+            overflow: hidden;
+            transition: filter 0.12s ease;
+        }
+
+        .blend-col:hover {
+            filter: brightness(1.03);
+        }
+
+        .blend-col.is-active-endpoint::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 5px;
+            background-color: currentColor;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .col-top,
+        .col-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .step-badge {
+            background-color: white;
+            color: var(--color-text);
+            padding: 5px 8px;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            min-width: 46px;
+            box-sizing: border-box;
+        }
+
+        .mid-tag {
+            background-color: var(--color-text);
+            color: white;
+            padding: 3px 6px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+
+        .hex-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .meta-line {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.88;
+            line-height: 1.3;
+        }
+
+        .copy-hint {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+        .blend-col:hover .copy-hint {
+            opacity: 0.9;
+        }
+
+        /* Bottom Control Deck */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: background-color 0.14s ease;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Below-the-Fold SEO Section */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .hex-label {
+                font-size: 11px;
+            }
+            .meta-line {
+                font-size: 10px;
+            }
+            .step-badge {
+                font-size: 11px;
+                padding: 4px 6px;
+                min-width: 38px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .blend-stage {
+                flex-direction: column;
+            }
+            .blend-col {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 12px 16px;
+            }
+            .col-top,
+            .col-bottom {
+                flex-direction: row;
+                width: auto;
+                gap: 10px;
+            }
+            .copy-hint {
+                display: none;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Color Blender -->
+    <main class="tool-viewport">
+
+        <!-- Stepped Color Blend Stage -->
+        <section id="blend-stage" class="blend-stage" aria-label="Blended Color Midpoints Stage"></section>
+
+        <!-- Bottom Controls -->
+        <section id="controls-section" class="controls-section" aria-label="Color Blender Controls">
+
+            <!-- Endpoints & Export Row -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Endpoint Colors">
+                    <button id="edit-start-btn" class="tool-button auto-width is-active" type="button">START</button>
+                    <input type="text" id="start-hex-input" class="tool-text-field" aria-label="Start HEX Color">
+                    <button id="edit-end-btn" class="tool-button auto-width" type="button">END</button>
+                    <input type="text" id="end-hex-input" class="tool-text-field" aria-label="End HEX Color">
+                    <button id="swap-btn" class="tool-button auto-width" type="button">SWAP</button>
+                    <button id="random-btn" class="tool-button auto-width" type="button">RANDOM</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Export Blended Palette">
+                    <button id="copy-css-btn" class="tool-button auto-width" type="button">COPY CSS</button>
+                    <button id="copy-tw-btn" class="tool-button auto-width" type="button">COPY TAILWIND</button>
+                    <button id="copy-svg-btn" class="tool-button auto-width" type="button">COPY SVG</button>
+                    <button id="copy-hex-btn" class="tool-button auto-width" type="button">COPY HEX</button>
+                </div>
+            </div>
+
+            <!-- Blend Space & Midpoint Count Row -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Interpolation Color Space">
+                    <div class="tool-text-box auto-width">SPACE</div>
+                    <button class="tool-button auto-width space-btn is-active" data-space="oklab" type="button">OKLAB</button>
+                    <button class="tool-button auto-width space-btn" data-space="oklch-short" type="button">OKLCH SHORT</button>
+                    <button class="tool-button auto-width space-btn" data-space="oklch-long" type="button">OKLCH LONG</button>
+                    <button class="tool-button auto-width space-btn" data-space="pigment" type="button">PIGMENT</button>
+                    <button class="tool-button auto-width space-btn" data-space="lab" type="button">CIELAB</button>
+                    <button class="tool-button auto-width space-btn" data-space="linear" type="button">LINEAR RGB</button>
+                    <button class="tool-button auto-width space-btn" data-space="srgb" type="button">SRGB</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Midpoint Steps and Easing">
+                    <button id="steps-dec" class="tool-button mini" type="button" aria-label="Decrease Midpoints">−</button>
+                    <div id="steps-box" class="tool-text-box auto-width">5 MIDPOINTS (7 STEPS)</div>
+                    <button id="steps-inc" class="tool-button mini" type="button" aria-label="Increase Midpoints">+</button>
+                    <button id="ease-btn" class="tool-button auto-width" type="button">EASE: LINEAR</button>
+                </div>
+            </div>
+
+            <!-- Active Endpoint HSB Sliders -->
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="hue-label" class="tool-text-box auto-width">Start · Hue — 224°</div>
+                    </div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Active Endpoint Hue">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 86%</div>
+                    </div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Active Endpoint Saturation">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-header">
+                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 85%</div>
+                    </div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Active Endpoint Brightness">
+                </div>
+            </div>
+
+            <!-- Presets Row -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Blend Presets">
+                    <div class="tool-text-box auto-width">PRESETS</div>
+                    <button class="tool-button auto-width preset-btn" data-start="#1D4ED8" data-end="#FACC15" data-space="pigment" type="button">Cobalt → Yellow</button>
+                    <button class="tool-button auto-width preset-btn" data-start="#F97316" data-end="#312E81" data-space="oklab" type="button">Sunset → Indigo</button>
+                    <button class="tool-button auto-width preset-btn" data-start="#C85A32" data-end="#739582" data-space="oklab" type="button">Terracotta → Sage</button>
+                    <button class="tool-button auto-width preset-btn" data-start="#DC2626" data-end="#10B981" data-space="oklch-short" type="button">Crimson → Emerald</button>
+                    <button class="tool-button auto-width preset-btn" data-start="#1E293B" data-end="#FEF3C7" data-space="oklab" type="button">Ink → Warm Paper</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Color Blender &amp; Midpoint Calculator – Blend Any Two HEX Colors</h1>
+            <p>
+                Find the exact <strong>midpoint color</strong> or generate a clean <strong>1 to 12 step color transition</strong> between any two HEX codes. Click any swatch column to copy its HEX immediately, inspect live <strong>Artist Value (0–10)</strong> and <strong>WCAG contrast ratios</strong>, and compare how <strong>OKLAB</strong>, <strong>OKLCH</strong>, <strong>Subtractive Pigment</strong>, <strong>CIELAB</strong>, and <strong>RGB</strong> transform the exact same pair of colors.
+            </p>
+
+            <h2>Which Blend Color Space Should You Choose?</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Color Space</th>
+                        <th>How It Blends</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>OKLAB</strong></td>
+                        <td>Perceptually uniform lightness and hue paths with zero dark muddy dips</td>
+                        <td>UI design tokens, data visualization scales, natural smooth transitions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OKLCH SHORT</strong></td>
+                        <td>Travels around the shorter hue arc while preserving full chroma</td>
+                        <td>Vibrant brand bridges, colorful illustration ramps, energetic UI states</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OKLCH LONG</strong></td>
+                        <td>Sweeps the long way around the color wheel for multi-hue rainbow bridges</td>
+                        <td>Heatmaps, expressive posters, prismatic digital art gradients</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PIGMENT</strong></td>
+                        <td>Kubelka–Munk subtractive pigment absorption (Blue + Yellow = Rich Green)</td>
+                        <td>Oil, acrylic, gouache, and watercolor mixing strips for painters</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CIELAB</strong></td>
+                        <td>Classic CIE L*a*b* perceptual interpolation used in print and color science</td>
+                        <td>Print color proofing, editorial gradients, Lab color studies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LINEAR RGB</strong></td>
+                        <td>Physically linear light mixing without sRGB gamma darkening</td>
+                        <td>3D rendering, shader lighting, game-engine color interpolation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SRGB</strong></td>
+                        <td>Standard straight numeric RGB averaging (classic CSS / web default)</td>
+                        <td>Matching legacy CSS transitions or comparing against OKLAB/Pigment</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Escaping the RGB "Gray Dead Zone"</h2>
+            <p>
+                Try the <strong>Cobalt → Yellow</strong> preset and toggle between <strong>SRGB</strong>, <strong>OKLAB</strong>, and <strong>PIGMENT</strong>. In plain sRGB, blending blue (<code>#1D4ED8</code>) and yellow (<code>#FACC15</code>) collapses into lifeless gray in the center. In <strong>PIGMENT</strong> mode, the midpoint blooms into luminous studio green—just like mixing ultramarine and cadmium yellow on a wooden palette—while <strong>OKLAB</strong> maintains smooth perceptual lightness across every step.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I get the exact 50% midpoint between two HEX colors?</h3>
+            <p>
+                Enter your two HEX codes in the <strong>START</strong> and <strong>END</strong> boxes and use any odd number of midpoints (<code>1</code>, <code>3</code>, <code>5</code>, etc.). The exact 50% step is highlighted with a <strong>MIDPOINT</strong> tag—click it once to copy its HEX code.
+            </p>
+
+            <h3>What does EASE: SMOOTHSTEP do?</h3>
+            <p>
+                By default, steps are spaced linearly by percentage. Switching to <strong>EASE: SMOOTHSTEP</strong> concentrates finer subtle gradations near the start and end colors while speeding cleanly through the center transition—ideal for atmospheric washes and soft UI surfaces.
+            </p>
+
+            <h3>Can I paste the blended colors directly into Figma or Tailwind?</h3>
+            <p>
+                Yes. Click <strong>COPY SVG</strong> to paste crisp labeled vector swatches onto any Figma or Illustrator artboard, <strong>COPY TAILWIND</strong> for a Tailwind v4 <code>@theme</code> snippet, or <strong>COPY CSS</strong> for <code>:root</code> custom properties.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/color-name-finder/" class="link-button">Color Name Finder</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = mod360(h); s = clamp(s, 0, 1); v = clamp(v, 0, 1);
+            const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        function srgbToLinear(c) {
+            c /= 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function linearToSrgb(c) {
+            c = clamp(c, 0, 1);
+            return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255);
+        }
+
+        function relativeLuminance(rgb) {
+            return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+        }
+
+        function contrastRatio(l1, l2) {
+            const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+            return (hi + 0.05) / (lo + 0.05);
+        }
+
+        /* === OKLAB / OKLCH === */
+        function rgbToOklab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+            return [
+                0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+            ];
+        }
+
+        function oklabToRgb(L, a, b) {
+            const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+            const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+            const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+            const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+            return [
+                linearToSrgb(+4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+                linearToSrgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+                linearToSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+            ];
+        }
+
+        function rgbToOklch(rgb) {
+            const [L, a, b] = rgbToOklab(rgb);
+            const C = Math.hypot(a, b);
+            const H = mod360(Math.atan2(b, a) * (180 / Math.PI));
+            return [L, C, H];
+        }
+
+        function oklchToRgbGamutSafe(L, C, H) {
+            const rad = H * Math.PI / 180;
+            const cosH = Math.cos(rad), sinH = Math.sin(rad);
+            const inGamut = (c) => {
+                const a = c * cosH, b = c * sinH;
+                const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+                const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+                const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+                const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+                const r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+                const g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+                const bl = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+                return r >= -0.001 && r <= 1.001 && g >= -0.001 && g <= 1.001 && bl >= -0.001 && bl <= 1.001;
+            };
+            let lo = 0, hi = C;
+            if (!inGamut(C)) {
+                for (let i = 0; i < 14; i++) {
+                    const mid = (lo + hi) * 0.5;
+                    if (inGamut(mid)) lo = mid; else hi = mid;
+                }
+                C = lo;
+            }
+            return oklabToRgb(L, C * cosH, C * sinH);
+        }
+
+        /* === CIELAB === */
+        function rgbToLab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const x = (0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb) / 0.95047;
+            const y = (0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb);
+            const z = (0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116);
+            const fx = f(x), fy = f(y), fz = f(z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        function labToRgb(L, a, b) {
+            const fy = (L + 16) / 116;
+            const fx = a / 500 + fy;
+            const fz = fy - b / 200;
+            const finv = t => (t * t * t > 0.008856) ? t * t * t : (t - 16 / 116) / 7.787;
+            const x = finv(fx) * 0.95047;
+            const y = finv(fy) * 1.00000;
+            const z = finv(fz) * 1.08883;
+            const lr = +3.2404542 * x - 1.5371385 * y - 0.4985314 * z;
+            const lg = -0.9692660 * x + 1.8760108 * y + 0.0415560 * z;
+            const lb = +0.0556434 * x - 0.2040259 * y + 1.0572252 * z;
+            return [linearToSrgb(lr), linearToSrgb(lg), linearToSrgb(lb)];
+        }
+
+        /* === Subtractive Pigment (Kubelka-Munk 6-band spectral model) === */
+        // Projects linear sRGB into 6 overlapping spectral reflectance bands (Red, Orange, Yellow, Green, Cyan, Blue)
+        // mixes via K/S = (1-R)^2 / (2R), and reconstructs linear sRGB so Blue + Yellow naturally produces Green!
+        function rgbToSpectrum(rgb) {
+            const r = clamp(srgbToLinear(rgb[0]), 0.002, 0.998);
+            const g = clamp(srgbToLinear(rgb[1]), 0.002, 0.998);
+            const b = clamp(srgbToLinear(rgb[2]), 0.002, 0.998);
+            // Smooth physical pigment reflectance curves (yellow reflects R+G; blue reflects B+partial G)
+            const sR = r;
+            const sO = 0.72 * r + 0.28 * g;
+            const sY = 0.45 * r + 0.55 * g;
+            const sG = 0.12 * r + 0.76 * g + 0.12 * b;
+            const sC = 0.46 * g + 0.54 * b;
+            const sB = b;
+            return [sR, sO, sY, sG, sC, sB].map(v => clamp(v, 0.002, 0.998));
+        }
+
+        function spectrumToRgb(spec) {
+            const [sR, sO, sY, sG, sC, sB] = spec;
+            const r = clamp(0.68 * sR + 0.32 * sO - 0.06 * sC + 0.06 * sY, 0, 1);
+            const g = clamp(0.18 * sY + 0.64 * sG + 0.18 * sC, 0, 1);
+            const b = clamp(0.76 * sB + 0.28 * sC - 0.04 * sO, 0, 1);
+            return [linearToSrgb(r), linearToSrgb(g), linearToSrgb(b)];
+        }
+
+        function mixPigment(rgb1, rgb2, t) {
+            if (t <= 0) return rgb1;
+            if (t >= 1) return rgb2;
+            const sp1 = rgbToSpectrum(rgb1);
+            const sp2 = rgbToSpectrum(rgb2);
+            const out = [];
+            for (let i = 0; i < 6; i++) {
+                const ks1 = ((1 - sp1[i]) * (1 - sp1[i])) / (2 * sp1[i]);
+                const ks2 = ((1 - sp2[i]) * (1 - sp2[i])) / (2 * sp2[i]);
+                const ks = ks1 * (1 - t) + ks2 * t;
+                const R = 1 + ks - Math.sqrt(ks * ks + 2 * ks);
+                out.push(clamp(R, 0, 1));
+            }
+            const mixed = spectrumToRgb(out);
+            // Anchor endpoints smoothly so t -> 0 and t -> 1 converge exactly to input sRGB
+            const edge = 4 * t * (1 - t); // 0 at ends, 1 at center
+            const linMix = [
+                linearToSrgb(srgbToLinear(rgb1[0]) * (1 - t) + srgbToLinear(rgb2[0]) * t),
+                linearToSrgb(srgbToLinear(rgb1[1]) * (1 - t) + srgbToLinear(rgb2[1]) * t),
+                linearToSrgb(srgbToLinear(rgb1[2]) * (1 - t) + srgbToLinear(rgb2[2]) * t)
+            ];
+            // Keep pure KM in the middle while guaranteeing exact endpoint fidelity
+            const w = Math.pow(edge, 0.35);
+            return [
+                Math.round(mixed[0] * w + linMix[0] * (1 - w)),
+                Math.round(mixed[1] * w + linMix[1] * (1 - w)),
+                Math.round(mixed[2] * w + linMix[2] * (1 - w))
+            ];
+        }
+
+        /* === Master Blend Function === */
+        function blendColors(rgb1, rgb2, t, space) {
+            if (t <= 0) return [...rgb1];
+            if (t >= 1) return [...rgb2];
+
+            if (space === 'srgb') {
+                return [
+                    Math.round(rgb1[0] + (rgb2[0] - rgb1[0]) * t),
+                    Math.round(rgb1[1] + (rgb2[1] - rgb1[1]) * t),
+                    Math.round(rgb1[2] + (rgb2[2] - rgb1[2]) * t)
+                ];
+            }
+            if (space === 'linear') {
+                return [
+                    linearToSrgb(srgbToLinear(rgb1[0]) * (1 - t) + srgbToLinear(rgb2[0]) * t),
+                    linearToSrgb(srgbToLinear(rgb1[1]) * (1 - t) + srgbToLinear(rgb2[1]) * t),
+                    linearToSrgb(srgbToLinear(rgb1[2]) * (1 - t) + srgbToLinear(rgb2[2]) * t)
+                ];
+            }
+            if (space === 'lab') {
+                const a1 = rgbToLab(rgb1), a2 = rgbToLab(rgb2);
+                return labToRgb(
+                    a1[0] + (a2[0] - a1[0]) * t,
+                    a1[1] + (a2[1] - a1[1]) * t,
+                    a1[2] + (a2[2] - a1[2]) * t
+                );
+            }
+            if (space === 'oklch-short' || space === 'oklch-long') {
+                const c1 = rgbToOklch(rgb1), c2 = rgbToOklch(rgb2);
+                const L = c1[0] + (c2[0] - c1[0]) * t;
+                const C = c1[1] + (c2[1] - c1[1]) * t;
+                let h1 = c1[2], h2 = c2[2];
+                // Handle achromatic endpoints cleanly
+                if (c1[1] < 0.004) h1 = h2;
+                if (c2[1] < 0.004) h2 = h1;
+                let diff = h2 - h1;
+                if (space === 'oklch-short') {
+                    if (diff > 180) diff -= 360;
+                    if (diff < -180) diff += 360;
+                } else {
+                    if (diff > 0 && diff < 180) diff -= 360;
+                    else if (diff <= 0 && diff > -180) diff += 360;
+                }
+                const H = mod360(h1 + diff * t);
+                return oklchToRgbGamutSafe(L, C, H);
+            }
+            if (space === 'pigment') {
+                return mixPigment(rgb1, rgb2, t);
+            }
+            // Default: OKLAB
+            const o1 = rgbToOklab(rgb1), o2 = rgbToOklab(rgb2);
+            return oklabToRgb(
+                o1[0] + (o2[0] - o1[0]) * t,
+                o1[1] + (o2[1] - o1[1]) * t,
+                o1[2] + (o2[2] - o1[2]) * t
+            );
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-blender-v1';
+        const state = {
+            start: rgbToHsb([29, 78, 216]),   // #1D4ED8 Cobalt
+            end: rgbToHsb([250, 204, 21]),    // #FACC15 Cadmium Yellow
+            active: 'start',                  // 'start' | 'end'
+            space: 'oklab',
+            midpoints: 5,                     // 1..12
+            ease: false
+        };
+
+        /* === DOM References === */
+        const stageEl = document.getElementById('blend-stage');
+        const controlsEl = document.getElementById('controls-section');
+        const editStartBtn = document.getElementById('edit-start-btn');
+        const editEndBtn = document.getElementById('edit-end-btn');
+        const startHexInput = document.getElementById('start-hex-input');
+        const endHexInput = document.getElementById('end-hex-input');
+        const stepsBox = document.getElementById('steps-box');
+        const stepsDec = document.getElementById('steps-dec');
+        const stepsInc = document.getElementById('steps-inc');
+        const easeBtn = document.getElementById('ease-btn');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(label || ('Copied ' + text));
+                }).catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(label || ('Copied ' + text));
+            } catch (e) {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function computeSteps() {
+            const rgb1 = hsbToRgb(state.start[0], state.start[1], state.start[2]);
+            const rgb2 = hsbToRgb(state.end[0], state.end[1], state.end[2]);
+            const total = state.midpoints + 2;
+            const list = [];
+            for (let i = 0; i < total; i++) {
+                const rawT = i / (total - 1);
+                const t = state.ease ? rawT * rawT * (3 - 2 * rawT) : rawT;
+                const rgb = blendColors(rgb1, rgb2, t, state.space);
+                const hex = rgbToHex(rgb);
+                const lum = relativeLuminance(rgb);
+                const val10 = clamp(rgbToLab(rgb)[0] / 10, 0, 10);
+                list.push({
+                    index: i,
+                    total,
+                    pct: Math.round(rawT * 100),
+                    isStart: i === 0,
+                    isEnd: i === total - 1,
+                    isMidpoint: (state.midpoints % 2 === 1) && (i === Math.floor(total / 2)),
+                    rgb,
+                    hex,
+                    lum,
+                    val10
+                });
+            }
+            return list;
+        }
+
+        function render() {
+            const steps = computeSteps();
+            stageEl.innerHTML = '';
+
+            steps.forEach(step => {
+                const ink = step.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const cW = contrastRatio(step.lum, 1).toFixed(1);
+                const cB = contrastRatio(step.lum, 0).toFixed(1);
+
+                const col = document.createElement('div');
+                col.className = 'blend-col';
+                if ((step.isStart && state.active === 'start') || (step.isEnd && state.active === 'end')) {
+                    col.classList.add('is-active-endpoint');
+                }
+                col.style.backgroundColor = step.hex;
+                col.style.color = ink;
+
+                col.addEventListener('click', () => {
+                    if (step.isStart) {
+                        state.active = 'start';
+                        renderControlsOnly();
+                        updateEndpointHighlight();
+                    } else if (step.isEnd) {
+                        state.active = 'end';
+                        renderControlsOnly();
+                        updateEndpointHighlight();
+                    }
+                    copyText(step.hex, 'Copied ' + step.hex + ' (' + step.pct + '%)');
+                });
+
+                const top = document.createElement('div');
+                top.className = 'col-top';
+
+                const badge = document.createElement('div');
+                badge.className = 'step-badge';
+                badge.textContent = step.isStart ? 'START' : step.isEnd ? 'END' : `${step.pct}%`;
+                top.appendChild(badge);
+
+                if (step.isMidpoint) {
+                    const midTag = document.createElement('div');
+                    midTag.className = 'mid-tag';
+                    midTag.textContent = 'MIDPOINT';
+                    top.appendChild(midTag);
+                }
+
+                const bottom = document.createElement('div');
+                bottom.className = 'col-bottom';
+
+                const hexEl = document.createElement('div');
+                hexEl.className = 'hex-label';
+                hexEl.textContent = step.hex;
+
+                const metaEl = document.createElement('div');
+                metaEl.className = 'meta-line';
+                metaEl.textContent = `V ${step.val10.toFixed(1)} · W ${cW} · B ${cB}`;
+
+                const hintEl = document.createElement('div');
+                hintEl.className = 'copy-hint';
+                hintEl.textContent = 'COPY';
+
+                bottom.appendChild(hexEl);
+                bottom.appendChild(metaEl);
+                bottom.appendChild(hintEl);
+
+                col.appendChild(top);
+                col.appendChild(bottom);
+                stageEl.appendChild(col);
+            });
+
+            renderControlsOnly();
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function updateEndpointHighlight() {
+            const cols = stageEl.children;
+            if (cols.length < 2) return;
+            cols[0].classList.toggle('is-active-endpoint', state.active === 'start');
+            cols[cols.length - 1].classList.toggle('is-active-endpoint', state.active === 'end');
+        }
+
+        function renderControlsOnly() {
+            const startRgb = hsbToRgb(state.start[0], state.start[1], state.start[2]);
+            const endRgb = hsbToRgb(state.end[0], state.end[1], state.end[2]);
+            const startHex = rgbToHex(startRgb);
+            const endHex = rgbToHex(endRgb);
+
+            if (document.activeElement !== startHexInput) startHexInput.value = startHex;
+            if (document.activeElement !== endHexInput) endHexInput.value = endHex;
+
+            const activeHsb = state.active === 'start' ? state.start : state.end;
+            const activeRgb = state.active === 'start' ? startRgb : endRgb;
+            const activeHex = state.active === 'start' ? startHex : endHex;
+            const lum = relativeLuminance(activeRgb);
+
+            controlsEl.style.backgroundColor = activeHex;
+            controlsEl.classList.toggle('on-white-surface', lum > 0.72);
+
+            editStartBtn.classList.toggle('is-active', state.active === 'start');
+            editEndBtn.classList.toggle('is-active', state.active === 'end');
+
+            hueSlider.value = Math.round(activeHsb[0]);
+            satSlider.value = activeHsb[1].toFixed(2);
+            briSlider.value = activeHsb[2].toFixed(2);
+
+            const prefix = state.active === 'start' ? 'Start' : 'End';
+            hueLabel.textContent = `${prefix} · Hue — ${Math.round(activeHsb[0])}°`;
+            satLabel.textContent = `Saturation — ${Math.round(activeHsb[1] * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(activeHsb[2] * 100)}%`;
+
+            const total = state.midpoints + 2;
+            stepsBox.textContent = `${state.midpoints} ${state.midpoints === 1 ? 'MIDPOINT' : 'MIDPOINTS'} (${total} STEPS)`;
+            stepsDec.disabled = state.midpoints <= 1;
+            stepsInc.disabled = state.midpoints >= 12;
+
+            easeBtn.textContent = state.ease ? 'EASE: SMOOTHSTEP' : 'EASE: LINEAR';
+            easeBtn.classList.toggle('is-active', state.ease);
+
+            document.querySelectorAll('.space-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.space === state.space);
+            });
+        }
+
+        /* === Event Listeners === */
+        editStartBtn.addEventListener('click', () => { state.active = 'start'; renderControlsOnly(); updateEndpointHighlight(); });
+        editEndBtn.addEventListener('click', () => { state.active = 'end'; renderControlsOnly(); updateEndpointHighlight(); });
+
+        startHexInput.addEventListener('focus', () => { state.active = 'start'; renderControlsOnly(); updateEndpointHighlight(); });
+        endHexInput.addEventListener('focus', () => { state.active = 'end'; renderControlsOnly(); updateEndpointHighlight(); });
+
+        startHexInput.addEventListener('input', () => {
+            const parsed = parseHex(startHexInput.value);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                state.start = [hsb[1] === 0 ? state.start[0] : hsb[0], hsb[1], hsb[2]];
+                render();
+            }
+        });
+        startHexInput.addEventListener('blur', render);
+
+        endHexInput.addEventListener('input', () => {
+            const parsed = parseHex(endHexInput.value);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                state.end = [hsb[1] === 0 ? state.end[0] : hsb[0], hsb[1], hsb[2]];
+                render();
+            }
+        });
+        endHexInput.addEventListener('blur', render);
+
+        document.getElementById('swap-btn').addEventListener('click', () => {
+            const tmp = state.start;
+            state.start = state.end;
+            state.end = tmp;
+            render();
+        });
+
+        document.getElementById('random-btn').addEventListener('click', () => {
+            const h1 = Math.floor(Math.random() * 360);
+            const h2 = mod360(h1 + 90 + Math.floor(Math.random() * 180));
+            state.start = [h1, +(0.45 + Math.random() * 0.45).toFixed(2), +(0.30 + Math.random() * 0.55).toFixed(2)];
+            state.end = [h2, +(0.35 + Math.random() * 0.55).toFixed(2), +(0.65 + Math.random() * 0.32).toFixed(2)];
+            render();
+        });
+
+        stepsDec.addEventListener('click', () => {
+            if (state.midpoints > 1) { state.midpoints--; render(); }
+        });
+
+        stepsInc.addEventListener('click', () => {
+            if (state.midpoints < 12) { state.midpoints++; render(); }
+        });
+
+        easeBtn.addEventListener('click', () => {
+            state.ease = !state.ease;
+            render();
+        });
+
+        document.querySelectorAll('.space-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.space = btn.dataset.space;
+                render();
+            });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const s = parseHex(btn.dataset.start);
+                const e = parseHex(btn.dataset.end);
+                if (s && e) {
+                    state.start = rgbToHsb(s);
+                    state.end = rgbToHsb(e);
+                    if (btn.dataset.space) state.space = btn.dataset.space;
+                    render();
+                }
+            });
+        });
+
+        hueSlider.addEventListener('input', () => {
+            const target = state.active === 'start' ? state.start : state.end;
+            target[0] = parseFloat(hueSlider.value);
+            render();
+        });
+
+        satSlider.addEventListener('input', () => {
+            const target = state.active === 'start' ? state.start : state.end;
+            target[1] = parseFloat(satSlider.value);
+            render();
+        });
+
+        briSlider.addEventListener('input', () => {
+            const target = state.active === 'start' ? state.start : state.end;
+            target[2] = parseFloat(briSlider.value);
+            render();
+        });
+
+        /* === Exports === */
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const steps = computeSteps();
+            const lines = steps.map((s, i) => `  --blend-${i + 1}: ${s.hex}; /* ${s.pct}% */`).join('\n');
+            copyText(`:root {\n${lines}\n}`, 'Copied CSS variables!');
+        });
+
+        document.getElementById('copy-tw-btn').addEventListener('click', () => {
+            const steps = computeSteps();
+            const lines = steps.map((s, i) => `  --color-blend-${i + 1}: ${s.hex};`).join('\n');
+            copyText(`@theme {\n${lines}\n}`, 'Copied Tailwind v4 @theme block!');
+        });
+
+        document.getElementById('copy-svg-btn').addEventListener('click', () => {
+            const steps = computeSteps();
+            const w = 130, totalW = w * steps.length;
+            const rects = steps.map((s, i) => {
+                const txt = s.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                return `  <rect x="${i * w}" y="0" width="${w}" height="220" fill="${s.hex}"/>\n  <text x="${i * w + w / 2}" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${txt}">${s.hex}</text>`;
+            }).join('\n');
+            copyText(`<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="220" viewBox="0 0 ${totalW} 220">\n${rects}\n</svg>`, 'Copied SVG swatches for Figma/Illustrator!');
+        });
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => {
+            const list = computeSteps().map(s => s.hex).join(', ');
+            copyText(list, 'Copied HEX list!');
+        });
+
+        /* === Init === */
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (Array.isArray(saved.start) && saved.start.length === 3) state.start = saved.start;
+                if (Array.isArray(saved.end) && saved.end.length === 3) state.end = saved.end;
+                if (saved.active === 'start' || saved.active === 'end') state.active = saved.active;
+                if (typeof saved.space === 'string') state.space = saved.space;
+                if (typeof saved.midpoints === 'number') state.midpoints = clamp(Math.round(saved.midpoints), 1, 12);
+                if (typeof saved.ease === 'boolean') state.ease = saved.ease;
+            }
+        } catch (e) {}
+
+        render();
+    })();
+    </script>
+</body>
+</html>
