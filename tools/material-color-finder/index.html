@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Material Design Color Finder – HEX to Material UI &amp; Flutter</title>
+    <meta name="description" content="Find the closest official Google Material Design color (50–900 &amp; A100–A700) for any HEX code using perceptual CIEDE2000 matching. Copy Material UI (MUI), Flutter, Android XML, and CSS tokens in one click.">
+    <link rel="canonical" href="https://colorwheel.app/tools/material-color-finder/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/material-color-finder/">
+    <meta property="og:title" content="Free Material Design Color Finder – 254 Official Swatches">
+    <meta property="og:description" content="Match any HEX color to all 19 official Google Material Design families (50–900 &amp; A100–A700) and copy MUI, Flutter, Android XML, or CSS variables instantly.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free HEX to Material Design Color Finder">
+    <meta name="twitter:description" content="Perceptual CIEDE2000 matching across all 254 official Material Design colors with one-click MUI, Flutter, Android XML, and CSS export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Material Design Color Finder",
+          "url": "https://colorwheel.app/tools/material-color-finder/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online HEX to Google Material Design color matcher comparing any HEX color against all 254 official Material palette swatches (19 families, 50-900 and A100-A700) with CIEDE2000 accuracy and one-click MUI, Flutter, Android XML, and CSS copy."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Material Color Finder",
+              "item": "https://colorwheel.app/tools/material-color-finder/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I find the closest Material Design color for a HEX code?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Paste any HEX code into the top-left input or drag the HSB sliders. The finder ranks all 254 official Material Design swatches across 19 families using perceptual CIEDE2000 distance and displays the top 5 closest matches plus the full tonal strip."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What do the A100, A200, A400, and A700 accent codes mean in Material Design?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The A-series steps (A100, A200, A400, A700) are higher-saturation accent variants designed for floating action buttons, active toggles, sliders, and links, whereas steps 50–900 serve primary surfaces, cards, and typography."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I copy Flutter, Android XML, and Material UI (MUI) code directly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click the MUI, Flutter, Android XML, or CSS Var buttons right under the matched swatch name to copy ready-to-paste code for your platform."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 12px;
+            cursor: default;
+            font-weight: 500;
+            font-size: 13px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 12px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 108px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Below Fixed 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 20px 12px;
+            box-sizing: border-box;
+            overflow: hidden;
+            gap: 10px;
+            transition: background-color 0.14s ease;
+        }
+
+        .top-controls {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-input {
+            width: 255px;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 280px;
+            max-height: 270px;
+            overflow-y: auto;
+            background-color: white;
+            color: var(--color-text);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            display: none;
+        }
+
+        .search-dropdown.is-open {
+            display: block;
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-item:hover {
+            background-color: #f4f4f5;
+        }
+
+        .search-item-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-swatch {
+            width: 18px;
+            height: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .search-meta {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .center-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .hero-readout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+        }
+
+        .hero-kicker {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        .hero-token {
+            font-size: clamp(32px, 4.8vw, 54px);
+            font-weight: 600;
+            line-height: 1.06;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+        }
+
+        .utility-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .match-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 94px;
+            padding: 10px 10px;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: transform 0.12s ease;
+        }
+
+        .on-white-surface .match-card {
+            border-color: var(--color-text);
+        }
+
+        .match-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .match-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            opacity: 0.88;
+        }
+
+        .match-name {
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .match-hex {
+            font-size: 11px;
+            opacity: 0.88;
+        }
+
+        .family-strip-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .family-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .family-strip {
+            display: flex;
+            width: 100%;
+            border: 2px solid white;
+            box-sizing: border-box;
+        }
+
+        .on-white-surface .family-strip {
+            border-color: var(--color-text);
+        }
+
+        .family-cell {
+            flex: 1 1 0%;
+            min-width: 0;
+            padding: 8px 2px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            position: relative;
+        }
+
+        .family-cell.is-matched::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid currentColor;
+            pointer-events: none;
+        }
+
+        .family-step {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .family-hex {
+            font-size: 9px;
+            opacity: 0.85;
+        }
+
+        .sliders-section {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 9px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+                gap: 18px;
+            }
+            .matches-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .family-strip {
+                flex-wrap: wrap;
+            }
+            .family-cell {
+                flex: 1 1 20%;
+            }
+            .search-input {
+                width: 200px;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Material Design Color Finder -->
+    <main id="tool-viewport" class="tool-viewport">
+
+        <!-- Top Controls -->
+        <div class="top-controls">
+            <div class="control-group">
+                <input type="text" id="hex-input" class="tool-text-field" aria-label="Input HEX Color" value="#1E88E5">
+                <button id="copy-input-hex" class="tool-button" type="button">COPY HEX</button>
+                <div class="search-wrap">
+                    <input type="text" id="md-search" class="tool-text-field search-input" placeholder="Search Material: e.g. teal 500, amber A400..." autocomplete="off" aria-label="Search Material Colors">
+                    <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Matching Material Colors"></div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <button id="snap-btn" class="tool-button" type="button">SNAP TO EXACT MATCH</button>
+                <button id="eyedropper-btn" class="tool-button" type="button" hidden>EYEDROPPER</button>
+                <button id="random-btn" class="tool-button" type="button">RANDOM</button>
+            </div>
+        </div>
+
+        <!-- Center Stage: Hero Material Match + Top 5 + Matched Family Ramp -->
+        <section class="center-stage" aria-label="Matched Material Design Color">
+            <div class="hero-readout">
+                <div id="hero-kicker" class="hero-kicker">EXACT MATERIAL MATCH · #1E88E5 · ΔE 0.0</div>
+                <div id="hero-token" class="hero-token" title="Click to copy name">Blue 600</div>
+
+                <div class="utility-row">
+                    <button id="copy-mui" class="tool-button" type="button">MUI: blue[600]</button>
+                    <button id="copy-flutter" class="tool-button" type="button">Colors.blue[600]</button>
+                    <button id="copy-xml" class="tool-button" type="button">Android XML</button>
+                    <button id="copy-css" class="tool-button" type="button">--md-blue-600</button>
+                </div>
+            </div>
+
+            <div id="matches-grid" class="matches-grid" aria-label="Top 5 Closest Material Colors"></div>
+
+            <div class="family-strip-wrap">
+                <div class="family-header">
+                    <span id="family-title">MATCHED FAMILY: BLUE (50–900 &amp; A100–A700)</span>
+                    <span>CLICK ANY STEP TO SELECT</span>
+                </div>
+                <div id="family-strip" class="family-strip" aria-label="Full Material Family Strip"></div>
+            </div>
+        </section>
+
+        <!-- Bottom Minimalist ColorWheel.app Sliders -->
+        <section class="sliders-section" aria-label="HSB Color Sliders">
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div id="hue-label" class="tool-text-box" style="text-align:left;">Hue — 208°</div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+                <div class="slider-block">
+                    <div id="sat-label" class="tool-text-box" style="text-align:left;">Saturation — 87%</div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+                <div class="slider-block">
+                    <div id="bri-label" class="tool-text-box" style="text-align:left;">Brightness — 90%</div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Material Design Color Finder – Convert HEX to Material UI, Flutter &amp; Android</h1>
+            <p>
+                Find the exact or perceptually closest <strong>Google Material Design color</strong> for any HEX code using <strong>CIEDE2000 (ΔE₀₀)</strong> color-matching math. Browse all <strong>254 official Material swatches</strong> across 19 families (steps <code>50–900</code> plus high-chroma accents <code>A100–A700</code>) and copy ready-to-paste tokens for <strong>Material UI (MUI)</strong>, <strong>Flutter</strong>, <strong>Android XML</strong>, and <strong>CSS custom properties</strong>.
+            </p>
+
+            <h2>All 19 Official Material Design Color Families (500 Base HEX)</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Group</th>
+                        <th>Families &amp; 500 Base HEX</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Reds &amp; Pinks</strong></td>
+                        <td><code>Red</code> #F44336 · <code>Pink</code> #E91E63 · <code>Deep Orange</code> #FF5722</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purples &amp; Indigos</strong></td>
+                        <td><code>Purple</code> #9C27B0 · <code>Deep Purple</code> #673AB7 · <code>Indigo</code> #3F51B5</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Blues &amp; Teals</strong></td>
+                        <td><code>Blue</code> #2196F3 · <code>Light Blue</code> #03A9F4 · <code>Cyan</code> #00BCD4 · <code>Teal</code> #009688</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Greens &amp; Yellows</strong></td>
+                        <td><code>Green</code> #4CAF50 · <code>Light Green</code> #8BC34A · <code>Lime</code> #CDDC39 · <code>Yellow</code> #FFEB3B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ambers &amp; Neutrals</strong></td>
+                        <td><code>Amber</code> #FFC107 · <code>Orange</code> #FF9800 · <code>Brown</code> #795548 · <code>Grey</code> #9E9E9E · <code>Blue Grey</code> #607D8B</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Does this support Flutter Colors and Material UI (MUI) naming?</h3>
+            <p>
+                Yes. Multi-word families automatically format into camelCase for code exports—for example, <strong>Deep Purple 500</strong> copies as <code>deepPurple[500]</code> for MUI React and <code>Colors.deepPurple[500]</code> for Flutter.
+            </p>
+
+            <h3>How do I explore lighter or darker shades of the matched Material color?</h3>
+            <p>
+                Look at the horizontal strip right below the top 5 matches. It renders every official step (<code>50</code> through <code>900</code> and <code>A100–A700</code>) of the matched Material family—click any step to inspect or copy it.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/tailwind-color-finder/" class="link-button">Tailwind Color Finder</a>
+                <a href="/tools/dark-mode-converter/" class="link-button">Dark Mode Converter</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/color-name-finder/" class="link-button">Color Name Finder</a>
+                <a href="/tools/css-filter-generator/" class="link-button">CSS Filter Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Official 19 Google Material Design Color Families (254 Swatches) === */
+        const MD_FAMILIES = [
+            { label: 'Red', key: 'red', steps: [['50','#FFEBEE'],['100','#FFCDD2'],['200','#EF9A9A'],['300','#E57373'],['400','#EF5350'],['500','#F44336'],['600','#E53935'],['700','#D32F2F'],['800','#C62828'],['900','#B71C1C'],['A100','#FF8A80'],['A200','#FF5252'],['A400','#FF1744'],['A700','#D50000']] },
+            { label: 'Pink', key: 'pink', steps: [['50','#FCE4EC'],['100','#F8BBD0'],['200','#F48FB1'],['300','#F06292'],['400','#EC407A'],['500','#E91E63'],['600','#D81B60'],['700','#C2185B'],['800','#AD1457'],['900','#880E4F'],['A100','#FF80AB'],['A200','#FF4081'],['A400','#F50057'],['A700','#C51162']] },
+            { label: 'Purple', key: 'purple', steps: [['50','#F3E5F5'],['100','#E1BEE7'],['200','#CE93D8'],['300','#BA68C8'],['400','#AB47BC'],['500','#9C27B0'],['600','#8E24AA'],['700','#7B1FA2'],['800','#6A1B9A'],['900','#4A148C'],['A100','#EA80FC'],['A200','#E040FB'],['A400','#D500F9'],['A700','#AA00FF']] },
+            { label: 'Deep Purple', key: 'deepPurple', steps: [['50','#EDE7F6'],['100','#D1C4E9'],['200','#B39DDB'],['300','#9575CD'],['400','#7E57C2'],['500','#673AB7'],['600','#5E35B1'],['700','#512DA8'],['800','#4527A0'],['900','#311B92'],['A100','#B388FF'],['A200','#7C4DFF'],['A400','#651FFF'],['A700','#6200EA']] },
+            { label: 'Indigo', key: 'indigo', steps: [['50','#E8EAF6'],['100','#C5CAE9'],['200','#9FA8DA'],['300','#7986CB'],['400','#5C6BC0'],['500','#3F51B5'],['600','#3949AB'],['700','#303F9F'],['800','#283593'],['900','#1A237E'],['A100','#8C9EFF'],['A200','#536DFE'],['A400','#3D5AFE'],['A700','#304FFE']] },
+            { label: 'Blue', key: 'blue', steps: [['50','#E3F2FD'],['100','#BBDEFB'],['200','#90CAF9'],['300','#64B5F6'],['400','#42A5F5'],['500','#2196F3'],['600','#1E88E5'],['700','#1976D2'],['800','#1565C0'],['900','#0D47A1'],['A100','#82B1FF'],['A200','#448AFF'],['A400','#2979FF'],['A700','#2962FF']] },
+            { label: 'Light Blue', key: 'lightBlue', steps: [['50','#E1F5FE'],['100','#B3E5FC'],['200','#81D4FA'],['300','#4FC3F7'],['400','#29B6F6'],['500','#03A9F4'],['600','#039BE5'],['700','#0288D1'],['800','#0277BD'],['900','#01579B'],['A100','#80D8FF'],['A200','#40C4FF'],['A400','#00B0FF'],['A700','#0091EA']] },
+            { label: 'Cyan', key: 'cyan', steps: [['50','#E0F7FA'],['100','#B2EBF2'],['200','#80DEEA'],['300','#4DD0E1'],['400','#26C6DA'],['500','#00BCD4'],['600','#00ACC1'],['700','#0097A7'],['800','#00838F'],['900','#006064'],['A100','#84FFFF'],['A200','#18FFFF'],['A400','#00E5FF'],['A700','#00B8D4']] },
+            { label: 'Teal', key: 'teal', steps: [['50','#E0F2F1'],['100','#B2DFDB'],['200','#80CBC4'],['300','#4DB6AC'],['400','#26A69A'],['500','#009688'],['600','#00897B'],['700','#00796B'],['800','#00695C'],['900','#004D40'],['A100','#A7FFEB'],['A200','#64FFDA'],['A400','#1DE9B6'],['A700','#00BFA5']] },
+            { label: 'Green', key: 'green', steps: [['50','#E8F5E9'],['100','#C8E6C9'],['200','#A5D6A7'],['300','#81C784'],['400','#66BB6A'],['500','#4CAF50'],['600','#43A047'],['700','#388E3C'],['800','#2E7D32'],['900','#1B5E20'],['A100','#B9F6CA'],['A200','#69F0AE'],['A400','#00E676'],['A700','#00C853']] },
+            { label: 'Light Green', key: 'lightGreen', steps: [['50','#F1F8E9'],['100','#DCEDC8'],['200','#C5E1A5'],['300','#AED581'],['400','#9CCC65'],['500','#8BC34A'],['600','#7CB342'],['700','#689F38'],['800','#558B2F'],['900','#33691E'],['A100','#CCFF90'],['A200','#B2FF59'],['A400','#76FF03'],['A700','#64DD17']] },
+            { label: 'Lime', key: 'lime', steps: [['50','#F9FBE7'],['100','#F0F4C3'],['200','#E6EE9C'],['300','#DCE775'],['400','#D4E157'],['500','#CDDC39'],['600','#C0CA33'],['700','#AFB42B'],['800','#9E9D24'],['900','#827717'],['A100','#F4FF81'],['A200','#EEFF41'],['A400','#C6FF00'],['A700','#AEEA00']] },
+            { label: 'Yellow', key: 'yellow', steps: [['50','#FFFDE7'],['100','#FFF9C4'],['200','#FFF59D'],['300','#FFF176'],['400','#FFEE58'],['500','#FFEB3B'],['600','#FDD835'],['700','#FBC02D'],['800','#F9A825'],['900','#F57F17'],['A100','#FFFF8D'],['A200','#FFFF00'],['A400','#FFEA00'],['A700','#FFD600']] },
+            { label: 'Amber', key: 'amber', steps: [['50','#FFF8E1'],['100','#FFECB3'],['200','#FFE082'],['300','#FFD54F'],['400','#FFCA28'],['500','#FFC107'],['600','#FFB300'],['700','#FFA000'],['800','#FF8F00'],['900','#FF6F00'],['A100','#FFE57F'],['A200','#FFD740'],['A400','#FFC400'],['A700','#FFAB00']] },
+            { label: 'Orange', key: 'orange', steps: [['50','#FFF3E0'],['100','#FFE0B2'],['200','#FFCC80'],['300','#FFB74D'],['400','#FFA726'],['500','#FF9800'],['600','#FB8C00'],['700','#F57C00'],['800','#EF6C00'],['900','#E65100'],['A100','#FFD180'],['A200','#FFAB40'],['A400','#FF9100'],['A700','#FF6D00']] },
+            { label: 'Deep Orange', key: 'deepOrange', steps: [['50','#FBE9E7'],['100','#FFCCBC'],['200','#FFAB91'],['300','#FF8A65'],['400','#FF7043'],['500','#FF5722'],['600','#F4511E'],['700','#E64A19'],['800','#D84315'],['900','#BF360C'],['A100','#FF9E80'],['A200','#FF6E40'],['A400','#FF3D00'],['A700','#DD2C00']] },
+            { label: 'Brown', key: 'brown', steps: [['50','#EFEBE9'],['100','#D7CCC8'],['200','#BCAAA4'],['300','#A1887F'],['400','#8D6E63'],['500','#795548'],['600','#6D4C41'],['700','#5D4037'],['800','#4E342E'],['900','#3E2723']] },
+            { label: 'Grey', key: 'grey', steps: [['50','#FAFAFA'],['100','#F5F5F5'],['200','#EEEEEE'],['300','#E0E0E0'],['400','#BDBDBD'],['500','#9E9E9E'],['600','#757575'],['700','#616161'],['800','#424242'],['900','#212121']] },
+            { label: 'Blue Grey', key: 'blueGrey', steps: [['50','#ECEFF1'],['100','#CFD8DC'],['200','#B0BEC5'],['300','#90A4AE'],['400','#78909C'],['500','#607D8B'],['600','#546E7A'],['700','#455A64'],['800','#37474F'],['900','#263238']] }
+        ];
+
+        const DEG2RAD = Math.PI / 180, RAD2DEG = 180 / Math.PI;
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [mod360(h), max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=mod360(h); s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function rgbToLab(rgb) {
+            const lr=srgbToLinear(rgb[0]), lg=srgbToLinear(rgb[1]), lb=srgbToLinear(rgb[2]);
+            const x=(0.4124564*lr+0.3575761*lg+0.1804375*lb)/0.95047;
+            const y=(0.2126729*lr+0.7151522*lg+0.0721750*lb);
+            const z=(0.0193339*lr+0.1191920*lg+0.9503041*lb)/1.08883;
+            const f=t=>t>0.008856?Math.cbrt(t):(7.787*t)+(16/116);
+            const fx=f(x), fy=f(y), fz=f(z);
+            return { L:116*fy-16, a:500*(fx-fy), b:200*(fy-fz) };
+        }
+        function deltaE2000(lab1, lab2) {
+            const L1=lab1.L, a1=lab1.a, b1=lab1.b, L2=lab2.L, a2=lab2.a, b2=lab2.b;
+            const C1=Math.hypot(a1,b1), C2=Math.hypot(a2,b2), Cbar=(C1+C2)*0.5, Cbar7=Math.pow(Cbar,7);
+            const G=0.5*(1-Math.sqrt(Cbar7/(Cbar7+6103515625)));
+            const a1p=(1+G)*a1, a2p=(1+G)*a2, C1p=Math.hypot(a1p,b1), C2p=Math.hypot(a2p,b2);
+            const h1p=C1p===0?0:mod360(Math.atan2(b1,a1p)*RAD2DEG), h2p=C2p===0?0:mod360(Math.atan2(b2,a2p)*RAD2DEG);
+            const dLp=L2-L1, dCp=C2p-C1p;
+            let dhp=0;
+            if (C1p*C2p!==0){ if(Math.abs(h2p-h1p)<=180)dhp=h2p-h1p; else if(h2p-h1p>180)dhp=h2p-h1p-360; else dhp=h2p-h1p+360; }
+            const dHp=2*Math.sqrt(C1p*C2p)*Math.sin(dhp*0.5*DEG2RAD);
+            const Lbarp=(L1+L2)*0.5, Cbarp=(C1p+C2p)*0.5;
+            let Hbarp=h1p+h2p;
+            if (C1p*C2p!==0){ if(Math.abs(h1p-h2p)<=180)Hbarp=(h1p+h2p)*0.5; else if(h1p+h2p<360)Hbarp=(h1p+h2p+360)*0.5; else Hbarp=(h1p+h2p-360)*0.5; }
+            const T=1-0.17*Math.cos((Hbarp-30)*DEG2RAD)+0.24*Math.cos((2*Hbarp)*DEG2RAD)+0.32*Math.cos((3*Hbarp+6)*DEG2RAD)-0.20*Math.cos((4*Hbarp-63)*DEG2RAD);
+            const dTheta=30*Math.exp(-Math.pow((Hbarp-275)/25,2));
+            const Cbarp7=Math.pow(Cbarp,7), RC=2*Math.sqrt(Cbarp7/(Cbarp7+6103515625));
+            const L50=Lbarp-50, SL=1+(0.015*L50*L50)/Math.sqrt(20+L50*L50), SC=1+0.045*Cbarp, SH=1+0.015*Cbarp*T;
+            const RT=-Math.sin(2*dTheta*DEG2RAD)*RC;
+            const tL=dLp/SL, tC=dCp/SC, tH=dHp/SH;
+            return Math.sqrt(tL*tL+tC*tC+tH*tH+RT*tC*tH);
+        }
+
+        const MD_CATALOG = [];
+        const MD_BY_KEY = {};
+        MD_FAMILIES.forEach(fam => {
+            MD_BY_KEY[fam.key] = fam;
+            fam.steps.forEach(([step, hex]) => {
+                const rgb = parseHex(hex);
+                MD_CATALOG.push({
+                    name: `${fam.label} ${step}`,
+                    familyLabel: fam.label,
+                    familyKey: fam.key,
+                    slug: fam.label.toLowerCase().replace(/\s+/g, '-'),
+                    step,
+                    hex,
+                    rgb,
+                    lum: relativeLuminance(rgb),
+                    lab: rgbToLab(rgb)
+                });
+            });
+        });
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-material-finder-v1';
+        const state = { h: 208, s: 0.87, v: 0.90 };
+
+        /* === DOM === */
+        const viewportEl = document.getElementById('tool-viewport');
+        const hexInput = document.getElementById('hex-input');
+        const mdSearch = document.getElementById('md-search');
+        const searchDropdown = document.getElementById('search-dropdown');
+        const eyedropperBtn = document.getElementById('eyedropper-btn');
+        const heroKicker = document.getElementById('hero-kicker');
+        const heroToken = document.getElementById('hero-token');
+        const copyMuiBtn = document.getElementById('copy-mui');
+        const copyFlutterBtn = document.getElementById('copy-flutter');
+        const copyXmlBtn = document.getElementById('copy-xml');
+        const copyCssBtn = document.getElementById('copy-css');
+        const matchesGrid = document.getElementById('matches-grid');
+        const familyTitle = document.getElementById('family-title');
+        const familyStrip = document.getElementById('family-strip');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const toastEl = document.getElementById('toast');
+
+        if ('EyeDropper' in window) eyedropperBtn.hidden = false;
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg; toastEl.style.opacity = '1';
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || ('Copied ' + text)))
+                    .catch(() => fallbackCopy(text, label));
+            } else { fallbackCopy(text, label); }
+        }
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || ('Copied ' + text)); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        let currentHex = '#1E88E5';
+        let currentBest = MD_CATALOG[0];
+
+        function selectRgb(rgb, msg) {
+            const hsb = rgbToHsb(rgb);
+            state.h = hsb[1] === 0 ? state.h : hsb[0];
+            state.s = hsb[1]; state.v = hsb[2];
+            updateUI();
+            if (msg) showToast(msg);
+        }
+
+        function updateUI() {
+            const rgb = hsbToRgb(state.h, state.s, state.v);
+            const hex = rgbToHex(rgb);
+            currentHex = hex;
+            const lum = relativeLuminance(rgb);
+            const ink = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+
+            viewportEl.style.backgroundColor = hex;
+            viewportEl.style.color = ink;
+            viewportEl.classList.toggle('on-white-surface', lum > 0.72);
+
+            if (document.activeElement !== hexInput) hexInput.value = hex;
+
+            hueSlider.value = Math.round(state.h);
+            satSlider.value = state.s.toFixed(2);
+            briSlider.value = state.v.toFixed(2);
+            hueLabel.textContent = `Hue — ${Math.round(state.h)}°`;
+            satLabel.textContent = `Saturation — ${Math.round(state.s * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(state.v * 100)}%`;
+
+            const lab = rgbToLab(rgb);
+            const scored = MD_CATALOG.map(c => ({ ...c, de: deltaE2000(lab, c.lab) }));
+            scored.sort((a, b) => a.de - b.de);
+            const top5 = scored.slice(0, 5);
+            const best = top5[0];
+            currentBest = best;
+
+            const isExact = best.hex === hex || best.de < 0.35;
+            const pct = clamp(100 - best.de * 1.85, 0, 100);
+            heroKicker.textContent = isExact
+                ? `EXACT MATERIAL MATCH · ${best.hex} · ΔE 0.0`
+                : `CLOSEST MATERIAL MATCH · ${best.hex} · ${pct.toFixed(1)}% (ΔE ${best.de.toFixed(1)})`;
+            heroToken.textContent = best.name;
+
+            const stepKey = best.step.startsWith('A') ? `'${best.step}'` : best.step;
+            const flutterRef = best.step.startsWith('A')
+                ? `Colors.${best.familyKey}Accent[${best.step.slice(1)}]`
+                : `Colors.${best.familyKey}[${best.step}]`;
+            copyMuiBtn.textContent = `MUI: ${best.familyKey}[${stepKey}]`;
+            copyFlutterBtn.textContent = flutterRef;
+            copyCssBtn.textContent = `--md-${best.slug}-${best.step.toLowerCase()}`;
+
+            // Top 5 Chips
+            matchesGrid.innerHTML = '';
+            top5.forEach((item, i) => {
+                const cardInk = item.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                card.style.backgroundColor = item.hex;
+                card.style.color = cardInk;
+                card.innerHTML = `
+                    <div class="match-top"><span>#${i + 1}</span><span>ΔE ${item.de.toFixed(1)}</span></div>
+                    <div>
+                        <div class="match-name">${item.name}</div>
+                        <div class="match-hex">${item.hex}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => selectRgb(item.rgb, `Selected ${item.name} (${item.hex})`));
+                matchesGrid.appendChild(card);
+            });
+
+            // Matched Material Family Full Strip
+            const fam = MD_BY_KEY[best.familyKey];
+            familyTitle.textContent = `MATCHED FAMILY: ${fam.label.toUpperCase()} (${fam.steps.length} STEPS)`;
+            familyStrip.innerHTML = '';
+            fam.steps.forEach(([step, fHex]) => {
+                const fRgb = parseHex(fHex);
+                const fInk = relativeLuminance(fRgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const cell = document.createElement('div');
+                cell.className = 'family-cell' + (step === best.step ? ' is-matched' : '');
+                cell.style.backgroundColor = fHex;
+                cell.style.color = fInk;
+                cell.title = `${fam.label} ${step} (${fHex})`;
+                cell.innerHTML = `<span class="family-step">${step}</span><span class="family-hex">${fHex}</span>`;
+                cell.addEventListener('click', () => selectRgb(fRgb, `Selected ${fam.label} ${step} (${fHex})`));
+                familyStrip.appendChild(cell);
+            });
+
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function renderSearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) { searchDropdown.classList.remove('is-open'); return; }
+            const matches = MD_CATALOG
+                .filter(c => c.name.toLowerCase().includes(q) || c.familyKey.toLowerCase().includes(q) || c.hex.toLowerCase().includes(q))
+                .slice(0, 14);
+            searchDropdown.innerHTML = '';
+            if (!matches.length) {
+                searchDropdown.innerHTML = '<div class="search-item"><span class="search-meta">No Material color found</span></div>';
+            } else {
+                matches.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'search-item';
+                    row.innerHTML = `<div class="search-item-left"><span class="search-swatch" style="background:${item.hex}"></span><span>${item.name}</span></div><span class="search-meta">${item.hex}</span>`;
+                    row.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        mdSearch.value = ''; searchDropdown.classList.remove('is-open');
+                        selectRgb(item.rgb, `Loaded ${item.name} (${item.hex})`);
+                    });
+                    searchDropdown.appendChild(row);
+                });
+            }
+            searchDropdown.classList.add('is-open');
+        }
+
+        mdSearch.addEventListener('input', () => renderSearch(mdSearch.value));
+        mdSearch.addEventListener('focus', () => { if (mdSearch.value.trim()) renderSearch(mdSearch.value); });
+        mdSearch.addEventListener('blur', () => setTimeout(() => searchDropdown.classList.remove('is-open'), 150));
+        mdSearch.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const q = mdSearch.value.trim().toLowerCase();
+                const hit = MD_CATALOG.find(c => c.name.toLowerCase() === q) || MD_CATALOG.find(c => c.name.toLowerCase().includes(q));
+                if (hit) { mdSearch.value = ''; searchDropdown.classList.remove('is-open'); selectRgb(hit.rgb, `Loaded ${hit.name} (${hit.hex})`); }
+            } else if (e.key === 'Escape') searchDropdown.classList.remove('is-open');
+        });
+
+        hexInput.addEventListener('input', () => { const p = parseHex(hexInput.value); if (p) selectRgb(p); });
+        hexInput.addEventListener('blur', updateUI);
+        hueSlider.addEventListener('input', () => { state.h = parseFloat(hueSlider.value); updateUI(); });
+        satSlider.addEventListener('input', () => { state.s = parseFloat(satSlider.value); updateUI(); });
+        briSlider.addEventListener('input', () => { state.v = parseFloat(briSlider.value); updateUI(); });
+
+        document.getElementById('copy-input-hex').addEventListener('click', () => copyText(currentHex));
+        heroToken.addEventListener('click', () => copyText(currentBest.name));
+        copyMuiBtn.addEventListener('click', () => {
+            const stepKey = currentBest.step.startsWith('A') ? `'${currentBest.step}'` : currentBest.step;
+            copyText(`${currentBest.familyKey}[${stepKey}]`);
+        });
+        copyFlutterBtn.addEventListener('click', () => copyText(copyFlutterBtn.textContent));
+        copyXmlBtn.addEventListener('click', () => {
+            const xml = `<color name="md_${currentBest.slug.replace(/-/g,'_')}_${currentBest.step.toLowerCase()}">${currentBest.hex}</color>`;
+            copyText(xml, 'Copied Android XML!');
+        });
+        copyCssBtn.addEventListener('click', () => copyText(`${copyCssBtn.textContent}: ${currentBest.hex};`));
+
+        document.getElementById('snap-btn').addEventListener('click', () => selectRgb(currentBest.rgb, `Snapped to ${currentBest.name} (${currentBest.hex})`));
+        document.getElementById('random-btn').addEventListener('click', () => {
+            const pick = MD_CATALOG[Math.floor(Math.random() * MD_CATALOG.length)];
+            selectRgb(pick.rgb, `Loaded ${pick.name} (${pick.hex})`);
+        });
+
+        eyedropperBtn.addEventListener('click', async () => {
+            if (!('EyeDropper' in window)) return;
+            try {
+                const res = await new window.EyeDropper().open();
+                const p = parseHex(res.sRGBHex);
+                if (p) selectRgb(p, 'Picked ' + res.sRGBHex.toUpperCase());
+            } catch (e) {}
+        });
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (typeof saved.h === 'number') state.h = mod360(saved.h);
+                if (typeof saved.s === 'number') state.s = clamp(saved.s, 0, 1);
+                if (typeof saved.v === 'number') state.v = clamp(saved.v, 0, 1);
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>

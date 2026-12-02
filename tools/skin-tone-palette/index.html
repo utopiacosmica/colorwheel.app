@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Skin Tone Color Palette &amp; HEX Codes – Portrait &amp; Illustration</title>
+    <meta name="description" content="Generate realistic 6-step portrait skin tone palettes (Highlight, Lit Base, Midtone, Subsurface Blush, Core Shadow, Occlusion) across all 10 Monk Skin Tone levels, undertones, and lighting environments. Copy HEX, RGB, CSS, and SVG.">
+    <link rel="canonical" href="https://colorwheel.app/tools/skin-tone-palette/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/skin-tone-palette/">
+    <meta property="og:title" content="Free Skin Tone Color Palette &amp; HEX Code Studio (10 Inclusive Tones)">
+    <meta property="og:description" content="Create natural Highlight-to-Shadow portrait skin tone ramps with Cool, Neutral, Warm, and Olive undertones plus Studio, Golden Hour, and North Light presets.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Skin Tone Color Palette &amp; Portrait Mixing Guide">
+    <meta name="twitter:description" content="Inclusive 10-level skin tone HEX palette generator with highlight, subsurface blush, core shadow, and occlusion values for painters and illustrators.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Skin Tone Color Palette & Portrait Mixing Studio",
+          "url": "https://colorwheel.app/tools/skin-tone-palette/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free interactive skin tone color palette generator and portrait shading guide covering 10 inclusive skin depth levels, Cool/Neutral/Warm/Olive undertones, and 4 studio lighting conditions with HEX, RGB, Artist Value, CSS, and SVG export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Skin Tone Palette",
+              "item": "https://colorwheel.app/tools/skin-tone-palette/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do skin shadows look muddy when you only add black?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Adding pure gray or black lowers saturation and cools skin unevenly, creating chalky or muddy shadows. Real human skin exhibits subsurface scattering—light bounces through hemoglobin-rich tissue near the shadow terminator—making transitions warmer and richer in chroma before cooling slightly in deep occlusion."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do Cool, Neutral, Warm, and Olive skin undertones differ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cool undertones lean toward rose, pink, or plum hues; Warm undertones lean toward golden ochre, peach, or amber; Olive undertones contain a subtle yellow-green cast with lower red chroma; and Neutral undertones balance warm and cool evenly across every depth level."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I import these skin tone palettes into Procreate, Photoshop, or Figma?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click COPY SVG to paste labeled vector swatches straight onto any Figma, Illustrator, or Photoshop canvas, click COPY HEX for a quick reference list, or click any column to copy its individual HEX code."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12.5px;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 12.5px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Below Fixed 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* 6-Column Portrait Ramp Stage */
+        .ramp-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            width: 100%;
+        }
+
+        .ramp-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 10px 16px;
+            box-sizing: border-box;
+            cursor: pointer;
+            position: relative;
+            text-align: center;
+            transition: filter 0.12s ease;
+        }
+
+        .ramp-col:hover {
+            filter: brightness(1.03);
+        }
+
+        .ramp-col.is-local::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 5px;
+            background-color: currentColor;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .col-top,
+        .col-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .role-badge {
+            background-color: white;
+            color: var(--color-text);
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .role-note {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.86;
+            line-height: 1.3;
+            max-width: 140px;
+        }
+
+        .col-hex {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .col-meta {
+            font-size: 11px;
+            opacity: 0.86;
+            line-height: 1.35;
+        }
+
+        .col-copy {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+        .ramp-col:hover .col-copy {
+            opacity: 0.9;
+        }
+
+        /* Bottom Control Deck */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: background-color 0.14s ease;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 10-Step Inclusive Monk Scale Swatch Buttons */
+        .mst-strip {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .mst-btn {
+            all: unset;
+            width: 34px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid white;
+            box-sizing: border-box;
+            user-select: none;
+            transition: transform 0.1s ease;
+        }
+
+        .on-white-surface .mst-btn {
+            border-color: var(--color-text);
+        }
+
+        .mst-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .mst-btn.is-active {
+            outline: 2px solid var(--color-text);
+            outline-offset: 1px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 9px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .swatch-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            vertical-align: -2px;
+            margin-right: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .ramp-stage {
+                grid-template-columns: 1fr;
+            }
+            .ramp-col {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 14px 16px;
+                text-align: left;
+            }
+            .col-top,
+            .col-bottom {
+                width: auto;
+                align-items: flex-start;
+            }
+            .col-bottom {
+                align-items: flex-end;
+                text-align: right;
+            }
+            .col-copy {
+                display: none;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Skin Tone Color Palette Studio -->
+    <main class="tool-viewport">
+
+        <!-- 6-Step Portrait Painting & Digital Illustration Ramp -->
+        <section id="ramp-stage" class="ramp-stage" aria-label="6-Step Portrait Skin Tone Ramp"></section>
+
+        <!-- Bottom Controls -->
+        <section id="controls-section" class="controls-section" aria-label="Skin Tone Palette Controls">
+
+            <!-- Row 1: 10 Inclusive Monk Skin Tone Scale Presets + Export -->
+            <div class="controls-row">
+                <div class="control-group">
+                    <div class="tool-text-box">TONE (1–10)</div>
+                    <div id="mst-strip" class="mst-strip" role="group" aria-label="10 Inclusive Skin Tone Depth Levels"></div>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Export Skin Tone Palette">
+                    <button id="copy-css-btn" class="tool-button" type="button">COPY CSS</button>
+                    <button id="copy-svg-btn" class="tool-button" type="button">COPY SVG</button>
+                    <button id="copy-hex-btn" class="tool-button" type="button">COPY HEX LIST</button>
+                </div>
+            </div>
+
+            <!-- Row 2: Undertone & Lighting Environment -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Skin Undertone">
+                    <div class="tool-text-box">UNDERTONE</div>
+                    <button class="tool-button undertone-btn" data-undertone="cool" type="button">COOL (ROSE)</button>
+                    <button class="tool-button undertone-btn is-active" data-undertone="neutral" type="button">NEUTRAL</button>
+                    <button class="tool-button undertone-btn" data-undertone="warm" type="button">WARM (GOLDEN)</button>
+                    <button class="tool-button undertone-btn" data-undertone="olive" type="button">OLIVE</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Lighting Environment">
+                    <div class="tool-text-box">LIGHTING</div>
+                    <button class="tool-button light-btn is-active" data-light="studio" type="button">STUDIO</button>
+                    <button class="tool-button light-btn" data-light="golden" type="button">GOLDEN HOUR</button>
+                    <button class="tool-button light-btn" data-light="north" type="button">NORTH LIGHT</button>
+                    <button class="tool-button light-btn" data-light="twilight" type="button">COOL RIM</button>
+                </div>
+            </div>
+
+            <!-- Row 3: Fine-Tuning Sliders -->
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div id="depth-label" class="tool-text-box" style="text-align:left;">Melanin Depth — 40% (Medium)</div>
+                    <input type="range" class="slider" id="depth-slider" min="0" max="100" step="1" value="40" aria-label="Skin Tone Depth">
+                </div>
+                <div class="slider-block">
+                    <div id="warmth-label" class="tool-text-box" style="text-align:left;">Undertone Shift — 0 (Neutral)</div>
+                    <input type="range" class="slider" id="warmth-slider" min="-20" max="20" step="1" value="0" aria-label="Undertone Warmth Shift">
+                </div>
+                <div class="slider-block">
+                    <div id="sss-label" class="tool-text-box" style="text-align:left;">Subsurface Flush — 55%</div>
+                    <input type="range" class="slider" id="sss-slider" min="10" max="100" step="1" value="55" aria-label="Subsurface Scattering Saturation">
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content & Monk Skin Tone HEX Chart -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Skin Tone Color Palette &amp; HEX Code Chart for Portraits, Art &amp; Design</h1>
+            <p>
+                Build lifelike, cohesive <strong>skin tone color palettes</strong> for digital illustration, oil and watercolor portraiture, character design, and inclusive UI avatars. Select any of <strong>10 inclusive skin depth levels</strong> (inspired by the <strong>Monk Skin Tone Scale</strong>), tune <strong>Cool, Neutral, Warm, or Olive undertones</strong>, and shift the entire 6-part value ramp for <strong>Studio, Golden Hour, North Light, or Cool Twilight</strong> lighting.
+            </p>
+
+            <h2>10 Inclusive Skin Tone HEX &amp; RGB Reference Chart (Monk Scale 1–10)</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Level</th>
+                        <th>Description</th>
+                        <th>Reference HEX</th>
+                        <th>RGB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>MST 1</strong></td><td><span class="swatch-dot" style="background:#F6EDE4;"></span>Porcelain Fair</td><td><code>#F6EDE4</code></td><td>246, 237, 228</td></tr>
+                    <tr><td><strong>MST 2</strong></td><td><span class="swatch-dot" style="background:#F3E7DB;"></span>Light Ivory</td><td><code>#F3E7DB</code></td><td>243, 231, 219</td></tr>
+                    <tr><td><strong>MST 3</strong></td><td><span class="swatch-dot" style="background:#F7EAD0;"></span>Soft Warm Beige</td><td><code>#F7EAD0</code></td><td>247, 234, 208</td></tr>
+                    <tr><td><strong>MST 4</strong></td><td><span class="swatch-dot" style="background:#EADABA;"></span>Light Golden Sand</td><td><code>#EADABA</code></td><td>234, 218, 186</td></tr>
+                    <tr><td><strong>MST 5</strong></td><td><span class="swatch-dot" style="background:#D7BD96;"></span>Medium Warm Tan</td><td><code>#D7BD96</code></td><td>215, 189, 150</td></tr>
+                    <tr><td><strong>MST 6</strong></td><td><span class="swatch-dot" style="background:#A07E56;"></span>Rich Caramel / Bronze</td><td><code>#A07E56</code></td><td>160, 126, 86</td></tr>
+                    <tr><td><strong>MST 7</strong></td><td><span class="swatch-dot" style="background:#825C43;"></span>Warm Chestnut</td><td><code>#825C43</code></td><td>130, 92, 67</td></tr>
+                    <tr><td><strong>MST 8</strong></td><td><span class="swatch-dot" style="background:#604134;"></span>Deep Umber Brown</td><td><code>#604134</code></td><td>96, 65, 52</td></tr>
+                    <tr><td><strong>MST 9</strong></td><td><span class="swatch-dot" style="background:#3A312A;"></span>Dark Mahogany</td><td><code>#3A312A</code></td><td>58, 49, 42</td></tr>
+                    <tr><td><strong>MST 10</strong></td><td><span class="swatch-dot" style="background:#292420;"></span>Deep Espresso</td><td><code>#292420</code></td><td>41, 36, 32</td></tr>
+                </tbody>
+            </table>
+
+            <h2>How Portrait Painters Use the 6 Skin Ramp Roles</h2>
+            <ul>
+                <li><strong>Highlight &amp; Lit Base:</strong> Specular skin oils reflect the light source color directly—cooler under blue sky / North Light and warmer under Golden Hour sun.</li>
+                <li><strong>Midtone (Local Skin):</strong> Your subject's true local skin value and undertone, anchored in the mid-lit planes of the face and limbs.</li>
+                <li><strong>Subsurface / Blush:</strong> Translucent reddish warmth where light passes through capillaries (cheeks, tip of the nose, ears, lips, knuckles, and shadow terminators).</li>
+                <li><strong>Core Shadow &amp; Occlusion:</strong> Never mix flat black into skin—hue-shifted shadows preserve living warmth and chromatic depth across both light and deep complexions.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why is there a dedicated Subsurface / Blush swatch in every palette?</h3>
+            <p>
+                Human skin is semi-translucent. Placing a subtle warm red-amber transition along the shadow terminator and across vascular areas (ears, nose, cheeks) immediately makes digital and oil portraits look alive instead of waxy or gray.
+            </p>
+
+            <h3>How do I paste this palette directly into Figma, Illustrator, or Photoshop?</h3>
+            <p>
+                Click <strong>COPY SVG</strong> to copy crisp labeled vector swatches, or click any single column to copy its exact HEX code to your clipboard.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Inclusive 10-Level Monk Skin Tone Anchor Points === */
+        const MST_PRESETS = [
+            { id: 1, name: 'Porcelain', hex: '#F6EDE4', depth: 5 },
+            { id: 2, name: 'Ivory',     hex: '#F3E7DB', depth: 14 },
+            { id: 3, name: 'Warm Beige',hex: '#F0D5B8', depth: 24 },
+            { id: 4, name: 'Golden Sand',hex: '#E2C29B', depth: 34 },
+            { id: 5, name: 'Medium Tan',hex: '#CE9F76', depth: 45 },
+            { id: 6, name: 'Caramel',   hex: '#A87851', depth: 57 },
+            { id: 7, name: 'Chestnut',  hex: '#84583D', depth: 68 },
+            { id: 8, name: 'Deep Umber',hex: '#613E2E', depth: 79 },
+            { id: 9, name: 'Mahogany',  hex: '#422B22', depth: 90 },
+            { id: 10, name: 'Espresso', hex: '#2B1D17', depth: 100 }
+        ];
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function linearToSrgb(c) { c=clamp(c,0,1); return Math.round((c<=0.0031308 ? 12.92*c : 1.055*Math.pow(c,1/2.4)-0.055)*255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+
+        function rgbToLabL(rgb) {
+            const lr=srgbToLinear(rgb[0]), lg=srgbToLinear(rgb[1]), lb=srgbToLinear(rgb[2]);
+            const y = 0.2126729*lr + 0.7151522*lg + 0.0721750*lb;
+            const fy = y > 0.008856 ? Math.cbrt(y) : (7.787*y) + (16/116);
+            return clamp((116*fy - 16) / 10, 0, 10);
+        }
+
+        function oklchToRgb(L, C, H) {
+            L = clamp(L, 0.06, 0.99);
+            C = clamp(C, 0, 0.28);
+            const rad = mod360(H) * Math.PI / 180, cosH = Math.cos(rad), sinH = Math.sin(rad);
+            const toLin = (c) => {
+                const a = c * cosH, b = c * sinH;
+                const l_ = L + 0.3963377774*a + 0.2158037573*b;
+                const m_ = L - 0.1055613458*a - 0.0638541728*b;
+                const s_ = L - 0.0894841775*a - 1.2914855480*b;
+                const l = l_*l_*l_, m = m_*m_*m_, s = s_*s_*s_;
+                return [
+                    +4.0767416621*l - 3.3077115913*m + 0.2309699292*s,
+                    -1.2684380046*l + 2.6097574011*m - 0.3413193965*s,
+                    -0.0041960863*l - 0.7034186147*m + 1.7076147010*s
+                ];
+            };
+            const inGamut = (c) => {
+                const lin = toLin(c);
+                return lin[0] >= -0.001 && lin[0] <= 1.001 && lin[1] >= -0.001 && lin[1] <= 1.001 && lin[2] >= -0.001 && lin[2] <= 1.001;
+            };
+            let lo = 0, hi = C;
+            if (!inGamut(C)) {
+                for (let i = 0; i < 14; i++) {
+                    const mid = (lo + hi) * 0.5;
+                    if (inGamut(mid)) lo = mid; else hi = mid;
+                }
+                C = lo;
+            }
+            const lin = toLin(C);
+            return [linearToSrgb(lin[0]), linearToSrgb(lin[1]), linearToSrgb(lin[2])];
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-skintone-v1';
+        const state = {
+            depth: 45,          // 0 (Porcelain) .. 100 (Deep Espresso)
+            undertone: 'neutral', // 'cool' | 'neutral' | 'warm' | 'olive'
+            warmth: 0,          // -20 .. +20 fine hue shift
+            lighting: 'studio', // 'studio' | 'golden' | 'north' | 'twilight'
+            sss: 55             // 10 .. 100 subsurface flush intensity
+        };
+
+        /* === Perceptual OKLCH Skin Tone Ramp Synthesis === */
+        function buildSkinRamp() {
+            const d = state.depth / 100; // 0 light -> 1 deep
+            // Base perceptual lightness from porcelain (~0.93) to deep espresso (~0.25)
+            const baseL = 0.93 - d * 0.67;
+
+            // Natural human skin chroma peaks in medium-tan/caramel tones and tapers at porcelain & deepest espresso
+            let baseC = 0.032 + Math.sin(d * Math.PI) * 0.068 + (1 - d) * 0.012;
+            let baseH = 56 - d * 12; // Natural OKLCH skin hue sits around ~44°–60° (peach-ochre to warm umber)
+
+            if (state.undertone === 'cool') {
+                baseH -= 13;
+                baseC *= 0.96;
+            } else if (state.undertone === 'warm') {
+                baseH += 10;
+                baseC *= 1.12;
+            } else if (state.undertone === 'olive') {
+                baseH += 19;
+                baseC *= 0.84;
+            }
+
+            baseH += state.warmth * 0.7;
+
+            // Lighting environment modifiers (highlight hue/chroma vs shadow hue/chroma)
+            const LIGHT_PROFILES = {
+                studio:   { hiH: 4,   hiC: 0.62, shH: -8,  shC: 1.05, occH: -14 },
+                golden:   { hiH: 14,  hiC: 1.05, shH: -16, shC: 0.95, occH: -28 },
+                north:    { hiH: -18, hiC: 0.45, shH: 6,   shC: 1.10, occH: -6  },
+                twilight: { hiH: -45, hiC: 0.55, shH: -22, shC: 0.88, occH: -42 }
+            };
+            const lp = LIGHT_PROFILES[state.lighting] || LIGHT_PROFILES.studio;
+            const sssFactor = state.sss / 100;
+
+            const roles = [
+                {
+                    role: 'HIGHLIGHT',
+                    note: 'Nose bridge, forehead & specular',
+                    L: clamp(baseL + 0.09 + d * 0.08, 0.40, 0.98),
+                    C: clamp(baseC * lp.hiC * (1 - d * 0.25), 0.012, 0.09),
+                    H: baseH + lp.hiH
+                },
+                {
+                    role: 'LIT BASE',
+                    note: 'Primary illuminated planes',
+                    L: clamp(baseL + 0.045 + d * 0.035, 0.32, 0.95),
+                    C: clamp(baseC * 0.92, 0.02, 0.12),
+                    H: baseH + lp.hiH * 0.45
+                },
+                {
+                    role: 'MIDTONE',
+                    note: 'True local skin color',
+                    isLocal: true,
+                    L: baseL,
+                    C: baseC,
+                    H: baseH
+                },
+                {
+                    role: 'SUBSURFACE',
+                    note: 'Cheeks, ears, lips & shadow edge',
+                    L: clamp(baseL - 0.06 - (1 - d) * 0.04, 0.22, 0.85),
+                    C: clamp(baseC * (1.12 + sssFactor * 0.55) + 0.018 * sssFactor, 0.04, 0.165),
+                    H: baseH - (14 + sssFactor * 12)
+                },
+                {
+                    role: 'CORE SHADOW',
+                    note: 'Form turn & jaw shadow',
+                    L: clamp(baseL - 0.15 - (1 - d) * 0.06, 0.16, 0.74),
+                    C: clamp(baseC * lp.shC * (0.95 + (1 - d) * 0.15), 0.025, 0.12),
+                    H: baseH + lp.shH
+                },
+                {
+                    role: 'OCCLUSION',
+                    note: 'Deepest crevices & ambient dark',
+                    L: clamp(baseL - 0.26 - (1 - d) * 0.10, 0.11, 0.56),
+                    C: clamp(baseC * 0.72, 0.015, 0.085),
+                    H: baseH + lp.occH
+                }
+            ];
+
+            return roles.map(item => {
+                const rgb = oklchToRgb(item.L, item.C, item.H);
+                const hex = rgbToHex(rgb);
+                return {
+                    ...item,
+                    rgb,
+                    hex,
+                    lum: relativeLuminance(rgb),
+                    val10: rgbToLabL(rgb)
+                };
+            });
+        }
+
+        /* === DOM === */
+        const stageEl = document.getElementById('ramp-stage');
+        const controlsEl = document.getElementById('controls-section');
+        const mstStrip = document.getElementById('mst-strip');
+        const depthSlider = document.getElementById('depth-slider');
+        const warmthSlider = document.getElementById('warmth-slider');
+        const sssSlider = document.getElementById('sss-slider');
+        const depthLabel = document.getElementById('depth-label');
+        const warmthLabel = document.getElementById('warmth-label');
+        const sssLabel = document.getElementById('sss-label');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg; toastEl.style.opacity = '1';
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || ('Copied ' + text)))
+                    .catch(() => fallbackCopy(text, label));
+            } else { fallbackCopy(text, label); }
+        }
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || ('Copied ' + text)); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        // Build 10 Monk Skin Tone Quick Preset Buttons
+        MST_PRESETS.forEach(p => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mst-btn';
+            btn.dataset.depth = String(p.depth);
+            btn.style.backgroundColor = p.hex;
+            btn.style.color = p.id <= 5 ? '#1D1D1F' : '#FFFFFF';
+            btn.title = `MST ${p.id}: ${p.name}`;
+            btn.textContent = String(p.id);
+            btn.addEventListener('click', () => {
+                state.depth = p.depth;
+                updateUI();
+            });
+            mstStrip.appendChild(btn);
+        });
+
+        let lastRamp = [];
+
+        function depthWord(d) {
+            if (d < 15) return 'Fair';
+            if (d < 35) return 'Light';
+            if (d < 55) return 'Medium';
+            if (d < 75) return 'Tan / Rich';
+            return 'Deep';
+        }
+
+        function updateUI() {
+            const ramp = buildSkinRamp();
+            lastRamp = ramp;
+            stageEl.innerHTML = '';
+
+            ramp.forEach(item => {
+                const ink = item.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                const col = document.createElement('div');
+                col.className = 'ramp-col' + (item.isLocal ? ' is-local' : '');
+                col.style.backgroundColor = item.hex;
+                col.style.color = ink;
+
+                col.innerHTML = `
+                    <div class="col-top">
+                        <div class="role-badge">${item.role}</div>
+                        <div class="role-note">${item.note}</div>
+                    </div>
+                    <div class="col-bottom">
+                        <div class="col-hex">${item.hex}</div>
+                        <div class="col-meta">RGB ${item.rgb[0]}, ${item.rgb[1]}, ${item.rgb[2]}<br>Value ${item.val10.toFixed(1)} / 10</div>
+                        <div class="col-copy">CLICK TO COPY</div>
+                    </div>
+                `;
+                col.addEventListener('click', () => copyText(item.hex, `Copied ${item.role}: ${item.hex}`));
+                stageEl.appendChild(col);
+            });
+
+            // Tint bottom controls cleanly with Local Midtone
+            const local = ramp[2];
+            controlsEl.style.backgroundColor = local.hex;
+            controlsEl.classList.toggle('on-white-surface', local.lum > 0.65);
+
+            depthSlider.value = state.depth;
+            warmthSlider.value = state.warmth;
+            sssSlider.value = state.sss;
+
+            depthLabel.textContent = `Melanin Depth — ${state.depth}% (${depthWord(state.depth)})`;
+            warmthLabel.textContent = `Undertone Shift — ${state.warmth > 0 ? '+' : ''}${state.warmth}`;
+            sssLabel.textContent = `Subsurface Flush — ${state.sss}%`;
+
+            document.querySelectorAll('.undertone-btn').forEach(b => b.classList.toggle('is-active', b.dataset.undertone === state.undertone));
+            document.querySelectorAll('.light-btn').forEach(b => b.classList.toggle('is-active', b.dataset.light === state.lighting));
+
+            // Highlight nearest MST preset button
+            let nearestIdx = 0, bestDiff = Infinity;
+            MST_PRESETS.forEach((p, i) => {
+                const diff = Math.abs(p.depth - state.depth);
+                if (diff < bestDiff) { bestDiff = diff; nearestIdx = i; }
+            });
+            mstStrip.querySelectorAll('.mst-btn').forEach((b, i) => b.classList.toggle('is-active', i === nearestIdx));
+
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        depthSlider.addEventListener('input', () => { state.depth = parseInt(depthSlider.value, 10); updateUI(); });
+        warmthSlider.addEventListener('input', () => { state.warmth = parseInt(warmthSlider.value, 10); updateUI(); });
+        sssSlider.addEventListener('input', () => { state.sss = parseInt(sssSlider.value, 10); updateUI(); });
+
+        document.querySelectorAll('.undertone-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.undertone = btn.dataset.undertone; updateUI(); });
+        });
+
+        document.querySelectorAll('.light-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.lighting = btn.dataset.light; updateUI(); });
+        });
+
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const lines = lastRamp.map(r => `  --skin-${r.role.toLowerCase().replace(/\s+/g,'-')}: ${r.hex};`).join('\n');
+            copyText(`:root {\n${lines}\n}`, 'Copied Skin Tone CSS variables!');
+        });
+
+        document.getElementById('copy-svg-btn').addEventListener('click', () => {
+            const w = 140, totalW = w * lastRamp.length;
+            const rects = lastRamp.map((r, i) => {
+                const txt = r.lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                return `  <rect x="${i*w}" y="0" width="${w}" height="220" fill="${r.hex}"/>\n  <text x="${i*w+w/2}" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${txt}">${r.hex}</text>`;
+            }).join('\n');
+            copyText(`<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="220" viewBox="0 0 ${totalW} 220">\n${rects}\n</svg>`, 'Copied SVG swatches for Figma/Photoshop!');
+        });
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => {
+            const list = lastRamp.map(r => r.hex).join(', ');
+            copyText(list, 'Copied HEX list: ' + list);
+        });
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (typeof saved.depth === 'number') state.depth = clamp(saved.depth, 0, 100);
+                if (['cool','neutral','warm','olive'].includes(saved.undertone)) state.undertone = saved.undertone;
+                if (typeof saved.warmth === 'number') state.warmth = clamp(saved.warmth, -20, 20);
+                if (['studio','golden','north','twilight'].includes(saved.lighting)) state.lighting = saved.lighting;
+                if (typeof saved.sss === 'number') state.sss = clamp(saved.sss, 10, 100);
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>

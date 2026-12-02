@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free CSS Mesh Gradient Generator – Aura Backgrounds, SVG &amp; PNG</title>
+    <meta name="description" content="Create smooth multi-point CSS mesh and aura gradients interactively. Drag glowing color orbs directly on the canvas, press Spacebar for fresh harmonious meshes, add subtle grain, and export pure CSS, SVG, or 1920×1080 PNG wallpapers.">
+    <link rel="canonical" href="https://colorwheel.app/tools/mesh-gradient-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/mesh-gradient-generator/">
+    <meta property="og:title" content="Free CSS Mesh Gradient Generator – Draggable Orbs &amp; PNG Export">
+    <meta property="og:description" content="Design organic multi-color CSS mesh gradients with draggable handles, Spacebar randomization, optional film grain, and one-click CSS, SVG, and Full HD PNG export.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free CSS Mesh Gradient Generator">
+    <meta name="twitter:description" content="Interactive multi-point CSS mesh &amp; aura gradient builder with draggable color orbs and instant CSS, SVG, and PNG download.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free CSS Mesh Gradient Generator",
+          "url": "https://colorwheel.app/tools/mesh-gradient-generator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free interactive multi-point CSS mesh gradient and aura background builder with draggable color handles, Spacebar palette generation, film grain texture, pure CSS output, SVG vector export, and 1920x1080 PNG download."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mesh Gradient Generator",
+              "item": "https://colorwheel.app/tools/mesh-gradient-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do CSS mesh gradients work without images or WebGL?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A pure CSS mesh gradient stacks multiple offset radial-gradient() layers on top of a solid base background-color. Each orb fades smoothly from full color at its X/Y coordinates to transparent, blending organically in every modern browser with zero extra network requests."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I download my mesh gradient as a high-resolution PNG or Figma SVG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click DOWNLOAD PNG to render a crisp 1920×1080 Full HD wallpaper directly in your browser (including optional film grain), or click COPY SVG to paste a scalable vector mesh directly into Figma, Illustrator, or Sketch."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I move or recolor individual orbs on the mesh?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Drag any numbered handle (1–5) directly across the gradient canvas to reposition its glow. Click any handle—or the BASE / ORB buttons below—to adjust its exact HEX code or Hue, Saturation, and Brightness sliders."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12.5px;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 12.5px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            font-weight: 500;
+            font-size: 12.5px;
+            width: 96px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .swatch-pip {
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            border: 1px solid rgba(0, 0, 0, 0.22);
+            flex-shrink: 0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        /* Exact Full-Viewport Below Fixed 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Live Mesh Gradient Stage */
+        .mesh-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .grain-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            mix-blend-mode: overlay;
+            background-repeat: repeat;
+        }
+
+        .orb-handle {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            transform: translate(-50%, -50%);
+            border: 2px solid white;
+            box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.55), 0 4px 14px rgba(0, 0, 0, 0.3);
+            cursor: grab;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            box-sizing: border-box;
+            user-select: none;
+            touch-action: none;
+            transition: transform 0.08s ease;
+        }
+
+        .orb-handle:active {
+            cursor: grabbing;
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+
+        .orb-handle.is-selected {
+            border-width: 3px;
+            box-shadow: 0 0 0 2px #1D1D1F, 0 6px 18px rgba(0, 0, 0, 0.38);
+        }
+
+        .mesh-stage.pins-hidden .orb-handle {
+            display: none;
+        }
+
+        /* Bottom Control Deck */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            background-color: #1D1D1F;
+            border-top: 1px solid #2e2e32;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px 20px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .sliders-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .mesh-stage {
+                min-height: 360px;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Interactive Mesh Gradient Generator -->
+    <main class="tool-viewport">
+
+        <!-- Interactive Draggable Mesh Stage -->
+        <section id="mesh-stage" class="mesh-stage" aria-label="Interactive Mesh Gradient Canvas">
+            <div id="grain-layer" class="grain-layer"></div>
+        </section>
+
+        <!-- Bottom Control Panel -->
+        <section class="controls-section" aria-label="Mesh Gradient Controls">
+
+            <!-- Row 1: Actions, Presets & Export -->
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Mesh Actions">
+                    <button id="random-btn" class="tool-button" type="button" style="font-weight:600;">RANDOMIZE (SPACE)</button>
+                    <button id="shuffle-pos-btn" class="tool-button" type="button">SHUFFLE POSITIONS</button>
+                    <button id="pins-btn" class="tool-button" type="button">HIDE PINS</button>
+                    <button id="grain-btn" class="tool-button" type="button">GRAIN: OFF</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Export Mesh">
+                    <button id="copy-css-btn" class="tool-button" type="button">COPY CSS</button>
+                    <button id="download-png-btn" class="tool-button" type="button">DOWNLOAD PNG</button>
+                    <button id="copy-svg-btn" class="tool-button" type="button">COPY SVG</button>
+                    <button id="copy-hex-btn" class="tool-button" type="button">COPY HEX</button>
+                </div>
+            </div>
+
+            <!-- Row 2: Active Node Swatches, HEX Input & Curated Presets -->
+            <div class="controls-row">
+                <div id="node-tabs" class="control-group" role="group" aria-label="Mesh Color Stops"></div>
+
+                <div class="control-group" role="group" aria-label="Mesh Presets">
+                    <input type="text" id="node-hex-input" class="tool-text-field" aria-label="Selected Orb HEX">
+                    <button class="tool-button preset-btn" data-preset="aura" type="button">Apple Aura</button>
+                    <button class="tool-button preset-btn" data-preset="sunset" type="button">Sunset Silk</button>
+                    <button class="tool-button preset-btn" data-preset="ocean" type="button">Ocean Glass</button>
+                    <button class="tool-button preset-btn" data-preset="aurora" type="button">Aurora</button>
+                    <button class="tool-button preset-btn" data-preset="obsidian" type="button">Obsidian Neon</button>
+                </div>
+            </div>
+
+            <!-- Row 3: Selected Node HSB + Global Orb Spread -->
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div id="hue-label" class="tool-text-box" style="text-align:left;">Orb 1 · Hue — 220°</div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+                <div class="slider-block">
+                    <div id="sat-label" class="tool-text-box" style="text-align:left;">Saturation — 85%</div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+                <div class="slider-block">
+                    <div id="bri-label" class="tool-text-box" style="text-align:left;">Brightness — 95%</div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+                <div class="slider-block">
+                    <div id="spread-label" class="tool-text-box" style="text-align:left;">Orb Softness — 56%</div>
+                    <input type="range" class="slider" id="spread-slider" min="35" max="85" step="1" value="56" aria-label="Orb Softness">
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free CSS Mesh Gradient Generator – Draggable Multi-Point Aura Backgrounds</h1>
+            <p>
+                Design fluid, organic <strong>CSS mesh gradients</strong> and <strong>aura wallpapers</strong> in seconds. Drag any of the 5 glowing color orbs directly across the live canvas, press <strong>Spacebar</strong> to generate harmonious new color combinations, dial in optional <strong>film grain</strong> texture, and export lightweight <strong>pure CSS</strong>, scalable <strong>SVG</strong> for Figma/Illustrator, or a crisp <strong>1920×1080 PNG wallpaper</strong>.
+            </p>
+
+            <h2>Pure CSS Mesh Gradients with Zero Libraries</h2>
+            <p>
+                Unlike heavy WebGL shaders or large JPEG hero images, clicking <strong>COPY CSS</strong> outputs standard multi-layered CSS <code>radial-gradient()</code> syntax over a base <code>background-color</code>—rendering instantaneously in Chrome, Safari, Firefox, and iOS/Android webviews at any resolution.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I hide the numbered pins to preview the clean gradient?</h3>
+            <p>
+                Click <strong>HIDE PINS</strong> in the bottom bar to inspect the uninterrupted full-screen gradient, and click <strong>SHOW PINS</strong> whenever you want to drag orbs again.
+            </p>
+
+            <h3>Does the downloaded 1920×1080 PNG include the Grain effect?</h3>
+            <p>
+                Yes. When <strong>GRAIN</strong> is set to <code>SOFT</code> or <code>BOLD</code>, the exported Full HD PNG renders the matching subtle grain texture to prevent 8-bit gradient banding on large monitors.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-blender/" class="link-button">Color Blender</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) { return '#' + rgb.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [mod360(h), max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=mod360(h); s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+
+        const PRESETS = {
+            aura: {
+                base: '#1E1B4B',
+                orbs: [
+                    { hex: '#6366F1', x: 18, y: 24 },
+                    { hex: '#EC4899', x: 78, y: 22 },
+                    { hex: '#38BDF8', x: 24, y: 78 },
+                    { hex: '#F59E0B', x: 76, y: 76 },
+                    { hex: '#A855F7', x: 50, y: 48 }
+                ]
+            },
+            sunset: {
+                base: '#FFF1E6',
+                orbs: [
+                    { hex: '#FB7185', x: 16, y: 26 },
+                    { hex: '#FDBA74', x: 82, y: 24 },
+                    { hex: '#F472B6', x: 74, y: 78 },
+                    { hex: '#FDE047', x: 28, y: 76 },
+                    { hex: '#C084FC', x: 52, y: 42 }
+                ]
+            },
+            ocean: {
+                base: '#082F49',
+                orbs: [
+                    { hex: '#0EA5E9', x: 20, y: 25 },
+                    { hex: '#2DD4BF', x: 80, y: 30 },
+                    { hex: '#2563EB', x: 26, y: 80 },
+                    { hex: '#67E8F9', x: 75, y: 78 },
+                    { hex: '#818CF8', x: 50, y: 50 }
+                ]
+            },
+            aurora: {
+                base: '#052E16',
+                orbs: [
+                    { hex: '#10B981', x: 22, y: 30 },
+                    { hex: '#06B6D4', x: 76, y: 25 },
+                    { hex: '#8B5CF6', x: 78, y: 78 },
+                    { hex: '#84CC16', x: 26, y: 75 },
+                    { hex: '#3B82F6', x: 52, y: 48 }
+                ]
+            },
+            obsidian: {
+                base: '#09090B',
+                orbs: [
+                    { hex: '#7C3AED', x: 22, y: 28 },
+                    { hex: '#F43F5E', x: 80, y: 24 },
+                    { hex: '#06B6D4', x: 72, y: 78 },
+                    { hex: '#2563EB', x: 24, y: 76 },
+                    { hex: '#18181B', x: 50, y: 50 }
+                ]
+            }
+        };
+
+        /* === Procedural Tileable Film Grain Data URL === */
+        function createGrainDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 128; c.height = 128;
+            const ctx = c.getContext('2d');
+            const img = ctx.createImageData(128, 128);
+            const d = img.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const v = Math.floor(Math.random() * 256);
+                d[i] = v; d[i+1] = v; d[i+2] = v; d[i+3] = 255;
+            }
+            ctx.putImageData(img, 0, 0);
+            return c.toDataURL('image/png');
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-mesh-gradient-v1';
+        const state = {
+            base: rgbToHsb(parseHex(PRESETS.aura.base)),
+            orbs: PRESETS.aura.orbs.map(o => ({ hsb: rgbToHsb(parseHex(o.hex)), x: o.x, y: o.y })),
+            selected: 0, // -1 = base, 0..4 = orb index
+            spread: 56,  // 35..85%
+            grain: 0,    // 0 = off, 1 = soft (0.14), 2 = bold (0.28)
+            hidePins: false
+        };
+
+        /* === DOM === */
+        const stageEl = document.getElementById('mesh-stage');
+        const grainLayer = document.getElementById('grain-layer');
+        const nodeTabs = document.getElementById('node-tabs');
+        const nodeHexInput = document.getElementById('node-hex-input');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const spreadSlider = document.getElementById('spread-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const spreadLabel = document.getElementById('spread-label');
+        const pinsBtn = document.getElementById('pins-btn');
+        const grainBtn = document.getElementById('grain-btn');
+        const toastEl = document.getElementById('toast');
+
+        grainLayer.style.backgroundImage = `url(${createGrainDataUrl()})`;
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg; toastEl.style.opacity = '1';
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || 'Copied!'))
+                    .catch(() => fallbackCopy(text, label));
+            } else { fallbackCopy(text, label); }
+        }
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || 'Copied!'); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        function getActiveHsb() {
+            return state.selected === -1 ? state.base : state.orbs[state.selected].hsb;
+        }
+
+        function buildCssBackground() {
+            const baseHex = rgbToHex(hsbToRgb(...state.base));
+            const layers = state.orbs.map(o => {
+                const hex = rgbToHex(hsbToRgb(...o.hsb));
+                return `radial-gradient(at ${Math.round(o.x)}% ${Math.round(o.y)}%, ${hex} 0px, transparent ${state.spread}%)`;
+            });
+            return { baseHex, layers, bgImage: layers.join(', ') };
+        }
+
+        /* === Create Persistent Draggable Orb Handles === */
+        const handles = [];
+        state.orbs.forEach((_, idx) => {
+            const el = document.createElement('div');
+            el.className = 'orb-handle';
+            el.textContent = String(idx + 1);
+            el.setAttribute('aria-label', `Drag Color Orb ${idx + 1}`);
+            stageEl.appendChild(el);
+            handles.push(el);
+
+            let dragging = false;
+            el.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                dragging = true;
+                state.selected = idx;
+                el.setPointerCapture(e.pointerId);
+                updateUI();
+            });
+            el.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const rect = stageEl.getBoundingClientRect();
+                state.orbs[idx].x = clamp(((e.clientX - rect.left) / rect.width) * 100, 0, 100);
+                state.orbs[idx].y = clamp(((e.clientY - rect.top) / rect.height) * 100, 0, 100);
+                updateMeshVisualsOnly();
+            });
+            el.addEventListener('pointerup', (e) => {
+                dragging = false;
+                try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+                persist();
+            });
+            el.addEventListener('pointercancel', () => { dragging = false; });
+        });
+
+        function persist() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function updateMeshVisualsOnly() {
+            const { baseHex, bgImage } = buildCssBackground();
+            stageEl.style.backgroundColor = baseHex;
+            stageEl.style.backgroundImage = bgImage;
+            state.orbs.forEach((o, i) => {
+                const rgb = hsbToRgb(...o.hsb);
+                const hex = rgbToHex(rgb);
+                handles[i].style.left = o.x + '%';
+                handles[i].style.top = o.y + '%';
+                handles[i].style.backgroundColor = hex;
+                handles[i].style.color = relativeLuminance(rgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                handles[i].classList.toggle('is-selected', state.selected === i);
+            });
+        }
+
+        function updateUI() {
+            updateMeshVisualsOnly();
+
+            stageEl.classList.toggle('pins-hidden', state.hidePins);
+            pinsBtn.textContent = state.hidePins ? 'SHOW PINS' : 'HIDE PINS';
+            pinsBtn.classList.toggle('is-active', state.hidePins);
+
+            const grainOpacities = [0, 0.14, 0.28];
+            const grainLabels = ['GRAIN: OFF', 'GRAIN: SOFT', 'GRAIN: BOLD'];
+            grainLayer.style.opacity = String(grainOpacities[state.grain]);
+            grainBtn.textContent = grainLabels[state.grain];
+            grainBtn.classList.toggle('is-active', state.grain > 0);
+
+            // Node Swatch Tabs
+            nodeTabs.innerHTML = '';
+            const baseHex = rgbToHex(hsbToRgb(...state.base));
+            const makeTab = (label, hex, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-button' + (state.selected === idx ? ' is-active' : '');
+                btn.innerHTML = `<span class="swatch-pip" style="background:${hex}"></span>${label}`;
+                btn.addEventListener('click', () => { state.selected = idx; updateUI(); });
+                return btn;
+            };
+            nodeTabs.appendChild(makeTab('BASE', baseHex, -1));
+            state.orbs.forEach((o, i) => nodeTabs.appendChild(makeTab(`ORB ${i + 1}`, rgbToHex(hsbToRgb(...o.hsb)), i)));
+
+            const active = getActiveHsb();
+            const activeHex = rgbToHex(hsbToRgb(...active));
+            if (document.activeElement !== nodeHexInput) nodeHexInput.value = activeHex;
+
+            const name = state.selected === -1 ? 'Base' : `Orb ${state.selected + 1}`;
+            hueSlider.value = Math.round(active[0]);
+            satSlider.value = active[1].toFixed(2);
+            briSlider.value = active[2].toFixed(2);
+            spreadSlider.value = state.spread;
+
+            hueLabel.textContent = `${name} · Hue — ${Math.round(active[0])}°`;
+            satLabel.textContent = `Saturation — ${Math.round(active[1] * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(active[2] * 100)}%`;
+            spreadLabel.textContent = `Orb Softness — ${state.spread}%`;
+
+            persist();
+        }
+
+        function randomizeMesh() {
+            const isDark = Math.random() > 0.35;
+            const anchor = Math.random() * 360;
+            state.base = [
+                mod360(anchor),
+                isDark ? 0.30 + Math.random() * 0.45 : 0.08 + Math.random() * 0.18,
+                isDark ? 0.10 + Math.random() * 0.22 : 0.90 + Math.random() * 0.08
+            ];
+            const offsets = [0, 38, 155, 215, 290];
+            state.orbs.forEach((o, i) => {
+                o.hsb = [
+                    mod360(anchor + offsets[i] + (Math.random() - 0.5) * 35),
+                    0.50 + Math.random() * 0.44,
+                    isDark ? 0.55 + Math.random() * 0.42 : 0.68 + Math.random() * 0.30
+                ];
+                o.x = 12 + Math.random() * 76;
+                o.y = 14 + Math.random() * 72;
+            });
+            updateUI();
+        }
+
+        /* === Export Helpers === */
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const { baseHex, layers } = buildCssBackground();
+            const css = `background-color: ${baseHex};\nbackground-image:\n  ${layers.join(',\n  ')};`;
+            copyText(css, 'Copied pure CSS mesh gradient!');
+        });
+
+        document.getElementById('copy-svg-btn').addEventListener('click', () => {
+            const baseHex = rgbToHex(hsbToRgb(...state.base));
+            const r = state.spread;
+            const defs = state.orbs.map((o, i) => {
+                const hex = rgbToHex(hsbToRgb(...o.hsb));
+                return `    <radialGradient id="orb${i+1}" cx="${o.x.toFixed(1)}%" cy="${o.y.toFixed(1)}%" r="${r}%"><stop offset="0%" stop-color="${hex}" stop-opacity="1"/><stop offset="100%" stop-color="${hex}" stop-opacity="0"/></radialGradient>`;
+            }).join('\n');
+            const rects = state.orbs.map((_, i) => `  <rect width="1920" height="1080" fill="url(#orb${i+1})"/>`).join('\n');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">\n  <defs>\n${defs}\n  </defs>\n  <rect width="1920" height="1080" fill="${baseHex}"/>\n${rects}\n</svg>`;
+            copyText(svg, 'Copied SVG mesh — paste directly into Figma or Illustrator!');
+        });
+
+        document.getElementById('download-png-btn').addEventListener('click', () => {
+            const W = 1920, H = 1080;
+            const c = document.createElement('canvas');
+            c.width = W; c.height = H;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = rgbToHex(hsbToRgb(...state.base));
+            ctx.fillRect(0, 0, W, H);
+
+            // CSS radial-gradient layers paint back-to-front (last in array is underneath)
+            for (let i = state.orbs.length - 1; i >= 0; i--) {
+                const o = state.orbs[i];
+                const [r, g, b] = hsbToRgb(...o.hsb);
+                const cx = (o.x / 100) * W;
+                const cy = (o.y / 100) * H;
+                const rad = (state.spread / 100) * Math.hypot(W, H) * 0.72;
+                const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+                grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+                grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            if (state.grain > 0) {
+                const strength = state.grain === 1 ? 14 : 28;
+                const img = ctx.getImageData(0, 0, W, H);
+                const d = img.data;
+                for (let i = 0; i < d.length; i += 4) {
+                    const n = (Math.random() - 0.5) * strength;
+                    d[i] = clamp(d[i] + n, 0, 255);
+                    d[i+1] = clamp(d[i+1] + n, 0, 255);
+                    d[i+2] = clamp(d[i+2] + n, 0, 255);
+                }
+                ctx.putImageData(img, 0, 0);
+            }
+
+            const a = document.createElement('a');
+            a.download = 'colorwheel-mesh-gradient-1920x1080.png';
+            a.href = c.toDataURL('image/png');
+            a.click();
+            showToast('Downloaded 1920×1080 PNG wallpaper!');
+        });
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => {
+            const list = [rgbToHex(hsbToRgb(...state.base)), ...state.orbs.map(o => rgbToHex(hsbToRgb(...o.hsb)))].join(', ');
+            copyText(list, 'Copied HEX list: ' + list);
+        });
+
+        /* === Controls === */
+        document.getElementById('random-btn').addEventListener('click', randomizeMesh);
+        document.getElementById('shuffle-pos-btn').addEventListener('click', () => {
+            state.orbs.forEach(o => { o.x = 12 + Math.random() * 76; o.y = 14 + Math.random() * 72; });
+            updateUI();
+        });
+        pinsBtn.addEventListener('click', () => { state.hidePins = !state.hidePins; updateUI(); });
+        grainBtn.addEventListener('click', () => { state.grain = (state.grain + 1) % 3; updateUI(); });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const p = PRESETS[btn.dataset.preset];
+                if (!p) return;
+                state.base = rgbToHsb(parseHex(p.base));
+                state.orbs = p.orbs.map(o => ({ hsb: rgbToHsb(parseHex(o.hex)), x: o.x, y: o.y }));
+                updateUI();
+            });
+        });
+
+        nodeHexInput.addEventListener('input', () => {
+            const p = parseHex(nodeHexInput.value);
+            if (p) {
+                const hsb = rgbToHsb(p);
+                const target = getActiveHsb();
+                target[0] = hsb[1] === 0 ? target[0] : hsb[0];
+                target[1] = hsb[1];
+                target[2] = hsb[2];
+                updateUI();
+            }
+        });
+        nodeHexInput.addEventListener('blur', updateUI);
+
+        hueSlider.addEventListener('input', () => { getActiveHsb()[0] = parseFloat(hueSlider.value); updateUI(); });
+        satSlider.addEventListener('input', () => { getActiveHsb()[1] = parseFloat(satSlider.value); updateUI(); });
+        briSlider.addEventListener('input', () => { getActiveHsb()[2] = parseFloat(briSlider.value); updateUI(); });
+        spreadSlider.addEventListener('input', () => { state.spread = parseInt(spreadSlider.value, 10); updateUI(); });
+
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement && document.activeElement.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (e.code === 'Space') { e.preventDefault(); randomizeMesh(); }
+        });
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved && Array.isArray(saved.base) && Array.isArray(saved.orbs) && saved.orbs.length === 5) {
+                state.base = saved.base;
+                state.orbs = saved.orbs;
+                if (typeof saved.spread === 'number') state.spread = clamp(saved.spread, 35, 85);
+                if (typeof saved.grain === 'number') state.grain = saved.grain % 3;
+            }
+        } catch (e) {}
+
+        updateUI();
+    })();
+    </script>
+</body>
+</html>

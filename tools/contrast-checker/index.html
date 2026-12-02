@@ -1,26 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free WCAG Color Contrast Checker – AA &amp; AAA Accessibility</title>
-    <meta name="description" content="Test the WCAG 2.1 &amp; 2.2 contrast ratio between any two HEX colors. Instantly check WCAG AA (4.5:1), AA Large (3:1), and AAA (7:1) text readability.">
+    <title>Free WCAG &amp; APCA Color Contrast Checker – AA, AAA &amp; Auto-Fix</title>
+    <meta name="description" content="Test WCAG 2.1 &amp; 2.2 luminance contrast (1:1 to 21:1) and APCA WCAG 3.0 perceptual contrast (Lc) between any two HEX colors. Live typography &amp; UI button previews, Hue/Saturation/Brightness sliders, and one-click OKLCH Auto-Fix to AA (4.5:1) or AAA (7:1).">
     <link rel="canonical" href="https://colorwheel.app/tools/contrast-checker/">
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://colorwheel.app/tools/contrast-checker/">
-    <meta property="og:title" content="Free WCAG Color Contrast Checker – AA &amp; AAA Accessibility">
-    <meta property="og:description" content="Test the contrast ratio between any two HEX colors and verify WCAG 2.1 AA and AAA readability standards.">
+    <meta property="og:title" content="Free WCAG &amp; APCA Color Contrast Checker – AA, AAA &amp; Auto-Fix">
+    <meta property="og:description" content="Check WCAG 2.1 AA/AAA and APCA (WCAG 3.0) contrast between any two HEX colors, preview real typography and UI buttons in both directions, and auto-fix failing colors in one click.">
     <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Free WCAG Color Contrast Checker – AA &amp; AAA Accessibility">
-    <meta name="twitter:description" content="Check WCAG AA (4.5:1), AA Large (3:1), and AAA (7:1) contrast compliance for any two HEX colors.">
+    <meta name="twitter:title" content="Free WCAG &amp; APCA Color Contrast Checker – AA &amp; AAA">
+    <meta name="twitter:description" content="Check WCAG 2.1 AA (4.5:1), AA Large &amp; UI (3:1), AAA (7:1), and APCA Lc contrast with one-click Auto-Fix.">
+
+    <!-- Structured Data for Google Search -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "Free WCAG Color Contrast Checker",
+          "name": "Free WCAG & APCA Color Contrast Checker",
           "url": "https://colorwheel.app/tools/contrast-checker/",
           "applicationCategory": "DesignApplication",
           "operatingSystem": "All",
@@ -29,7 +44,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free online WCAG 2.1 & 2.2 color contrast checker to compare two HEX colors, calculate their relative luminance contrast ratio from 1:1 to 21:1, and check AA and AAA compliance."
+          "description": "Free online WCAG 2.1, WCAG 2.2, and APCA (WCAG 3.0) color contrast checker to compare two HEX colors, preview normal text, headlines, and UI components in both directions, and auto-fix failing pairs to AA (4.5:1) or AAA (7:1) in perceptual OKLCH."
         },
         {
           "@type": "BreadcrumbList",
@@ -67,10 +82,18 @@
             },
             {
               "@type": "Question",
-              "name": "What counts as large text in WCAG accessibility guidelines?",
+              "name": "What is APCA (WCAG 3.0) Lc contrast and why is it shown alongside WCAG 2.1?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "WCAG defines large-scale text as at least 18 point (24px in CSS) at regular font weight, or at least 14 point (approximately 18.66px in CSS) when bold (font-weight 700 or higher)."
+                "text": "APCA (Accessible Perceptual Contrast Algorithm) is the next-generation polarity-aware contrast model developed for WCAG 3.0. Unlike WCAG 2.1, APCA accounts for human eye perception of dark-on-light versus light-on-dark polarity, reporting Lc from 0 to ±108 (target |Lc| ≥ 60 for standard text and ≥ 75 for body copy)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does one-click Auto-Fix to AA or AAA work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clicking FIX AA (4.5:1) or FIX AAA (7:1) searches in perceptual OKLCH space for the smallest lightness adjustment that meets the target WCAG ratio while preserving your exact brand hue and chromatic character."
               }
             },
             {
@@ -80,31 +103,30 @@
                 "@type": "Answer",
                 "text": "Yes. WCAG Success Criterion 1.4.11 (Non-text Contrast) requires essential UI components—such as input borders, focus indicators, icons, and chart segments—to maintain at least a 3.0:1 contrast ratio against adjacent colors."
               }
-            },
-            {
-              "@type": "Question",
-              "name": "How is the WCAG color contrast ratio calculated?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "WCAG converts gamma-encoded sRGB channels into linear light to compute relative luminance L = 0.2126R + 0.7152G + 0.0722B, then divides (L_lighter + 0.05) by (L_darker + 0.05), producing a ratio from 1:1 (identical colors) to 21:1 (pure black on pure white)."
-              }
             }
           ]
         }
       ]
     }
     </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Color Wheel">
     <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
     <style>
-        /* === Global ColorWheel.app Styles (Inlined styles.v1.css) === */
+        /* === Global ColorWheel.app Styles === */
         :root {
             --color-bg: #FAECF6;
             --color-text: #1D1D1F;
@@ -117,27 +139,6 @@
             -moz-osx-font-smoothing: grayscale;
             background-color: var(--color-bg);
             padding-top: 50px;
-        }
-
-        h1 {
-            font-size: 32px;
-            font-weight: 600;
-            color: var(--color-text);
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        h2 {
-            font-size: 32px;
-            font-weight: 200;
-            color: var(--color-text);
-            margin: 0;
-            padding: 0;
-        }
-
-        p {
-            color: var(--color-text);
         }
 
         .top-nav {
@@ -185,45 +186,105 @@
             cursor: pointer;
         }
 
+        /* Shared ColorWheel.app Tool UI */
         .tool-button {
             all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background-color: white;
             color: var(--color-text);
-            padding: 10px 10px;
+            padding: 8px 10px;
             cursor: pointer;
             font-weight: 500;
-            width: 120px;
-            transition: background-color 0.2s;
+            font-size: 13px;
+            width: 164px;
+            transition: background-color 0.15s, color 0.15s;
             text-align: center;
             user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tool-button[hidden] {
+            display: none;
         }
 
         .tool-button:hover {
             background-color: #f0f0f0;
         }
 
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            width: auto;
+            padding: 7px 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tool-button.auto-width {
+            width: 100%;
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
         .tool-text-box {
             all: unset;
+            display: block;
             background-color: white;
             color: var(--color-text);
-            padding: 10px 10px;
+            padding: 8px 10px;
             cursor: default;
             font-weight: 600;
-            width: 120px;
-            transition: background-color 0.2s;
+            font-size: 14px;
+            width: 164px;
             text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: none;
+        }
+
+        .tool-text-box.auto-width {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tool-text-box.is-pass {
+            background-color: white;
+            color: #15803D;
+        }
+
+        .tool-text-box.is-fail {
+            background-color: white;
+            color: #B91C1C;
         }
 
         .tool-text-field {
             all: unset;
+            display: block;
             background-color: white;
             color: var(--color-text);
-            padding: 10px 10px;
+            padding: 8px 10px;
             font-weight: 500;
-            width: 120px;
+            font-size: 13px;
+            width: 164px;
             transition: background-color 0.2s;
             text-align: center;
             cursor: text;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         .tool-text-field:focus {
@@ -246,6 +307,7 @@
             font-size: 14px;
         }
 
+        /* ColorWheel.app Sliders with Automatic Dark Inversion on Light Backgrounds */
         .slider {
             -webkit-appearance: none;
             appearance: none;
@@ -253,30 +315,38 @@
             background: white;
             border-radius: 1px;
             outline: none;
+            width: 100%;
+            margin: 10px 0 4px;
+            display: block;
         }
 
         .slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             background: white;
             cursor: pointer;
             border-radius: 0px;
         }
 
         .slider::-moz-range-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             background: white;
             cursor: pointer;
             border-radius: 0px;
             border-color: white;
         }
 
-        /* === Contrast Checker Layout === */
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* === Iconic Dual-Half Full-Viewport Layout (Fits Exactly Below 50px Top Bar) === */
         .color-section {
             height: calc(50vh - 25px);
             height: calc(50dvh - 25px);
@@ -285,61 +355,172 @@
             justify-content: space-between;
             align-items: center;
             position: relative;
-            padding: 20px;
+            padding: 18px 20px 14px;
             box-sizing: border-box;
-        }
-
-        .slider-container {
-            width: 100%;
-        }
-
-        .slider {
-            width: 100%;
-            margin: 20px 0;
-            display: block;
-        }
-
-        .hex-input-container {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
+            overflow: hidden;
         }
 
         .ratio-stack {
             position: absolute;
-            top: 20px;
+            top: 18px;
             left: 20px;
+            width: 164px;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
+            align-items: stretch;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        /* Bottom-left status pills: all stretch evenly to the widest pill */
+        #color-section-2 .ratio-stack {
+            width: max-content;
+            min-width: 210px;
+            max-width: 260px;
+        }
+
+        .ratio-stack > .tool-text-box,
+        .ratio-stack > .tool-button,
+        .hex-input-container > .tool-text-field,
+        .hex-input-container > .tool-button {
+            width: 100%;
+        }
+
+        #color-section-2 .ratio-stack > .tool-text-box {
+            width: auto;
+        }
+
+        .ratio-box-big {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 10px;
         }
 
         .wcag-level-box {
-            font-size: 13px;
-            letter-spacing: 0.02em;
+            font-size: 12px;
+            letter-spacing: 0.03em;
+            padding: 6px 10px;
         }
 
-        .ratio-explain-text {
-            top: 20px;
+        .apca-box {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+        }
+
+        .fix-row,
+        .mini-btn-row {
+            display: flex;
+            width: 100%;
+            gap: 6px;
+        }
+
+        .hex-input-container {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 164px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        /* Center Live Typography + UI Component Preview */
+        .preview-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            font-size: 19px;
-            color: white;
-            max-width: 440px;
-            line-height: 1.38;
+            gap: 8px;
+            max-width: 500px;
+            margin: auto 195px;
+            z-index: 2;
         }
 
-        .wcag-sub-text {
-            font-size: 15px;
-            max-width: 520px;
+        #color-section-2 .preview-block {
+            margin: auto 240px;
+        }
+
+        .preview-headline {
+            font-size: clamp(19px, 2.3vw, 24px);
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        .preview-body {
+            font-size: 14.5px;
+            font-weight: 400;
             line-height: 1.45;
+            opacity: 0.94;
         }
 
-        /* === Below-the-fold WCAG SEO Content === */
+        .ui-sample-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2px;
+            flex-wrap: wrap;
+        }
+
+        .ui-sample-btn {
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 2px solid currentColor;
+            letter-spacing: 0.02em;
+            user-select: none;
+        }
+
+        .ui-sample-solid {
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            user-select: none;
+        }
+
+        .ui-sample-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .ui-sample-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Bottom 3-Column HSB Sliders (Compact Single Row per Half) */
+        .slider-grid-3 {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0 22px;
+            z-index: 4;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        /* === Below-the-Fold WCAG + APCA SEO Content === */
         .seo-section {
             background-color: #18181b;
             color: #f4f4f5;
@@ -357,7 +538,7 @@
         .seo-container h1 {
             font-size: 26px;
             font-weight: 500;
-            margin-bottom: 16px;
+            margin: 0 0 16px;
             color: #ffffff;
             text-align: left;
         }
@@ -365,16 +546,14 @@
         .seo-container h2 {
             font-size: 19px;
             font-weight: 500;
-            margin-top: 36px;
-            margin-bottom: 12px;
+            margin: 36px 0 12px;
             color: #ffffff;
         }
 
         .seo-container h3 {
             font-size: 16px;
             font-weight: 500;
-            margin-top: 22px;
-            margin-bottom: 6px;
+            margin: 22px 0 6px;
             color: #ffffff;
         }
 
@@ -420,19 +599,50 @@
             margin-top: 24px;
         }
 
-        @media (max-width: 680px) {
-            .ratio-explain-text {
-                padding-top: 112px;
-                font-size: 16px;
+        @media (max-width: 820px) {
+            .color-section {
+                height: auto;
+                min-height: calc(50dvh - 25px);
+                overflow: visible;
+                gap: 16px;
             }
-            .wcag-sub-text {
-                padding-top: 64px;
-                font-size: 14px;
+            .ratio-stack,
+            #color-section-2 .ratio-stack,
+            .hex-input-container {
+                position: static;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+            }
+            .ratio-stack > .tool-text-box,
+            .ratio-stack > .tool-button,
+            .hex-input-container > .tool-text-field,
+            .hex-input-container > .tool-button,
+            .fix-row,
+            .mini-btn-row {
+                width: 164px;
+            }
+            #color-section-2 .ratio-stack > .tool-text-box {
+                width: 215px;
+            }
+            .preview-block,
+            #color-section-2 .preview-block {
+                margin: 6px 0;
+            }
+            .slider-grid-3 {
+                grid-template-columns: 1fr;
+                gap: 6px;
             }
         }
     </style>
 </head>
 <body>
+
+    <!-- Always-On Top Navigation -->
     <nav class="top-nav">
         <div class="top-nav-left-block">
             <a href="/tools/" class="top-nav-btn">Tools</a>
@@ -442,63 +652,134 @@
         </div>
     </nav>
 
-    <div id="color-section-1" class="color-section" style="background-color: rgb(107, 101, 0);">
+    <!-- Top Half: Color 1 Ground + Color 2 Text/UI Preview -->
+    <section id="color-section-1" class="color-section" aria-label="Top Color and WCAG Score">
 
-        <div id="ratio-explain-text" class="ratio-explain-text" style="color: rgb(239, 255, 218);">
-            WCAG AA Pass — Good contrast, meets accessibility standards for normal text.
-        </div>
-
+        <!-- Left Stack: WCAG Ratio, Grade, APCA Lc & Auto-Fix -->
         <div class="ratio-stack">
-            <div id="ratio-text" class="tool-text-box">5.73:1</div>
+            <div id="ratio-text" class="tool-text-box ratio-box-big">5.73:1</div>
             <div id="wcag-badge" class="tool-text-box wcag-level-box">WCAG AA</div>
+            <div id="apca-1-badge" class="tool-text-box apca-box">APCA Lc −64</div>
+            <div class="fix-row">
+                <button id="fix-aa-btn" class="tool-button half-btn" type="button" title="Auto-adjust to nearest WCAG AA (4.5:1) in OKLCH">FIX AA</button>
+                <button id="fix-aaa-btn" class="tool-button half-btn" type="button" title="Auto-adjust to nearest WCAG AAA (7.0:1) in OKLCH">FIX AAA</button>
+            </div>
         </div>
 
-        <div class="slider-container">
-            <input type="range" class="slider" id="saturation-slider-1" min="0" max="1" step="0.01" aria-label="Top Color Saturation">
-            <input type="range" class="slider" id="brightness-slider-1" min="0" max="1" step="0.01" aria-label="Top Color Brightness">
+        <!-- Center: Live Headline, Body Copy & UI Border Preview -->
+        <div id="preview-1" class="preview-block">
+            <div id="headline-1" class="preview-headline">WCAG AA Pass — Readable Normal Text</div>
+            <div id="body-1" class="preview-body">Good contrast (4.5:1+), meets WCAG 2.1 AA standards for normal body text and UI controls.</div>
+            <div class="ui-sample-row">
+                <span class="ui-sample-btn">Outlined UI</span>
+                <span id="solid-pill-1" class="ui-sample-solid">Primary Button</span>
+                <span class="ui-sample-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                    Icon 3:1
+                </span>
+            </div>
         </div>
 
+        <!-- Right Stack: Top HEX, Copy, Swap, Random AA & Eyedropper -->
         <div class="hex-input-container">
             <input type="text" id="hex-input-1" class="tool-text-field" aria-label="Top HEX Color">
             <button id="copy-btn-1" class="tool-button" type="button">COPY</button>
+            <div class="mini-btn-row">
+                <button id="swap-btn" class="tool-button half-btn" type="button" title="Swap Top and Bottom Colors">SWAP</button>
+                <button id="random-aa-btn" class="tool-button half-btn" type="button" title="Generate Random WCAG AA Pair">RAND</button>
+            </div>
+            <button id="dropper-1-btn" class="tool-button auto-width" type="button" hidden>EYEDROPPER</button>
         </div>
 
-    </div>
-
-    <div id="color-section-2" class="color-section" style="background-color: rgb(239, 255, 218);">
-
-        <div id="wcag-breakdown-text" class="ratio-explain-text wcag-sub-text" style="color: rgb(107, 101, 0);">
-            WCAG 2.1 Check — AA Normal (4.5:1): PASS · AA Large &amp; UI (3:1): PASS · AAA Normal (7:1): FAIL
+        <!-- Bottom Row: Hue, Saturation, Brightness Sliders -->
+        <div class="slider-grid-3">
+            <div class="slider-col">
+                <span id="h1-label" class="slider-caption">Hue 57°</span>
+                <input type="range" class="slider" id="hue-slider-1" min="0" max="360" step="1" aria-label="Top Color Hue">
+            </div>
+            <div class="slider-col">
+                <span id="s1-label" class="slider-caption">Saturation 100%</span>
+                <input type="range" class="slider" id="saturation-slider-1" min="0" max="1" step="0.01" aria-label="Top Color Saturation">
+            </div>
+            <div class="slider-col">
+                <span id="b1-label" class="slider-caption">Brightness 42%</span>
+                <input type="range" class="slider" id="brightness-slider-1" min="0" max="1" step="0.01" aria-label="Top Color Brightness">
+            </div>
         </div>
 
-        <div class="slider-container">
-            <input type="range" class="slider" id="saturation-slider-2" min="0" max="1" step="0.01" aria-label="Bottom Color Saturation">
-            <input type="range" class="slider" id="brightness-slider-2" min="0" max="1" step="0.01" aria-label="Bottom Color Brightness">
+    </section>
+
+    <!-- Bottom Half: Color 2 Ground + Color 1 Text/UI Preview -->
+    <section id="color-section-2" class="color-section" aria-label="Bottom Color and Detailed WCAG Breakdown">
+
+        <!-- Left Stack: Detailed WCAG 2.1 Pass/Fail + Polarity APCA -->
+        <div class="ratio-stack">
+            <div id="pill-aa-normal" class="tool-text-box auto-width is-pass">AA Normal (4.5:1): PASS</div>
+            <div id="pill-aa-large" class="tool-text-box auto-width is-pass">AA Large &amp; UI (3:1): PASS</div>
+            <div id="pill-aaa-normal" class="tool-text-box auto-width is-fail">AAA Normal (7:1): FAIL</div>
+            <div id="apca-2-badge" class="tool-text-box auto-width">APCA Lc +61 (Dark on Light)</div>
         </div>
 
+        <!-- Center: Reversed Live Typography & UI Preview -->
+        <div id="preview-2" class="preview-block">
+            <div id="headline-2" class="preview-headline">Reversed Polarity — Dark on Light</div>
+            <div id="body-2" class="preview-body">Compare both directions side-by-side to catch optical halation on bright screens and verify APCA polarity scores.</div>
+            <div class="ui-sample-row">
+                <span class="ui-sample-btn">Input Border</span>
+                <span id="solid-pill-2" class="ui-sample-solid">Secondary CTA</span>
+                <span class="ui-sample-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    Badge
+                </span>
+            </div>
+        </div>
+
+        <!-- Right Stack: Bottom HEX, Copy, Copy CSS & Copy Link -->
         <div class="hex-input-container">
             <input type="text" id="hex-input-2" class="tool-text-field" aria-label="Bottom HEX Color">
             <button id="copy-btn-2" class="tool-button" type="button">COPY</button>
+            <div class="mini-btn-row">
+                <button id="copy-css-btn" class="tool-button half-btn" type="button" title="Copy CSS Variables">CSS</button>
+                <button id="copy-link-btn" class="tool-button half-btn" type="button" title="Copy Shareable URL">LINK</button>
+            </div>
+            <button id="dropper-2-btn" class="tool-button auto-width" type="button" hidden>EYEDROPPER</button>
         </div>
 
-    </div>
+        <!-- Bottom Row: Hue, Saturation, Brightness Sliders -->
+        <div class="slider-grid-3">
+            <div class="slider-col">
+                <span id="h2-label" class="slider-caption">Hue 86°</span>
+                <input type="range" class="slider" id="hue-slider-2" min="0" max="360" step="1" aria-label="Bottom Color Hue">
+            </div>
+            <div class="slider-col">
+                <span id="s2-label" class="slider-caption">Saturation 15%</span>
+                <input type="range" class="slider" id="saturation-slider-2" min="0" max="1" step="0.01" aria-label="Bottom Color Saturation">
+            </div>
+            <div class="slider-col">
+                <span id="b2-label" class="slider-caption">Brightness 100%</span>
+                <input type="range" class="slider" id="brightness-slider-2" min="0" max="1" step="0.01" aria-label="Bottom Color Brightness">
+            </div>
+        </div>
+
+    </section>
 
     <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
 
+    <!-- Below-the-Fold WCAG 2.1 + APCA SEO Content -->
     <section class="seo-section">
         <div class="seo-container">
-            <h1>Free WCAG Color Contrast Checker – Test AA &amp; AAA Accessibility</h1>
+            <h1>Free WCAG &amp; APCA Color Contrast Checker – AA, AAA &amp; One-Click Auto-Fix</h1>
             <p>
-                Test the <strong>WCAG 2.1 &amp; 2.2 luminance contrast ratio</strong> between any two HEX colors in real time. Paste your foreground and background HEX codes or drag the saturation and brightness sliders above to verify <strong>WCAG AA</strong> and <strong>WCAG AAA</strong> readability for body typography, headlines, UI components, brand palettes, and painterly focal points.
+                Verify <strong>WCAG 2.1 &amp; 2.2 luminance contrast ratios</strong> and next-generation <strong>APCA (WCAG 3.0) perceptual contrast (<code>Lc</code>)</strong> between any two HEX colors in real time. Adjust <strong>Hue, Saturation, and Brightness</strong> on either half, preview normal copy, bold headlines, and UI button borders in both directions, or click <strong>FIX AA</strong> / <strong>FIX AAA</strong> to snap failing pairs to the closest compliant shade in perceptual OKLCH space without altering your brand hue.
             </p>
 
-            <h2>WCAG 2.1 &amp; 2.2 Contrast Ratio Requirements</h2>
+            <h2>WCAG 2.1 &amp; APCA (WCAG 3.0) Thresholds Compared</h2>
             <table class="seo-table">
                 <thead>
                     <tr>
-                        <th>Contrast Ratio</th>
+                        <th>WCAG 2.1 Ratio</th>
                         <th>WCAG Level</th>
-                        <th>Pass / Fail Criteria</th>
+                        <th>APCA |Lc| Guide</th>
                         <th>Best Use Case</th>
                     </tr>
                 </thead>
@@ -506,43 +787,33 @@
                     <tr>
                         <td><strong>1.0:1 – 2.99:1</strong></td>
                         <td>WCAG Fail</td>
-                        <td>Fails all WCAG text &amp; active UI thresholds</td>
-                        <td>Decorative textures, subtle atmospheric gradients, disabled states</td>
+                        <td><code>|Lc| &lt; 30</code></td>
+                        <td>Decorative textures, subtle dividers, disabled controls</td>
                     </tr>
                     <tr>
                         <td><strong>3.0:1 – 4.49:1</strong></td>
                         <td>WCAG AA Large &amp; UI</td>
-                        <td>Passes Large Text (18pt+ / 14pt bold) &amp; UI Icons (SC 1.4.11)</td>
-                        <td>Display headlines, button borders, icons, data chart series</td>
+                        <td><code>|Lc| 45 – 59</code></td>
+                        <td>Large headlines (24px+ / 18.66px bold), icons, input borders (SC 1.4.11)</td>
                     </tr>
                     <tr>
                         <td><strong>4.5:1 – 6.99:1</strong></td>
                         <td>WCAG AA</td>
-                        <td>Passes Normal Text (SC 1.4.3) &amp; AAA Large Text</td>
-                        <td>Standard web/app body copy, navigation links, form labels</td>
+                        <td><code>|Lc| 60 – 74</code></td>
+                        <td>Standard web/app body text (SC 1.4.3), navigation links, form labels</td>
                     </tr>
                     <tr>
                         <td><strong>7.0:1 – 21.0:1</strong></td>
                         <td>WCAG AAA</td>
-                        <td>Passes Enhanced Contrast (SC 1.4.6) for all text sizes</td>
-                        <td>Long-form reading, small captions, low-vision accessibility, sharp focal accents</td>
+                        <td><code>|Lc| 75+</code></td>
+                        <td>Long-form reading, small captions, low-vision accessibility (SC 1.4.6)</td>
                     </tr>
                 </tbody>
             </table>
 
-            <h2>Understanding WCAG Text Sizes &amp; Non-Text Contrast</h2>
+            <h2>Why Polarity Matters: WCAG 2.1 vs. APCA (Lc)</h2>
             <p>
-                The <strong>Web Content Accessibility Guidelines (WCAG)</strong> set minimum luminance ratios so people with low vision, aging eyesight, color vision deficiency, or sunlit mobile screens can read content effortlessly:
-            </p>
-            <ul>
-                <li><strong>Normal Body Text (WCAG 1.4.3 — Level AA):</strong> Text smaller than <code>24px</code> (<code>18pt</code>) regular or smaller than <code>18.66px</code> (<code>14pt</code>) bold must reach at least <strong>4.5:1</strong> (or <strong>7.0:1</strong> for Level AAA under WCAG 1.4.6).</li>
-                <li><strong>Large Text:</strong> Headlines at <code>24px+</code> regular weight or <code>18.66px+</code> bold weight require at least <strong>3.0:1</strong> for Level AA and <strong>4.5:1</strong> for Level AAA.</li>
-                <li><strong>UI Components &amp; Graphics (WCAG 1.4.11):</strong> Interactive form borders, toggle switches, focus rings, and meaningful icons must maintain at least <strong>3.0:1</strong> against adjacent surfaces.</li>
-            </ul>
-
-            <h2>How WCAG Relative Luminance Contrast Is Calculated</h2>
-            <p>
-                Unlike simple RGB brightness averages, WCAG linearizes each sRGB channel and weights them by human photopic eye sensitivity (<code>L = 0.2126R + 0.7152G + 0.0722B</code>), reflecting the fact that green light appears far brighter than pure blue. The contrast ratio is then computed as <code>(L1 + 0.05) / (L2 + 0.05)</code>, where <code>L1</code> is the lighter color and <code>L2</code> is the darker color—spanning from <strong>1.00:1</strong> (identical colors) to <strong>21.00:1</strong> (pure black <code>#000000</code> against pure white <code>#FFFFFF</code>).
+                Under WCAG 2.1, swapping foreground and background always produces the identical ratio (<code>(L1 + 0.05) / (L2 + 0.05)</code>). In real human vision, however, <strong>dark text on a light background</strong> (positive <code>+Lc</code>) and <strong>light text on a dark background</strong> (negative <code>−Lc</code>) behave differently due to pupil dilation and screen halation. Checking both the top and bottom halves together lets you evaluate both WCAG 2.1 compliance and APCA polarity legibility at a glance.
             </p>
 
             <h2>Frequently Asked Questions</h2>
@@ -551,24 +822,24 @@
                 <strong>WCAG AA</strong> requires <strong>4.5:1</strong> for normal text and <strong>3.0:1</strong> for large text and UI elements. <strong>WCAG AAA</strong> raises the requirement to <strong>7.0:1</strong> for normal text and <strong>4.5:1</strong> for large text.
             </p>
 
-            <h3>What counts as large text in WCAG accessibility guidelines?</h3>
+            <h3>How does FIX AA / FIX AAA preserve my brand color?</h3>
             <p>
-                WCAG defines large text as <code>18pt</code> (<code>24px</code>) or larger at normal weight, or <code>14pt</code> (<code>18.66px</code>) or larger when bold (<code>font-weight: 700</code>+).
+                Instead of turning your color gray or shifting its hue randomly, <strong>FIX AA</strong> and <strong>FIX AAA</strong> convert the pair into perceptual <strong>OKLCH space</strong> and adjust only the minimal lightness needed to reach <code>4.5:1</code> or <code>7.0:1</code> cleanly.
             </p>
 
-            <h3>Does swapping foreground and background change the WCAG contrast ratio?</h3>
+            <h3>Can I share a specific color contrast check with my team?</h3>
             <p>
-                Mathematically the WCAG luminance ratio stays identical in both directions, which is why the top panel previews Color 2 text on Color 1 and the bottom panel previews Color 1 text on Color 2 so you can judge optical halation as well.
+                Yes. Click <strong>LINK</strong> on the bottom panel to copy a direct shareable URL (e.g., <code>#6B6500-EFFFDA</code>), or click <strong>CSS</strong> to copy ready-to-paste CSS custom properties with the verified contrast ratio comment.
             </p>
 
             <h2>Explore More Free Color Tools</h2>
             <div class="seo-links">
+                <a href="/tools/dark-mode-converter/" class="link-button">Dark Mode Converter</a>
                 <a href="/tools/color-blindness-simulator/" class="link-button">Color Blindness Simulator</a>
-                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
-                <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
-                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
-                <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
-                <a href="/tools/hex-editor/" class="link-button">HEX Editor</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Color Scale Generator</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-eyedropper/" class="link-button">Color Eyedropper</a>
                 <a href="/" class="link-button">Download Color Wheel App</a>
             </div>
         </div>
@@ -576,6 +847,9 @@
 
     <script>
     (function () {
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
         function parseHex(str) {
             const clean = String(str || '').trim().replace(/^#/, '');
             if (/^[0-9a-fA-F]{3}$/.test(clean)) {
@@ -596,29 +870,24 @@
         }
 
         function rgbToHex(rgb) {
-            return '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
         }
 
         function rgbToHsb(rgb) {
             const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
-            const max = Math.max(r, g, b), min = Math.min(r, g, b);
-            const d = max - min;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
             let h = 0;
             if (d !== 0) {
                 if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
                 else if (max === g) h = ((b - r) / d + 2) * 60;
                 else h = ((r - g) / d + 4) * 60;
             }
-            return [h % 360, max === 0 ? 0 : d / max, max];
+            return [mod360(h), max === 0 ? 0 : d / max, max];
         }
 
         function hsbToRgb(h, s, v) {
-            h = ((h % 360) + 360) % 360;
-            s = Math.max(0, Math.min(1, s));
-            v = Math.max(0, Math.min(1, v));
-            const c = v * s;
-            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-            const m = v - c;
+            h = mod360(h); s = clamp(s, 0, 1); v = clamp(v, 0, 1);
+            const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
             let r = 0, g = 0, b = 0;
             if (h < 60) { r = c; g = x; }
             else if (h < 120) { r = x; g = c; }
@@ -634,6 +903,11 @@
             return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
         }
 
+        function linearToSrgb(c) {
+            c = clamp(c, 0, 1);
+            return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255);
+        }
+
         function relativeLuminance(rgb) {
             return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
         }
@@ -641,98 +915,279 @@
         function contrastRatio(rgb1, rgb2) {
             const L1 = relativeLuminance(rgb1);
             const L2 = relativeLuminance(rgb2);
-            const lighter = Math.max(L1, L2);
-            const darker = Math.min(L1, L2);
-            return (lighter + 0.05) / (darker + 0.05);
+            return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
         }
 
-        // Default initial colors matching live contrast-checker (#6B6500 & #EFFFDA -> 5.73:1)
+        /* === APCA W3 0.0.98G-4g Perceptual Contrast (Polarity-Aware Lc) === */
+        function apcaContrast(txtRgb, bgRgb) {
+            const toY = (rgb) =>
+                Math.pow(rgb[0] / 255, 2.4) * 0.2126729 +
+                Math.pow(rgb[1] / 255, 2.4) * 0.7151522 +
+                Math.pow(rgb[2] / 255, 2.4) * 0.0721750;
+            let Ytxt = toY(txtRgb);
+            let Ybg = toY(bgRgb);
+            if (Ytxt < 0.022) Ytxt += Math.pow(0.022 - Ytxt, 1.414);
+            if (Ybg < 0.022) Ybg += Math.pow(0.022 - Ybg, 1.414);
+            if (Math.abs(Ybg - Ytxt) < 0.0005) return 0;
+            if (Ybg > Ytxt) {
+                const sapc = (Math.pow(Ybg, 0.56) - Math.pow(Ytxt, 0.57)) * 1.14;
+                return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
+            } else {
+                const sapc = (Math.pow(Ybg, 0.65) - Math.pow(Ytxt, 0.62)) * 1.14;
+                return sapc > -0.1 ? 0 : (sapc + 0.027) * 100;
+            }
+        }
+
+        /* === OKLCH Helpers for Minimal-Shift Auto-Fix === */
+        function rgbToOklch(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+            const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+            const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+            const b = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+            return [L, Math.hypot(a, b), mod360(Math.atan2(b, a) * 180 / Math.PI)];
+        }
+
+        function oklchToRgbSafe(L, C, H) {
+            L = clamp(L, 0, 1); C = Math.max(0, C);
+            const rad = H * Math.PI / 180, cosH = Math.cos(rad), sinH = Math.sin(rad);
+            const toLin = (c) => {
+                const a = c * cosH, b = c * sinH;
+                const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+                const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+                const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+                const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+                return [
+                    +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+                ];
+            };
+            const inGamut = (c) => {
+                const lin = toLin(c);
+                return lin[0] >= -0.001 && lin[0] <= 1.001 && lin[1] >= -0.001 && lin[1] <= 1.001 && lin[2] >= -0.001 && lin[2] <= 1.001;
+            };
+            let lo = 0, hi = C;
+            if (!inGamut(C)) {
+                for (let i = 0; i < 14; i++) {
+                    const mid = (lo + hi) * 0.5;
+                    if (inGamut(mid)) lo = mid; else hi = mid;
+                }
+                C = lo;
+            }
+            const lin = toLin(C);
+            return [linearToSrgb(lin[0]), linearToSrgb(lin[1]), linearToSrgb(lin[2])];
+        }
+
+        function autoFixContrast(targetRatio) {
+            const rgb1 = hsbToRgb(...state.hsb1);
+            const rgb2 = hsbToRgb(...state.hsb2);
+            if (contrastRatio(rgb1, rgb2) >= targetRatio) {
+                showToast(`Already passes ${targetRatio.toFixed(1)}:1!`);
+                return;
+            }
+            const ok1 = rgbToOklch(rgb1);
+            const ok2 = rgbToOklch(rgb2);
+            // Push the darker color darker and/or the lighter color lighter in minimal OKLCH steps
+            let L1 = ok1[0], L2 = ok2[0];
+            const firstIsDarker = L1 <= L2;
+            for (let step = 0; step < 90; step++) {
+                const delta = step * 0.012;
+                const candL1 = firstIsDarker ? clamp(L1 - delta, 0, 1) : clamp(L1 + delta, 0, 1);
+                const candL2 = firstIsDarker ? clamp(L2 + delta, 0, 1) : clamp(L2 - delta, 0, 1);
+                const c1 = oklchToRgbSafe(candL1, ok1[1], ok1[2]);
+                const c2 = oklchToRgbSafe(candL2, ok2[1], ok2[2]);
+                if (contrastRatio(c1, c2) >= targetRatio) {
+                    const h1 = rgbToHsb(c1), h2 = rgbToHsb(c2);
+                    state.hsb1 = [h1[1] === 0 ? state.hsb1[0] : h1[0], h1[1], h1[2]];
+                    state.hsb2 = [h2[1] === 0 ? state.hsb2[0] : h2[0], h2[1], h2[2]];
+                    update();
+                    showToast(`Auto-fixed to ${contrastRatio(c1, c2).toFixed(2)}:1 in OKLCH!`);
+                    return;
+                }
+            }
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-contrast-checker-v2';
         const state = {
-            hsb1: rgbToHsb([107, 101, 0]),
-            hsb2: rgbToHsb([239, 255, 218])
+            hsb1: rgbToHsb([107, 101, 0]),   // #6B6500
+            hsb2: rgbToHsb([239, 255, 218])  // #EFFFDA
         };
 
+        /* === DOM === */
         const sec1 = document.getElementById('color-section-1');
         const sec2 = document.getElementById('color-section-2');
+        const preview1 = document.getElementById('preview-1');
+        const preview2 = document.getElementById('preview-2');
+        const headline1 = document.getElementById('headline-1');
+        const body1 = document.getElementById('body-1');
+        const headline2 = document.getElementById('headline-2');
+        const solidPill1 = document.getElementById('solid-pill-1');
+        const solidPill2 = document.getElementById('solid-pill-2');
+
         const ratioText = document.getElementById('ratio-text');
         const wcagBadge = document.getElementById('wcag-badge');
-        const explainText = document.getElementById('ratio-explain-text');
-        const breakdownText = document.getElementById('wcag-breakdown-text');
+        const apca1Badge = document.getElementById('apca-1-badge');
+        const apca2Badge = document.getElementById('apca-2-badge');
+        const pillAaNormal = document.getElementById('pill-aa-normal');
+        const pillAaLarge = document.getElementById('pill-aa-large');
+        const pillAaaNormal = document.getElementById('pill-aaa-normal');
+
+        const hue1 = document.getElementById('hue-slider-1');
         const sat1 = document.getElementById('saturation-slider-1');
         const bri1 = document.getElementById('brightness-slider-1');
+        const hue2 = document.getElementById('hue-slider-2');
         const sat2 = document.getElementById('saturation-slider-2');
         const bri2 = document.getElementById('brightness-slider-2');
+
+        const h1Label = document.getElementById('h1-label');
+        const s1Label = document.getElementById('s1-label');
+        const b1Label = document.getElementById('b1-label');
+        const h2Label = document.getElementById('h2-label');
+        const s2Label = document.getElementById('s2-label');
+        const b2Label = document.getElementById('b2-label');
+
         const hex1 = document.getElementById('hex-input-1');
         const hex2 = document.getElementById('hex-input-2');
+        const dropper1 = document.getElementById('dropper-1-btn');
+        const dropper2 = document.getElementById('dropper-2-btn');
         const toast = document.getElementById('toast');
+
+        if ('EyeDropper' in window) {
+            dropper1.hidden = false;
+            dropper2.hidden = false;
+        }
 
         let toastTimer = null;
         function showToast(msg) {
             toast.textContent = msg;
             toast.style.opacity = '1';
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
         }
 
-        function copyText(txt) {
+        function copyText(txt, label) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).catch(() => {});
-            }
-            showToast('Copied ' + txt);
+                navigator.clipboard.writeText(txt).then(() => showToast(label || ('Copied ' + txt)))
+                    .catch(() => fallbackCopy(txt, label));
+            } else { fallbackCopy(txt, label); }
+        }
+
+        function fallbackCopy(txt, label) {
+            const ta = document.createElement('textarea');
+            ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || ('Copied ' + txt)); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        function formatLc(lc) {
+            const rounded = Math.round(lc);
+            return (rounded > 0 ? '+' : '') + rounded;
         }
 
         function update(skipInput) {
-            const rgb1 = hsbToRgb(state.hsb1[0], state.hsb1[1], state.hsb1[2]);
-            const rgb2 = hsbToRgb(state.hsb2[0], state.hsb2[1], state.hsb2[2]);
+            const rgb1 = hsbToRgb(...state.hsb1);
+            const rgb2 = hsbToRgb(...state.hsb2);
             const h1 = rgbToHex(rgb1);
             const h2 = rgbToHex(rgb2);
+            const lum1 = relativeLuminance(rgb1);
+            const lum2 = relativeLuminance(rgb2);
 
             sec1.style.backgroundColor = h1;
             sec2.style.backgroundColor = h2;
-            explainText.style.color = h2;
-            breakdownText.style.color = h1;
+            sec1.classList.toggle('on-white-surface', lum1 > 0.72);
+            sec2.classList.toggle('on-white-surface', lum2 > 0.72);
+
+            preview1.style.color = h2;
+            preview2.style.color = h1;
+            solidPill1.style.backgroundColor = h2;
+            solidPill1.style.color = h1;
+            solidPill2.style.backgroundColor = h1;
+            solidPill2.style.color = h2;
+
+            // Caption contrast on slider rows
+            const capInk1 = lum1 > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            const capInk2 = lum2 > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            [h1Label, s1Label, b1Label].forEach(el => { el.style.color = capInk1; });
+            [h2Label, s2Label, b2Label].forEach(el => { el.style.color = capInk2; });
 
             if (skipInput !== 1) hex1.value = h1;
             if (skipInput !== 2) hex2.value = h2;
 
+            hue1.value = Math.round(state.hsb1[0]);
             sat1.value = state.hsb1[1].toFixed(2);
             bri1.value = state.hsb1[2].toFixed(2);
+            hue2.value = Math.round(state.hsb2[0]);
             sat2.value = state.hsb2[1].toFixed(2);
             bri2.value = state.hsb2[2].toFixed(2);
 
+            h1Label.textContent = `Hue ${Math.round(state.hsb1[0])}°`;
+            s1Label.textContent = `Saturation ${Math.round(state.hsb1[1] * 100)}%`;
+            b1Label.textContent = `Brightness ${Math.round(state.hsb1[2] * 100)}%`;
+            h2Label.textContent = `Hue ${Math.round(state.hsb2[0])}°`;
+            s2Label.textContent = `Saturation ${Math.round(state.hsb2[1] * 100)}%`;
+            b2Label.textContent = `Brightness ${Math.round(state.hsb2[2] * 100)}%`;
+
             const ratio = contrastRatio(rgb1, rgb2);
+            const lcTop = apcaContrast(rgb2, rgb1);    // Color 2 text on Color 1 bg
+            const lcBot = apcaContrast(rgb1, rgb2);    // Color 1 text on Color 2 bg
+
             ratioText.textContent = ratio.toFixed(2) + ':1';
+            apca1Badge.textContent = `APCA Lc ${formatLc(lcTop)}`;
+            apca2Badge.textContent = `APCA Lc ${formatLc(lcBot)} (${lcBot >= 0 ? 'Dark on Light' : 'Light on Dark'})`;
 
             if (ratio < 3) {
                 wcagBadge.textContent = 'WCAG FAIL';
-                explainText.textContent = 'WCAG Fail — Low contrast, hard to read, not recommended for important content.';
+                headline1.textContent = 'WCAG Fail — Low Contrast';
+                body1.textContent = 'Below 3:1 — hard to read for body text or interactive UI controls. Click FIX AA to adjust cleanly.';
             } else if (ratio < 4.5) {
                 wcagBadge.textContent = 'WCAG AA LARGE';
-                explainText.textContent = 'WCAG AA Large — Moderate contrast (3:1+), suitable for large text (18pt+) and UI icons.';
+                headline1.textContent = 'WCAG AA Large & UI Pass';
+                body1.textContent = 'Moderate contrast (3:1+) — passes for large headlines (24px+ / 18.66px bold) and icons/borders.';
             } else if (ratio < 7) {
                 wcagBadge.textContent = 'WCAG AA';
-                explainText.textContent = 'WCAG AA Pass — Good contrast (4.5:1+), meets accessibility standards for normal text.';
+                headline1.textContent = 'WCAG AA Pass — Readable Normal Text';
+                body1.textContent = 'Good contrast (4.5:1+) — meets WCAG 2.1 AA for normal body text and AAA for large headlines.';
             } else {
                 wcagBadge.textContent = 'WCAG AAA';
-                explainText.textContent = 'WCAG AAA Pass — High contrast (7:1+), ideal for maximum readability across all text sizes.';
+                headline1.textContent = 'WCAG AAA Pass — Enhanced Contrast';
+                body1.textContent = 'High contrast (7:1+) — ideal for maximum legibility across small captions and long-form reading.';
             }
 
-            const aaNormal = ratio >= 4.5 ? 'PASS' : 'FAIL';
-            const aaLarge = ratio >= 3.0 ? 'PASS' : 'FAIL';
-            const aaaNormal = ratio >= 7.0 ? 'PASS' : 'FAIL';
-            breakdownText.textContent = 'WCAG 2.1 Check — AA Normal (4.5:1): ' + aaNormal + ' · AA Large & UI (3:1): ' + aaLarge + ' · AAA Normal (7:1): ' + aaaNormal;
+            headline2.textContent = lum2 >= lum1
+                ? 'Dark on Light Polarity Preview'
+                : 'Light on Dark Polarity Preview';
+
+            const setPill = (el, text, pass) => {
+                el.textContent = text + (pass ? 'PASS' : 'FAIL');
+                el.classList.toggle('is-pass', pass);
+                el.classList.toggle('is-fail', !pass);
+            };
+            setPill(pillAaNormal, 'AA Normal (4.5:1): ', ratio >= 4.5);
+            setPill(pillAaLarge, 'AA Large & UI (3:1): ', ratio >= 3.0);
+            setPill(pillAaaNormal, 'AAA Normal (7:1): ', ratio >= 7.0);
+
+            const hash = '#' + h1.slice(1) + '-' + h2.slice(1);
+            if (window.location.hash !== hash) history.replaceState(null, '', hash);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ h1, h2 })); } catch (e) {}
         }
 
-        [sat1, bri1].forEach(el => {
+        /* === Event Listeners === */
+        [hue1, sat1, bri1].forEach(el => {
             el.addEventListener('input', () => {
-                state.hsb1 = [state.hsb1[0], parseFloat(sat1.value), parseFloat(bri1.value)];
+                state.hsb1 = [parseFloat(hue1.value), parseFloat(sat1.value), parseFloat(bri1.value)];
                 update();
             });
         });
 
-        [sat2, bri2].forEach(el => {
+        [hue2, sat2, bri2].forEach(el => {
             el.addEventListener('input', () => {
-                state.hsb2 = [state.hsb2[0], parseFloat(sat2.value), parseFloat(bri2.value)];
+                state.hsb2 = [parseFloat(hue2.value), parseFloat(sat2.value), parseFloat(bri2.value)];
                 update();
             });
         });
@@ -740,8 +1195,8 @@
         hex1.addEventListener('input', () => {
             const parsed = parseHex(hex1.value);
             if (parsed) {
-                const newHsb = rgbToHsb(parsed);
-                state.hsb1 = [newHsb[1] === 0 ? state.hsb1[0] : newHsb[0], newHsb[1], newHsb[2]];
+                const hsb = rgbToHsb(parsed);
+                state.hsb1 = [hsb[1] === 0 ? state.hsb1[0] : hsb[0], hsb[1], hsb[2]];
                 update(1);
             }
         });
@@ -750,8 +1205,8 @@
         hex2.addEventListener('input', () => {
             const parsed = parseHex(hex2.value);
             if (parsed) {
-                const newHsb = rgbToHsb(parsed);
-                state.hsb2 = [newHsb[1] === 0 ? state.hsb2[0] : newHsb[0], newHsb[1], newHsb[2]];
+                const hsb = rgbToHsb(parsed);
+                state.hsb2 = [hsb[1] === 0 ? state.hsb2[0] : hsb[0], hsb[1], hsb[2]];
                 update(2);
             }
         });
@@ -759,6 +1214,69 @@
 
         document.getElementById('copy-btn-1').addEventListener('click', () => copyText(hex1.value));
         document.getElementById('copy-btn-2').addEventListener('click', () => copyText(hex2.value));
+
+        document.getElementById('swap-btn').addEventListener('click', () => {
+            const tmp = state.hsb1;
+            state.hsb1 = state.hsb2;
+            state.hsb2 = tmp;
+            update();
+        });
+
+        document.getElementById('fix-aa-btn').addEventListener('click', () => autoFixContrast(4.55));
+        document.getElementById('fix-aaa-btn').addEventListener('click', () => autoFixContrast(7.05));
+
+        document.getElementById('random-aa-btn').addEventListener('click', () => {
+            const hBase = Math.floor(Math.random() * 360);
+            const offset = [0, 28, 150, 180, 210][Math.floor(Math.random() * 5)];
+            const dark = [hBase, +(0.35 + Math.random() * 0.55).toFixed(2), +(0.14 + Math.random() * 0.24).toFixed(2)];
+            const light = [mod360(hBase + offset), +(0.05 + Math.random() * 0.28).toFixed(2), +(0.90 + Math.random() * 0.10).toFixed(2)];
+            if (Math.random() > 0.5) { state.hsb1 = dark; state.hsb2 = light; }
+            else { state.hsb1 = light; state.hsb2 = dark; }
+            update();
+        });
+
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            const rgb1 = hsbToRgb(...state.hsb1), rgb2 = hsbToRgb(...state.hsb2);
+            const h1 = rgbToHex(rgb1), h2 = rgbToHex(rgb2);
+            const r = contrastRatio(rgb1, rgb2).toFixed(2);
+            copyText(`:root {\n  --color-bg: ${h1};\n  --color-fg: ${h2}; /* WCAG ${r}:1 */\n}`, 'Copied CSS variables!');
+        });
+
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            copyText(window.location.href, 'Copied shareable contrast link!');
+        });
+
+        async function pickInto(which) {
+            if (!('EyeDropper' in window)) return;
+            try {
+                const res = await new window.EyeDropper().open();
+                const parsed = parseHex(res.sRGBHex);
+                if (parsed) {
+                    const hsb = rgbToHsb(parsed);
+                    if (which === 1) state.hsb1 = [hsb[1] === 0 ? state.hsb1[0] : hsb[0], hsb[1], hsb[2]];
+                    else state.hsb2 = [hsb[1] === 0 ? state.hsb2[0] : hsb[0], hsb[1], hsb[2]];
+                    update();
+                    showToast('Picked ' + res.sRGBHex.toUpperCase());
+                }
+            } catch (e) {}
+        }
+        dropper1.addEventListener('click', () => pickInto(1));
+        dropper2.addEventListener('click', () => pickInto(2));
+
+        /* === Init from URL Hash or localStorage === */
+        const hash = window.location.hash.replace(/^#/, '');
+        if (hash.includes('-')) {
+            const [a, b] = hash.split('-').map(parseHex);
+            if (a && b) { state.hsb1 = rgbToHsb(a); state.hsb2 = rgbToHsb(b); }
+        } else {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (saved) {
+                    const a = parseHex(saved.h1), b = parseHex(saved.h2);
+                    if (a && b) { state.hsb1 = rgbToHsb(a); state.hsb2 = rgbToHsb(b); }
+                }
+            } catch (e) {}
+        }
 
         update();
     })();

@@ -16,17 +16,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Free Color Converter – Convert HEX, RGB, HSB, HSL & CMYK</title>
+    <title>Free Color Converter – Convert HEX, RGB, HSB, HSL, CMYK, OKLCH &amp; LAB</title>
     <meta name="description"
-        content="Instantly convert colors between HEX, RGB, HSB/HSV, HSL, and CMYK. Free online color code converter with live full-screen preview for designers and painters." />
+        content="Instantly convert colors between HEX, RGB, HSB/HSV, HSL, CMYK, OKLCH, and CIE LAB. Free online color code converter with live full-screen preview, eyedropper, and CSS output." />
     <link rel="canonical" href="https://colorwheel.app/tools/color-converter/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://colorwheel.app/tools/color-converter/" />
-    <meta property="og:title" content="Free Color Converter – Convert HEX, RGB, HSB, HSL & CMYK" />
+    <meta property="og:title" content="Free Color Converter – Convert HEX, RGB, HSB, HSL, CMYK, OKLCH &amp; LAB" />
     <meta property="og:description"
-        content="Translate any color code across HEX, RGB, HSB, HSL, and CMYK in one click." />
+        content="Translate any color code across HEX, RGB, HSB, HSL, CMYK, OKLCH, and LAB in one click." />
     <meta property="og:site_name" content="Color Wheel" />
 
     <!-- Structured Data for Google Search -->
@@ -34,7 +34,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Free Color Converter (HEX, RGB, HSB, HSL, CMYK)",
+      "name": "Free Color Converter (HEX, RGB, HSB, HSL, CMYK, OKLCH, LAB)",
       "url": "https://colorwheel.app/tools/color-converter/",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "All",
@@ -43,7 +43,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Online color space converter translating between HEX, RGB, HSB/HSV, HSL, and CMYK."
+      "description": "Online color space converter translating between HEX, RGB, HSB/HSV, HSL, CMYK, OKLCH, and CIE LAB."
     }
     </script>
 
@@ -79,6 +79,12 @@
             box-sizing: border-box;
         }
 
+        .top-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
         .formats-grid {
             display: flex;
             flex-wrap: wrap;
@@ -94,12 +100,93 @@
 
         .format-card.wide .tool-text-field,
         .format-card.wide .tool-button {
-            width: 180px;
+            width: 185px;
+        }
+
+        .format-card.xwide .tool-text-field,
+        .format-card.xwide .tool-button {
+            width: 215px;
+        }
+
+        .tool-text-field.is-invalid {
+            outline: 2px solid #dc2626;
+            outline-offset: -2px;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .tool-button.compact {
+            width: auto;
+            min-width: auto;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .tool-button.is-active {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .picker-wrapper {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .native-picker-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            border: 0;
+            padding: 0;
+        }
+
+        .recent-swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-left: 6px;
+        }
+
+        .recent-swatch {
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            background: transparent;
+            box-sizing: border-box;
+        }
+
+        .recent-swatch:focus-visible {
+            outline: 2px solid #000000;
+            outline-offset: 2px;
         }
 
         .slider-container {
             width: 100%;
             margin-top: 40px;
+        }
+
+        .slider-modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
         .slider-group {
@@ -187,50 +274,85 @@
     <!-- Full-Viewport Color Converter -->
     <div id="converter-section" class="converter-section">
 
-        <div class="formats-grid">
-            <div class="format-card">
-                <span class="slider-label">HEX</span>
-                <input type="text" id="hex-input" class="tool-text-field" aria-label="HEX Code">
-                <button id="copy-hex" class="tool-button">COPY</button>
+        <div class="top-controls">
+            <div class="formats-grid">
+                <div class="format-card">
+                    <span class="slider-label">HEX</span>
+                    <input type="text" id="hex-input" class="tool-text-field" aria-label="HEX Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-hex" class="tool-button" data-copy="hex">COPY</button>
+                </div>
+
+                <div class="format-card">
+                    <span class="slider-label">RGB</span>
+                    <input type="text" id="rgb-input" class="tool-text-field" aria-label="RGB Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-rgb" class="tool-button" data-copy="rgb">COPY</button>
+                </div>
+
+                <div class="format-card">
+                    <span class="slider-label">HSB / HSV</span>
+                    <input type="text" id="hsb-input" class="tool-text-field" aria-label="HSB Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-hsb" class="tool-button" data-copy="hsb">COPY</button>
+                </div>
+
+                <div class="format-card">
+                    <span class="slider-label">HSL</span>
+                    <input type="text" id="hsl-input" class="tool-text-field" aria-label="HSL Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-hsl" class="tool-button" data-copy="hsl">COPY</button>
+                </div>
+
+                <div class="format-card wide">
+                    <span class="slider-label">CMYK</span>
+                    <input type="text" id="cmyk-input" class="tool-text-field" aria-label="CMYK Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-cmyk" class="tool-button" data-copy="cmyk">COPY</button>
+                </div>
+
+                <div class="format-card xwide">
+                    <span class="slider-label">OKLCH</span>
+                    <input type="text" id="oklch-input" class="tool-text-field" aria-label="OKLCH Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-oklch" class="tool-button" data-copy="oklch">COPY</button>
+                </div>
+
+                <div class="format-card wide">
+                    <span class="slider-label">CIE LAB</span>
+                    <input type="text" id="lab-input" class="tool-text-field" aria-label="CIE LAB Code" spellcheck="false" autocomplete="off">
+                    <button id="copy-lab" class="tool-button" data-copy="lab">COPY</button>
+                </div>
             </div>
 
-            <div class="format-card">
-                <span class="slider-label">RGB</span>
-                <input type="text" id="rgb-input" class="tool-text-field" aria-label="RGB Code">
-                <button id="copy-rgb" class="tool-button">COPY</button>
-            </div>
-
-            <div class="format-card">
-                <span class="slider-label">HSB / HSV</span>
-                <input type="text" id="hsb-input" class="tool-text-field" aria-label="HSB Code">
-                <button id="copy-hsb" class="tool-button">COPY</button>
-            </div>
-
-            <div class="format-card">
-                <span class="slider-label">HSL</span>
-                <input type="text" id="hsl-input" class="tool-text-field" aria-label="HSL Code">
-                <button id="copy-hsl" class="tool-button">COPY</button>
-            </div>
-
-            <div class="format-card wide">
-                <span class="slider-label">CMYK</span>
-                <input type="text" id="cmyk-input" class="tool-text-field" aria-label="CMYK Code">
-                <button id="copy-cmyk" class="tool-button">COPY</button>
+            <div class="actions-bar">
+                <button id="toggle-syntax" class="tool-button compact" aria-pressed="false" title="Switch between raw numbers and CSS syntax">FORMAT: RAW</button>
+                <div class="picker-wrapper">
+                    <button type="button" class="tool-button compact" tabindex="-1">PICKER</button>
+                    <input type="color" id="native-picker" class="native-picker-input" aria-label="Open system color picker">
+                </div>
+                <button id="eyedropper-btn" class="tool-button compact" hidden>EYEDROPPER</button>
+                <button id="random-btn" class="tool-button compact" title="Generate random color (Space)">RANDOM</button>
+                <button id="undo-btn" class="tool-button compact" title="Undo last color change (Ctrl/Cmd+Z)" disabled>UNDO</button>
+                <button id="copy-all-btn" class="tool-button compact">COPY ALL</button>
+                <button id="share-btn" class="tool-button compact">SHARE</button>
+                <div id="recent-swatches" class="recent-swatches" aria-label="Recent colors"></div>
             </div>
         </div>
 
         <div class="slider-container">
+            <div class="slider-modes" role="tablist" aria-label="Slider color space">
+                <button class="tool-button compact is-active" data-mode="hsb" role="tab" aria-selected="true">HSB</button>
+                <button class="tool-button compact" data-mode="hsl" role="tab" aria-selected="false">HSL</button>
+                <button class="tool-button compact" data-mode="rgb" role="tab" aria-selected="false">RGB</button>
+                <button class="tool-button compact" data-mode="oklch" role="tab" aria-selected="false">OKLCH</button>
+            </div>
+
             <div class="slider-group">
-                <span class="slider-label">Hue</span>
-                <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1">
+                <span id="slider-1-label" class="slider-label">Hue</span>
+                <input type="range" class="slider" id="slider-1" min="0" max="360" step="1">
             </div>
             <div class="slider-group">
-                <span class="slider-label">Saturation</span>
-                <input type="range" class="slider" id="saturation-slider" min="0" max="1" step="0.01">
+                <span id="slider-2-label" class="slider-label">Saturation</span>
+                <input type="range" class="slider" id="slider-2" min="0" max="100" step="1">
             </div>
             <div class="slider-group">
-                <span class="slider-label">Brightness</span>
-                <input type="range" class="slider" id="brightness-slider" min="0" max="1" step="0.01">
+                <span id="slider-3-label" class="slider-label">Brightness</span>
+                <input type="range" class="slider" id="slider-3" min="0" max="100" step="1">
             </div>
         </div>
 
@@ -238,19 +360,19 @@
 
 
     <!-- Toast -->
-    <div id="toast-message" class="toast">Copied to clipboard!</div>
+    <div id="toast-message" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
 
     <!-- Below-the-Fold SEO Content -->
     <section class="seo-section">
         <div class="seo-container">
-            <h1>Free Color Converter – Translate HEX, RGB, HSB, HSL &amp; CMYK</h1>
+            <h1>Free Color Converter – Translate HEX, RGB, HSB, HSL, CMYK, OKLCH &amp; LAB</h1>
             <p>
-                Enter any color code into the <strong>HEX</strong>, <strong>RGB</strong>, <strong>HSB</strong>, <strong>HSL</strong>, or <strong>CMYK</strong> fields above—or adjust the live sliders—to convert across all major digital and print color spaces simultaneously.
+                Enter or paste any color code into the <strong>HEX</strong>, <strong>RGB</strong>, <strong>HSB</strong>, <strong>HSL</strong>, <strong>CMYK</strong>, <strong>OKLCH</strong>, or <strong>CIE LAB</strong> fields above—or switch between HSB, HSL, RGB, and OKLCH live sliders—to convert across digital, perceptual, and print color spaces simultaneously. You can also paste any CSS color value anywhere on the page or share an exact color via URL.
             </p>
-            <h2>When to Use HSB vs. HSL vs. RGB vs. CMYK</h2>
+            <h2>When to Use HSB, HSL, OKLCH, LAB, RGB &amp; CMYK</h2>
             <p>
-                <strong>HSB (Hue, Saturation, Brightness)</strong> models how artists think about light and pigment intensity, where 100% brightness + 100% saturation yields the purest hue. <strong>HSL (Hue, Saturation, Lightness)</strong> places pure white at 100% lightness and pure hue at 50% lightness for CSS styling. <strong>HEX and RGB</strong> define additive screen primaries for web and iOS/macOS development, while <strong>CMYK</strong> estimates subtractive cyan, magenta, yellow, and black ink percentages for print.
+                <strong>HSB (Hue, Saturation, Brightness)</strong> models how artists think about light and pigment intensity, where 100% brightness and 100% saturation yield the purest hue. <strong>HSL (Hue, Saturation, Lightness)</strong> places pure white at 100% lightness and pure hue at 50% lightness for classic CSS styling. <strong>OKLCH</strong> and <strong>CIE LAB</strong> are perceptually uniform color spaces that keep perceived lightness consistent across hues—ideal for modern CSS design systems and accessible UI palettes. <strong>HEX and RGB</strong> define additive screen primaries for web and iOS/macOS development, while <strong>CMYK</strong> estimates subtractive cyan, magenta, yellow, and black ink percentages for print.
             </p>
             <h2>Explore More Free Color Tools</h2>
             <div class="seo-links">
@@ -266,32 +388,145 @@
 
     <script>
         const converterSection = document.getElementById('converter-section');
-        const hexInput = document.getElementById('hex-input');
-        const rgbInput = document.getElementById('rgb-input');
-        const hsbInput = document.getElementById('hsb-input');
-        const hslInput = document.getElementById('hsl-input');
-        const cmykInput = document.getElementById('cmyk-input');
-        const hueSlider = document.getElementById('hue-slider');
-        const satSlider = document.getElementById('saturation-slider');
-        const brightSlider = document.getElementById('brightness-slider');
+        const inputs = {
+            hex: document.getElementById('hex-input'),
+            rgb: document.getElementById('rgb-input'),
+            hsb: document.getElementById('hsb-input'),
+            hsl: document.getElementById('hsl-input'),
+            cmyk: document.getElementById('cmyk-input'),
+            oklch: document.getElementById('oklch-input'),
+            lab: document.getElementById('lab-input')
+        };
+
+        const sliders = [
+            document.getElementById('slider-1'),
+            document.getElementById('slider-2'),
+            document.getElementById('slider-3')
+        ];
+        const sliderLabels = [
+            document.getElementById('slider-1-label'),
+            document.getElementById('slider-2-label'),
+            document.getElementById('slider-3-label')
+        ];
+        const modeButtons = document.querySelectorAll('[data-mode]');
+        const toggleSyntaxBtn = document.getElementById('toggle-syntax');
+        const nativePicker = document.getElementById('native-picker');
+        const eyedropperBtn = document.getElementById('eyedropper-btn');
+        const randomBtn = document.getElementById('random-btn');
+        const undoBtn = document.getElementById('undo-btn');
+        const copyAllBtn = document.getElementById('copy-all-btn');
+        const shareBtn = document.getElementById('share-btn');
+        const recentSwatchesEl = document.getElementById('recent-swatches');
         const toastMessage = document.getElementById('toast-message');
 
-        let color = { h: 210, s: 0.82, v: 0.95 };
+        const STORAGE_KEY = 'color-converter-state-v2';
+        const LEGACY_KEY = 'color-converter-state';
+        const RECENT_KEY = 'color-converter-recent';
+        const MAX_UNDO = 40;
+        const MAX_RECENT = 10;
 
-        function hsvToRgb(h, s, v) {
-            let r, g, b;
-            let i = Math.floor(h * 6);
-            let f = h * 6 - i;
-            let p = v * (1 - s);
-            let q = v * (1 - f * s);
-            let t = v * (1 - (1 - f) * s);
+        let sliderMode = 'hsb';
+        let cssFormat = false;
+        let undoStack = [];
+        let recentColors = [];
+        let sliderDragStartRgb = null;
+        let toastTimer = null;
+        let urlSyncTimer = null;
+
+        // Canonical state preserves hue angles when colors become achromatic
+        let state = {
+            rgb: { r: 44, g: 143, b: 242 },
+            hsb: { h: 210, s: 82, v: 95 },
+            hsl: { h: 210, s: 88, l: 56 },
+            cmyk: { c: 82, m: 41, y: 0, k: 5 },
+            oklch: { l: 63.4, c: 0.175, h: 251.5 },
+            lab: { l: 58.6, a: 4.5, b: -56.9 }
+        };
+
+        // ---------- Math Helpers ----------
+
+        function clamp(val, min, max) {
+            return Math.min(max, Math.max(min, val));
+        }
+
+        function wrapHue(h) {
+            const wrapped = h % 360;
+            return wrapped < 0 ? wrapped + 360 : wrapped;
+        }
+
+        function round(val, decimals = 0) {
+            const factor = Math.pow(10, decimals);
+            const r = Math.round(val * factor) / factor;
+            return Object.is(r, -0) ? 0 : r;
+        }
+
+        function srgbToLinear(c255) {
+            const c = c255 / 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function linearToSrgb255(c) {
+            const clamped = clamp(c, 0, 1);
+            const s = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+            return Math.round(clamp(s, 0, 1) * 255);
+        }
+
+        // ---------- Color Space Conversions ----------
+
+        function rgbToHex(r, g, b) {
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+        }
+
+        function hexToRgb(str) {
+            let clean = str.trim().replace(/^0x/i, '').replace(/^#/, '');
+            if (/^[a-f\d]{3}$/i.test(clean)) {
+                clean = clean.split('').map(ch => ch + ch).join('');
+            } else if (/^[a-f\d]{8}$/i.test(clean)) {
+                clean = clean.slice(0, 6);
+            }
+            if (!/^[a-f\d]{6}$/i.test(clean)) return null;
+            return {
+                r: parseInt(clean.slice(0, 2), 16),
+                g: parseInt(clean.slice(2, 4), 16),
+                b: parseInt(clean.slice(4, 6), 16)
+            };
+        }
+
+        function rgbToHsb(r, g, b, fallbackHue = 0) {
+            const rn = r / 255, gn = g / 255, bn = b / 255;
+            const max = Math.max(rn, gn, bn);
+            const min = Math.min(rn, gn, bn);
+            const d = max - min;
+            let h = fallbackHue;
+            const s = max === 0 ? 0 : (d / max) * 100;
+            const v = max * 100;
+            if (d !== 0) {
+                switch (max) {
+                    case rn: h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60; break;
+                    case gn: h = ((bn - rn) / d + 2) * 60; break;
+                    case bn: h = ((rn - gn) / d + 4) * 60; break;
+                }
+            }
+            return { h: wrapHue(h), s, v };
+        }
+
+        function hsbToRgb(h, s, v) {
+            const hn = wrapHue(h) / 60;
+            const sn = clamp(s, 0, 100) / 100;
+            const vn = clamp(v, 0, 100) / 100;
+            const i = Math.floor(hn);
+            const f = hn - i;
+            const p = vn * (1 - sn);
+            const q = vn * (1 - f * sn);
+            const t = vn * (1 - (1 - f) * sn);
+            let r = 0, g = 0, b = 0;
             switch (i % 6) {
-                case 0: r = v, g = t, b = p; break;
-                case 1: r = q, g = v, b = p; break;
-                case 2: r = p, g = v, b = t; break;
-                case 3: r = p, g = q, b = v; break;
-                case 4: r = t, g = p, b = v; break;
-                case 5: r = v, g = p, b = q; break;
+                case 0: r = vn; g = t; b = p; break;
+                case 1: r = q; g = vn; b = p; break;
+                case 2: r = p; g = vn; b = t; break;
+                case 3: r = p; g = q; b = vn; break;
+                case 4: r = t; g = p; b = vn; break;
+                case 5: r = vn; g = p; b = q; break;
             }
             return {
                 r: Math.round(r * 255),
@@ -300,147 +535,828 @@
             };
         }
 
-        function rgbToHsv(r, g, b) {
-            r /= 255; g /= 255; b /= 255;
-            let max = Math.max(r, g, b), min = Math.min(r, g, b);
-            let h, s, v = max;
-            let d = max - min;
-            s = max === 0 ? 0 : d / max;
-            if (max === min) {
-                h = 0;
-            } else {
+        function rgbToHsl(r, g, b, fallbackHue = 0) {
+            const rn = r / 255, gn = g / 255, bn = b / 255;
+            const max = Math.max(rn, gn, bn);
+            const min = Math.min(rn, gn, bn);
+            const d = max - min;
+            const l = (max + min) / 2;
+            let h = fallbackHue;
+            let s = 0;
+            if (d !== 0) {
+                s = d / (1 - Math.abs(2 * l - 1));
                 switch (max) {
-                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                    case g: h = (b - r) / d + 2; break;
-                    case b: h = (r - g) / d + 4; break;
+                    case rn: h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60; break;
+                    case gn: h = ((bn - rn) / d + 2) * 60; break;
+                    case bn: h = ((rn - gn) / d + 4) * 60; break;
                 }
-                h /= 6;
             }
-            return { h: Math.round(h * 360), s: s, v: v };
+            return { h: wrapHue(h), s: s * 100, l: l * 100 };
         }
 
-        function hsvToHsl(h, s, v) {
-            const l = v * (1 - s / 2);
-            const sl = (l === 0 || l === 1) ? 0 : (v - l) / Math.min(l, 1 - l);
-            return { h: Math.round(h), s: Math.round(sl * 100), l: Math.round(l * 100) };
+        function hslToRgb(h, s, l) {
+            const hn = wrapHue(h);
+            const sn = clamp(s, 0, 100) / 100;
+            const ln = clamp(l, 0, 100) / 100;
+            const c = (1 - Math.abs(2 * ln - 1)) * sn;
+            const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+            const m = ln - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (hn < 60) { r = c; g = x; }
+            else if (hn < 120) { r = x; g = c; }
+            else if (hn < 180) { g = c; b = x; }
+            else if (hn < 240) { g = x; b = c; }
+            else if (hn < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return {
+                r: Math.round((r + m) * 255),
+                g: Math.round((g + m) * 255),
+                b: Math.round((b + m) * 255)
+            };
         }
 
         function rgbToCmyk(r, g, b) {
-            let c = 1 - (r / 255);
-            let m = 1 - (g / 255);
-            let y = 1 - (b / 255);
-            let k = Math.min(c, m, y);
+            const rn = r / 255, gn = g / 255, bn = b / 255;
+            const k = 1 - Math.max(rn, gn, bn);
             if (k >= 1) return { c: 0, m: 0, y: 0, k: 100 };
-            c = Math.round(((c - k) / (1 - k)) * 100);
-            m = Math.round(((m - k) / (1 - k)) * 100);
-            y = Math.round(((y - k) / (1 - k)) * 100);
-            k = Math.round(k * 100);
-            return { c, m, y, k };
+            return {
+                c: Math.round(((1 - rn - k) / (1 - k)) * 100),
+                m: Math.round(((1 - gn - k) / (1 - k)) * 100),
+                y: Math.round(((1 - bn - k) / (1 - k)) * 100),
+                k: Math.round(k * 100)
+            };
         }
 
-        function rgbToHex(r, g, b) {
-            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+        function cmykToRgb(c, m, y, k) {
+            const cn = clamp(c, 0, 100) / 100;
+            const mn = clamp(m, 0, 100) / 100;
+            const yn = clamp(y, 0, 100) / 100;
+            const kn = clamp(k, 0, 100) / 100;
+            return {
+                r: Math.round(255 * (1 - cn) * (1 - kn)),
+                g: Math.round(255 * (1 - mn) * (1 - kn)),
+                b: Math.round(255 * (1 - yn) * (1 - kn))
+            };
         }
 
-        function hexToRgb(hex) {
-            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex.trim());
-            return result ? {
-                r: parseInt(result[1], 16),
-                g: parseInt(result[2], 16),
-                b: parseInt(result[3], 16)
-            } : null;
+        // OKLCH (Björn Ottosson exact matrices)
+        function rgbToOklch(r, g, b, fallbackHue = 0) {
+            const lr = srgbToLinear(r);
+            const lg = srgbToLinear(g);
+            const lb = srgbToLinear(b);
+
+            const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
+            const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+            const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+
+            const l_ = Math.cbrt(l);
+            const m_ = Math.cbrt(m);
+            const s_ = Math.cbrt(s);
+
+            const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+            const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+            const b_ = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+
+            const C = Math.sqrt(a * a + b_ * b_);
+            const H = C < 0.0005 ? fallbackHue : wrapHue(Math.atan2(b_, a) * (180 / Math.PI));
+
+            return { l: clamp(L * 100, 0, 100), c: C, h: H };
         }
 
-        function updateUI() {
-            const rgb = hsvToRgb(color.h / 360, color.s, color.v);
-            const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
-            const hsl = hsvToHsl(color.h, color.s, color.v);
-            const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
+        function oklchToLinearRgb(L, C, H) {
+            const rad = (H * Math.PI) / 180;
+            const a = C * Math.cos(rad);
+            const b = C * Math.sin(rad);
 
+            const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+            const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+            const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+
+            const l = l_ * l_ * l_;
+            const m = m_ * m_ * m_;
+            const s = s_ * s_ * s_;
+
+            return {
+                lr: 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                lg: -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                lb: -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+            };
+        }
+
+        function inSrgbGamut(lin) {
+            const eps = 0.0001;
+            return lin.lr >= -eps && lin.lr <= 1 + eps &&
+                   lin.lg >= -eps && lin.lg <= 1 + eps &&
+                   lin.lb >= -eps && lin.lb <= 1 + eps;
+        }
+
+        function oklchToRgb(lPct, c, h) {
+            const L = clamp(lPct, 0, 100) / 100;
+            const H = wrapHue(h);
+            let C = Math.max(0, c);
+            let lin = oklchToLinearRgb(L, C, H);
+
+            // Binary-search chroma down to sRGB gamut boundary to preserve hue
+            if (!inSrgbGamut(lin)) {
+                let low = 0, high = C;
+                for (let i = 0; i < 16; i++) {
+                    const mid = (low + high) / 2;
+                    const test = oklchToLinearRgb(L, mid, H);
+                    if (inSrgbGamut(test)) {
+                        low = mid;
+                        lin = test;
+                    } else {
+                        high = mid;
+                    }
+                }
+            }
+
+            return {
+                r: linearToSrgb255(lin.lr),
+                g: linearToSrgb255(lin.lg),
+                b: linearToSrgb255(lin.lb)
+            };
+        }
+
+        // CIE LAB (D65)
+        function rgbToLab(r, g, b) {
+            const lr = srgbToLinear(r);
+            const lg = srgbToLinear(g);
+            const lb = srgbToLinear(b);
+
+            const x = (lr * 0.4124564 + lg * 0.3575761 + lb * 0.1804375) / 0.95047;
+            const y = (lr * 0.2126729 + lg * 0.7151522 + lb * 0.0721750) / 1.00000;
+            const z = (lr * 0.0193339 + lg * 0.1191920 + lb * 0.9503041) / 1.08883;
+
+            const f = t => t > 0.0088564516 ? Math.cbrt(t) : (7.787037 * t) + 16 / 116;
+            const fx = f(x), fy = f(y), fz = f(z);
+
+            return {
+                l: clamp(116 * fy - 16, 0, 100),
+                a: 500 * (fx - fy),
+                b: 200 * (fy - fz)
+            };
+        }
+
+        function labToRgb(L, a, b) {
+            const fy = (clamp(L, 0, 100) + 16) / 116;
+            const fx = a / 500 + fy;
+            const fz = fy - b / 200;
+
+            const fInv = t => {
+                const t3 = t * t * t;
+                return t3 > 0.0088564516 ? t3 : (t - 16 / 116) / 7.787037;
+            };
+
+            const X = fInv(fx) * 0.95047;
+            const Y = fInv(fy) * 1.00000;
+            const Z = fInv(fz) * 1.08883;
+
+            const lr = 3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z;
+            const lg = -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z;
+            const lb = 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
+
+            return {
+                r: linearToSrgb255(lr),
+                g: linearToSrgb255(lg),
+                b: linearToSrgb255(lb)
+            };
+        }
+
+        // ---------- State Updates ----------
+
+        function sameRgb(a, b) {
+            return a && b && a.r === b.r && a.g === b.g && a.b === b.b;
+        }
+
+        function pushUndo(prevRgb) {
+            if (!prevRgb || sameRgb(prevRgb, state.rgb)) return;
+            undoStack.push({ ...prevRgb });
+            if (undoStack.length > MAX_UNDO) undoStack.shift();
+            undoBtn.disabled = undoStack.length === 0;
+        }
+
+        function setFromRgb(rgb, options = {}) {
+            const { source = null, preserveModel = null, recordUndo = false, commitRecent = false } = options;
+            const prevRgb = { ...state.rgb };
+
+            state.rgb = {
+                r: clamp(Math.round(rgb.r), 0, 255),
+                g: clamp(Math.round(rgb.g), 0, 255),
+                b: clamp(Math.round(rgb.b), 0, 255)
+            };
+
+            if (preserveModel !== 'hsb') {
+                state.hsb = rgbToHsb(state.rgb.r, state.rgb.g, state.rgb.b, state.hsb.h);
+            }
+            if (preserveModel !== 'hsl') {
+                state.hsl = rgbToHsl(state.rgb.r, state.rgb.g, state.rgb.b, state.hsl.h);
+            }
+            if (preserveModel !== 'cmyk') {
+                state.cmyk = rgbToCmyk(state.rgb.r, state.rgb.g, state.rgb.b);
+            }
+            if (preserveModel !== 'oklch') {
+                state.oklch = rgbToOklch(state.rgb.r, state.rgb.g, state.rgb.b, state.oklch.h);
+            }
+            if (preserveModel !== 'lab') {
+                state.lab = rgbToLab(state.rgb.r, state.rgb.g, state.rgb.b);
+            }
+
+            if (recordUndo) pushUndo(prevRgb);
+            if (commitRecent) addRecentColor(rgbToHex(state.rgb.r, state.rgb.g, state.rgb.b));
+
+            updateUI(source);
+        }
+
+        // ---------- Formatting ----------
+
+        function formatValue(space) {
+            const { r, g, b } = state.rgb;
+            const hex = rgbToHex(r, g, b);
+            const hsb = { h: Math.round(state.hsb.h), s: Math.round(state.hsb.s), v: Math.round(state.hsb.v) };
+            const hsl = { h: Math.round(state.hsl.h), s: Math.round(state.hsl.s), l: Math.round(state.hsl.l) };
+            const cmyk = state.cmyk;
+            const oklch = { l: round(state.oklch.l, 1), c: round(state.oklch.c, 3), h: round(state.oklch.h, 1) };
+            const lab = { l: round(state.lab.l, 1), a: round(state.lab.a, 1), b: round(state.lab.b, 1) };
+
+            if (cssFormat) {
+                switch (space) {
+                    case 'hex': return hex;
+                    case 'rgb': return `rgb(${r}, ${g}, ${b})`;
+                    case 'hsb': return `hsb(${hsb.h}, ${hsb.s}%, ${hsb.v}%)`;
+                    case 'hsl': return `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+                    case 'cmyk': return `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
+                    case 'oklch': return `oklch(${oklch.l}% ${oklch.c} ${oklch.h})`;
+                    case 'lab': return `lab(${lab.l}% ${lab.a} ${lab.b})`;
+                }
+            } else {
+                switch (space) {
+                    case 'hex': return hex;
+                    case 'rgb': return `${r}, ${g}, ${b}`;
+                    case 'hsb': return `${hsb.h}°, ${hsb.s}%, ${hsb.v}%`;
+                    case 'hsl': return `${hsl.h}°, ${hsl.s}%, ${hsl.l}%`;
+                    case 'cmyk': return `${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%`;
+                    case 'oklch': return `${oklch.l}%, ${oklch.c}, ${oklch.h}°`;
+                    case 'lab': return `${lab.l}%, ${lab.a}, ${lab.b}`;
+                }
+            }
+            return '';
+        }
+
+        // ---------- Slider Configuration ----------
+
+        const SLIDER_CONFIGS = {
+            hsb: [
+                { label: 'Hue', min: 0, max: 360, step: 1, get: () => round(state.hsb.h, 0), fmt: v => `${v}°` },
+                { label: 'Saturation', min: 0, max: 100, step: 1, get: () => round(state.hsb.s, 0), fmt: v => `${v}%` },
+                { label: 'Brightness', min: 0, max: 100, step: 1, get: () => round(state.hsb.v, 0), fmt: v => `${v}%` }
+            ],
+            hsl: [
+                { label: 'Hue', min: 0, max: 360, step: 1, get: () => round(state.hsl.h, 0), fmt: v => `${v}°` },
+                { label: 'Saturation', min: 0, max: 100, step: 1, get: () => round(state.hsl.s, 0), fmt: v => `${v}%` },
+                { label: 'Lightness', min: 0, max: 100, step: 1, get: () => round(state.hsl.l, 0), fmt: v => `${v}%` }
+            ],
+            rgb: [
+                { label: 'Red', min: 0, max: 255, step: 1, get: () => state.rgb.r, fmt: v => `${v}` },
+                { label: 'Green', min: 0, max: 255, step: 1, get: () => state.rgb.g, fmt: v => `${v}` },
+                { label: 'Blue', min: 0, max: 255, step: 1, get: () => state.rgb.b, fmt: v => `${v}` }
+            ],
+            oklch: [
+                { label: 'Lightness', min: 0, max: 100, step: 0.5, get: () => round(state.oklch.l, 1), fmt: v => `${v}%` },
+                { label: 'Chroma', min: 0, max: 0.37, step: 0.002, get: () => round(state.oklch.c, 3), fmt: v => `${v}` },
+                { label: 'Hue', min: 0, max: 360, step: 1, get: () => round(state.oklch.h, 1), fmt: v => `${v}°` }
+            ]
+        };
+
+        function configureSliders(mode) {
+            sliderMode = mode;
+            const cfg = SLIDER_CONFIGS[mode];
+            cfg.forEach((c, idx) => {
+                sliders[idx].min = c.min;
+                sliders[idx].max = c.max;
+                sliders[idx].step = c.step;
+            });
+            modeButtons.forEach(btn => {
+                const active = btn.dataset.mode === mode;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+            updateUI();
+        }
+
+        // ---------- UI Rendering ----------
+
+        function updateUI(activeSource = null) {
+            const hex = rgbToHex(state.rgb.r, state.rgb.g, state.rgb.b);
             converterSection.style.backgroundColor = hex;
+            nativePicker.value = hex;
 
-            if (document.activeElement !== hexInput) hexInput.value = hex;
-            if (document.activeElement !== rgbInput) rgbInput.value = `${rgb.r}, ${rgb.g}, ${rgb.b}`;
-            if (document.activeElement !== hsbInput) hsbInput.value = `${Math.round(color.h)}°, ${Math.round(color.s * 100)}%, ${Math.round(color.v * 100)}%`;
-            if (document.activeElement !== hslInput) hslInput.value = `${hsl.h}°, ${hsl.s}%, ${hsl.l}%`;
-            if (document.activeElement !== cmykInput) cmykInput.value = `${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%`;
+            Object.keys(inputs).forEach(space => {
+                if (activeSource !== space) {
+                    inputs[space].value = formatValue(space);
+                    inputs[space].classList.remove('is-invalid');
+                }
+            });
 
-            hueSlider.value = color.h;
-            satSlider.value = color.s;
-            brightSlider.value = color.v;
+            const cfg = SLIDER_CONFIGS[sliderMode];
+            cfg.forEach((c, idx) => {
+                const val = c.get();
+                if (activeSource !== 'slider') {
+                    sliders[idx].value = val;
+                }
+                const displayVal = activeSource === 'slider'
+                    ? (sliderMode === 'oklch' && idx === 1 ? round(parseFloat(sliders[idx].value), 3) : round(parseFloat(sliders[idx].value), idx === 0 && sliderMode === 'oklch' ? 1 : 0))
+                    : val;
+                sliderLabels[idx].textContent = `${c.label}: ${c.fmt(displayVal)}`;
+            });
 
-            localStorage.setItem('color-converter-state', JSON.stringify(color));
+            persistState(hex);
         }
+
+        function persistState(hex) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    rgb: state.rgb,
+                    sliderMode,
+                    cssFormat
+                }));
+            } catch (_) {}
+
+            clearTimeout(urlSyncTimer);
+            urlSyncTimer = setTimeout(() => {
+                if (window.location.hash.toUpperCase() !== hex) {
+                    history.replaceState(null, '', hex);
+                }
+            }, 150);
+        }
+
+        // ---------- Recent Swatches ----------
+
+        function addRecentColor(hex) {
+            const upper = hex.toUpperCase();
+            recentColors = [upper, ...recentColors.filter(c => c !== upper)].slice(0, MAX_RECENT);
+            try {
+                localStorage.setItem(RECENT_KEY, JSON.stringify(recentColors));
+            } catch (_) {}
+            renderRecentSwatches();
+        }
+
+        function renderRecentSwatches() {
+            recentSwatchesEl.innerHTML = '';
+            recentColors.forEach(hex => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'recent-swatch';
+                btn.style.backgroundColor = hex;
+                btn.title = `Load ${hex}`;
+                btn.setAttribute('aria-label', `Load recent color ${hex}`);
+                btn.addEventListener('click', () => {
+                    const rgb = hexToRgb(hex);
+                    if (rgb) setFromRgb(rgb, { recordUndo: true });
+                });
+                recentSwatchesEl.appendChild(btn);
+            });
+        }
+
+        // ---------- Parsers ----------
+
+        function extractNumbers(str) {
+            const matches = str.match(/-?\d+(\.\d+)?/g);
+            return matches ? matches.map(Number) : [];
+        }
+
+        function parseSpaceInput(space, raw) {
+            const text = raw.trim();
+            if (!text) return null;
+
+            if (space === 'hex') {
+                const rgb = hexToRgb(text);
+                return rgb ? { rgb } : null;
+            }
+
+            if (space === 'rgb') {
+                const nums = extractNumbers(text);
+                if (nums.length < 3) return null;
+                const isPct = text.includes('%');
+                return {
+                    rgb: {
+                        r: clamp(Math.round(isPct ? (nums[0] / 100) * 255 : nums[0]), 0, 255),
+                        g: clamp(Math.round(isPct ? (nums[1] / 100) * 255 : nums[1]), 0, 255),
+                        b: clamp(Math.round(isPct ? (nums[2] / 100) * 255 : nums[2]), 0, 255)
+                    }
+                };
+            }
+
+            if (space === 'hsb') {
+                const nums = extractNumbers(text);
+                if (nums.length < 3) return null;
+                const hsb = { h: wrapHue(nums[0]), s: clamp(nums[1], 0, 100), v: clamp(nums[2], 0, 100) };
+                return { rgb: hsbToRgb(hsb.h, hsb.s, hsb.v), preserveModel: 'hsb', modelData: hsb };
+            }
+
+            if (space === 'hsl') {
+                const nums = extractNumbers(text);
+                if (nums.length < 3) return null;
+                const hsl = { h: wrapHue(nums[0]), s: clamp(nums[1], 0, 100), l: clamp(nums[2], 0, 100) };
+                return { rgb: hslToRgb(hsl.h, hsl.s, hsl.l), preserveModel: 'hsl', modelData: hsl };
+            }
+
+            if (space === 'cmyk') {
+                const nums = extractNumbers(text);
+                if (nums.length < 4) return null;
+                const cmyk = {
+                    c: clamp(Math.round(nums[0]), 0, 100),
+                    m: clamp(Math.round(nums[1]), 0, 100),
+                    y: clamp(Math.round(nums[2]), 0, 100),
+                    k: clamp(Math.round(nums[3]), 0, 100)
+                };
+                return { rgb: cmykToRgb(cmyk.c, cmyk.m, cmyk.y, cmyk.k), preserveModel: 'cmyk', modelData: cmyk };
+            }
+
+            if (space === 'oklch') {
+                const nums = extractNumbers(text);
+                if (nums.length < 3) return null;
+                // Accept L as 0–1 (e.g. 0.57) or 0–100% (e.g. 57.2%)
+                const lPct = (nums[0] <= 1 && !text.includes('%')) ? nums[0] * 100 : nums[0];
+                const oklch = { l: clamp(lPct, 0, 100), c: clamp(nums[1], 0, 0.5), h: wrapHue(nums[2]) };
+                return { rgb: oklchToRgb(oklch.l, oklch.c, oklch.h), preserveModel: 'oklch', modelData: oklch };
+            }
+
+            if (space === 'lab') {
+                const nums = extractNumbers(text);
+                if (nums.length < 3) return null;
+                const lab = { l: clamp(nums[0], 0, 100), a: clamp(nums[1], -128, 128), b: clamp(nums[2], -128, 128) };
+                return { rgb: labToRgb(lab.l, lab.a, lab.b), preserveModel: 'lab', modelData: lab };
+            }
+
+            return null;
+        }
+
+        function parseAnyColorString(raw) {
+            const text = raw.trim();
+            if (!text) return null;
+
+            const lower = text.toLowerCase();
+            if (lower.startsWith('oklch')) return parseSpaceInput('oklch', text);
+            if (lower.startsWith('lab')) return parseSpaceInput('lab', text);
+            if (lower.startsWith('cmyk')) return parseSpaceInput('cmyk', text);
+            if (lower.startsWith('hsl')) return parseSpaceInput('hsl', text);
+            if (lower.startsWith('hsb') || lower.startsWith('hsv')) return parseSpaceInput('hsb', text);
+            if (lower.startsWith('rgb')) return parseSpaceInput('rgb', text);
+
+            const hexTry = hexToRgb(text);
+            if (hexTry) return { rgb: hexTry };
+
+            // Fallback: CSS named colors (e.g. "coral", "rebeccapurple")
+            if (/^[a-z]+$/i.test(text) && window.CSS && CSS.supports('color', text)) {
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 1;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = text;
+                ctx.fillRect(0, 0, 1, 1);
+                const data = ctx.getImageData(0, 0, 1, 1).data;
+                return { rgb: { r: data[0], g: data[1], b: data[2] } };
+            }
+
+            return null;
+        }
+
+        // ---------- Toast & Clipboard ----------
 
         function showToast(message) {
             toastMessage.textContent = message;
             toastMessage.style.opacity = 1;
-            setTimeout(() => {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toastMessage.style.opacity = 0;
-            }, 2500);
+            }, 2200);
         }
 
-        function copyToClipboard(text) {
-            const textArea = document.createElement('textarea');
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.top = '-9999px';
-            document.body.appendChild(textArea);
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Copied ${text}`);
-            } catch (err) {
+        async function copyToClipboard(text, btn = null) {
+            let ok = false;
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    ok = true;
+                } catch (_) {}
+            }
+            if (!ok) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.top = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    ok = document.execCommand('copy');
+                } catch (_) {
+                    ok = false;
+                }
+                document.body.removeChild(textArea);
+            }
+
+            if (ok) {
+                const shortText = text.includes('\n') ? 'all formats' : text;
+                showToast(`Copied ${shortText}`);
+                if (btn) {
+                    const original = btn.dataset.originalLabel || btn.textContent;
+                    btn.dataset.originalLabel = original;
+                    btn.textContent = 'COPIED';
+                    clearTimeout(btn._copyTimer);
+                    btn._copyTimer = setTimeout(() => {
+                        btn.textContent = original;
+                    }, 1100);
+                }
+            } else {
                 showToast('Copying failed.');
             }
-            document.body.removeChild(textArea);
         }
 
-        hueSlider.addEventListener('input', (e) => { color.h = parseFloat(e.target.value); updateUI(); });
-        satSlider.addEventListener('input', (e) => { color.s = parseFloat(e.target.value); updateUI(); });
-        brightSlider.addEventListener('input', (e) => { color.v = parseFloat(e.target.value); updateUI(); });
+        // ---------- Event Listeners ----------
 
-        hexInput.addEventListener('change', (e) => {
+        // Text inputs: live update on valid input, commit & clean up on change/blur
+        Object.entries(inputs).forEach(([space, el]) => {
+            let inputStartRgb = null;
+
+            el.addEventListener('focus', () => {
+                inputStartRgb = { ...state.rgb };
+            });
+
+            el.addEventListener('input', (e) => {
+                const parsed = parseSpaceInput(space, e.target.value);
+                if (parsed) {
+                    el.classList.remove('is-invalid');
+                    if (parsed.preserveModel && parsed.modelData) {
+                        state[parsed.preserveModel] = parsed.modelData;
+                    }
+                    setFromRgb(parsed.rgb, {
+                        source: space,
+                        preserveModel: parsed.preserveModel
+                    });
+                } else {
+                    el.classList.add('is-invalid');
+                }
+            });
+
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    el.blur();
+                } else if (e.key === 'Escape') {
+                    if (inputStartRgb) setFromRgb(inputStartRgb);
+                    el.blur();
+                }
+            });
+
+            el.addEventListener('blur', () => {
+                const parsed = parseSpaceInput(space, el.value);
+                if (parsed) {
+                    if (parsed.preserveModel && parsed.modelData) {
+                        state[parsed.preserveModel] = parsed.modelData;
+                    }
+                    if (inputStartRgb && !sameRgb(inputStartRgb, parsed.rgb)) {
+                        pushUndo(inputStartRgb);
+                        addRecentColor(rgbToHex(parsed.rgb.r, parsed.rgb.g, parsed.rgb.b));
+                    }
+                    setFromRgb(parsed.rgb, { preserveModel: parsed.preserveModel });
+                } else {
+                    el.classList.remove('is-invalid');
+                    updateUI();
+                }
+                inputStartRgb = null;
+            });
+        });
+
+        // Sliders
+        sliders.forEach((slider) => {
+            slider.addEventListener('pointerdown', () => {
+                sliderDragStartRgb = { ...state.rgb };
+            });
+
+            slider.addEventListener('input', () => {
+                const v1 = parseFloat(sliders[0].value);
+                const v2 = parseFloat(sliders[1].value);
+                const v3 = parseFloat(sliders[2].value);
+
+                if (sliderMode === 'hsb') {
+                    state.hsb = { h: v1, s: v2, v: v3 };
+                    setFromRgb(hsbToRgb(v1, v2, v3), { source: 'slider', preserveModel: 'hsb' });
+                } else if (sliderMode === 'hsl') {
+                    state.hsl = { h: v1, s: v2, l: v3 };
+                    setFromRgb(hslToRgb(v1, v2, v3), { source: 'slider', preserveModel: 'hsl' });
+                } else if (sliderMode === 'rgb') {
+                    setFromRgb({ r: v1, g: v2, b: v3 }, { source: 'slider' });
+                } else if (sliderMode === 'oklch') {
+                    state.oklch = { l: v1, c: v2, h: v3 };
+                    setFromRgb(oklchToRgb(v1, v2, v3), { source: 'slider', preserveModel: 'oklch' });
+                }
+            });
+
+            slider.addEventListener('change', () => {
+                if (sliderDragStartRgb && !sameRgb(sliderDragStartRgb, state.rgb)) {
+                    pushUndo(sliderDragStartRgb);
+                }
+                sliderDragStartRgb = null;
+                addRecentColor(rgbToHex(state.rgb.r, state.rgb.g, state.rgb.b));
+                updateUI();
+            });
+        });
+
+        // Slider mode tabs
+        modeButtons.forEach(btn => {
+            btn.addEventListener('click', () => configureSliders(btn.dataset.mode));
+        });
+
+        // Copy individual formats
+        document.querySelectorAll('[data-copy]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const space = btn.dataset.copy;
+                copyToClipboard(inputs[space].value, btn);
+            });
+        });
+
+        // Toggle RAW / CSS output
+        toggleSyntaxBtn.addEventListener('click', () => {
+            cssFormat = !cssFormat;
+            toggleSyntaxBtn.textContent = cssFormat ? 'FORMAT: CSS' : 'FORMAT: RAW';
+            toggleSyntaxBtn.setAttribute('aria-pressed', String(cssFormat));
+            toggleSyntaxBtn.classList.toggle('is-active', cssFormat);
+            updateUI();
+        });
+
+        // Native system color picker
+        let pickerStartRgb = null;
+        nativePicker.addEventListener('click', () => {
+            pickerStartRgb = { ...state.rgb };
+        });
+        nativePicker.addEventListener('input', (e) => {
             const rgb = hexToRgb(e.target.value);
-            if (rgb) color = rgbToHsv(rgb.r, rgb.g, rgb.b);
-            updateUI();
+            if (rgb) setFromRgb(rgb);
         });
-
-        rgbInput.addEventListener('change', (e) => {
-            const nums = e.target.value.match(/\d+/g);
-            if (nums && nums.length >= 3) {
-                color = rgbToHsv(
-                    Math.min(255, parseInt(nums[0], 10)),
-                    Math.min(255, parseInt(nums[1], 10)),
-                    Math.min(255, parseInt(nums[2], 10))
-                );
+        nativePicker.addEventListener('change', (e) => {
+            const rgb = hexToRgb(e.target.value);
+            if (rgb) {
+                if (pickerStartRgb && !sameRgb(pickerStartRgb, rgb)) {
+                    pushUndo(pickerStartRgb);
+                }
+                setFromRgb(rgb, { commitRecent: true });
             }
-            updateUI();
+            pickerStartRgb = null;
         });
 
-        hsbInput.addEventListener('change', (e) => {
-            const nums = e.target.value.match(/\d+(\.\d+)?/g);
-            if (nums && nums.length >= 3) {
-                color = {
-                    h: Math.min(360, parseFloat(nums[0])),
-                    s: Math.min(100, parseFloat(nums[1])) / 100,
-                    v: Math.min(100, parseFloat(nums[2])) / 100
-                };
+        // EyeDropper API (Chromium browsers)
+        if ('EyeDropper' in window) {
+            eyedropperBtn.hidden = false;
+            eyedropperBtn.addEventListener('click', async () => {
+                try {
+                    const eyeDropper = new EyeDropper();
+                    const result = await eyeDropper.open();
+                    const rgb = hexToRgb(result.sRGBHex);
+                    if (rgb) {
+                        setFromRgb(rgb, { recordUndo: true, commitRecent: true });
+                        showToast(`Picked ${result.sRGBHex.toUpperCase()}`);
+                    }
+                } catch (_) {
+                    // User cancelled eyedropper
+                }
+            });
+        }
+
+        // Random color
+        function generateRandomColor() {
+            const rgb = {
+                r: Math.floor(Math.random() * 256),
+                g: Math.floor(Math.random() * 256),
+                b: Math.floor(Math.random() * 256)
+            };
+            setFromRgb(rgb, { recordUndo: true, commitRecent: true });
+        }
+        randomBtn.addEventListener('click', generateRandomColor);
+
+        // Undo
+        function undoColor() {
+            if (undoStack.length === 0) return;
+            const prev = undoStack.pop();
+            undoBtn.disabled = undoStack.length === 0;
+            setFromRgb(prev);
+        }
+        undoBtn.addEventListener('click', undoColor);
+
+        // Copy all formats
+        copyAllBtn.addEventListener('click', () => {
+            const block = [
+                `HEX: ${formatValue('hex')}`,
+                `RGB: ${formatValue('rgb')}`,
+                `HSB: ${formatValue('hsb')}`,
+                `HSL: ${formatValue('hsl')}`,
+                `CMYK: ${formatValue('cmyk')}`,
+                `OKLCH: ${formatValue('oklch')}`,
+                `LAB: ${formatValue('lab')}`
+            ].join('\n');
+            copyToClipboard(block, copyAllBtn);
+        });
+
+        // Share permalink
+        shareBtn.addEventListener('click', () => {
+            const hex = rgbToHex(state.rgb.r, state.rgb.g, state.rgb.b);
+            const url = `${window.location.origin}${window.location.pathname}${hex}`;
+            copyToClipboard(url, shareBtn);
+        });
+
+        // Global keyboard shortcuts (Space = random, Ctrl/Cmd+Z = undo)
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+            if (e.code === 'Space' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                e.preventDefault();
+                generateRandomColor();
+            } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+                e.preventDefault();
+                undoColor();
             }
-            updateUI();
         });
 
-        document.getElementById('copy-hex').addEventListener('click', () => copyToClipboard(hexInput.value));
-        document.getElementById('copy-rgb').addEventListener('click', () => copyToClipboard(rgbInput.value));
-        document.getElementById('copy-hsb').addEventListener('click', () => copyToClipboard(hsbInput.value));
-        document.getElementById('copy-hsl').addEventListener('click', () => copyToClipboard(hslInput.value));
-        document.getElementById('copy-cmyk').addEventListener('click', () => copyToClipboard(cmykInput.value));
+        // Global paste anywhere outside inputs
+        document.addEventListener('paste', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
-        window.onload = () => {
-            const saved = localStorage.getItem('color-converter-state');
-            if (saved) color = JSON.parse(saved);
-            updateUI();
-        };
+            const pasted = (e.clipboardData || window.clipboardData).getData('text');
+            const parsed = parseAnyColorString(pasted);
+            if (parsed) {
+                e.preventDefault();
+                if (parsed.preserveModel && parsed.modelData) {
+                    state[parsed.preserveModel] = parsed.modelData;
+                }
+                setFromRgb(parsed.rgb, {
+                    preserveModel: parsed.preserveModel,
+                    recordUndo: true,
+                    commitRecent: true
+                });
+                showToast(`Loaded ${rgbToHex(state.rgb.r, state.rgb.g, state.rgb.b)}`);
+            }
+        });
+
+        // React to manual URL hash changes
+        window.addEventListener('hashchange', () => {
+            const rgb = hexToRgb(window.location.hash);
+            if (rgb && !sameRgb(rgb, state.rgb)) {
+                setFromRgb(rgb, { recordUndo: true, commitRecent: true });
+            }
+        });
+
+        // ---------- Initialization ----------
+
+        (function init() {
+            // Load recent swatches
+            try {
+                const savedRecent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+                if (Array.isArray(savedRecent)) {
+                    recentColors = savedRecent.filter(c => hexToRgb(c)).slice(0, MAX_RECENT);
+                }
+            } catch (_) {}
+
+            // Load preferences & saved color
+            let initialRgb = hsbToRgb(210, 82, 95);
+
+            try {
+                const savedV2 = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (savedV2) {
+                    if (savedV2.rgb) initialRgb = savedV2.rgb;
+                    if (savedV2.sliderMode && SLIDER_CONFIGS[savedV2.sliderMode]) {
+                        sliderMode = savedV2.sliderMode;
+                    }
+                    if (typeof savedV2.cssFormat === 'boolean') {
+                        cssFormat = savedV2.cssFormat;
+                        toggleSyntaxBtn.textContent = cssFormat ? 'FORMAT: CSS' : 'FORMAT: RAW';
+                        toggleSyntaxBtn.setAttribute('aria-pressed', String(cssFormat));
+                        toggleSyntaxBtn.classList.toggle('is-active', cssFormat);
+                    }
+                } else {
+                    // Migrate legacy v1 state seamlessly
+                    const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
+                    if (legacy && typeof legacy.h === 'number') {
+                        initialRgb = hsbToRgb(legacy.h, legacy.s * 100, legacy.v * 100);
+                    }
+                }
+            } catch (_) {}
+
+            // URL hash (#70802A) or query (?hex=70802A / ?color=70802A) overrides stored state
+            const params = new URLSearchParams(window.location.search);
+            const urlColor = window.location.hash || params.get('hex') || params.get('color');
+            if (urlColor) {
+                const parsedUrl = hexToRgb(urlColor);
+                if (parsedUrl) initialRgb = parsedUrl;
+            }
+
+            setFromRgb(initialRgb);
+            configureSliders(sliderMode);
+            if (recentColors.length === 0) {
+                addRecentColor(rgbToHex(state.rgb.r, state.rgb.g, state.rgb.b));
+            } else {
+                renderRecentSwatches();
+            }
+        })();
     </script>
 
 </body>

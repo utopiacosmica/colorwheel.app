@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Color Eyedropper – Screen, Image &amp; Camera Color Picker</title>
+    <meta name="description" content="Pick any color from your screen, pasted screenshot (Cmd/Ctrl+V), uploaded image, or live camera. Features a 15×15 pixel loupe, 1px arrow-key nudging, linear-light brush averaging, live WCAG contrast vs. last pick, Tailwind match, and HEX/RGB/HSL/OKLCH/CMYK copy.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-eyedropper/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-eyedropper/">
+    <meta property="og:title" content="Free Online Color Eyedropper – Precision Pixel Loupe &amp; Screen Picker">
+    <meta property="og:description" content="Sample colors from anywhere on your screen, pasted screenshots, images, or live camera with a 15×15 pixel magnifier, 1×1 to 11×11 brush averaging, live WCAG contrast, and instant HEX/OKLCH/Tailwind copy.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Color Eyedropper – Screen, Image &amp; Camera Picker">
+    <meta name="twitter:description" content="Precision 15×15 pixel-grid eyedropper with OS screen picking, screen capture, Cmd+V paste, live camera, brush averaging, and instant HEX/RGB/OKLCH/Tailwind copy.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Online Color Eyedropper",
+          "url": "https://colorwheel.app/tools/color-eyedropper/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Precision in-browser color eyedropper supporting OS Screen Eyedropper, Screen Snapshot Capture, Clipboard Paste (Cmd/Ctrl+V), Image Upload, and Live Camera sampling with a 15x15 pixel magnifier loupe, 1x1 to 11x11 linear-light averaging, arrow-key 1px nudging, live hover-vs-picked WCAG contrast and Delta E, nearest Tailwind class, and HEX/RGB/HSL/HSB/OKLCH/CMYK copy."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Eyedropper",
+              "item": "https://colorwheel.app/tools/color-eyedropper/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How can I pick a color from another app or monitor on my screen?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click PICK SCREEN (or press I) in Chrome, Edge, or Opera to launch the native OS screen eyedropper across all displays and apps. In Safari or Firefox, click CAPTURE SCREEN to grab a crisp frame of any window onto the 15×15 pixel loupe, or press Cmd/Ctrl+V to paste any screenshot."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does the eyedropper offer 1×1, 3×3, 5×5, and 11×11 sample sizes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use 1×1 px for exact UI pixels, icons, and flat vector graphics. Switch to 3×3, 5×5, or 11×11 px when sampling photos, real-world camera feeds, or textured paintings—linear-light averaging removes JPEG noise and grain to reveal the true perceived color."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I check contrast between two colors directly with the eyedropper?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click once to pick your first color (for example, a button or background), then hover over your second color (such as text). The inspector live-compares the Hovered color against your Last Picked color with an instant WCAG 2.1 contrast ratio and Delta E difference."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my screenshots, images, or camera frames uploaded to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. Every pixel sample, screen capture, pasted image, and camera frame stays 100% private in local browser memory using HTML5 Canvas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: default;
+            font-weight: 500;
+            font-size: 12px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-box.is-strong {
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* Exact Full-Viewport Workspace Below Always-On 50px Header */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: #141416;
+        }
+
+        /* Main 2-Column Split: Precision Canvas Stage (Left) + Color Inspector (Right) */
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Interactive Pixel Sampling Stage */
+        .canvas-pane {
+            flex: 1 1 60%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: #141416;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .source-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            background-color: #1D1D1F;
+            border-bottom: 1px solid #2e2e32;
+            z-index: 5;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stage-surface {
+            flex: 1 1 0%;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #111113;
+            background-image:
+                linear-gradient(45deg, #1b1b1e 25%, transparent 25%),
+                linear-gradient(-45deg, #1b1b1e 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #1b1b1e 75%),
+                linear-gradient(-45deg, transparent 75%, #1b1b1e 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+            cursor: crosshair;
+            user-select: none;
+        }
+
+        .stage-surface.is-dragover::after {
+            content: 'DROP IMAGE TO SAMPLE PIXELS';
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.85);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        #sample-canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            image-rendering: pixelated;
+            touch-action: none;
+        }
+
+        #camera-video {
+            display: none;
+        }
+
+        /* Floating 15x15 Optical Loupe following cursor */
+        .floating-loupe {
+            position: absolute;
+            pointer-events: none;
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            background-color: #1D1D1F;
+        }
+
+        .floating-loupe.is-visible {
+            display: flex;
+        }
+
+        #floating-loupe-canvas {
+            display: block;
+            width: 135px;
+            height: 135px;
+            image-rendering: pixelated;
+        }
+
+        .floating-loupe-hud {
+            width: 100%;
+            background-color: white;
+            color: var(--color-text);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 6px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .stage-status-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background-color: #1D1D1F;
+            color: #d4d4d8;
+            font-size: 11px;
+            border-top: 1px solid #2e2e32;
+        }
+
+        .stage-status-bar strong {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Right: Live Color Inspector Panel (Bathed in Active Color) */
+        .inspector-pane {
+            flex: 0 0 430px;
+            min-width: 340px;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            gap: 10px;
+            transition: background-color 0.08s linear;
+        }
+
+        /* Top of Inspector: Docked 15x15 Loupe + Live vs Last Picked Split */
+        .inspector-hero {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .docked-loupe-wrap {
+            flex: 0 0 120px;
+            height: 120px;
+            border: 2px solid white;
+            background-color: #1D1D1F;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .on-white-surface .docked-loupe-wrap {
+            border-color: var(--color-text);
+        }
+
+        #docked-loupe-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .compare-box {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid white;
+            box-sizing: border-box;
+        }
+
+        .on-white-surface .compare-box {
+            border-color: var(--color-text);
+        }
+
+        .compare-half {
+            flex: 1 1 50%;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .compare-role {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .compare-hex {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Live Hover vs Picked Contrast & Delta E Readout */
+        .live-diff-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .live-diff-strip .tool-text-box {
+            flex: 1 1 auto;
+            font-size: 11px;
+            padding: 6px 8px;
+        }
+
+        /* Copyable Code Grid */
+        .codes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .code-row {
+            display: flex;
+            align-items: stretch;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .code-label {
+            flex: 0 0 62px;
+            background-color: var(--color-text);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .code-value {
+            flex: 1 1 0%;
+            min-width: 0;
+            background-color: white;
+            color: var(--color-text);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 7px 9px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .code-value:hover {
+            background-color: #f4f4f5;
+        }
+
+        .code-copy {
+            flex: 0 0 58px;
+            padding: 7px 6px;
+        }
+
+        /* Metadata Badges (Color Name, Tailwind, Artist Value, WCAG) */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .meta-grid .tool-text-box {
+            font-size: 11px;
+            padding: 6px 8px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Auto-copy format selector */
+        .autocopy-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .autocopy-row .tool-button {
+            flex: 1 1 auto;
+            padding: 6px 8px;
+            font-size: 11px;
+        }
+
+        /* Bottom Picked History Tray */
+        .history-bar {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 14px;
+            background-color: #1D1D1F;
+            border-top: 1px solid #2e2e32;
+            overflow: hidden;
+        }
+
+        .history-swatches {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 2px 0;
+        }
+
+        .history-chip {
+            flex: 0 0 auto;
+            height: 32px;
+            min-width: 74px;
+            padding: 0 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        .history-chip.is-selected {
+            border-color: white;
+        }
+
+        .history-chip-idx {
+            font-size: 10px;
+            opacity: 0.78;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-surface {
+                min-height: 360px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+            }
+            .history-bar {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Precision Color Eyedropper -->
+    <main class="tool-viewport">
+
+        <div class="workspace-split">
+
+            <!-- Left Column: Multi-Source Sampling Canvas + 15x15 Loupe -->
+            <section class="canvas-pane" aria-label="Precision Eyedropper Sampling Canvas">
+
+                <!-- Top Source & Sampling Controls -->
+                <div class="source-toolbar">
+                    <div class="control-group" role="group" aria-label="Sampling Sources">
+                        <button id="os-eyedropper-btn" class="tool-button is-active" type="button">PICK SCREEN (I)</button>
+                        <button id="screen-snap-btn" class="tool-button" type="button">CAPTURE SCREEN</button>
+                        <button id="upload-btn" class="tool-button" type="button">UPLOAD IMAGE</button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <button id="camera-btn" class="tool-button" type="button">LIVE CAMERA</button>
+                        <button id="freeze-btn" class="tool-button" type="button" hidden>FREEZE FRAME</button>
+                        <button id="demo-btn" class="tool-button" type="button">TEST SHEET</button>
+                    </div>
+
+                    <div class="control-group" role="group" aria-label="Sample Brush Radius and Zoom">
+                        <button class="tool-button radius-btn is-active" data-radius="1" type="button">1×1</button>
+                        <button class="tool-button radius-btn" data-radius="3" type="button">3×3</button>
+                        <button class="tool-button radius-btn" data-radius="5" type="button">5×5</button>
+                        <button class="tool-button radius-btn" data-radius="11" type="button">11×11</button>
+                        <button id="zoom-out-btn" class="tool-button" type="button" title="Zoom Out">−</button>
+                        <button id="zoom-reset-btn" class="tool-button" type="button" title="Fit Canvas">100%</button>
+                        <button id="zoom-in-btn" class="tool-button" type="button" title="Zoom In">+</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Pixel Canvas -->
+                <div id="stage-surface" class="stage-surface">
+                    <canvas id="sample-canvas" aria-label="Interactive Pixel Sampling Canvas"></canvas>
+                    <video id="camera-video" playsinline autoplay muted></video>
+
+                    <div id="floating-loupe" class="floating-loupe" aria-hidden="true">
+                        <canvas id="floating-loupe-canvas" width="135" height="135"></canvas>
+                        <div class="floating-loupe-hud">
+                            <span id="loupe-hex">#2563EB</span>
+                            <span id="loupe-xy">0, 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Precision Coordinates & Shortcut Bar -->
+                <div class="stage-status-bar">
+                    <span id="status-left"><strong>Hover</strong> to inspect · <strong>Click</strong> to pick &amp; pin · <strong>⌘V / Ctrl+V</strong> paste screenshot · <strong>Arrows</strong> nudge 1px</span>
+                    <span id="status-right">Source: Studio Test Sheet · 1×1 px</span>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Live Color Intelligence Inspector -->
+            <aside id="inspector-pane" class="inspector-pane" aria-label="Sampled Color Inspector">
+
+                <!-- Docked 15x15 Loupe + Live Hover vs Last Picked Split -->
+                <div class="inspector-hero">
+                    <div class="docked-loupe-wrap">
+                        <canvas id="docked-loupe-canvas" width="135" height="135" aria-label="15 by 15 Pixel Magnifier"></canvas>
+                    </div>
+                    <div class="compare-box">
+                        <div id="hover-half" class="compare-half" title="Click to copy hovered HEX">
+                            <span class="compare-role">LIVE SAMPLE</span>
+                            <span id="hover-hex" class="compare-hex">#2563EB</span>
+                        </div>
+                        <div id="picked-half" class="compare-half" title="Click to copy last picked HEX">
+                            <span class="compare-role">LAST PICKED</span>
+                            <span id="picked-hex" class="compare-hex">#E9C46A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Hover vs Picked Contrast & Delta E -->
+                <div class="live-diff-strip">
+                    <div id="pair-wcag-box" class="tool-text-box is-strong">Pair Contrast: 4.12:1 (AA Lg)</div>
+                    <div id="pair-de-box" class="tool-text-box">ΔE₀₀: 48.2</div>
+                </div>
+
+                <!-- Copyable Multi-Format Color Codes -->
+                <div class="codes-grid">
+                    <div class="code-row">
+                        <span class="code-label">HEX</span>
+                        <span id="val-hex" class="code-value">#2563EB</span>
+                        <button class="tool-button code-copy" data-fmt="hex" type="button">COPY</button>
+                    </div>
+                    <div class="code-row">
+                        <span class="code-label">RGB</span>
+                        <span id="val-rgb" class="code-value">rgb(37, 99, 235)</span>
+                        <button class="tool-button code-copy" data-fmt="rgb" type="button">COPY</button>
+                    </div>
+                    <div class="code-row">
+                        <span class="code-label">HSL</span>
+                        <span id="val-hsl" class="code-value">hsl(221°, 83%, 53%)</span>
+                        <button class="tool-button code-copy" data-fmt="hsl" type="button">COPY</button>
+                    </div>
+                    <div class="code-row">
+                        <span class="code-label">HSB</span>
+                        <span id="val-hsb" class="code-value">hsb(221°, 84%, 92%)</span>
+                        <button class="tool-button code-copy" data-fmt="hsb" type="button">COPY</button>
+                    </div>
+                    <div class="code-row">
+                        <span class="code-label">OKLCH</span>
+                        <span id="val-oklch" class="code-value">oklch(0.546 0.215 262.9)</span>
+                        <button class="tool-button code-copy" data-fmt="oklch" type="button">COPY</button>
+                    </div>
+                    <div class="code-row">
+                        <span class="code-label">CMYK</span>
+                        <span id="val-cmyk" class="code-value">84%, 58%, 0%, 8%</span>
+                        <button class="tool-button code-copy" data-fmt="cmyk" type="button">COPY</button>
+                    </div>
+                </div>
+
+                <!-- Artist & Developer Color Intelligence -->
+                <div class="meta-grid">
+                    <div id="meta-name" class="tool-text-box">Name: Royal Blue</div>
+                    <div id="meta-tw" class="tool-text-box">Tailwind: blue-600</div>
+                    <div id="meta-val" class="tool-text-box">Value: 4.5 / 10 · Cool</div>
+                    <div id="meta-wcag" class="tool-text-box">W 5.1:1 (AA) · B 4.1:1</div>
+                </div>
+
+                <!-- Auto-Copy Mode Controls -->
+                <div class="autocopy-row">
+                    <button id="autocopy-toggle" class="tool-button is-active" type="button">AUTO-COPY ON PICK: ON</button>
+                    <button id="autocopy-fmt-btn" class="tool-button" type="button">FORMAT: HEX</button>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- Bottom Picked Swatches History & Export Bar -->
+        <footer class="history-bar" aria-label="Sampled Color History">
+            <div class="tool-text-box is-strong" style="flex-shrink:0;">PICKED</div>
+            <div id="history-swatches" class="history-swatches"></div>
+            <div class="control-group" style="flex-shrink:0;">
+                <button id="export-css-btn" class="tool-button" type="button">COPY CSS</button>
+                <button id="export-tw-btn" class="tool-button" type="button">COPY TAILWIND</button>
+                <button id="export-svg-btn" class="tool-button" type="button">COPY SVG</button>
+                <button id="clear-history-btn" class="tool-button" type="button">CLEAR</button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Online Color Eyedropper – Pick Colors from Screen, Images &amp; Camera</h1>
+            <p>
+                Sample exact pixel colors from anywhere—your <strong>desktop screen</strong>, a <strong>pasted screenshot (<code>⌘V</code> / <code>Ctrl+V</code>)</strong>, an <strong>uploaded photo</strong>, or your <strong>live webcam / phone camera</strong>. Every sample runs 100% locally in your browser with a razor-sharp <strong>15×15 pixel-grid magnifier loupe</strong>, instant <strong>HEX, RGB, HSL, HSB, OKLCH, and CMYK</strong> codes, closest <strong>Tailwind CSS class</strong>, nearest <strong>Color Name</strong>, and <strong>Artist Value (0–10)</strong>.
+            </p>
+
+            <h2>4 Ways to Sample Any Color</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Sampling Method</th>
+                        <th>How It Works</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PICK SCREEN (<code>I</code>)</strong></td>
+                        <td>Launches the native OS Screen Eyedropper outside the browser window (Chrome, Edge, Opera)</td>
+                        <td>Sampling UI elements from Figma, Photoshop, macOS/Windows apps, or second monitors</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAPTURE SCREEN</strong></td>
+                        <td>Captures a crisp single frame of any window, tab, or display onto the 15×15 loupe canvas (works in Safari &amp; Firefox too)</td>
+                        <td>Inspecting dense UI layouts with zoom, 1px arrow nudging, and multiple pinned markers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PASTE (<code>⌘V</code>) / UPLOAD</strong></td>
+                        <td>Paste any clipboard screenshot or drag-and-drop PNG/JPG/WebP directly onto the canvas</td>
+                        <td>Color matching reference art, photography studies, client brand decks, and web mockups</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LIVE CAMERA</strong></td>
+                        <td>Opens your webcam or rear phone camera with a live center crosshair and <code>FREEZE FRAME</code></td>
+                        <td>Matching real-world wet paint, paper, fabric swatches, wall paint, and plein-air scenes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Pro Precision Features Built In</h2>
+            <ul>
+                <li><strong>Linear-Light Brush Averaging (<code>1×1</code>, <code>3×3</code>, <code>5×5</code>, <code>11×11</code>):</strong> Use <code>1×1</code> for razor-sharp digital UI pixels, or switch to <code>5×5</code> / <code>11×11</code> to average away JPEG artifacts, film grain, and brushstroke texture in linear light.</li>
+                <li><strong>1px Arrow-Key Pixel Nudging:</strong> After hovering or clicking on the canvas, press <code>←</code> <code>↑</code> <code>→</code> <code>↓</code> to step exactly 1 pixel at a time (or hold <code>Shift</code> for 10px steps) and press <code>Enter</code> to pin the color.</li>
+                <li><strong>Instant Hover-vs-Picked WCAG Contrast &amp; ΔE₀₀:</strong> Click a background color once, then hover over text or an icon—the inspector immediately computes their live <strong>WCAG 2.1 contrast ratio</strong> and perceptual <strong>CIEDE2000 ΔE</strong> difference.</li>
+                <li><strong>Auto-Copy on Pick:</strong> Toggle auto-copy in your preferred format (<code>HEX</code>, <code>RGB</code>, <code>HSL</code>, <code>OKLCH</code>, or <code>TAILWIND</code>) so every single click copies straight to your clipboard.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why can't Safari or Firefox run the native OS Pick Screen button?</h3>
+            <p>
+                The W3C <code>EyeDropper</code> API is currently shipped in Chromium browsers (Chrome, Edge, Brave, Opera). On Safari and Firefox, click <strong>CAPTURE SCREEN</strong> (or take a quick screenshot and press <code>⌘V</code> / <code>Ctrl+V</code>) to inspect any screen with our full 15×15 pixel loupe and brush averaging.
+            </p>
+
+            <h3>Are my screenshots or camera video ever sent to a server?</h3>
+            <p>
+                No. Everything executes locally inside your browser using the HTML5 Canvas API. Nothing is uploaded, stored on a server, or shared.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-name-finder/" class="link-button">Color Name Finder</a>
+                <a href="/tools/tailwind-color-finder/" class="link-button">Tailwind Color Finder</a>
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/opacity-calculator/" class="link-button">HEX Opacity Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Color Math, Names & Tailwind Lookup === */
+        const DEG2RAD = Math.PI / 180;
+        const RAD2DEG = 180 / Math.PI;
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{6}$/.test(c)) {
+                return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            }
+            return null;
+        }
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+        function rgbToHsb(rgb) {
+            const r = rgb[0]/255, g = rgb[1]/255, b = rgb[2]/255;
+            const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b)/d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r)/d + 2) * 60;
+                else h = ((r - g)/d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d/max, max];
+        }
+        function rgbToHsl(rgb) {
+            const [h, s, v] = rgbToHsb(rgb);
+            const l = v * (1 - s / 2);
+            const sl = (l === 0 || l === 1) ? 0 : (v - l) / Math.min(l, 1 - l);
+            return [Math.round(h), Math.round(sl * 100), Math.round(l * 100)];
+        }
+        function rgbToCmyk(rgb) {
+            let c = 1 - rgb[0]/255, m = 1 - rgb[1]/255, y = 1 - rgb[2]/255;
+            const k = Math.min(c, m, y);
+            if (k >= 1) return [0, 0, 0, 100];
+            return [
+                Math.round(((c-k)/(1-k))*100),
+                Math.round(((m-k)/(1-k))*100),
+                Math.round(((y-k)/(1-k))*100),
+                Math.round(k*100)
+            ];
+        }
+        function srgbToLinear(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+        function linearToSrgb(c) { c = clamp(c, 0, 1); return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+        function contrastRatio(l1, l2) { return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+
+        function rgbToOklch(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708*lr + 0.5363325363*lg + 0.0514459929*lb);
+            const m = Math.cbrt(0.2119034982*lr + 0.6806995451*lg + 0.1073969566*lb);
+            const s = Math.cbrt(0.0883024619*lr + 0.2817188376*lg + 0.6299787005*lb);
+            const L = 0.2104542553*l + 0.7936177850*m - 0.0040720468*s;
+            const a = 1.9779984951*l - 2.4285922050*m + 0.4505937099*s;
+            const b = 0.0259040371*l + 0.7827717662*m - 0.8086757660*s;
+            return [L, Math.hypot(a, b), mod360(Math.atan2(b, a) * RAD2DEG)];
+        }
+
+        function rgbToLab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const x = (0.4124564*lr + 0.3575761*lg + 0.1804375*lb) / 0.95047;
+            const y = (0.2126729*lr + 0.7151522*lg + 0.0721750*lb);
+            const z = (0.0193339*lr + 0.1191920*lg + 0.9503041*lb) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787*t) + (16/116);
+            const fx = f(x), fy = f(y), fz = f(z);
+            return { L: 116*fy - 16, a: 500*(fx - fy), b: 200*(fy - fz) };
+        }
+
+        function deltaE2000(lab1, lab2) {
+            const L1=lab1.L, a1=lab1.a, b1=lab1.b, L2=lab2.L, a2=lab2.a, b2=lab2.b;
+            const C1=Math.hypot(a1,b1), C2=Math.hypot(a2,b2), Cbar=(C1+C2)*0.5, Cbar7=Math.pow(Cbar,7);
+            const G=0.5*(1-Math.sqrt(Cbar7/(Cbar7+6103515625)));
+            const a1p=(1+G)*a1, a2p=(1+G)*a2, C1p=Math.hypot(a1p,b1), C2p=Math.hypot(a2p,b2);
+            const h1p=C1p===0?0:mod360(Math.atan2(b1,a1p)*RAD2DEG), h2p=C2p===0?0:mod360(Math.atan2(b2,a2p)*RAD2DEG);
+            const dLp=L2-L1, dCp=C2p-C1p;
+            let dhp=0;
+            if (C1p*C2p!==0){ if(Math.abs(h2p-h1p)<=180)dhp=h2p-h1p; else if(h2p-h1p>180)dhp=h2p-h1p-360; else dhp=h2p-h1p+360; }
+            const dHp=2*Math.sqrt(C1p*C2p)*Math.sin(dhp*0.5*DEG2RAD);
+            const Lbarp=(L1+L2)*0.5, Cbarp=(C1p+C2p)*0.5;
+            let Hbarp=h1p+h2p;
+            if (C1p*C2p!==0){ if(Math.abs(h1p-h2p)<=180)Hbarp=(h1p+h2p)*0.5; else if(h1p+h2p<360)Hbarp=(h1p+h2p+360)*0.5; else Hbarp=(h1p+h2p-360)*0.5; }
+            const T=1-0.17*Math.cos((Hbarp-30)*DEG2RAD)+0.24*Math.cos((2*Hbarp)*DEG2RAD)+0.32*Math.cos((3*Hbarp+6)*DEG2RAD)-0.20*Math.cos((4*Hbarp-63)*DEG2RAD);
+            const dTheta=30*Math.exp(-Math.pow((Hbarp-275)/25,2));
+            const Cbarp7=Math.pow(Cbarp,7), RC=2*Math.sqrt(Cbarp7/(Cbarp7+6103515625));
+            const L50=Lbarp-50, SL=1+(0.015*L50*L50)/Math.sqrt(20+L50*L50), SC=1+0.045*Cbarp, SH=1+0.015*Cbarp*T;
+            const RT=-Math.sin(2*dTheta*DEG2RAD)*RC;
+            const tL=dLp/SL, tC=dCp/SC, tH=dHp/SH;
+            return Math.sqrt(tL*tL+tC*tC+tH*tH+RT*tC*tH);
+        }
+
+        // Compact curated Color Names + Tailwind Reference
+        const COLOR_NAMES = [
+            ['Pure White','#FFFFFF'],['Ivory','#FFFFF0'],['Warm Linen','#F5EFE6'],['Alabaster','#EDEAE0'],
+            ['Cream','#FFF8DC'],['Champagne','#F3E5AB'],['Soft Peach','#FFDAB9'],['Blush Pink','#F4C2C2'],
+            ['Dusty Rose','#C08081'],['Coral','#FF7F50'],['Terracotta','#C85A32'],['Burnt Sienna','#A0522D'],
+            ['Rust Red','#B7410E'],['Vermilion','#E34234'],['Crimson','#DC143C'],['Burgundy','#722F37'],
+            ['Oxblood','#4A181D'],['Raw Umber','#5B4636'],['Espresso','#3B2720'],['Caramel','#C68642'],
+            ['Warm Sand','#D6B892'],['Yellow Ochre','#C89D3C'],['Amber','#FFBF00'],['Marigold','#EAA221'],
+            ['Tangerine','#F28500'],['Naples Yellow','#FADA5E'],['Lemon Yellow','#FFF44F'],['Chartreuse','#BFFF00'],
+            ['Lime Green','#84CC16'],['Moss Green','#6B8E23'],['Olive','#808000'],['Sage Green','#9CAF88'],
+            ['Celadon','#ACE1AF'],['Mint','#98FF98'],['Viridian','#40826D'],['Emerald','#10B981'],
+            ['Forest Green','#228B22'],['Pine Green','#1B4D3E'],['Teal','#008080'],['Persian Green','#2A9D8F'],
+            ['Turquoise','#40E0D0'],['Cyan','#06B6D4'],['Sky Blue','#7DD3FC'],['Cerulean','#007BA7'],
+            ['Steel Blue','#4682B4'],['Slate Blue','#64748B'],['Deep Slate Teal','#264653'],['Prussian Blue','#003153'],
+            ['Midnight Navy','#191970'],['Cobalt Blue','#0047AB'],['Royal Blue','#2563EB'],['Ultramarine','#3F00FF'],
+            ['Periwinkle','#9999FF'],['Indigo','#4F46E5'],['Lavender','#C4B5FD'],['Amethyst','#9966CC'],
+            ['Violet','#7C3AED'],['Royal Purple','#6B21A8'],['Plum','#673147'],['Mauve','#B784A7'],
+            ['Magenta','#D946EF'],['Hot Pink','#EC4899'],['Cloud Gray','#E5E7EB'],['Silver','#C0C0C0'],
+            ['Warm Taupe','#A89F91'],['Graphite','#4B5563'],['Charcoal','#2D3035'],['Obsidian','#18181B'],
+            ['Pure Black','#000000']
+        ].map(([name, hex]) => ({ name, lab: rgbToLab(parseHex(hex)) }));
+
+        const TW_STEPS = ['50','100','200','300','400','500','600','700','800','900','950'];
+        const TW_RAW = {
+            slate:['#F8FAFC','#F1F5F9','#E2E8F0','#CBD5E1','#94A3B8','#64748B','#475569','#334155','#1E293B','#0F172A','#020617'],
+            zinc:['#FAFAFA','#F4F4F5','#E4E4E7','#D4D4D8','#A1A1AA','#71717A','#52525B','#3F3F46','#27272A','#18181B','#09090B'],
+            stone:['#FAFAF9','#F5F5F4','#E7E5E4','#D6D3D1','#A8A29E','#78716C','#57534E','#44403C','#292524','#1C1917','#0C0A09'],
+            red:['#FEF2F2','#FEE2E2','#FECACA','#FCA5A5','#F87171','#EF4444','#DC2626','#B91C1C','#991B1B','#7F1D1D','#450A0A'],
+            orange:['#FFF7ED','#FFEDD5','#FED7AA','#FDBA74','#FB923C','#F97316','#EA580C','#C2410C','#9A3412','#7C2D12','#431407'],
+            amber:['#FFFBEB','#FEF3C7','#FDE68A','#FCD34D','#FBBF24','#F59E0B','#D97706','#B45309','#92400E','#78350F','#451A03'],
+            yellow:['#FEFCE8','#FEF9C3','#FEF08A','#FDE047','#FACC15','#EAB308','#CA8A04','#A16207','#854D0E','#713F12','#422006'],
+            lime:['#F7FEE7','#ECFCCB','#D9F99D','#BEF264','#A3E635','#84CC16','#65A30D','#4D7C0F','#3F6212','#365314','#1A2E05'],
+            green:['#F0FDF4','#DCFCE7','#BBF7D0','#86EFAC','#4ADE80','#22C55E','#16A34A','#15803D','#166534','#14532D','#052E16'],
+            emerald:['#ECFDF5','#D1FAE5','#A7F3D0','#6EE7B7','#34D399','#10B981','#059669','#047857','#065F46','#064E3B','#022C22'],
+            teal:['#F0FDFA','#CCFBF1','#99F6E4','#5EEAD4','#2DD4BF','#14B8A6','#0D9488','#0F766E','#115E59','#134E4A','#042F2E'],
+            cyan:['#ECFEFF','#CFFAFE','#A5F3FC','#67E8F9','#22D3EE','#06B6D4','#0891B2','#0E7490','#155E75','#164E63','#083344'],
+            sky:['#F0F9FF','#E0F2FE','#BAE6FD','#7DD3FC','#38BDF8','#0EA5E9','#0284C7','#0369A1','#075985','#0C4A6E','#082F49'],
+            blue:['#EFF6FF','#DBEAFE','#BFDBFE','#93C5FD','#60A5FA','#3B82F6','#2563EB','#1D4ED8','#1E40AF','#1E3A8A','#172554'],
+            indigo:['#EEF2FF','#E0E7FF','#C7D2FE','#A5B4FC','#818CF8','#6366F1','#4F46E5','#4338CA','#3730A3','#312E81','#1E1B4B'],
+            violet:['#F5F3FF','#EDE9FE','#DDD6FE','#C4B5FD','#A78BFA','#8B5CF6','#7C3AED','#6D28D9','#5B21B6','#4C1D95','#2E1065'],
+            purple:['#FAF5FF','#F3E8FF','#E9D5FF','#D8B4FE','#C084FC','#A855F7','#9333EA','#7E22CE','#6B21A8','#581C87','#3B0764'],
+            fuchsia:['#FDF4FF','#FAE8FF','#F5D0FE','#F0ABFC','#E879F9','#D946EF','#C026D3','#A21CAF','#86198F','#701A75','#4A044E'],
+            pink:['#FDF2F8','#FCE7F3','#FBCFE8','#F9A8D4','#F472B6','#EC4899','#DB2777','#BE185D','#9D174D','#831843','#500724'],
+            rose:['#FFF1F2','#FFE4E6','#FECDD3','#FDA4AF','#FB7185','#F43F5E','#E11D48','#BE123C','#9F1239','#881337','#4C0519']
+        };
+        const TW_LIST = [];
+        Object.keys(TW_RAW).forEach(f => TW_RAW[f].forEach((hex, i) => TW_LIST.push({ token: `${f}-${TW_STEPS[i]}`, lab: rgbToLab(parseHex(hex)) })));
+        TW_LIST.push({ token: 'white', lab: rgbToLab([255,255,255]) }, { token: 'black', lab: rgbToLab([0,0,0]) });
+
+        function fastLabDist(a, b) {
+            return (a.L - b.L)**2 + (a.a - b.a)**2 + (a.b - b.b)**2;
+        }
+        function nearestName(lab) {
+            let best = 'Custom', bestD = Infinity;
+            for (let i = 0; i < COLOR_NAMES.length; i++) {
+                const d = fastLabDist(lab, COLOR_NAMES[i].lab);
+                if (d < bestD) { bestD = d; best = COLOR_NAMES[i].name; }
+            }
+            return best;
+        }
+        function nearestTailwind(lab) {
+            let best = 'blue-600', bestD = Infinity;
+            for (let i = 0; i < TW_LIST.length; i++) {
+                const d = fastLabDist(lab, TW_LIST[i].lab);
+                if (d < bestD) { bestD = d; best = TW_LIST[i].token; }
+            }
+            return best;
+        }
+        function tempLabel(h, s) {
+            if (s < 0.08) return 'Neutral';
+            if (h >= 335 || h < 68) return 'Warm';
+            if (h >= 155 && h < 270) return 'Cool';
+            return 'Balanced';
+        }
+
+        /* === Offscreen Source Buffer (Exact Original Pixels) === */
+        const sourceCanvas = document.createElement('canvas');
+        const sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+        let sourcePixels = null; // Cached ImageData for 60fps zero-GC pixel reads
+
+        /* === DOM Elements === */
+        const stageSurface = document.getElementById('stage-surface');
+        const sampleCanvas = document.getElementById('sample-canvas');
+        const sampleCtx = sampleCanvas.getContext('2d');
+        const cameraVideo = document.getElementById('camera-video');
+        const floatingLoupe = document.getElementById('floating-loupe');
+        const floatingLoupeCanvas = document.getElementById('floating-loupe-canvas');
+        const floatingLoupeCtx = floatingLoupeCanvas.getContext('2d');
+        const dockedLoupeCanvas = document.getElementById('docked-loupe-canvas');
+        const dockedLoupeCtx = dockedLoupeCanvas.getContext('2d');
+        const loupeHexEl = document.getElementById('loupe-hex');
+        const loupeXyEl = document.getElementById('loupe-xy');
+        const statusRight = document.getElementById('status-right');
+
+        const inspectorPane = document.getElementById('inspector-pane');
+        const hoverHalf = document.getElementById('hover-half');
+        const pickedHalf = document.getElementById('picked-half');
+        const hoverHexEl = document.getElementById('hover-hex');
+        const pickedHexEl = document.getElementById('picked-hex');
+        const pairWcagBox = document.getElementById('pair-wcag-box');
+        const pairDeBox = document.getElementById('pair-de-box');
+
+        const valHex = document.getElementById('val-hex');
+        const valRgb = document.getElementById('val-rgb');
+        const valHsl = document.getElementById('val-hsl');
+        const valHsb = document.getElementById('val-hsb');
+        const valOklch = document.getElementById('val-oklch');
+        const valCmyk = document.getElementById('val-cmyk');
+
+        const metaName = document.getElementById('meta-name');
+        const metaTw = document.getElementById('meta-tw');
+        const metaVal = document.getElementById('meta-val');
+        const metaWcag = document.getElementById('meta-wcag');
+
+        const osEyedropperBtn = document.getElementById('os-eyedropper-btn');
+        const screenSnapBtn = document.getElementById('screen-snap-btn');
+        const uploadBtn = document.getElementById('upload-btn');
+        const fileInput = document.getElementById('file-input');
+        const cameraBtn = document.getElementById('camera-btn');
+        const freezeBtn = document.getElementById('freeze-btn');
+        const demoBtn = document.getElementById('demo-btn');
+        const zoomResetBtn = document.getElementById('zoom-reset-btn');
+        const autocopyToggle = document.getElementById('autocopy-toggle');
+        const autocopyFmtBtn = document.getElementById('autocopy-fmt-btn');
+        const historySwatches = document.getElementById('history-swatches');
+        const toastEl = document.getElementById('toast');
+
+        if (!('EyeDropper' in window)) {
+            osEyedropperBtn.textContent = 'PICK SCREEN (CHROME)';
+            osEyedropperBtn.title = 'Native OS EyeDropper API requires Chrome, Edge, or Opera — use CAPTURE SCREEN or ⌘V Paste here!';
+        }
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-eyedropper-v1';
+        const AUTO_FORMATS = ['hex', 'rgb', 'hsl', 'oklch', 'tailwind'];
+        const state = {
+            radius: 1,              // 1, 3, 5, 11
+            zoom: 1,                // 1..6
+            sourceLabel: 'Studio Test Sheet',
+            hoverRgb: [37, 99, 235],
+            pickedRgb: [233, 196, 106],
+            cursorX: 0,
+            cursorY: 0,
+            hasCursor: false,
+            pins: [],               // { x, y, hex, rgb }
+            history: ['#264653', '#2A9D8F', '#E9C46A', '#F4A261', '#E76F51'],
+            selectedHistoryIdx: 0,
+            autoCopy: true,
+            autoFmtIdx: 0,
+            cameraStream: null,
+            cameraRaf: null
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || ('Copied ' + text)))
+                    .catch(() => fallbackCopy(text, label));
+            } else { fallbackCopy(text, label); }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || ('Copied ' + text)); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        /* === Procedural High-Craft Built-In Color Calibration & Painting Test Sheet === */
+        function buildDemoTestSheet() {
+            stopCamera();
+            const w = 960, h = 620;
+            sourceCanvas.width = w;
+            sourceCanvas.height = h;
+            const c = sourceCtx;
+
+            // Rich dark studio ground
+            c.fillStyle = '#18181B';
+            c.fillRect(0, 0, w, h);
+
+            // Top smooth full-spectrum sky-to-sunset painter gradient
+            const grad1 = c.createLinearGradient(24, 24, w - 24, 24);
+            grad1.addColorStop(0.00, '#0F172A');
+            grad1.addColorStop(0.18, '#1D4ED8');
+            grad1.addColorStop(0.36, '#0EA5E9');
+            grad1.addColorStop(0.52, '#2A9D8F');
+            grad1.addColorStop(0.68, '#E9C46A');
+            grad1.addColorStop(0.84, '#F97316');
+            grad1.addColorStop(1.00, '#BE123C');
+            c.fillStyle = grad1;
+            c.fillRect(24, 24, w - 48, 128);
+
+            // Subtle vertical lightness modulation inside gradient for realistic sampling
+            const vShade = c.createLinearGradient(0, 24, 0, 152);
+            vShade.addColorStop(0, 'rgba(255,255,255,0.22)');
+            vShade.addColorStop(0.5, 'rgba(255,255,255,0)');
+            vShade.addColorStop(1, 'rgba(0,0,0,0.34)');
+            c.fillStyle = vShade;
+            c.fillRect(24, 24, w - 48, 128);
+
+            // 24-Patch ColorChecker / Studio Pigment Grid (4 rows x 6 cols)
+            const patches = [
+                ['#735244','#C29682','#627A9D','#576C43','#8580B1','#67BDBA'],
+                ['#D67E2C','#505BA6','#C15A63','#5E3C6C','#9DBC40','#E0A32E'],
+                ['#383D96','#469449','#AF363C','#E7C71F','#BB5695','#0885A1'],
+                ['#F3F3F2','#C8C8C8','#A0A0A0','#7A7A79','#555555','#282829']
+            ];
+            const cols = 6, rows = 4, padX = 24, startY = 172, gap = 12;
+            const cellW = (w - padX * 2 - gap * (cols - 1)) / cols;
+            const cellH = 74;
+            for (let r = 0; r < rows; r++) {
+                for (let col = 0; col < cols; col++) {
+                    const x = padX + col * (cellW + gap);
+                    const y = startY + r * (cellH + gap);
+                    c.fillStyle = patches[r][col];
+                    c.fillRect(x, y, cellW, cellH);
+                }
+            }
+
+            // Bottom subtle painterly atmospheric spheres (warm light / cool shadow)
+            const sphereData = [
+                { cx: 185, cy: 552, r: 44, hi: '#FDE68A', mid: '#C85A32', sh: '#3B1814' },
+                { cx: 380, cy: 552, r: 44, hi: '#BAE6FD', mid: '#2563EB', sh: '#0F172A' },
+                { cx: 575, cy: 552, r: 44, hi: '#D1FAE5', mid: '#10B981', sh: '#052E16' },
+                { cx: 770, cy: 552, r: 44, hi: '#F5D0FE', mid: '#9333EA', sh: '#2E1065' }
+            ];
+            sphereData.forEach(sp => {
+                const rg = c.createRadialGradient(sp.cx - 14, sp.cy - 14, 4, sp.cx, sp.cy, sp.r);
+                rg.addColorStop(0, sp.hi);
+                rg.addColorStop(0.55, sp.mid);
+                rg.addColorStop(1, sp.sh);
+                c.beginPath();
+                c.arc(sp.cx, sp.cy, sp.r, 0, Math.PI * 2);
+                c.fillStyle = rg;
+                c.fill();
+            });
+
+            state.sourceLabel = 'Studio Test Sheet';
+            state.pins = [];
+            state.zoom = 1;
+            commitSourceBuffer();
+            sampleAtPixel(Math.round(w * 0.28), Math.round(h * 0.14), false);
+        }
+
+        function commitSourceBuffer() {
+            sourcePixels = sourceCtx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height);
+            renderStageCanvas();
+            updateStatusBar();
+        }
+
+        function renderStageCanvas() {
+            if (!sourceCanvas.width || !sourceCanvas.height) return;
+            const rect = stageSurface.getBoundingClientRect();
+            const fitScale = Math.min(rect.width / sourceCanvas.width, rect.height / sourceCanvas.height);
+            const dispW = Math.max(100, Math.round(sourceCanvas.width * fitScale * state.zoom));
+            const dispH = Math.max(100, Math.round(sourceCanvas.height * fitScale * state.zoom));
+
+            sampleCanvas.width = sourceCanvas.width;
+            sampleCanvas.height = sourceCanvas.height;
+            sampleCanvas.style.width = dispW + 'px';
+            sampleCanvas.style.height = dispH + 'px';
+
+            sampleCtx.clearRect(0, 0, sampleCanvas.width, sampleCanvas.height);
+            sampleCtx.drawImage(sourceCanvas, 0, 0);
+
+            // Draw numbered Pin Markers directly on the canvas
+            const markerScale = Math.max(1, sourceCanvas.width / Math.max(1, dispW));
+            state.pins.forEach((pin, idx) => {
+                const r = 10 * markerScale;
+                sampleCtx.save();
+                sampleCtx.beginPath();
+                sampleCtx.arc(pin.x, pin.y, r + 2 * markerScale, 0, Math.PI * 2);
+                sampleCtx.fillStyle = '#1D1D1F';
+                sampleCtx.fill();
+
+                sampleCtx.beginPath();
+                sampleCtx.arc(pin.x, pin.y, r, 0, Math.PI * 2);
+                sampleCtx.fillStyle = '#FFFFFF';
+                sampleCtx.fill();
+
+                sampleCtx.beginPath();
+                sampleCtx.arc(pin.x, pin.y, r - 2.5 * markerScale, 0, Math.PI * 2);
+                sampleCtx.fillStyle = pin.hex;
+                sampleCtx.fill();
+
+                sampleCtx.fillStyle = relativeLuminance(pin.rgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                sampleCtx.font = `600 ${Math.round(9 * markerScale)}px Inter, sans-serif`;
+                sampleCtx.textAlign = 'center';
+                sampleCtx.textBaseline = 'middle';
+                sampleCtx.fillText(String(idx + 1), pin.x, pin.y + 0.5 * markerScale);
+                sampleCtx.restore();
+            });
+
+            // Draw camera center reticle when camera is live
+            if (state.cameraStream) {
+                const cx = Math.floor(sourceCanvas.width / 2);
+                const cy = Math.floor(sourceCanvas.height / 2);
+                const arm = Math.max(12, Math.round(sourceCanvas.width * 0.03));
+                sampleCtx.save();
+                sampleCtx.strokeStyle = '#FFFFFF';
+                sampleCtx.lineWidth = Math.max(2, markerScale * 2);
+                sampleCtx.beginPath();
+                sampleCtx.moveTo(cx - arm, cy); sampleCtx.lineTo(cx + arm, cy);
+                sampleCtx.moveTo(cx, cy - arm); sampleCtx.lineTo(cx, cy + arm);
+                sampleCtx.stroke();
+                sampleCtx.restore();
+            }
+
+            zoomResetBtn.textContent = Math.round(state.zoom * 100) + '%';
+        }
+
+        /* === Linear-Light Pixel Sampler (1x1, 3x3, 5x5, 11x11) === */
+        function readAveragedPixel(px, py) {
+            if (!sourcePixels) return [37, 99, 235];
+            const w = sourcePixels.width, h = sourcePixels.height, d = sourcePixels.data;
+            const half = Math.floor(state.radius / 2);
+            if (half === 0) {
+                const x = clamp(px, 0, w - 1), y = clamp(py, 0, h - 1);
+                const i = (y * w + x) * 4;
+                return [d[i], d[i + 1], d[i + 2]];
+            }
+            let rSum = 0, gSum = 0, bSum = 0, count = 0;
+            for (let dy = -half; dy <= half; dy++) {
+                const y = clamp(py + dy, 0, h - 1);
+                for (let dx = -half; dx <= half; dx++) {
+                    const x = clamp(px + dx, 0, w - 1);
+                    const i = (y * w + x) * 4;
+                    rSum += srgbToLinear(d[i]);
+                    gSum += srgbToLinear(d[i + 1]);
+                    bSum += srgbToLinear(d[i + 2]);
+                    count++;
+                }
+            }
+            return [linearToSrgb(rSum / count), linearToSrgb(gSum / count), linearToSrgb(bSum / count)];
+        }
+
+        /* === Draw Razor-Sharp 15x15 Pixel Loupe Grid === */
+        function drawLoupe(targetCtx, px, py) {
+            if (!sourcePixels) return;
+            const gridN = 15;
+            const cell = 9; // 15 * 9 = 135px exact crisp integer pixels
+            const half = Math.floor(gridN / 2);
+            const w = sourcePixels.width, h = sourcePixels.height, d = sourcePixels.data;
+
+            targetCtx.clearRect(0, 0, 135, 135);
+            for (let gy = 0; gy < gridN; gy++) {
+                const sy = py + gy - half;
+                for (let gx = 0; gx < gridN; gx++) {
+                    const sx = px + gx - half;
+                    if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+                        const i = (sy * w + sx) * 4;
+                        targetCtx.fillStyle = `rgb(${d[i]},${d[i+1]},${d[i+2]})`;
+                    } else {
+                        targetCtx.fillStyle = '#18181B';
+                    }
+                    targetCtx.fillRect(gx * cell, gy * cell, cell, cell);
+                }
+            }
+
+            // Crisp subtle pixel gridlines
+            targetCtx.strokeStyle = 'rgba(255,255,255,0.16)';
+            targetCtx.lineWidth = 1;
+            targetCtx.beginPath();
+            for (let i = 1; i < gridN; i++) {
+                targetCtx.moveTo(i * cell + 0.5, 0); targetCtx.lineTo(i * cell + 0.5, 135);
+                targetCtx.moveTo(0, i * cell + 0.5); targetCtx.lineTo(135, i * cell + 0.5);
+            }
+            targetCtx.stroke();
+
+            // Highlight active sample area (1x1, 3x3, 5x5, or 11x11 box centered)
+            const boxCells = Math.min(state.radius, gridN);
+            const startCell = Math.floor((gridN - boxCells) / 2);
+            const bx = startCell * cell;
+            const bw = boxCells * cell;
+            targetCtx.strokeStyle = '#1D1D1F';
+            targetCtx.lineWidth = 3;
+            targetCtx.strokeRect(bx + 0.5, bx + 0.5, bw - 1, bw - 1);
+            targetCtx.strokeStyle = '#FFFFFF';
+            targetCtx.lineWidth = 1.5;
+            targetCtx.strokeRect(bx + 0.5, bx + 0.5, bw - 1, bw - 1);
+        }
+
+        /* === Inspector & Formats Rendering === */
+        let currentCodes = {};
+
+        function formatForAutoCopy(rgb) {
+            const hex = rgbToHex(rgb);
+            const hsl = rgbToHsl(rgb);
+            const ok = rgbToOklch(rgb);
+            const lab = rgbToLab(rgb);
+            const fmt = AUTO_FORMATS[state.autoFmtIdx];
+            if (fmt === 'rgb') return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+            if (fmt === 'hsl') return `hsl(${hsl[0]}deg ${hsl[1]}% ${hsl[2]}%)`;
+            if (fmt === 'oklch') return `oklch(${ok[0].toFixed(3)} ${ok[1].toFixed(3)} ${ok[2].toFixed(1)})`;
+            if (fmt === 'tailwind') return nearestTailwind(lab);
+            return hex;
+        }
+
+        function updateInspector() {
+            const rgb = state.hoverRgb;
+            const hex = rgbToHex(rgb);
+            const hsl = rgbToHsl(rgb);
+            const hsb = rgbToHsb(rgb);
+            const ok = rgbToOklch(rgb);
+            const cmyk = rgbToCmyk(rgb);
+            const lab = rgbToLab(rgb);
+            const lum = relativeLuminance(rgb);
+
+            const pickedHex = rgbToHex(state.pickedRgb);
+            const pickedLum = relativeLuminance(state.pickedRgb);
+            const pickedLab = rgbToLab(state.pickedRgb);
+
+            currentCodes = {
+                hex,
+                rgb: `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`,
+                hsl: `hsl(${hsl[0]}°, ${hsl[1]}%, ${hsl[2]}%)`,
+                hsb: `hsb(${Math.round(hsb[0])}°, ${Math.round(hsb[1]*100)}%, ${Math.round(hsb[2]*100)}%)`,
+                oklch: `oklch(${ok[0].toFixed(3)} ${ok[1].toFixed(3)} ${ok[2].toFixed(1)})`,
+                cmyk: `${cmyk[0]}%, ${cmyk[1]}%, ${cmyk[2]}%, ${cmyk[3]}%`
+            };
+
+            inspectorPane.style.backgroundColor = hex;
+            inspectorPane.classList.toggle('on-white-surface', lum > 0.72);
+
+            hoverHalf.style.backgroundColor = hex;
+            hoverHalf.style.color = lum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            hoverHexEl.textContent = hex;
+
+            pickedHalf.style.backgroundColor = pickedHex;
+            pickedHalf.style.color = pickedLum > 0.36 ? '#1D1D1F' : '#FFFFFF';
+            pickedHexEl.textContent = pickedHex;
+
+            const pairRatio = contrastRatio(lum, pickedLum);
+            const pairGrade = pairRatio >= 7 ? 'AAA' : pairRatio >= 4.5 ? 'AA' : pairRatio >= 3 ? 'AA Lg' : 'Fail';
+            const pairDe = deltaE2000(lab, pickedLab);
+            pairWcagBox.textContent = `Pair Contrast: ${pairRatio.toFixed(2)}:1 (${pairGrade})`;
+            pairDeBox.textContent = `ΔE₀₀: ${pairDe.toFixed(1)}`;
+
+            valHex.textContent = currentCodes.hex;
+            valRgb.textContent = currentCodes.rgb;
+            valHsl.textContent = currentCodes.hsl;
+            valHsb.textContent = currentCodes.hsb;
+            valOklch.textContent = currentCodes.oklch;
+            valCmyk.textContent = currentCodes.cmyk;
+
+            const cW = contrastRatio(lum, 1), cB = contrastRatio(lum, 0);
+            const wGrade = cW >= 7 ? 'AAA' : cW >= 4.5 ? 'AA' : cW >= 3 ? 'Lg' : 'Fail';
+            metaName.textContent = `Name: ${nearestName(lab)}`;
+            metaTw.textContent = `Tailwind: ${nearestTailwind(lab)}`;
+            metaVal.textContent = `Value: ${(clamp(lab.L / 10, 0, 10)).toFixed(1)} / 10 · ${tempLabel(hsb[0], hsb[1])}`;
+            metaWcag.textContent = `W ${cW.toFixed(1)}:1 (${wGrade}) · B ${cB.toFixed(1)}:1`;
+
+            autocopyToggle.textContent = state.autoCopy ? 'AUTO-COPY ON PICK: ON' : 'AUTO-COPY ON PICK: OFF';
+            autocopyToggle.classList.toggle('is-active', state.autoCopy);
+            autocopyFmtBtn.textContent = `FORMAT: ${AUTO_FORMATS[state.autoFmtIdx].toUpperCase()}`;
+        }
+
+        function sampleAtPixel(px, py, doPick) {
+            if (!sourcePixels) return;
+            px = clamp(Math.round(px), 0, sourcePixels.width - 1);
+            py = clamp(Math.round(py), 0, sourcePixels.height - 1);
+            state.cursorX = px;
+            state.cursorY = py;
+            state.hasCursor = true;
+
+            const rgb = readAveragedPixel(px, py);
+            const hex = rgbToHex(rgb);
+            state.hoverRgb = rgb;
+
+            drawLoupe(dockedLoupeCtx, px, py);
+            drawLoupe(floatingLoupeCtx, px, py);
+            loupeHexEl.textContent = hex;
+            loupeXyEl.textContent = `${px}, ${py}`;
+
+            if (doPick) {
+                recordPickedColor(rgb, { x: px, y: py });
+            }
+            updateInspector();
+        }
+
+        function recordPickedColor(rgb, pinCoords) {
+            const hex = rgbToHex(rgb);
+            state.pickedRgb = [...rgb];
+            state.hoverRgb = [...rgb];
+
+            if (pinCoords) {
+                state.pins.push({ x: pinCoords.x, y: pinCoords.y, hex, rgb: [...rgb] });
+                if (state.pins.length > 16) state.pins.shift();
+                renderStageCanvas();
+            }
+
+            // Add to top of history (avoid consecutive duplicate)
+            if (state.history[0] !== hex) {
+                state.history.unshift(hex);
+                if (state.history.length > 20) state.history.pop();
+            }
+            state.selectedHistoryIdx = 0;
+            renderHistory();
+
+            if (state.autoCopy) {
+                const out = formatForAutoCopy(rgb);
+                copyText(out, 'Picked & copied ' + out);
+            } else {
+                showToast('Picked ' + hex);
+            }
+
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ history: state.history, radius: state.radius, autoCopy: state.autoCopy, autoFmtIdx: state.autoFmtIdx })); } catch (e) {}
+        }
+
+        function renderHistory() {
+            historySwatches.innerHTML = '';
+            if (state.history.length === 0) {
+                historySwatches.innerHTML = '<span style="color:#9ca3af;font-size:12px;">Click on canvas or press I to pick colors…</span>';
+                return;
+            }
+            state.history.forEach((hex, idx) => {
+                const rgb = parseHex(hex) || [0,0,0];
+                const chip = document.createElement('div');
+                chip.className = 'history-chip' + (idx === state.selectedHistoryIdx ? ' is-selected' : '');
+                chip.style.backgroundColor = hex;
+                chip.style.color = relativeLuminance(rgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                chip.title = 'Click to inspect & copy ' + hex;
+                chip.innerHTML = `<span class="history-chip-idx">${idx + 1}</span><span>${hex}</span>`;
+                chip.addEventListener('click', () => {
+                    state.selectedHistoryIdx = idx;
+                    state.hoverRgb = [...rgb];
+                    state.pickedRgb = [...rgb];
+                    updateInspector();
+                    renderHistory();
+                    copyText(hex);
+                });
+                historySwatches.appendChild(chip);
+            });
+        }
+
+        function updateStatusBar() {
+            statusRight.textContent = `Source: ${state.sourceLabel} (${sourceCanvas.width}×${sourceCanvas.height}) · ${state.radius}×${state.radius} px`;
+        }
+
+        /* === Canvas Pointer Interaction === */
+        function eventToSourcePixel(e) {
+            const rect = sampleCanvas.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            return [
+                clamp(Math.floor(nx * sourceCanvas.width), 0, sourceCanvas.width - 1),
+                clamp(Math.floor(ny * sourceCanvas.height), 0, sourceCanvas.height - 1)
+            ];
+        }
+
+        function positionFloatingLoupe(e) {
+            const stageRect = stageSurface.getBoundingClientRect();
+            const lw = 140, lh = 165;
+            let left = e.clientX - stageRect.left + 20;
+            let top = e.clientY - stageRect.top - lh - 14;
+            if (left + lw > stageRect.width - 8) left = e.clientX - stageRect.left - lw - 20;
+            if (top < 8) top = e.clientY - stageRect.top + 20;
+            floatingLoupe.style.left = Math.max(8, left) + 'px';
+            floatingLoupe.style.top = Math.max(8, top) + 'px';
+        }
+
+        sampleCanvas.addEventListener('pointermove', (e) => {
+            if (!sourcePixels) return;
+            const [px, py] = eventToSourcePixel(e);
+            floatingLoupe.classList.add('is-visible');
+            positionFloatingLoupe(e);
+            sampleAtPixel(px, py, false);
+        });
+
+        sampleCanvas.addEventListener('pointerleave', () => {
+            floatingLoupe.classList.remove('is-visible');
+        });
+
+        sampleCanvas.addEventListener('pointerdown', (e) => {
+            if (!sourcePixels || e.button !== 0) return;
+            const [px, py] = eventToSourcePixel(e);
+            sampleAtPixel(px, py, true);
+        });
+
+        /* === 1. Native OS Screen Eyedropper API === */
+        async function launchOsEyedropper() {
+            if (!('EyeDropper' in window)) {
+                showToast('Native OS Picker requires Chrome/Edge — launching Screen Capture instead!');
+                captureScreenSnapshot();
+                return;
+            }
+            try {
+                const dropper = new window.EyeDropper();
+                const res = await dropper.open();
+                const rgb = parseHex(res.sRGBHex);
+                if (rgb) {
+                    recordPickedColor(rgb, null);
+                    updateInspector();
+                }
+            } catch (err) {
+                // User pressed Escape
+            }
+        }
+        osEyedropperBtn.addEventListener('click', launchOsEyedropper);
+
+        /* === 2. Cross-Browser Screen Snapshot Capture (Works in Safari & Firefox!) === */
+        async function captureScreenSnapshot() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                showToast('Screen Capture not supported here — take a screenshot and press ⌘V / Ctrl+V!');
+                return;
+            }
+            stopCamera();
+            try {
+                const stream = await navigator.mediaDevices.getDisplayMedia({ video: { cursor: 'never' }, audio: false });
+                const video = document.createElement('video');
+                video.srcObject = stream;
+                video.muted = true;
+                await video.play();
+                // Wait one frame for decoded video dimensions
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                sourceCanvas.width = video.videoWidth || 1280;
+                sourceCanvas.height = video.videoHeight || 720;
+                sourceCtx.drawImage(video, 0, 0, sourceCanvas.width, sourceCanvas.height);
+                stream.getTracks().forEach(t => t.stop());
+                state.sourceLabel = 'Screen Capture';
+                state.pins = [];
+                state.zoom = 1;
+                commitSourceBuffer();
+                sampleAtPixel(Math.floor(sourceCanvas.width / 2), Math.floor(sourceCanvas.height / 2), false);
+                showToast('Screen captured! Hover to inspect pixels or click to pick.');
+            } catch (err) {
+                if (err && err.name !== 'AbortError' && err.name !== 'NotAllowedError') {
+                    showToast('Could not capture screen — try pasting a screenshot (⌘V).');
+                }
+            }
+        }
+        screenSnapBtn.addEventListener('click', captureScreenSnapshot);
+
+        /* === 3. Image Upload, Drag & Drop, and Clipboard Paste (Cmd/Ctrl+V) === */
+        function loadImageFromBlob(blob, label) {
+            stopCamera();
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const maxDim = 2400;
+                let w = img.naturalWidth, h = img.naturalHeight;
+                if (w > maxDim || h > maxDim) {
+                    const scale = maxDim / Math.max(w, h);
+                    w = Math.round(w * scale);
+                    h = Math.round(h * scale);
+                }
+                sourceCanvas.width = w;
+                sourceCanvas.height = h;
+                sourceCtx.drawImage(img, 0, 0, w, h);
+                URL.revokeObjectURL(url);
+                state.sourceLabel = label || 'Loaded Image';
+                state.pins = [];
+                state.zoom = 1;
+                commitSourceBuffer();
+                sampleAtPixel(Math.floor(w / 2), Math.floor(h / 2), false);
+                showToast(`Loaded ${state.sourceLabel}`);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file.');
+            };
+            img.src = url;
+        }
+
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) loadImageFromBlob(file, file.name);
+            fileInput.value = '';
+        });
+
+        stageSurface.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            stageSurface.classList.add('is-dragover');
+        });
+        stageSurface.addEventListener('dragleave', () => stageSurface.classList.remove('is-dragover'));
+        stageSurface.addEventListener('drop', (e) => {
+            e.preventDefault();
+            stageSurface.classList.remove('is-dragover');
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) loadImageFromBlob(file, file.name);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const blob = items[i].getAsFile();
+                    if (blob) {
+                        e.preventDefault();
+                        loadImageFromBlob(blob, 'Pasted Screenshot');
+                        return;
+                    }
+                }
+            }
+        });
+
+        /* === 4. Live Real-World Camera Eyedropper === */
+        function stopCamera() {
+            if (state.cameraRaf) { cancelAnimationFrame(state.cameraRaf); state.cameraRaf = null; }
+            if (state.cameraStream) {
+                state.cameraStream.getTracks().forEach(t => t.stop());
+                state.cameraStream = null;
+            }
+            cameraBtn.classList.remove('is-active');
+            cameraBtn.textContent = 'LIVE CAMERA';
+            freezeBtn.hidden = true;
+        }
+
+        function pumpCameraFrame() {
+            if (!state.cameraStream) return;
+            if (cameraVideo.readyState >= 2 && cameraVideo.videoWidth > 0) {
+                if (sourceCanvas.width !== cameraVideo.videoWidth || sourceCanvas.height !== cameraVideo.videoHeight) {
+                    sourceCanvas.width = cameraVideo.videoWidth;
+                    sourceCanvas.height = cameraVideo.videoHeight;
+                }
+                sourceCtx.drawImage(cameraVideo, 0, 0, sourceCanvas.width, sourceCanvas.height);
+                sourcePixels = sourceCtx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height);
+                renderStageCanvas();
+                const cx = Math.floor(sourceCanvas.width / 2);
+                const cy = Math.floor(sourceCanvas.height / 2);
+                sampleAtPixel(cx, cy, false);
+            }
+            state.cameraRaf = requestAnimationFrame(pumpCameraFrame);
+        }
+
+        cameraBtn.addEventListener('click', async () => {
+            if (state.cameraStream) {
+                stopCamera();
+                showToast('Camera paused on current frame — click pixels to pick!');
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Camera is unavailable in this browser.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                state.cameraStream = stream;
+                cameraVideo.srcObject = stream;
+                await cameraVideo.play();
+                state.sourceLabel = 'Live Camera';
+                state.pins = [];
+                state.zoom = 1;
+                cameraBtn.classList.add('is-active');
+                cameraBtn.textContent = 'STOP CAMERA';
+                freezeBtn.hidden = false;
+                updateStatusBar();
+                pumpCameraFrame();
+                showToast('Camera live! Aim center crosshair or click FREEZE FRAME.');
+            } catch (err) {
+                showToast('Camera permission denied or unavailable.');
+            }
+        });
+
+        freezeBtn.addEventListener('click', () => {
+            if (!state.cameraStream) return;
+            stopCamera();
+            state.sourceLabel = 'Frozen Camera Frame';
+            updateStatusBar();
+            showToast('Frame frozen! Hover to inspect pixels or click to pick.');
+        });
+
+        demoBtn.addEventListener('click', buildDemoTestSheet);
+
+        /* === Radius, Zoom, Inspector Copies, Auto-Copy & Exports === */
+        document.querySelectorAll('.radius-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.radius = parseInt(btn.dataset.radius, 10);
+                document.querySelectorAll('.radius-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+                updateStatusBar();
+                if (state.hasCursor) sampleAtPixel(state.cursorX, state.cursorY, false);
+            });
+        });
+
+        document.getElementById('zoom-in-btn').addEventListener('click', () => {
+            state.zoom = clamp(+(state.zoom + 0.5).toFixed(2), 1, 6);
+            renderStageCanvas();
+        });
+        document.getElementById('zoom-out-btn').addEventListener('click', () => {
+            state.zoom = clamp(+(state.zoom - 0.5).toFixed(2), 1, 6);
+            renderStageCanvas();
+        });
+        zoomResetBtn.addEventListener('click', () => {
+            state.zoom = 1;
+            renderStageCanvas();
+        });
+
+        stageSurface.addEventListener('wheel', (e) => {
+            if (!e.ctrlKey && !e.metaKey) return;
+            e.preventDefault();
+            state.zoom = clamp(+(state.zoom + (e.deltaY < 0 ? 0.35 : -0.35)).toFixed(2), 1, 6);
+            renderStageCanvas();
+        }, { passive: false });
+
+        document.querySelectorAll('.code-copy').forEach(btn => {
+            btn.addEventListener('click', () => copyText(currentCodes[btn.dataset.fmt]));
+        });
+        [
+            [valHex, 'hex'], [valRgb, 'rgb'], [valHsl, 'hsl'],
+            [valHsb, 'hsb'], [valOklch, 'oklch'], [valCmyk, 'cmyk']
+        ].forEach(([el, fmt]) => {
+            el.addEventListener('click', () => copyText(currentCodes[fmt]));
+        });
+
+        hoverHalf.addEventListener('click', () => copyText(rgbToHex(state.hoverRgb)));
+        pickedHalf.addEventListener('click', () => copyText(rgbToHex(state.pickedRgb)));
+
+        autocopyToggle.addEventListener('click', () => {
+            state.autoCopy = !state.autoCopy;
+            updateInspector();
+        });
+
+        autocopyFmtBtn.addEventListener('click', () => {
+            state.autoFmtIdx = (state.autoFmtIdx + 1) % AUTO_FORMATS.length;
+            updateInspector();
+        });
+
+        document.getElementById('export-css-btn').addEventListener('click', () => {
+            if (!state.history.length) return;
+            const lines = state.history.map((h, i) => `  --picked-${i + 1}: ${h};`).join('\n');
+            copyText(`:root {\n${lines}\n}`, 'Copied CSS variables!');
+        });
+
+        document.getElementById('export-tw-btn').addEventListener('click', () => {
+            if (!state.history.length) return;
+            const lines = state.history.map((h, i) => `  --color-picked-${i + 1}: ${h};`).join('\n');
+            copyText(`@theme {\n${lines}\n}`, 'Copied Tailwind v4 @theme block!');
+        });
+
+        document.getElementById('export-svg-btn').addEventListener('click', () => {
+            if (!state.history.length) return;
+            const w = 130, totalW = w * state.history.length;
+            const rects = state.history.map((h, i) => {
+                const rgb = parseHex(h) || [0,0,0];
+                const txt = relativeLuminance(rgb) > 0.36 ? '#1D1D1F' : '#FFFFFF';
+                return `  <rect x="${i*w}" y="0" width="${w}" height="200" fill="${h}"/>\n  <text x="${i*w + w/2}" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${txt}">${h}</text>`;
+            }).join('\n');
+            copyText(`<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="200" viewBox="0 0 ${totalW} 200">\n${rects}\n</svg>`, 'Copied SVG swatches for Figma!');
+        });
+
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+            state.history = [];
+            state.pins = [];
+            renderHistory();
+            renderStageCanvas();
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            showToast('Cleared picked swatches');
+        });
+
+        /* === Keyboard Shortcuts (I = Screen Picker, Arrows = 1px Nudge, Enter = Pin, C = Copy) === */
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement && document.activeElement.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+            const k = e.key.toLowerCase();
+            if (k === 'i' && !e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                launchOsEyedropper();
+            } else if (k === 'c' && !e.metaKey && !e.ctrlKey) {
+                copyText(formatForAutoCopy(state.hoverRgb));
+            } else if (['arrowleft','arrowright','arrowup','arrowdown'].includes(k) && sourcePixels) {
+                e.preventDefault();
+                const step = e.shiftKey ? 10 : 1;
+                let nx = state.cursorX, ny = state.cursorY;
+                if (k === 'arrowleft') nx -= step;
+                if (k === 'arrowright') nx += step;
+                if (k === 'arrowup') ny -= step;
+                if (k === 'arrowdown') ny += step;
+                sampleAtPixel(nx, ny, false);
+            } else if (k === 'enter' && state.hasCursor && sourcePixels) {
+                sampleAtPixel(state.cursorX, state.cursorY, true);
+            } else if (e.code === 'Space' && state.cameraStream) {
+                e.preventDefault();
+                freezeBtn.click();
+            }
+        });
+
+        window.addEventListener('resize', renderStageCanvas);
+
+        /* === Init === */
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (Array.isArray(saved.history) && saved.history.length) state.history = saved.history.filter(h => parseHex(h));
+                if ([1,3,5,11].includes(saved.radius)) {
+                    state.radius = saved.radius;
+                    document.querySelectorAll('.radius-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.radius) === state.radius));
+                }
+                if (typeof saved.autoCopy === 'boolean') state.autoCopy = saved.autoCopy;
+                if (typeof saved.autoFmtIdx === 'number') state.autoFmtIdx = saved.autoFmtIdx % AUTO_FORMATS.length;
+                if (state.history[0]) state.pickedRgb = parseHex(state.history[0]);
+            }
+        } catch (e) {}
+
+        renderHistory();
+        buildDemoTestSheet();
+    })();
+    </script>
+</body>
+</html>

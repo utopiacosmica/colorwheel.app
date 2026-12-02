@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free HEX to CSS Filter Generator – Recolor SVG &amp; PNG Icons</title>
+    <meta name="description" content="Convert any HEX color into an accurate CSS filter: invert() sepia() saturate() hue-rotate() brightness() contrast() rule to recolor black, white, or colored SVG and PNG icons with live visual verification.">
+    <link rel="canonical" href="https://colorwheel.app/tools/css-filter-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/css-filter-generator/">
+    <meta property="og:title" content="Free HEX to CSS Filter Generator – Recolor SVG &amp; PNG with CSS">
+    <meta property="og:description" content="Compute the exact CSS filter property for any HEX color with live side-by-side icon preview, match loss score, and one-click copy.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free HEX to CSS Filter Generator">
+    <meta name="twitter:description" content="Turn any HEX code into a CSS filter rule to recolor SVG and PNG icons without editing image files.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free HEX to CSS Filter Generator",
+          "url": "https://colorwheel.app/tools/css-filter-generator/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online HEX to CSS filter generator using W3C Filter Effects matrices and SPSA optimization to recolor black, white, or colored SVG and PNG icons to any exact HEX color with live side-by-side comparison."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CSS Filter Generator",
+              "item": "https://colorwheel.app/tools/css-filter-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I change the color of an <img> SVG or PNG icon using CSS filter?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter your target HEX color and select ANY COLOR SOURCE (which prepends brightness(0) saturate(100%) to normalize the icon to pure black first), then apply the generated filter: property directly to your <img> element in CSS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is a good Loss score in the CSS filter generator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A Loss score under 1.0 is virtually indistinguishable from the exact target HEX to the human eye. Between 1.0 and 5.0 is an extremely close match. Click RE-SOLVE anytime to run an extra optimization pass for even tighter precision."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is brightness(0) saturate(100%) added when starting from white or colored icons?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The filter optimization math assumes a pure black (#000000) starting pixel. Prepending brightness(0) saturate(100%) turns any non-transparent icon pixel black first so the remaining invert, sepia, saturate, hue-rotate, brightness, and contrast chain produces your exact target HEX."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 11px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 104px;
+            transition: background-color 0.2s;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: white;
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: white;
+        }
+
+        .on-white-surface .slider,
+        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Side-by-Side Optical Verification Stage */
+        .compare-stage {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            position: relative;
+        }
+
+        .verify-half {
+            flex: 1 1 50%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .filter-bg-layer {
+            position: absolute;
+            inset: 0;
+            background-color: #000000;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .half-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .half-top-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .icon-preview-card {
+            background-color: white;
+            padding: 20px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.14);
+        }
+
+        .icon-preview-card.on-dark {
+            background-color: #18181B;
+            color: white;
+        }
+
+        .preview-svg {
+            width: 68px;
+            height: 68px;
+            display: block;
+        }
+
+        .preview-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.72;
+        }
+
+        /* Generated CSS Filter Output Strip */
+        .output-bar {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #1D1D1F;
+            border-top: 1px solid #2e2e32;
+            border-bottom: 1px solid #2e2e32;
+        }
+
+        .filter-code-box {
+            flex: 1 1 0%;
+            min-width: 0;
+            background-color: white;
+            color: var(--color-text);
+            padding: 9px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 500;
+            overflow-x: auto;
+            white-space: nowrap;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        /* Bottom Controls */
+        .controls-section {
+            flex: 0 0 auto;
+            padding: 10px 20px 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px 22px;
+            width: 100%;
+        }
+
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .compare-stage {
+                flex-direction: column;
+            }
+            .verify-half {
+                min-height: 220px;
+            }
+            .output-bar {
+                flex-wrap: wrap;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport HEX to CSS Filter Generator -->
+    <main class="tool-viewport">
+
+        <!-- Live Side-by-Side Comparison: Target Color vs CSS Filter Output -->
+        <section class="compare-stage" aria-label="Target Color vs Generated CSS Filter Preview">
+
+            <!-- Left: Exact Target HEX -->
+            <div id="target-half" class="verify-half">
+                <div class="half-inner">
+                    <div class="half-top-row">
+                        <div class="tool-text-box">TARGET SOLID COLOR</div>
+                        <div id="target-hex-badge" class="tool-text-box">#2563EB</div>
+                    </div>
+
+                    <div id="target-icon-card" class="icon-preview-card">
+                        <svg id="target-svg" class="preview-svg" viewBox="0 0 24 24" aria-hidden="true"></svg>
+                        <span class="preview-caption">Native Fill</span>
+                    </div>
+
+                    <div id="target-rgb-badge" class="tool-text-box">RGB 37, 99, 235</div>
+                </div>
+            </div>
+
+            <!-- Right: Pure Black #000 Recolored Live by Generated CSS filter: -->
+            <div class="verify-half">
+                <div id="filter-bg-layer" class="filter-bg-layer"></div>
+                <div class="half-inner">
+                    <div class="half-top-row">
+                        <div id="loss-badge" class="tool-text-box">Loss 0.12 · Perfect Match</div>
+                        <div class="tool-text-box">CSS FILTER RESULT</div>
+                    </div>
+
+                    <div id="filter-icon-card" class="icon-preview-card">
+                        <svg id="filter-svg" class="preview-svg" viewBox="0 0 24 24" style="fill:#000000;" aria-hidden="true"></svg>
+                        <span class="preview-caption">Filtered #000 Icon</span>
+                    </div>
+
+                    <div id="result-hex-badge" class="tool-text-box">Simulated: #2563EB</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Copyable Generated CSS Filter Bar -->
+        <div class="output-bar">
+            <div id="filter-code-box" class="filter-code-box" title="Click to copy CSS filter">filter: brightness(0) saturate(100%) invert(28%) sepia(93%) saturate(2675%) hue-rotate(214deg) brightness(96%) contrast(94%);</div>
+            <button id="copy-filter-btn" class="tool-button" type="button">COPY CSS</button>
+            <button id="copy-value-btn" class="tool-button" type="button">COPY VALUE ONLY</button>
+            <button id="resolve-btn" class="tool-button" type="button">RE-SOLVE</button>
+        </div>
+
+        <!-- Bottom Controls -->
+        <section id="controls-section" class="controls-section" aria-label="CSS Filter Generator Controls">
+            <div class="controls-row">
+                <div class="control-group">
+                    <div class="tool-text-box">TARGET HEX</div>
+                    <input type="text" id="hex-input" class="tool-text-field" value="#2563EB" aria-label="Target HEX Color">
+                    <button id="src-any-btn" class="tool-button is-active" type="button">ANY SOURCE COLOR</button>
+                    <button id="src-black-btn" class="tool-button" type="button">BLACK (#000) SOURCE</button>
+                    <button id="random-btn" class="tool-button" type="button">RANDOM</button>
+                </div>
+
+                <div class="control-group" role="group" aria-label="Icon Preview Options">
+                    <button class="tool-button icon-btn is-active" data-icon="star" type="button">STAR</button>
+                    <button class="tool-button icon-btn" data-icon="heart" type="button">HEART</button>
+                    <button class="tool-button icon-btn" data-icon="check" type="button">CHECK</button>
+                    <button class="tool-button icon-btn" data-icon="bolt" type="button">BOLT</button>
+                    <button id="card-bg-toggle" class="tool-button" type="button">CARD: LIGHT</button>
+                </div>
+            </div>
+
+            <div class="sliders-grid">
+                <div class="slider-block">
+                    <div id="hue-label" class="tool-text-box" style="text-align:left;">Hue — 221°</div>
+                    <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
+                </div>
+                <div class="slider-block">
+                    <div id="sat-label" class="tool-text-box" style="text-align:left;">Saturation — 84%</div>
+                    <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
+                </div>
+                <div class="slider-block">
+                    <div id="bri-label" class="tool-text-box" style="text-align:left;">Brightness — 92%</div>
+                    <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free HEX to CSS Filter Generator – Recolor SVG &amp; PNG Icons with CSS</h1>
+            <p>
+                Convert any <strong>HEX color code</strong> into an accurate CSS <code>filter:</code> chain (<code>invert</code>, <code>sepia</code>, <code>saturate</code>, <code>hue-rotate</code>, <code>brightness</code>, <code>contrast</code>) to recolor external <code>&lt;img src="icon.svg"&gt;</code> or transparent PNG icons without modifying image assets or inlining SVG markup.
+            </p>
+
+            <h2>How to Use the Generated CSS Filter</h2>
+            <p>
+                Keep <strong>ANY SOURCE COLOR</strong> active if your source icon is white, gray, or colored—this prepends <code>brightness(0) saturate(100%)</code> to normalize every opaque pixel to pure black before applying the color transformation. Switch to <strong>BLACK (#000) SOURCE</strong> for the shortest possible filter string when your asset is already pure black.
+            </p>
+
+            <h2>Understanding the Match Loss Score</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Loss Score</th>
+                        <th>Visual Match Quality</th>
+                        <th>Recommendation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>0.0 – 1.0</code></td>
+                        <td><strong>Perfect Match</strong> — virtually identical to target HEX</td>
+                        <td>Ready to ship in production UI &amp; brand icons</td>
+                    </tr>
+                    <tr>
+                        <td><code>1.0 – 5.0</code></td>
+                        <td><strong>Close Match</strong> — negligible visual difference</td>
+                        <td>Great for icons; click <strong>RE-SOLVE</strong> if you want tighter accuracy</td>
+                    </tr>
+                    <tr>
+                        <td><code>5.0+</code></td>
+                        <td><strong>Approximate</strong> — rare edge hue</td>
+                        <td>Click <strong>RE-SOLVE</strong> to run a fresh multi-start optimization pass</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why use CSS filter instead of SVG fill?</h3>
+            <p>
+                CSS <code>fill</code> only works on inline <code>&lt;svg&gt;</code> elements. When icons are loaded via <code>&lt;img&gt;</code> tags, CSS <code>background-image</code>, or third-party PNG sprites, CSS <code>filter:</code> is the cleanest way to recolor them dynamically (including hover states and dark mode).
+            </p>
+
+            <h3>Does this CSS filter work in Chrome, Safari, and Firefox?</h3>
+            <p>
+                Yes. All six W3C Filter Effects functions (<code>brightness</code>, <code>saturate</code>, <code>invert</code>, <code>sepia</code>, <code>hue-rotate</code>, and <code>contrast</code>) are universally supported across all modern desktop and mobile browsers.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/tailwind-color-finder/" class="link-button">Tailwind Color Finder</a>
+                <a href="/tools/opacity-calculator/" class="link-button">HEX Opacity Calculator</a>
+                <a href="/tools/dark-mode-converter/" class="link-button">Dark Mode Converter</a>
+                <a href="/tools/color-inverter/" class="link-button">Color Inverter</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === W3C Filter Effects Matrix Model + SPSA Multi-Start Solver === */
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return [parseInt(c[0]+c[0],16), parseInt(c[1]+c[1],16), parseInt(c[2]+c[2],16)];
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+            return null;
+        }
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+        function rgbToHsb(rgb) {
+            const r=rgb[0]/255, g=rgb[1]/255, b=rgb[2]/255, max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+            let h=0; if (d!==0){ if(max===r)h=((g-b)/d+(g<b?6:0))*60; else if(max===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60; }
+            return [mod360(h), max===0?0:d/max, max];
+        }
+        function hsbToRgb(h, s, v) {
+            h=mod360(h); s=clamp(s,0,1); v=clamp(v,0,1);
+            const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r=0,g=0,b=0;
+            if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+            return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)];
+        }
+        function srgbToLinear(c) { c/=255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+        function relativeLuminance(rgb) { return 0.2126*srgbToLinear(rgb[0]) + 0.7152*srgbToLinear(rgb[1]) + 0.0722*srgbToLinear(rgb[2]); }
+
+        class FilterColor {
+            constructor(r, g, b) { this.set(r, g, b); }
+            set(r, g, b) { this.r = clamp(r,0,255); this.g = clamp(g,0,255); this.b = clamp(b,0,255); }
+            multiply(m) {
+                const nr = clamp(this.r*m[0] + this.g*m[1] + this.b*m[2], 0, 255);
+                const ng = clamp(this.r*m[3] + this.g*m[4] + this.b*m[5], 0, 255);
+                const nb = clamp(this.r*m[6] + this.g*m[7] + this.b*m[8], 0, 255);
+                this.r = nr; this.g = ng; this.b = nb;
+            }
+            hueRotate(angle = 0) {
+                const rad = angle / 180 * Math.PI, sin = Math.sin(rad), cos = Math.cos(rad);
+                this.multiply([
+                    0.213 + cos*0.787 - sin*0.213, 0.715 - cos*0.715 - sin*0.715, 0.072 - cos*0.072 + sin*0.928,
+                    0.213 - cos*0.213 + sin*0.143, 0.715 + cos*0.285 + sin*0.140, 0.072 - cos*0.072 - sin*0.283,
+                    0.213 - cos*0.213 - sin*0.787, 0.715 - cos*0.715 + sin*0.715, 0.072 + cos*0.928 + sin*0.072
+                ]);
+            }
+            sepia(v = 1) {
+                this.multiply([
+                    0.393 + 0.607*(1-v), 0.769 - 0.769*(1-v), 0.189 - 0.189*(1-v),
+                    0.349 - 0.349*(1-v), 0.686 + 0.314*(1-v), 0.168 - 0.168*(1-v),
+                    0.272 - 0.272*(1-v), 0.534 - 0.534*(1-v), 0.131 + 0.869*(1-v)
+                ]);
+            }
+            saturate(v = 1) {
+                this.multiply([
+                    0.213 + 0.787*v, 0.715 - 0.715*v, 0.072 - 0.072*v,
+                    0.213 - 0.213*v, 0.715 + 0.285*v, 0.072 - 0.072*v,
+                    0.213 - 0.213*v, 0.715 - 0.715*v, 0.072 + 0.928*v
+                ]);
+            }
+            linear(slope = 1, intercept = 0) {
+                this.r = clamp(this.r * slope + intercept * 255, 0, 255);
+                this.g = clamp(this.g * slope + intercept * 255, 0, 255);
+                this.b = clamp(this.b * slope + intercept * 255, 0, 255);
+            }
+            brightness(v = 1) { this.linear(v, 0); }
+            contrast(v = 1) { this.linear(v, -(0.5 * v) + 0.5); }
+            invert(v = 1) {
+                this.r = clamp((v + this.r/255 * (1 - 2*v)) * 255, 0, 255);
+                this.g = clamp((v + this.g/255 * (1 - 2*v)) * 255, 0, 255);
+                this.b = clamp((v + this.b/255 * (1 - 2*v)) * 255, 0, 255);
+            }
+            hsl() {
+                const r = this.r/255, g = this.g/255, b = this.b/255;
+                const max = Math.max(r,g,b), min = Math.min(r,g,b), l = (max+min)/2;
+                let h = 0, s = 0;
+                if (max !== min) {
+                    const d = max - min;
+                    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+                    else if (max === g) h = (b - r) / d + 2;
+                    else h = (r - g) / d + 4;
+                    h /= 6;
+                }
+                return { h: h * 100, s: s * 100, l: l * 100 };
+            }
+        }
+
+        function solveCssFilter(targetRgb, restarts = 3) {
+            const target = new FilterColor(targetRgb[0], targetRgb[1], targetRgb[2]);
+            const targetHSL = target.hsl();
+            const reused = new FilterColor(0, 0, 0);
+
+            function evalLoss(filters) {
+                reused.set(0, 0, 0);
+                reused.invert(filters[0] / 100);
+                reused.sepia(filters[1] / 100);
+                reused.saturate(filters[2] / 100);
+                reused.hueRotate(filters[3] * 3.6);
+                reused.brightness(filters[4] / 100);
+                reused.contrast(filters[5] / 100);
+                const cHSL = reused.hsl();
+                return (
+                    Math.abs(reused.r - target.r) +
+                    Math.abs(reused.g - target.g) +
+                    Math.abs(reused.b - target.b) +
+                    Math.abs(cHSL.h - targetHSL.h) +
+                    Math.abs(cHSL.s - targetHSL.s) +
+                    Math.abs(cHSL.l - targetHSL.l)
+                );
+            }
+
+            function fix(v, idx) {
+                let max = 100;
+                if (idx === 2) max = 7500;
+                else if (idx === 4 || idx === 5) max = 200;
+                if (idx === 3) {
+                    if (v > max) v %= max;
+                    else if (v < 0) v = max + (v % max);
+                } else {
+                    v = clamp(v, 0, max);
+                }
+                return v;
+            }
+
+            function spsa(A, a, c, values, iters) {
+                const alpha = 1, gamma = 1 / 6;
+                let best = null, bestLoss = Infinity;
+                const deltas = new Array(6), high = new Array(6), low = new Array(6);
+                for (let k = 0; k < iters; k++) {
+                    const ck = c / Math.pow(k + 1, gamma);
+                    for (let i = 0; i < 6; i++) {
+                        deltas[i] = Math.random() > 0.5 ? 1 : -1;
+                        high[i] = values[i] + ck * deltas[i];
+                        low[i] = values[i] - ck * deltas[i];
+                    }
+                    const lossDiff = evalLoss(high) - evalLoss(low);
+                    for (let i = 0; i < 6; i++) {
+                        const g = (lossDiff / (2 * ck)) * deltas[i];
+                        const ak = a[i] / Math.pow(A + k + 1, alpha);
+                        values[i] = fix(values[i] - ak * g, i);
+                    }
+                    const loss = evalLoss(values);
+                    if (loss < bestLoss) { best = values.slice(); bestLoss = loss; }
+                }
+                return { values: best, loss: bestLoss };
+            }
+
+            let overall = { values: [0,0,100,0,100,100], loss: Infinity };
+            for (let r = 0; r < restarts; r++) {
+                const wide = spsa(5, [60, 180, 18000, 600, 1.2, 1.2], 15, [50, 20, 3750, 50, 100, 100], 320);
+                const a = wide.loss;
+                const narrow = spsa(2, [0.25*(a+1), 0.25*(a+1), 5*(a+1), 0.25*(a+1), 0.2*(a+1), 0.2*(a+1)], (a+1)*0.2, wide.values, 360);
+                if (narrow.loss < overall.loss) overall = narrow;
+                if (overall.loss < 0.25) break;
+            }
+
+            const v = overall.values.map((val, i) => i === 3 ? Math.round(val * 3.6) : Math.round(val));
+            // Compute exact simulated RGB from rounded CSS values
+            const sim = new FilterColor(0, 0, 0);
+            sim.invert(v[0] / 100);
+            sim.sepia(v[1] / 100);
+            sim.saturate(v[2] / 100);
+            sim.hueRotate(v[3]);
+            sim.brightness(v[4] / 100);
+            sim.contrast(v[5] / 100);
+
+            const core = `invert(${v[0]}%) sepia(${v[1]}%) saturate(${v[2]}%) hue-rotate(${v[3]}deg) brightness(${v[4]}%) contrast(${v[5]}%)`;
+            return {
+                core,
+                loss: overall.loss,
+                simRgb: [Math.round(sim.r), Math.round(sim.g), Math.round(sim.b)]
+            };
+        }
+
+        const ICONS = {
+            star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+            heart: '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>',
+            check: '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>',
+            bolt: '<path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/>'
+        };
+
+        /* === State === */
+        const STORAGE_KEY = 'colorwheel-css-filter-v1';
+        const state = { h: 221, s: 0.84, v: 0.92, anySource: true, icon: 'star', darkCard: false };
+
+        /* === DOM === */
+        const targetHalf = document.getElementById('target-half');
+        const filterBgLayer = document.getElementById('filter-bg-layer');
+        const targetSvg = document.getElementById('target-svg');
+        const filterSvg = document.getElementById('filter-svg');
+        const targetIconCard = document.getElementById('target-icon-card');
+        const filterIconCard = document.getElementById('filter-icon-card');
+        const targetHexBadge = document.getElementById('target-hex-badge');
+        const targetRgbBadge = document.getElementById('target-rgb-badge');
+        const lossBadge = document.getElementById('loss-badge');
+        const resultHexBadge = document.getElementById('result-hex-badge');
+        const filterCodeBox = document.getElementById('filter-code-box');
+        const controlsEl = document.getElementById('controls-section');
+        const hexInput = document.getElementById('hex-input');
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const srcAnyBtn = document.getElementById('src-any-btn');
+        const srcBlackBtn = document.getElementById('src-black-btn');
+        const cardBgToggle = document.getElementById('card-bg-toggle');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg; toastEl.style.opacity = '1';
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1700);
+        }
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(label || 'Copied CSS filter!'))
+                    .catch(() => fallbackCopy(text, label));
+            } else { fallbackCopy(text, label); }
+        }
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || 'Copied!'); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        let latestFilterValue = '';
+        let latestCssLine = '';
+
+        function updateUI(restarts = 3) {
+            const rgb = hsbToRgb(state.h, state.s, state.v);
+            const hex = rgbToHex(rgb);
+            const lum = relativeLuminance(rgb);
+
+            const solved = solveCssFilter(rgb, restarts);
+            const prefix = state.anySource ? 'brightness(0) saturate(100%) ' : '';
+            latestFilterValue = prefix + solved.core;
+            latestCssLine = `filter: ${latestFilterValue};`;
+
+            targetHalf.style.backgroundColor = hex;
+            filterBgLayer.style.filter = solved.core;
+
+            targetSvg.innerHTML = ICONS[state.icon];
+            filterSvg.innerHTML = ICONS[state.icon];
+            targetSvg.style.fill = hex;
+            filterSvg.style.filter = latestFilterValue;
+
+            targetIconCard.classList.toggle('on-dark', state.darkCard);
+            filterIconCard.classList.toggle('on-dark', state.darkCard);
+            cardBgToggle.textContent = state.darkCard ? 'CARD: DARK' : 'CARD: LIGHT';
+
+            controlsEl.style.backgroundColor = hex;
+            controlsEl.classList.toggle('on-white-surface', lum > 0.72);
+
+            if (document.activeElement !== hexInput) hexInput.value = hex;
+            targetHexBadge.textContent = hex;
+            targetRgbBadge.textContent = `RGB ${rgb[0]}, ${rgb[1]}, ${rgb[2]}`;
+
+            const quality = solved.loss < 1 ? 'Perfect Match' : solved.loss < 5 ? 'Close Match' : 'Approximate';
+            lossBadge.textContent = `Loss ${solved.loss.toFixed(2)} · ${quality}`;
+            resultHexBadge.textContent = `Simulated: ${rgbToHex(solved.simRgb)}`;
+            filterCodeBox.textContent = latestCssLine;
+
+            hueSlider.value = Math.round(state.h);
+            satSlider.value = state.s.toFixed(2);
+            briSlider.value = state.v.toFixed(2);
+            hueLabel.textContent = `Hue — ${Math.round(state.h)}°`;
+            satLabel.textContent = `Saturation — ${Math.round(state.s * 100)}%`;
+            briLabel.textContent = `Brightness — ${Math.round(state.v * 100)}%`;
+
+            srcAnyBtn.classList.toggle('is-active', state.anySource);
+            srcBlackBtn.classList.toggle('is-active', !state.anySource);
+            document.querySelectorAll('.icon-btn').forEach(b => b.classList.toggle('is-active', b.dataset.icon === state.icon));
+
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        hexInput.addEventListener('input', () => {
+            const p = parseHex(hexInput.value);
+            if (p) {
+                const hsb = rgbToHsb(p);
+                state.h = hsb[1] === 0 ? state.h : hsb[0];
+                state.s = hsb[1]; state.v = hsb[2];
+                updateUI(3);
+            }
+        });
+        hexInput.addEventListener('blur', () => updateUI(3));
+
+        hueSlider.addEventListener('input', () => { state.h = parseFloat(hueSlider.value); updateUI(1); });
+        satSlider.addEventListener('input', () => { state.s = parseFloat(satSlider.value); updateUI(1); });
+        briSlider.addEventListener('input', () => { state.v = parseFloat(briSlider.value); updateUI(1); });
+        [hueSlider, satSlider, briSlider].forEach(el => el.addEventListener('change', () => updateUI(4)));
+
+        srcAnyBtn.addEventListener('click', () => { state.anySource = true; updateUI(2); });
+        srcBlackBtn.addEventListener('click', () => { state.anySource = false; updateUI(2); });
+        cardBgToggle.addEventListener('click', () => { state.darkCard = !state.darkCard; updateUI(1); });
+
+        document.querySelectorAll('.icon-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.icon = btn.dataset.icon; updateUI(1); });
+        });
+
+        document.getElementById('resolve-btn').addEventListener('click', () => {
+            updateUI(10);
+            showToast('Ran high-precision multi-start pass!');
+        });
+
+        document.getElementById('random-btn').addEventListener('click', () => {
+            state.h = Math.floor(Math.random() * 360);
+            state.s = +(0.40 + Math.random() * 0.55).toFixed(2);
+            state.v = +(0.35 + Math.random() * 0.60).toFixed(2);
+            updateUI(3);
+        });
+
+        filterCodeBox.addEventListener('click', () => copyText(latestCssLine, 'Copied CSS filter rule!'));
+        document.getElementById('copy-filter-btn').addEventListener('click', () => copyText(latestCssLine, 'Copied CSS filter rule!'));
+        document.getElementById('copy-value-btn').addEventListener('click', () => copyText(latestFilterValue, 'Copied filter value!'));
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved) {
+                if (typeof saved.h === 'number') state.h = mod360(saved.h);
+                if (typeof saved.s === 'number') state.s = clamp(saved.s, 0, 1);
+                if (typeof saved.v === 'number') state.v = clamp(saved.v, 0, 1);
+                if (typeof saved.anySource === 'boolean') state.anySource = saved.anySource;
+                if (ICONS[saved.icon]) state.icon = saved.icon;
+                if (typeof saved.darkCard === 'boolean') state.darkCard = saved.darkCard;
+            }
+        } catch (e) {}
+
+        updateUI(4);
+    })();
+    </script>
+</body>
+</html>
