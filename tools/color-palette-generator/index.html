@@ -318,8 +318,14 @@
             border-color: white;
         }
 
-        .on-white-surface .slider,
-        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider {
+            background: var(--color-text);
+        }
+
+        .on-white-surface .slider::-webkit-slider-thumb {
+            background: var(--color-text);
+        }
+
         .on-white-surface .slider::-moz-range-thumb {
             background: var(--color-text);
             border-color: var(--color-text);
@@ -634,7 +640,9 @@
             <!-- Primary Actions & Export Row -->
             <div class="controls-row">
                 <div class="control-group" role="group" aria-label="Palette Actions">
-                    <button id="generate-btn" class="tool-button auto-width is-active" type="button">GENERATE (SPACE)</button>
+                    <button id="generate-btn" class="tool-button auto-width is-active" type="button" title="Regenerate all other unlocked colors in harmony with the selected color">GENERATE (SPACE)</button>
+                    <button id="random-all-btn" class="tool-button auto-width" type="button" title="Randomize all unlocked colors including the selected color">RANDOM ALL</button>
+                    <button id="hue-link-btn" class="tool-button auto-width is-active" type="button" aria-pressed="true" title="Adapt all unlocked colors when dragging the Hue slider">SYNC HUE: ON</button>
                     <button id="undo-btn" class="tool-button auto-width" type="button" disabled>UNDO</button>
                     <button id="redo-btn" class="tool-button auto-width" type="button" disabled>REDO</button>
                     <button id="add-btn" class="tool-button auto-width" type="button">+ ADD</button>
@@ -711,7 +719,7 @@
         <div class="seo-container">
             <h1>Free Color Palette Generator – Instant Spacebar Color Scheme Studio</h1>
             <p>
-                Create balanced, ready-to-use color palettes in one keypress. Press <strong>Spacebar</strong> (or click <strong>GENERATE</strong>) to explore fresh color schemes crafted with color-theory harmony and perceptual value rhythm—then click <strong>LOCK</strong> on any swatch you love to regenerate matching companions around it.
+                Create balanced, ready-to-use color palettes in one keypress. Click any swatch to select it, then press <strong>Spacebar</strong> (or click <strong>GENERATE</strong>) to regenerate all other unlocked colors in color-theory harmony with your <strong>selected color</strong>—or click <strong>RANDOM ALL</strong> to roll an entirely fresh palette. Drag the <strong>Hue</strong> slider on any selected color with <strong>SYNC HUE</strong> active to smoothly adapt every unlocked swatch in real time, and click <strong>LOCK</strong> on any swatch you want to hold fixed.
             </p>
             <p>
                 Built for both <strong>UI/brand designers</strong> and <strong>painters or illustrators</strong>, every column displays its editable <strong>HEX code</strong>, nearest traditional <strong>color name</strong>, <strong>Artist Value (0–10)</strong>, and live <strong>WCAG contrast ratios</strong> against white (<code>W</code>) and black (<code>B</code>).
@@ -979,6 +987,7 @@
         /* === Application State === */
         const STORAGE_KEY = 'colorwheel-palette-generator-v1';
         let mode = 'auto';
+        let syncHue = true;
         let selectedIdx = 0;
         let palette = [
             makeSwatchFromHex('#264653'),
@@ -1009,12 +1018,10 @@
         }
 
         /* === Smart Harmonious Palette Generator === */
-        function generateHarmoniousPalette(targetMode) {
+        function generateHarmoniousPalette(targetMode, randomizeAll = false) {
             const n = palette.length;
+            const anchorIdx = !randomizeAll ? clamp(selectedIdx, 0, n - 1) : -1;
             const lockedSwatches = palette.filter(s => s.locked);
-            const anchorHue = lockedSwatches.length > 0
-                ? lockedSwatches[Math.floor(Math.random() * lockedSwatches.length)].h
-                : Math.random() * 360;
 
             let activeMode = targetMode;
             if (activeMode === 'auto') {
@@ -1022,71 +1029,114 @@
                 activeMode = autoPool[Math.floor(Math.random() * autoPool.length)];
             }
 
-            // Build a pleasing value progression across columns
+            let anchorHue;
+            if (anchorIdx >= 0) {
+                anchorHue = palette[anchorIdx].h;
+            } else if (lockedSwatches.length > 0) {
+                anchorHue = lockedSwatches[Math.floor(Math.random() * lockedSwatches.length)].h;
+            } else if (activeMode === 'earthy') {
+                const earthHues = [14, 28, 40, 52, 84, 148, 198, 22];
+                anchorHue = earthHues[Math.floor(Math.random() * earthHues.length)];
+            } else {
+                anchorHue = Math.random() * 360;
+            }
+
+            // Build non-overlapping value progression around the selected anchor color
             const valueProfiles = [
                 [0.24, 0.48, 0.72, 0.88, 0.96, 0.62, 0.36],
-                [0.95, 0.82, 0.64, 0.44, 0.24, 0.56, 0.76],
-                [0.20, 0.58, 0.94, 0.78, 0.46, 0.86, 0.32]
+                [0.95, 0.78, 0.58, 0.38, 0.22, 0.68, 0.46],
+                [0.20, 0.56, 0.94, 0.76, 0.42, 0.86, 0.32]
             ];
-            const profile = valueProfiles[Math.floor(Math.random() * valueProfiles.length)];
+            const chosenProfile = valueProfiles[Math.floor(Math.random() * valueProfiles.length)];
+            const rawValues = [];
+            for (let i = 0; i < n; i++) {
+                if (activeMode === 'monochrome') {
+                    const frac = n > 1 ? i / (n - 1) : 0.5;
+                    rawValues.push(0.16 + frac * 0.80);
+                } else {
+                    rawValues.push(chosenProfile[i % chosenProfile.length]);
+                }
+            }
+
+            let valueSlots = rawValues.slice();
+            if (anchorIdx >= 0) {
+                const anchorV = palette[anchorIdx].v;
+                let closestIdx = 0;
+                let closestDist = Infinity;
+                for (let i = 0; i < rawValues.length; i++) {
+                    const d = Math.abs(rawValues[i] - anchorV);
+                    if (d < closestDist) { closestDist = d; closestIdx = i; }
+                }
+                const remaining = rawValues.slice();
+                remaining.splice(closestIdx, 1);
+                valueSlots = new Array(n);
+                let cursor = 0;
+                for (let i = 0; i < n; i++) {
+                    valueSlots[i] = i === anchorIdx ? anchorV : remaining[cursor++];
+                }
+            }
+
+            const dir = Math.random() > 0.5 ? 1 : -1;
+            const analogScale = randRange(0.75, 1.2);
+            const vibrantStep = randRange(42, 108);
 
             const next = palette.map((sw, idx) => {
-                if (sw.locked) return { ...sw };
+                if (sw.locked || idx === anchorIdx) return { ...sw };
 
+                // Companion rank: 1..n-1 for non-anchor swatches (0..n-1 when randomizing all)
+                const rank = anchorIdx >= 0 ? (idx < anchorIdx ? idx + 1 : idx) : idx;
                 const t = n > 1 ? idx / (n - 1) : 0.5;
                 let h = anchorHue;
                 let s = 0.55;
-                let v = profile[idx % profile.length];
+                let v = valueSlots[idx];
 
                 if (activeMode === 'analogous') {
-                    h = mod360(anchorHue + (t - 0.5) * randRange(45, 78) + randRange(-6, 6));
+                    const offsets = [0, 20, -20, 40, -40, 56, -56];
+                    h = mod360(anchorHue + dir * offsets[rank % offsets.length] * analogScale + randRange(-5, 5));
                     s = clamp(randRange(0.32, 0.78) * (v > 0.88 ? 0.55 : 1), 0.14, 0.85);
                     v = clamp(v + randRange(-0.07, 0.07), 0.16, 0.97);
                 } else if (activeMode === 'complementary') {
-                    const useComp = idx >= Math.ceil(n * 0.55);
+                    const useComp = rank >= Math.ceil(n * 0.5);
                     h = mod360(anchorHue + (useComp ? 180 + randRange(-14, 14) : randRange(-16, 16)));
-                    const isBridge = idx === Math.floor(n / 2);
+                    const isBridge = rank === Math.floor(n / 2);
                     s = isBridge ? randRange(0.12, 0.32) : randRange(0.42, 0.82);
                     v = isBridge ? randRange(0.84, 0.96) : clamp(v + randRange(-0.08, 0.08), 0.18, 0.95);
                 } else if (activeMode === 'split') {
-                    const offsets = [0, 14, 150, 210, 180, -18, 165];
-                    h = mod360(anchorHue + offsets[idx % offsets.length] + randRange(-8, 8));
-                    s = idx === 2 ? randRange(0.16, 0.34) : randRange(0.45, 0.82);
+                    const offsets = [0, 18, 150, 210, 180, -18, 165];
+                    h = mod360(anchorHue + offsets[rank % offsets.length] + randRange(-8, 8));
+                    s = rank === 2 ? randRange(0.16, 0.34) : randRange(0.45, 0.82);
                     v = clamp(v + randRange(-0.07, 0.07), 0.18, 0.96);
                 } else if (activeMode === 'triadic') {
                     const triad = [0, 120, 240];
-                    h = mod360(anchorHue + triad[idx % 3] + randRange(-10, 10));
-                    s = (idx % 3 === 0) ? randRange(0.55, 0.84) : randRange(0.34, 0.68);
+                    h = mod360(anchorHue + triad[rank % 3] + randRange(-10, 10));
+                    s = (rank % 3 === 0) ? randRange(0.55, 0.84) : randRange(0.34, 0.68);
                     v = clamp(v + randRange(-0.08, 0.08), 0.20, 0.95);
                 } else if (activeMode === 'pastel') {
-                    h = mod360(anchorHue + idx * randRange(24, 52) + randRange(-10, 10));
+                    const offsets = [0, 32, -32, 68, 180, -68, 130];
+                    h = mod360(anchorHue + dir * offsets[rank % offsets.length] + randRange(-10, 10));
                     s = randRange(0.16, 0.38);
                     v = randRange(0.84, 0.98);
                 } else if (activeMode === 'earthy') {
-                    const earthHues = [14, 28, 40, 52, 84, 148, 198, 22];
-                    const baseIdx = Math.floor(Math.random() * earthHues.length);
-                    h = lockedSwatches.length > 0 && idx % 2 === 0
-                        ? mod360(anchorHue + randRange(-25, 25))
-                        : mod360(earthHues[(baseIdx + idx) % earthHues.length] + randRange(-10, 10));
-                    s = randRange(0.22, 0.58);
-                    v = clamp(v + randRange(-0.06, 0.06), 0.20, 0.93);
+                    const earthOffsets = [0, 22, -24, 42, 165, -46, 198];
+                    h = mod360(anchorHue + dir * earthOffsets[rank % earthOffsets.length] + randRange(-10, 10));
+                    s = randRange(0.18, 0.52);
+                    v = clamp(v + randRange(-0.06, 0.06), 0.18, 0.92);
                 } else if (activeMode === 'vibrant') {
-                    const step = randRange(40, 110);
-                    h = mod360(anchorHue + idx * step + randRange(-12, 12));
-                    const isDarkAnchor = idx === 0 && Math.random() > 0.35;
+                    h = mod360(anchorHue + dir * rank * vibrantStep + randRange(-10, 10));
+                    const isDarkAnchor = v < 0.30 && Math.random() > 0.35;
                     s = isDarkAnchor ? randRange(0.35, 0.65) : randRange(0.72, 0.96);
                     v = isDarkAnchor ? randRange(0.14, 0.28) : randRange(0.76, 0.98);
                 } else if (activeMode === 'monochrome') {
                     h = mod360(anchorHue + (t - 0.5) * 14);
-                    s = clamp(randRange(0.22, 0.80) * (1 - Math.abs(t - 0.5) * 0.6), 0.10, 0.88);
-                    v = clamp(0.16 + t * 0.80 + randRange(-0.03, 0.03), 0.14, 0.98);
+                    s = clamp(randRange(0.22, 0.80) * (1 - Math.abs(t - 0.5) * 0.55), 0.10, 0.88);
+                    v = clamp(v + randRange(-0.03, 0.03), 0.14, 0.98);
                 } else {
-                    // 'modern' balanced studio palette: 1 dark ink, 1 light surface, 1-2 mid supports, 1 accent
+                    // 'modern' balanced studio palette: dark ink, light surface, mid supports, and accent
                     const modernOffsets = [0, 22, 195, 36, 165, -24, 120];
-                    h = mod360(anchorHue + modernOffsets[idx % modernOffsets.length] + randRange(-8, 8));
-                    if (idx === 0) { s = randRange(0.35, 0.65); v = randRange(0.16, 0.30); }
-                    else if (idx === n - 1) { s = randRange(0.08, 0.24); v = randRange(0.90, 0.98); }
-                    else { s = randRange(0.45, 0.82); v = randRange(0.48, 0.88); }
+                    h = mod360(anchorHue + modernOffsets[rank % modernOffsets.length] + randRange(-8, 8));
+                    if (v < 0.32) { s = randRange(0.35, 0.65); v = randRange(0.16, 0.30); }
+                    else if (v > 0.88) { s = randRange(0.08, 0.24); v = randRange(0.90, 0.98); }
+                    else { s = randRange(0.45, 0.82); v = clamp(v + randRange(-0.06, 0.06), 0.44, 0.86); }
                 }
 
                 return { h, s, v, locked: false };
@@ -1108,6 +1158,7 @@
         const activeRgbBox = document.getElementById('active-rgb-box');
         const activeValBox = document.getElementById('active-val-box');
         const addBtn = document.getElementById('add-btn');
+        const hueLinkBtn = document.getElementById('hue-link-btn');
         const toastEl = document.getElementById('toast');
 
         let toastTimer = null;
@@ -1151,7 +1202,7 @@
                 history.replaceState(null, '', hash);
             }
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({ palette, mode }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ palette, mode, syncHue }));
             } catch (e) {}
         }
 
@@ -1374,6 +1425,10 @@
             document.querySelectorAll('.mode-btn').forEach(btn => {
                 btn.classList.toggle('is-active', btn.dataset.mode === mode);
             });
+
+            hueLinkBtn.classList.toggle('is-active', syncHue);
+            hueLinkBtn.textContent = syncHue ? 'SYNC HUE: ON' : 'SYNC HUE: OFF';
+            hueLinkBtn.setAttribute('aria-pressed', String(syncHue));
         }
 
         function renderAll() {
@@ -1383,17 +1438,32 @@
         }
 
         /* === Event Handlers === */
-        function triggerGenerate() {
-            if (palette.every(s => s.locked)) {
-                showToast('All colors are locked — unlock at least one to generate.');
+        function triggerGenerate(randomizeAll = false) {
+            if (randomizeAll) {
+                if (palette.every(s => s.locked)) {
+                    showToast('All colors are locked — unlock at least one to randomize.');
+                    return;
+                }
+            } else if (palette.every((s, i) => i === selectedIdx || s.locked)) {
+                showToast('All other colors are locked — unlock one or click RANDOM ALL.');
                 return;
             }
             pushHistory();
-            palette = generateHarmoniousPalette(mode);
+            palette = generateHarmoniousPalette(mode, randomizeAll);
             renderAll();
         }
 
-        document.getElementById('generate-btn').addEventListener('click', triggerGenerate);
+        document.getElementById('generate-btn').addEventListener('click', () => triggerGenerate(false));
+        document.getElementById('random-all-btn').addEventListener('click', () => triggerGenerate(true));
+
+        hueLinkBtn.addEventListener('click', () => {
+            syncHue = !syncHue;
+            renderControls();
+            syncUrlAndStorage();
+            showToast(syncHue
+                ? 'Hue sync ON — dragging Hue adapts all unlocked colors'
+                : 'Hue sync OFF — dragging Hue edits only the selected color');
+        });
 
         document.getElementById('undo-btn').addEventListener('click', () => {
             if (undoStack.length === 0) return;
@@ -1500,18 +1570,45 @@
         });
 
         hueSlider.addEventListener('input', () => {
-            palette[selectedIdx].h = parseFloat(hueSlider.value);
-            updateSingleColumnInPlace(selectedIdx);
+            if (!sliderHistoryPending) {
+                pushHistory();
+                sliderHistoryPending = true;
+            }
+            const prevH = palette[selectedIdx].h;
+            const nextH = parseFloat(hueSlider.value);
+            const deltaH = nextH - prevH;
+            palette[selectedIdx].h = nextH;
+
+            if (syncHue && deltaH !== 0) {
+                for (let i = 0; i < palette.length; i++) {
+                    if (i !== selectedIdx && !palette[i].locked) {
+                        palette[i].h = mod360(palette[i].h + deltaH);
+                    }
+                }
+                for (let i = 0; i < palette.length; i++) {
+                    updateSingleColumnInPlace(i);
+                }
+            } else {
+                updateSingleColumnInPlace(selectedIdx);
+            }
             renderControls();
         });
 
         satSlider.addEventListener('input', () => {
+            if (!sliderHistoryPending) {
+                pushHistory();
+                sliderHistoryPending = true;
+            }
             palette[selectedIdx].s = parseFloat(satSlider.value);
             updateSingleColumnInPlace(selectedIdx);
             renderControls();
         });
 
         briSlider.addEventListener('input', () => {
+            if (!sliderHistoryPending) {
+                pushHistory();
+                sliderHistoryPending = true;
+            }
             palette[selectedIdx].v = parseFloat(briSlider.value);
             updateSingleColumnInPlace(selectedIdx);
             renderControls();
@@ -1594,6 +1691,7 @@
                         locked: Boolean(s.locked)
                     }));
                     if (typeof saved.mode === 'string') mode = saved.mode;
+                    if (typeof saved.syncHue === 'boolean') syncHue = saved.syncHue;
                 }
             } catch (e) {}
 
