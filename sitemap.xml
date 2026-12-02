@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://colorwheel.app/tools/contrast-checker/</loc>
-    <lastmod>2025-08-08</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://colorwheel.app/tools/color-converter/</loc>
@@ -191,5 +191,9 @@
   <url>
     <loc>https://colorwheel.app/tools/cmyk-gamut-checker/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://colorwheel.app/tools/collage-maker/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

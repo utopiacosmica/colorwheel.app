@@ -44,7 +44,7 @@
             display: flex;
             flex-direction: column;
             gap: 30px;
-            margin: 40px 20px;
+            margin: 20px 20px 40px;
         }
 
         .tools-grid {
@@ -108,6 +108,103 @@
             display: block;
             fill: currentColor;
         }
+
+        .tools-top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .tool-search {
+            display: inline-flex;
+            align-items: stretch;
+            background-color: var(--color-text);
+            color: white;
+            width: 320px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .tool-search:focus-within {
+            outline: 2px solid var(--color-text);
+            outline-offset: 2px;
+        }
+
+        .tool-search-input {
+            all: unset;
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            min-width: 0;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 300;
+            color: white;
+            padding: 10px 6px 10px 20px;
+            cursor: text;
+        }
+
+        .tool-search-input::placeholder {
+            color: #8E8E93;
+        }
+
+        .tool-search-input::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .tool-search-clear {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px 6px 8px;
+            cursor: pointer;
+            color: #6E6E73;
+            transition: color 0.15s ease, opacity 0.15s ease;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tool-search-clear:hover {
+            color: white;
+        }
+
+        .tool-search-clear.has-query {
+            color: white;
+        }
+
+        .tool-search-clear:focus-visible {
+            outline: 2px solid white;
+            outline-offset: -3px;
+        }
+
+        .tool-search-clear svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: square;
+            fill: none;
+        }
+
+        .tools-empty {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--color-text);
+            margin: 0;
+        }
+
+        .tools-empty[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .tool-search {
+                width: 100%;
+            }
+        }
     </style>
 
 </head>
@@ -130,6 +227,18 @@
 
     <!-- Tools grid -->
     <main class="tools-container">
+        <div class="tools-top-bar">
+            <div class="tool-search" role="search">
+                <input type="search" id="tools-search" class="tool-search-input" placeholder="Search tools..." autocomplete="off" aria-label="Search tools" />
+                <button type="button" id="tools-search-clear" class="tool-search-clear" aria-label="Clear search" title="Clear search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
         <div id="starred-tools" class="tools-grid" aria-label="Bookmarked tools" hidden></div>
 
         <div id="all-tools" class="tools-grid" aria-label="All tools">
@@ -180,7 +289,10 @@
             <a href="/tools/skin-tone-palette/" class="link-button">Skin Tone Palette Studio</a>
             <a href="/tools/mesh-gradient-generator/" class="link-button">Mesh Gradient Generator</a>
             <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
+            <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
         </div>
+
+        <p id="tools-empty" class="tools-empty" hidden>No tools match your search.</p>
     </main>
 
     <script>
@@ -190,10 +302,14 @@
 
             const starredGrid = document.getElementById('starred-tools');
             const allGrid = document.getElementById('all-tools');
+            const searchInput = document.getElementById('tools-search');
+            const searchClearBtn = document.getElementById('tools-search-clear');
+            const emptyState = document.getElementById('tools-empty');
             const originalLinks = Array.from(allGrid.querySelectorAll('a.link-button'));
 
             const itemsById = new Map();
             const originalOrder = [];
+            let searchQuery = '';
 
             function loadStarred() {
                 try {
@@ -237,7 +353,8 @@
                 wrapper.appendChild(link);
                 wrapper.appendChild(starBtn);
 
-                return { id, label, wrapper, starBtn };
+                const searchText = `${label} ${id.replace(/\/tools\/|\/|-/g, ' ')}`.toLowerCase();
+                return { id, label, searchText, wrapper, starBtn };
             }
 
             originalLinks.forEach((link) => {
@@ -252,6 +369,12 @@
                 const actionLabel = isStarred ? `Remove ${item.label} from bookmarks` : `Bookmark ${item.label}`;
                 item.starBtn.setAttribute('aria-label', actionLabel);
                 item.starBtn.title = isStarred ? 'Remove bookmark' : 'Bookmark';
+            }
+
+            function matchesSearch(item) {
+                if (!searchQuery) return true;
+                const terms = searchQuery.split(/\s+/).filter(Boolean);
+                return terms.every((term) => item.searchText.includes(term));
             }
 
             function render() {
@@ -271,22 +394,49 @@
                 for (const id of validStarred) {
                     const item = itemsById.get(id);
                     updateStarButton(item, true);
-                    starredFragment.appendChild(item.wrapper);
+                    if (matchesSearch(item)) {
+                        starredFragment.appendChild(item.wrapper);
+                    }
                 }
 
                 for (const item of originalOrder) {
                     if (!starredSet.has(item.id)) {
                         updateStarButton(item, false);
-                        allFragment.appendChild(item.wrapper);
+                        if (matchesSearch(item)) {
+                            allFragment.appendChild(item.wrapper);
+                        }
                     }
                 }
 
                 starredGrid.replaceChildren(starredFragment);
                 allGrid.replaceChildren(allFragment);
 
-                starredGrid.hidden = validStarred.length === 0;
+                starredGrid.hidden = starredGrid.children.length === 0;
                 allGrid.hidden = allGrid.children.length === 0;
+                emptyState.hidden = !(starredGrid.hidden && allGrid.hidden);
+                searchClearBtn.classList.toggle('has-query', searchQuery.length > 0);
             }
+
+            function resetSearch() {
+                searchQuery = '';
+                searchInput.value = '';
+                render();
+                searchInput.focus();
+            }
+
+            searchInput.addEventListener('input', () => {
+                searchQuery = searchInput.value.trim().toLowerCase();
+                render();
+            });
+
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && searchInput.value) {
+                    e.preventDefault();
+                    resetSearch();
+                }
+            });
+
+            searchClearBtn.addEventListener('click', resetSearch);
 
             function toggleStar(id) {
                 const idx = starredIds.indexOf(id);

@@ -339,8 +339,14 @@
             border-color: white;
         }
 
-        .on-white-surface .slider,
-        .on-white-surface .slider::-webkit-slider-thumb,
+        .on-white-surface .slider {
+            background: var(--color-text);
+        }
+
+        .on-white-surface .slider::-webkit-slider-thumb {
+            background: var(--color-text);
+        }
+
         .on-white-surface .slider::-moz-range-thumb {
             background: var(--color-text);
             border-color: var(--color-text);

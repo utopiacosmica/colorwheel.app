@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Photo Collage Maker – Grid Layouts, Drag &amp; Pan, PNG/JPG/WebP</title>
+    <meta name="description" content="Create custom photo collages and artist moodboards 100% privately in your browser. Choose aspect ratio (1:1, 4:5, 16:9, 9:16), resolution up to 4K, 2 to 9 grid slots, drag images into any cell, pan and zoom inside each frame, and export PNG, JPG, WebP, or SVG.">
+    <link rel="canonical" href="https://colorwheel.app/tools/collage-maker/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/collage-maker/">
+    <meta property="og:title" content="Free Photo Collage Maker – Custom Grids, Pan/Zoom &amp; 4K Export">
+    <meta property="og:description" content="Drag photos into custom 2 to 9 slot grids, reposition and zoom inside every cell, set aspect ratio and 4K resolution, and export PNG, JPG, WebP, or SVG with zero watermarks.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Photo Collage &amp; Moodboard Maker">
+    <meta name="twitter:description" content="Zero-watermark in-browser collage maker with aspect ratios, 1080p/2K/4K resolution, drag-and-pan inside every grid slot, and PNG/JPG/WebP/SVG export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Online Photo Collage & Moodboard Maker",
+          "url": "https://colorwheel.app/tools/collage-maker/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free, zero-watermark, 100% local in-browser photo collage and moodboard maker. Select aspect ratio (1:1, 4:5, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9), export resolution (1080p, 2K, 4K), 2 to 9 grid slots with multiple layout variants, drag images into specific slots, pan/zoom/rotate inside each slot, and export as PNG, JPG, WebP, or SVG."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Collage Maker",
+              "item": "https://colorwheel.app/tools/collage-maker/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I move or zoom an image inside its grid slot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Drag directly on any filled grid slot to pan the photo smoothly inside its frame. Use the mouse scroll wheel over the slot—or the Zoom slider in the inspector—to scale from 100% up to 300%, and use Rotate 90° or Flip H to fine-tune framing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which export formats and resolutions are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can export your collage at 1080p (HD), 2K (2048px), or 4K (3840px) in PNG (lossless), JPG (compact photo), WebP (modern web), or SVG, or click COPY PNG to paste the finished collage directly into Figma, Photoshop, or messages."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my photos uploaded to a server or watermarked?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. All image decoding, panning, cropping, and high-resolution Canvas export happen 100% privately inside your browser with zero uploads, zero sign-up, and zero watermarks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I drag multiple images at once into the collage?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Drop a single image directly onto any specific grid slot to place it there, or drop multiple selected image files at once to auto-fill consecutive slots starting from the slot you dropped on."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 10px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 8px;
+            font-weight: 500;
+            font-size: 12px;
+            width: 82px;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: var(--color-text);
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Live Collage Canvas Preview Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .collage-board {
+            position: relative;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.14);
+            box-sizing: border-box;
+            user-select: none;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .collage-slot {
+            position: absolute;
+            overflow: hidden;
+            box-sizing: border-box;
+            cursor: pointer;
+            background-color: #F3E3EE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+        }
+
+        .collage-slot.has-image {
+            cursor: grab;
+        }
+
+        .collage-slot.has-image:active {
+            cursor: grabbing;
+        }
+
+        .collage-slot.is-selected {
+            z-index: 4;
+        }
+
+        .collage-slot.is-selected::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 3px solid var(--color-text);
+            box-shadow: inset 0 0 0 2px white;
+            pointer-events: none;
+            z-index: 6;
+            box-sizing: border-box;
+        }
+
+        .collage-slot.is-dragover::after {
+            content: 'DROP IMAGE';
+            position: absolute;
+            inset: 4px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.78);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .slot-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-align: center;
+            padding: 8px;
+            color: #52525b;
+            pointer-events: none;
+        }
+
+        .slot-num {
+            width: 24px;
+            height: 24px;
+            background-color: #1D1D1F;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slot-hint {
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .slot-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Optional Bottom Auto-Extracted Palette Strip on Collage */
+        .board-palette-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .board-palette-chip {
+            flex: 1 1 0%;
+            height: 100%;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: #52525b;
+            font-size: 11px;
+            border-top: 1px solid rgba(29, 29, 31, 0.12);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 380px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid rgba(29, 29, 31, 0.12);
+            padding: 12px 14px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #52525b;
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .slots-row {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .slots-row .tool-button {
+            padding: 7px 0;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+            font-weight: 600;
+            padding: 9px 12px;
+            font-size: 13px;
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .export-grid .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 380px;
+                padding: 14px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.12);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Photo & Moodboard Collage Maker -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Interactive Collage Board -->
+            <section class="stage-pane" aria-label="Interactive Collage Canvas">
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div id="collage-board" class="collage-board" aria-label="Collage Grid"></div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Drag &amp; drop</strong> images onto any slot · <strong>Drag inside slot</strong> to pan · <strong>Scroll</strong> to zoom · <strong>⌘V / Ctrl+V</strong> paste</span>
+                    <span id="export-dim-readout"><strong>2048 × 2048 px</strong> · 4 Slots · 0 Filled</span>
+                </div>
+            </section>
+
+            <!-- Right: Collage Settings, Slot Framing & Export -->
+            <aside class="inspector-pane" aria-label="Collage Controls">
+
+                <!-- 1. Aspect Ratio & Resolution -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Aspect Ratio</span>
+                        <strong id="ratio-dim-tag">1:1 · 2048 × 2048</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Aspect Ratio">
+                        <button class="tool-button ratio-btn is-active" data-ratio="1:1" type="button">1:1</button>
+                        <button class="tool-button ratio-btn" data-ratio="4:5" type="button">4:5</button>
+                        <button class="tool-button ratio-btn" data-ratio="3:4" type="button">3:4</button>
+                        <button class="tool-button ratio-btn" data-ratio="16:9" type="button">16:9</button>
+                        <button class="tool-button ratio-btn" data-ratio="9:16" type="button">9:16</button>
+                        <button class="tool-button ratio-btn" data-ratio="3:2" type="button">3:2</button>
+                        <button class="tool-button ratio-btn" data-ratio="2:3" type="button">2:3</button>
+                        <button class="tool-button ratio-btn" data-ratio="21:9" type="button">21:9</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Export Resolution">
+                        <button class="tool-button res-btn" data-res="1080" type="button">1080p HD</button>
+                        <button class="tool-button res-btn is-active" data-res="2048" type="button">2K (2048px)</button>
+                        <button class="tool-button res-btn" data-res="3840" type="button">4K (3840px)</button>
+                    </div>
+                </div>
+
+                <!-- 2. Grid Slots & Layout Variants -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Grid Slots</span>
+                        <strong id="layout-name-tag">2×2 Grid</strong>
+                    </div>
+                    <div class="slots-row" role="group" aria-label="Number of Grid Slots">
+                        <button class="tool-button slots-btn" data-slots="2" type="button">2</button>
+                        <button class="tool-button slots-btn" data-slots="3" type="button">3</button>
+                        <button class="tool-button slots-btn is-active" data-slots="4" type="button">4</button>
+                        <button class="tool-button slots-btn" data-slots="5" type="button">5</button>
+                        <button class="tool-button slots-btn" data-slots="6" type="button">6</button>
+                        <button class="tool-button slots-btn" data-slots="8" type="button">8</button>
+                        <button class="tool-button slots-btn" data-slots="9" type="button">9</button>
+                    </div>
+                    <div id="layout-variants" class="btn-grid" role="group" aria-label="Grid Arrangement"></div>
+                </div>
+
+                <!-- 3. Selected Slot Framing (Pan / Zoom / Rotate / Replace) -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="slot-inspector-title">Selected Slot #1</span>
+                        <strong id="slot-status-tag">Empty</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="slot-upload-btn" class="tool-button" type="button">ADD / REPLACE</button>
+                        <button id="bulk-upload-btn" class="tool-button" type="button">ADD MULTIPLE</button>
+                        <input type="file" id="single-file-input" accept="image/*" hidden>
+                        <input type="file" id="multi-file-input" accept="image/*" multiple hidden>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Image Zoom</span>
+                            <span id="zoom-val">100%</span>
+                        </div>
+                        <input type="range" class="slider" id="slot-zoom-slider" min="1" max="3" step="0.01" value="1" aria-label="Selected Slot Image Zoom">
+                    </div>
+                    <div class="btn-grid">
+                        <button id="slot-center-btn" class="tool-button" type="button">CENTER</button>
+                        <button id="slot-rotate-btn" class="tool-button" type="button">ROTATE 90°</button>
+                        <button id="slot-flip-btn" class="tool-button" type="button">FLIP H</button>
+                        <button id="slot-swap-btn" class="tool-button" type="button">SWAP NEXT</button>
+                        <button id="slot-remove-btn" class="tool-button" type="button">REMOVE</button>
+                    </div>
+                </div>
+
+                <!-- 4. Frame Spacing, Padding, Radius & Background -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Frame &amp; Background</span>
+                        <button id="palette-bar-btn" class="tool-button" style="padding:3px 7px;font-size:10px;" type="button">PALETTE BAR: OFF</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Grid Gap</span><span id="gap-val">16 px</span></div>
+                        <input type="range" class="slider" id="gap-slider" min="0" max="60" step="1" value="16" aria-label="Grid Gap">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Outer Margin</span><span id="pad-val">20 px</span></div>
+                        <input type="range" class="slider" id="pad-slider" min="0" max="80" step="1" value="20" aria-label="Outer Margin">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Corner Radius</span><span id="rad-val">0 px</span></div>
+                        <input type="range" class="slider" id="rad-slider" min="0" max="48" step="1" value="0" aria-label="Slot Corner Radius">
+                    </div>
+
+                    <div class="btn-grid" style="margin-top:2px;">
+                        <button class="tool-button bg-btn is-active" data-bg="#FFFFFF" type="button">WHITE</button>
+                        <button class="tool-button bg-btn" data-bg="#1D1D1F" type="button">DARK</button>
+                        <button class="tool-button bg-btn" data-bg="#F5EFE6" type="button">LINEN</button>
+                        <input type="text" id="bg-hex-input" class="tool-text-field" value="#FFFFFF" aria-label="Collage Background HEX">
+                    </div>
+                </div>
+
+                <!-- 5. Export in Most Popular Formats -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Collage</span>
+                        <button id="clear-all-btn" class="tool-button" style="padding:3px 7px;font-size:10px;" type="button">CLEAR ALL</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-png-btn" class="tool-button primary" type="button">DOWNLOAD PNG</button>
+                        <button id="export-jpg-btn" class="tool-button" type="button">JPG (94%)</button>
+                        <button id="export-webp-btn" class="tool-button" type="button">WEBP</button>
+                        <button id="export-svg-btn" class="tool-button" type="button">SVG</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Exported</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Online Photo Collage &amp; Moodboard Maker – 4K Export, Zero Watermarks</h1>
+            <p>
+                Build crisp photo collages, painting reference boards, before-and-after comparisons, and Instagram grids <strong>100% locally in your browser</strong>. Pick your exact <strong>aspect ratio</strong>, choose <strong>1080p, 2K, or 4K resolution</strong>, select <strong>2 to 9 grid slots</strong> across multiple layouts, drag images directly onto specific slots, pan and zoom inside each cell, and export cleanly as <strong>PNG, JPG, WebP, or SVG</strong> with zero watermarks.
+            </p>
+
+            <h2>Popular Collage Aspect Ratios &amp; Export Sizes</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Aspect Ratio</th>
+                        <th>2K Export Size</th>
+                        <th>4K Export Size</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1:1 Square</strong></td><td><code>2048 × 2048 px</code></td><td><code>3840 × 3840 px</code></td><td>Instagram posts, album covers, balanced 2×2 / 3×3 grids</td></tr>
+                    <tr><td><strong>4:5 Portrait</strong></td><td><code>1638 × 2048 px</code></td><td><code>3072 × 3840 px</code></td><td>Instagram feed max height, editorial moodboards</td></tr>
+                    <tr><td><strong>16:9 Widescreen</strong></td><td><code>2048 × 1152 px</code></td><td><code>3840 × 2160 px</code></td><td>YouTube thumbnails, slide decks, desktop wallpapers</td></tr>
+                    <tr><td><strong>9:16 Vertical</strong></td><td><code>1152 × 2048 px</code></td><td><code>2160 × 3840 px</code></td><td>Instagram Stories, Reels, TikTok, mobile wallpapers</td></tr>
+                    <tr><td><strong>3:2 / 2:3 Photo</strong></td><td><code>2048 × 1365 px</code></td><td><code>3840 × 2560 px</code></td><td>Fine-art photo prints, posters, DSLR diptychs</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Built for Designers, Photographers &amp; Painters</h2>
+            <ul>
+                <li><strong>Direct Drag-and-Pan Inside Every Slot:</strong> Drag photos smoothly inside any cell and scroll or slide to zoom up to 300% without ever leaving awkward white slivers.</li>
+                <li><strong>Optional Auto-Extracted Palette Bar:</strong> Toggle <strong>PALETTE BAR: ON</strong> to sample the dominant colors from your collage images and append a minimal 5-color studio swatch bar along the bottom edge—ideal for brand moodboards and painting color studies.</li>
+                <li><strong>100% Private Local Processing:</strong> Your photos never leave your device—everything renders instantaneously via HTML5 Canvas.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I drop a photo into one specific grid cell?</h3>
+            <p>
+                Drag any image file from Finder or File Explorer directly over the numbered slot you want and release—or click the slot to choose an image. Dropping multiple selected files fills consecutive slots automatically.
+            </p>
+
+            <h3>Which export format should I pick: PNG, JPG, WebP, or SVG?</h3>
+            <p>
+                Pick <strong>PNG</strong> for crisp lossless graphics and UI portfolios, <strong>JPG</strong> for smaller photographic files and social sharing, <strong>WebP</strong> for fast web publishing, or <strong>SVG</strong> / <strong>COPY PNG</strong> for Figma and presentation decks.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
+                <a href="/tools/color-eyedropper/" class="link-button">Color Eyedropper</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/tools/mesh-gradient-generator/" class="link-button">Mesh Gradient Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Grid Layout Definitions (Normalized [x, y, w, h] in 0..1 space) === */
+        const LAYOUTS = {
+            2: [
+                { name: 'Side by Side', rects: [[0,0,0.5,1], [0.5,0,0.5,1]] },
+                { name: 'Stacked',      rects: [[0,0,1,0.5], [0,0.5,1,0.5]] },
+                { name: '2/3 + 1/3',    rects: [[0,0,0.6667,1], [0.6667,0,0.3333,1]] }
+            ],
+            3: [
+                { name: '1 Left + 2 Right', rects: [[0,0,0.55,1], [0.55,0,0.45,0.5], [0.55,0.5,0.45,0.5]] },
+                { name: '3 Columns',        rects: [[0,0,1/3,1], [1/3,0,1/3,1], [2/3,0,1/3,1]] },
+                { name: '1 Top + 2 Bottom', rects: [[0,0,1,0.55], [0,0.55,0.5,0.45], [0.5,0.55,0.5,0.45]] }
+            ],
+            4: [
+                { name: '2×2 Grid',         rects: [[0,0,0.5,0.5], [0.5,0,0.5,0.5], [0,0.5,0.5,0.5], [0.5,0.5,0.5,0.5]] },
+                { name: '1 Left + 3 Right', rects: [[0,0,0.6,1], [0.6,0,0.4,1/3], [0.6,1/3,0.4,1/3], [0.6,2/3,0.4,1/3]] },
+                { name: '4 Columns',        rects: [[0,0,0.25,1], [0.25,0,0.25,1], [0.5,0,0.25,1], [0.75,0,0.25,1]] }
+            ],
+            5: [
+                { name: '2 Top + 3 Bottom', rects: [[0,0,0.5,0.52], [0.5,0,0.5,0.52], [0,0.52,1/3,0.48], [1/3,0.52,1/3,0.48], [2/3,0.52,1/3,0.48]] },
+                { name: '1 Big + 4 Grid',   rects: [[0,0,0.5,1], [0.5,0,0.25,0.5], [0.75,0,0.25,0.5], [0.5,0.5,0.25,0.5], [0.75,0.5,0.25,0.5]] }
+            ],
+            6: [
+                { name: '3×2 Grid', rects: [[0,0,1/3,0.5], [1/3,0,1/3,0.5], [2/3,0,1/3,0.5], [0,0.5,1/3,0.5], [1/3,0.5,1/3,0.5], [2/3,0.5,1/3,0.5]] },
+                { name: '2×3 Grid', rects: [[0,0,0.5,1/3], [0.5,0,0.5,1/3], [0,1/3,0.5,1/3], [0.5,1/3,0.5,1/3], [0,2/3,0.5,1/3], [0.5,2/3,0.5,1/3]] }
+            ],
+            8: [
+                { name: '4×2 Grid', rects: [[0,0,0.25,0.5],[0.25,0,0.25,0.5],[0.5,0,0.25,0.5],[0.75,0,0.25,0.5],[0,0.5,0.25,0.5],[0.25,0.5,0.25,0.5],[0.5,0.5,0.25,0.5],[0.75,0.5,0.25,0.5]] },
+                { name: '2×4 Grid', rects: [[0,0,0.5,0.25],[0.5,0,0.5,0.25],[0,0.25,0.5,0.25],[0.5,0.25,0.5,0.25],[0,0.5,0.5,0.25],[0.5,0.5,0.5,0.25],[0,0.75,0.5,0.25],[0.5,0.75,0.5,0.25]] }
+            ],
+            9: [
+                { name: '3×3 Grid', rects: [[0,0,1/3,1/3],[1/3,0,1/3,1/3],[2/3,0,1/3,1/3],[0,1/3,1/3,1/3],[1/3,1/3,1/3,1/3],[2/3,1/3,1/3,1/3],[0,2/3,1/3,1/3],[1/3,2/3,1/3,1/3],[2/3,2/3,1/3,1/3]] }
+            ]
+        };
+
+        const RATIOS = {
+            '1:1':  [1, 1],
+            '4:5':  [4, 5],
+            '3:4':  [3, 4],
+            '16:9': [16, 9],
+            '9:16': [9, 16],
+            '3:2':  [3, 2],
+            '2:3':  [2, 3],
+            '21:9': [21, 9]
+        };
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return '#' + (c[0]+c[0]+c[1]+c[1]+c[2]+c[2]).toUpperCase();
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return '#' + c.toUpperCase();
+            return null;
+        }
+        function rgbToHex(r, g, b) {
+            return '#' + [r,g,b].map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('').toUpperCase();
+        }
+
+        function createEmptySlot() {
+            return { img: null, name: '', zoom: 1, panX: 0, panY: 0, rotate: 0, flipH: false };
+        }
+
+        /* === State === */
+        const state = {
+            ratioKey: '1:1',
+            resLongEdge: 2048,
+            slotCount: 4,
+            layoutIdx: 0,
+            selectedSlot: 0,
+            gap: 16,           // in virtual 1000px-basis units (scales proportionally to export size)
+            padding: 20,
+            radius: 0,
+            bgColor: '#FFFFFF',
+            paletteBar: false,
+            slots: Array.from({ length: 9 }, createEmptySlot),
+            extractedPalette: ['#264653', '#2A9D8F', '#E9C46A', '#F4A261', '#E76F51']
+        };
+
+        /* === DOM === */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const boardEl = document.getElementById('collage-board');
+        const exportDimReadout = document.getElementById('export-dim-readout');
+        const ratioDimTag = document.getElementById('ratio-dim-tag');
+        const layoutNameTag = document.getElementById('layout-name-tag');
+        const layoutVariantsEl = document.getElementById('layout-variants');
+        const slotInspectorTitle = document.getElementById('slot-inspector-title');
+        const slotStatusTag = document.getElementById('slot-status-tag');
+        const slotZoomSlider = document.getElementById('slot-zoom-slider');
+        const zoomVal = document.getElementById('zoom-val');
+        const gapSlider = document.getElementById('gap-slider');
+        const padSlider = document.getElementById('pad-slider');
+        const radSlider = document.getElementById('rad-slider');
+        const gapVal = document.getElementById('gap-val');
+        const padVal = document.getElementById('pad-val');
+        const radVal = document.getElementById('rad-val');
+        const bgHexInput = document.getElementById('bg-hex-input');
+        const paletteBarBtn = document.getElementById('palette-bar-btn');
+        const singleFileInput = document.getElementById('single-file-input');
+        const multiFileInput = document.getElementById('multi-file-input');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg; toastEl.style.opacity = '1';
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        function getExportDimensions() {
+            const [rw, rh] = RATIOS[state.ratioKey];
+            const maxEdge = state.resLongEdge;
+            if (rw >= rh) {
+                return { w: maxEdge, h: Math.round((maxEdge * rh) / rw) };
+            }
+            return { w: Math.round((maxEdge * rw) / rh), h: maxEdge };
+        }
+
+        function getActiveLayout() {
+            const list = LAYOUTS[state.slotCount] || LAYOUTS[4];
+            if (state.layoutIdx >= list.length) state.layoutIdx = 0;
+            return list[state.layoutIdx];
+        }
+
+        /* === Exact Slot Pixel Geometry (Shared by Live Preview & High-Res Export!) === */
+        function computeSlotBoxes(boardW, boardH) {
+            const minDim = Math.min(boardW, boardH);
+            const scale = minDim / 1000;
+            const pad = state.padding * scale;
+            const gap = state.gap * scale;
+            const rad = state.radius * scale;
+            const palH = state.paletteBar ? Math.round(minDim * 0.085) : 0;
+
+            const innerX = pad;
+            const innerY = pad;
+            const innerW = Math.max(10, boardW - pad * 2);
+            const innerH = Math.max(10, boardH - pad * 2 - (palH > 0 ? palH + gap : 0));
+
+            const layout = getActiveLayout();
+            const boxes = layout.rects.map(([rx, ry, rw, rh]) => {
+                // Inset edges shared between slots by half gap so spacing is mathematically uniform
+                const leftInset = rx > 0.001 ? gap / 2 : 0;
+                const rightInset = (rx + rw) < 0.999 ? gap / 2 : 0;
+                const topInset = ry > 0.001 ? gap / 2 : 0;
+                const bottomInset = (ry + rh) < 0.999 ? gap / 2 : 0;
+
+                const x = innerX + rx * innerW + leftInset;
+                const y = innerY + ry * innerH + topInset;
+                const w = Math.max(4, rw * innerW - leftInset - rightInset);
+                const h = Math.max(4, rh * innerH - topInset - bottomInset);
+                return { x, y, w, h, r: Math.min(rad, w / 2, h / 2) };
+            });
+
+            return { boxes, palH, pad, gap, rad };
+        }
+
+        /* === Draw Single Slot Image with Cover-Fit + Pan + Zoom + Rotate + Flip === */
+        function drawSlotImage(ctx, slot, x, y, w, h, r) {
+            ctx.save();
+            // Rounded-rect clipping path
+            ctx.beginPath();
+            if (r > 0) {
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            } else {
+                ctx.rect(x, y, w, h);
+            }
+            ctx.clip();
+
+            if (!slot.img) {
+                ctx.fillStyle = '#E4E4E7';
+                ctx.fillRect(x, y, w, h);
+                ctx.restore();
+                return;
+            }
+
+            const img = slot.img;
+            const rot90 = (slot.rotate % 180) !== 0;
+            const effW = rot90 ? img.naturalHeight : img.naturalWidth;
+            const effH = rot90 ? img.naturalWidth : img.naturalHeight;
+
+            // Base scale so image completely covers slot at zoom = 1
+            const coverScale = Math.max(w / effW, h / effH) * slot.zoom;
+            const drawnW = effW * coverScale;
+            const drawnH = effH * coverScale;
+
+            // Clamp pan so image never leaves empty margins inside slot
+            const maxPanX = Math.max(0, (drawnW - w) / 2);
+            const maxPanY = Math.max(0, (drawnH - h) / 2);
+            // panX and panY are stored normalized in [-1..1] of max pan range!
+            const px = clamp(slot.panX, -1, 1) * maxPanX;
+            const py = clamp(slot.panY, -1, 1) * maxPanY;
+
+            ctx.translate(x + w / 2 + px, y + h / 2 + py);
+            if (slot.rotate) ctx.rotate((slot.rotate * Math.PI) / 180);
+            if (slot.flipH) ctx.scale(-1, 1);
+
+            const drawOrigW = img.naturalWidth * coverScale;
+            const drawOrigH = img.naturalHeight * coverScale;
+            ctx.drawImage(img, -drawOrigW / 2, -drawOrigH / 2, drawOrigW, drawOrigH);
+            ctx.restore();
+        }
+
+        /* === Extract 5 Dominant Palette Colors from Loaded Collage Photos === */
+        function refreshExtractedPalette() {
+            const active = state.slots.slice(0, state.slotCount).filter(s => s.img);
+            if (!active.length) return;
+            const c = document.createElement('canvas');
+            c.width = 40; c.height = 40;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            const samples = [];
+            active.forEach(s => {
+                ctx.drawImage(s.img, 0, 0, 40, 40);
+                const d = ctx.getImageData(0, 0, 40, 40).data;
+                for (let i = 0; i < d.length; i += 16) {
+                    samples.push([d[i], d[i + 1], d[i + 2]]);
+                }
+            });
+            // Simple 5-bin luminance/chroma quantization for a clean representative strip
+            samples.sort((a, b) => (a[0]*0.299 + a[1]*0.587 + a[2]*0.114) - (b[0]*0.299 + b[1]*0.587 + b[2]*0.114));
+            const out = [];
+            for (let b = 0; b < 5; b++) {
+                const start = Math.floor((b / 5) * samples.length);
+                const end = Math.max(start + 1, Math.floor(((b + 1) / 5) * samples.length));
+                let rs = 0, gs = 0, bs = 0, cnt = 0;
+                for (let i = start; i < end; i++) {
+                    rs += samples[i][0]; gs += samples[i][1]; bs += samples[i][2]; cnt++;
+                }
+                out.push(rgbToHex(rs / cnt, gs / cnt, bs / cnt));
+            }
+            state.extractedPalette = out;
+        }
+
+        /* === Load Image File(s) into Slot(s) === */
+        function loadFileIntoSlot(file, slotIdx) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                state.slots[slotIdx] = {
+                    img,
+                    name: file.name || 'Pasted Image',
+                    zoom: 1,
+                    panX: 0,
+                    panY: 0,
+                    rotate: 0,
+                    flipH: false
+                };
+                state.selectedSlot = slotIdx;
+                refreshExtractedPalette();
+                renderBoard();
+                renderInspector();
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file');
+            };
+            img.src = url;
+        }
+
+        function loadMultipleFiles(fileList, startIdx = 0) {
+            const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+            let idx = startIdx;
+            files.forEach(file => {
+                if (idx < state.slotCount) {
+                    loadFileIntoSlot(file, idx);
+                    idx++;
+                }
+            });
+            showToast(`Loaded ${Math.min(files.length, state.slotCount - startIdx)} image(s)`);
+        }
+
+        /* === Render Live Interactive Collage Board === */
+        let boardDisplayW = 500, boardDisplayH = 500;
+
+        function renderBoard() {
+            const areaRect = stageArea.getBoundingClientRect();
+            const availW = Math.max(180, areaRect.width - 40);
+            const availH = Math.max(180, areaRect.height - 40);
+            const [rw, rh] = RATIOS[state.ratioKey];
+            const aspect = rw / rh;
+
+            if (availW / availH > aspect) {
+                boardDisplayH = Math.floor(availH);
+                boardDisplayW = Math.floor(availH * aspect);
+            } else {
+                boardDisplayW = Math.floor(availW);
+                boardDisplayH = Math.floor(availW / aspect);
+            }
+
+            boardEl.style.width = boardDisplayW + 'px';
+            boardEl.style.height = boardDisplayH + 'px';
+            boardEl.style.backgroundColor = state.bgColor;
+            boardEl.innerHTML = '';
+
+            if (state.selectedSlot >= state.slotCount) state.selectedSlot = 0;
+
+            const { boxes, palH, pad } = computeSlotBoxes(boardDisplayW, boardDisplayH);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            boxes.forEach((box, idx) => {
+                const slot = state.slots[idx];
+                const el = document.createElement('div');
+                el.className = 'collage-slot' + (slot.img ? ' has-image' : '') + (idx === state.selectedSlot ? ' is-selected' : '');
+                el.style.left = box.x + 'px';
+                el.style.top = box.y + 'px';
+                el.style.width = box.w + 'px';
+                el.style.height = box.h + 'px';
+                el.style.borderRadius = box.r + 'px';
+
+                if (slot.img) {
+                    const cvs = document.createElement('canvas');
+                    cvs.className = 'slot-canvas';
+                    cvs.width = Math.max(2, Math.round(box.w * dpr));
+                    cvs.height = Math.max(2, Math.round(box.h * dpr));
+                    const cctx = cvs.getContext('2d');
+                    cctx.scale(dpr, dpr);
+                    drawSlotImage(cctx, slot, 0, 0, box.w, box.h, 0);
+                    el.appendChild(cvs);
+
+                    // Interactive Pointer Panning Inside Slot
+                    let isPanning = false;
+                    let startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+
+                    el.addEventListener('pointerdown', (e) => {
+                        if (e.button !== 0) return;
+                        e.stopPropagation();
+                        state.selectedSlot = idx;
+                        updateSlotSelectionHighlight();
+                        renderInspector();
+                        isPanning = true;
+                        startX = e.clientX; startY = e.clientY;
+                        startPanX = slot.panX; startPanY = slot.panY;
+                        el.setPointerCapture(e.pointerId);
+                    });
+
+                    el.addEventListener('pointermove', (e) => {
+                        if (!isPanning || !slot.img) return;
+                        const rot90 = (slot.rotate % 180) !== 0;
+                        const effW = rot90 ? slot.img.naturalHeight : slot.img.naturalWidth;
+                        const effH = rot90 ? slot.img.naturalWidth : slot.img.naturalHeight;
+                        const coverScale = Math.max(box.w / effW, box.h / effH) * slot.zoom;
+                        const maxPanX = Math.max(0, (effW * coverScale - box.w) / 2);
+                        const maxPanY = Math.max(0, (effH * coverScale - box.h) / 2);
+
+                        const dx = e.clientX - startX;
+                        const dy = e.clientY - startY;
+                        if (maxPanX > 0.5) slot.panX = clamp(startPanX + dx / maxPanX, -1, 1);
+                        if (maxPanY > 0.5) slot.panY = clamp(startPanY + dy / maxPanY, -1, 1);
+
+                        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        cctx.clearRect(0, 0, box.w, box.h);
+                        drawSlotImage(cctx, slot, 0, 0, box.w, box.h, 0);
+                    });
+
+                    el.addEventListener('pointerup', (e) => {
+                        isPanning = false;
+                        try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+                    });
+                    el.addEventListener('pointercancel', () => { isPanning = false; });
+
+                    // Wheel Zoom Inside Slot
+                    el.addEventListener('wheel', (e) => {
+                        e.preventDefault();
+                        state.selectedSlot = idx;
+                        slot.zoom = clamp(+(slot.zoom + (e.deltaY < 0 ? 0.08 : -0.08)).toFixed(2), 1, 3);
+                        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        cctx.clearRect(0, 0, box.w, box.h);
+                        drawSlotImage(cctx, slot, 0, 0, box.w, box.h, 0);
+                        renderInspector();
+                    }, { passive: false });
+                } else {
+                    el.innerHTML = `<div class="slot-placeholder"><span class="slot-num">${idx + 1}</span><span class="slot-hint">Drop image<br>or click</span></div>`;
+                    el.addEventListener('click', () => {
+                        state.selectedSlot = idx;
+                        updateSlotSelectionHighlight();
+                        renderInspector();
+                        singleFileInput.click();
+                    });
+                }
+
+                // Drag & Drop File Directly onto Specific Slot
+                el.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    el.classList.add('is-dragover');
+                });
+                el.addEventListener('dragleave', () => el.classList.remove('is-dragover'));
+                el.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    el.classList.remove('is-dragover');
+                    const files = e.dataTransfer && e.dataTransfer.files;
+                    if (!files || !files.length) return;
+                    if (files.length === 1) loadFileIntoSlot(files[0], idx);
+                    else loadMultipleFiles(files, idx);
+                });
+
+                boardEl.appendChild(el);
+            });
+
+            // Optional Extracted Color Palette Strip Along Bottom
+            if (state.paletteBar && palH > 0) {
+                const bar = document.createElement('div');
+                bar.className = 'board-palette-bar';
+                bar.style.left = pad + 'px';
+                bar.style.right = pad + 'px';
+                bar.style.bottom = pad + 'px';
+                bar.style.height = palH + 'px';
+                state.extractedPalette.forEach(hex => {
+                    const ch = document.createElement('div');
+                    ch.className = 'board-palette-chip';
+                    ch.style.backgroundColor = hex;
+                    bar.appendChild(ch);
+                });
+                boardEl.appendChild(bar);
+            }
+
+            updateReadouts();
+        }
+
+        function updateSlotSelectionHighlight() {
+            const slotEls = boardEl.querySelectorAll('.collage-slot');
+            slotEls.forEach((el, i) => el.classList.toggle('is-selected', i === state.selectedSlot));
+        }
+
+        function updateReadouts() {
+            const dim = getExportDimensions();
+            const filled = state.slots.slice(0, state.slotCount).filter(s => s.img).length;
+            exportDimReadout.innerHTML = `<strong>${dim.w} × ${dim.h} px</strong> · ${state.slotCount} Slots · ${filled} Filled`;
+            ratioDimTag.textContent = `${state.ratioKey} · ${dim.w} × ${dim.h}`;
+        }
+
+        function renderInspector() {
+            const layout = getActiveLayout();
+            layoutNameTag.textContent = layout.name;
+
+            // Layout variant buttons
+            layoutVariantsEl.innerHTML = '';
+            LAYOUTS[state.slotCount].forEach((lay, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-button' + (i === state.layoutIdx ? ' is-active' : '');
+                btn.textContent = lay.name;
+                btn.addEventListener('click', () => { state.layoutIdx = i; renderBoard(); renderInspector(); });
+                layoutVariantsEl.appendChild(btn);
+            });
+
+            document.querySelectorAll('.ratio-btn').forEach(b => b.classList.toggle('is-active', b.dataset.ratio === state.ratioKey));
+            document.querySelectorAll('.res-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.res) === state.resLongEdge));
+            document.querySelectorAll('.slots-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.slots) === state.slotCount));
+            document.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('is-active', b.dataset.bg.toUpperCase() === state.bgColor.toUpperCase()));
+
+            const slot = state.slots[state.selectedSlot];
+            slotInspectorTitle.textContent = `Selected Slot #${state.selectedSlot + 1}`;
+            slotStatusTag.textContent = slot.img ? `${slot.img.naturalWidth}×${slot.img.naturalHeight}` : 'Empty';
+
+            slotZoomSlider.value = slot.zoom.toFixed(2);
+            slotZoomSlider.disabled = !slot.img;
+            zoomVal.textContent = Math.round(slot.zoom * 100) + '%';
+
+            ['slot-center-btn', 'slot-rotate-btn', 'slot-flip-btn', 'slot-remove-btn'].forEach(id => {
+                document.getElementById(id).disabled = !slot.img;
+            });
+
+            gapSlider.value = state.gap;
+            padSlider.value = state.padding;
+            radSlider.value = state.radius;
+            gapVal.textContent = state.gap + ' px';
+            padVal.textContent = state.padding + ' px';
+            radVal.textContent = state.radius + ' px';
+
+            if (document.activeElement !== bgHexInput) bgHexInput.value = state.bgColor;
+            paletteBarBtn.textContent = state.paletteBar ? 'PALETTE BAR: ON' : 'PALETTE BAR: OFF';
+            paletteBarBtn.classList.toggle('is-active', state.paletteBar);
+
+            updateReadouts();
+        }
+
+        /* === High-Resolution Offscreen Export Renderer === */
+        function renderFullResCanvas() {
+            const { w, h } = getExportDimensions();
+            const cvs = document.createElement('canvas');
+            cvs.width = w;
+            cvs.height = h;
+            const ctx = cvs.getContext('2d');
+
+            ctx.fillStyle = state.bgColor;
+            ctx.fillRect(0, 0, w, h);
+
+            const { boxes, palH, pad } = computeSlotBoxes(w, h);
+            boxes.forEach((box, idx) => {
+                drawSlotImage(ctx, state.slots[idx], box.x, box.y, box.w, box.h, box.r);
+            });
+
+            if (state.paletteBar && palH > 0) {
+                const barW = w - pad * 2;
+                const chipW = barW / state.extractedPalette.length;
+                const barY = h - pad - palH;
+                state.extractedPalette.forEach((hex, i) => {
+                    ctx.fillStyle = hex;
+                    ctx.fillRect(pad + i * chipW, barY, Math.ceil(chipW), palH);
+                });
+            }
+            return cvs;
+        }
+
+        function triggerDownload(mime, ext, quality) {
+            const cvs = renderFullResCanvas();
+            const dim = getExportDimensions();
+            const filename = `colorwheel-collage-${state.ratioKey.replace(':', 'x')}-${dim.w}x${dim.h}.${ext}`;
+            cvs.toBlob((blob) => {
+                if (!blob) { showToast('Export failed'); return; }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`Downloaded ${ext.toUpperCase()} (${dim.w}×${dim.h})`);
+            }, mime, quality);
+        }
+
+        /* === Control Events === */
+        document.querySelectorAll('.ratio-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.ratioKey = btn.dataset.ratio; renderBoard(); renderInspector(); });
+        });
+        document.querySelectorAll('.res-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.resLongEdge = Number(btn.dataset.res); renderInspector(); });
+        });
+        document.querySelectorAll('.slots-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.slotCount = Number(btn.dataset.slots);
+                state.layoutIdx = 0;
+                if (state.selectedSlot >= state.slotCount) state.selectedSlot = 0;
+                refreshExtractedPalette();
+                renderBoard();
+                renderInspector();
+            });
+        });
+
+        document.getElementById('slot-upload-btn').addEventListener('click', () => singleFileInput.click());
+        document.getElementById('bulk-upload-btn').addEventListener('click', () => multiFileInput.click());
+
+        singleFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadFileIntoSlot(e.target.files[0], state.selectedSlot);
+            singleFileInput.value = '';
+        });
+        multiFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) loadMultipleFiles(e.target.files, 0);
+            multiFileInput.value = '';
+        });
+
+        slotZoomSlider.addEventListener('input', () => {
+            const slot = state.slots[state.selectedSlot];
+            if (!slot.img) return;
+            slot.zoom = parseFloat(slotZoomSlider.value);
+            zoomVal.textContent = Math.round(slot.zoom * 100) + '%';
+            renderBoard();
+        });
+
+        document.getElementById('slot-center-btn').addEventListener('click', () => {
+            const slot = state.slots[state.selectedSlot];
+            if (!slot.img) return;
+            slot.zoom = 1; slot.panX = 0; slot.panY = 0; slot.rotate = 0; slot.flipH = false;
+            renderBoard(); renderInspector();
+        });
+
+        document.getElementById('slot-rotate-btn').addEventListener('click', () => {
+            const slot = state.slots[state.selectedSlot];
+            if (!slot.img) return;
+            slot.rotate = (slot.rotate + 90) % 360;
+            renderBoard();
+        });
+
+        document.getElementById('slot-flip-btn').addEventListener('click', () => {
+            const slot = state.slots[state.selectedSlot];
+            if (!slot.img) return;
+            slot.flipH = !slot.flipH;
+            renderBoard();
+        });
+
+        document.getElementById('slot-swap-btn').addEventListener('click', () => {
+            const next = (state.selectedSlot + 1) % state.slotCount;
+            const tmp = state.slots[state.selectedSlot];
+            state.slots[state.selectedSlot] = state.slots[next];
+            state.slots[next] = tmp;
+            state.selectedSlot = next;
+            renderBoard(); renderInspector();
+            showToast(`Swapped Slot #${((next - 1 + state.slotCount) % state.slotCount) + 1} ↔ #${next + 1}`);
+        });
+
+        document.getElementById('slot-remove-btn').addEventListener('click', () => {
+            state.slots[state.selectedSlot] = createEmptySlot();
+            refreshExtractedPalette();
+            renderBoard(); renderInspector();
+        });
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            state.slots = Array.from({ length: 9 }, createEmptySlot);
+            renderBoard(); renderInspector();
+            showToast('Cleared all grid slots');
+        });
+
+        gapSlider.addEventListener('input', () => { state.gap = parseInt(gapSlider.value, 10); renderBoard(); renderInspector(); });
+        padSlider.addEventListener('input', () => { state.padding = parseInt(padSlider.value, 10); renderBoard(); renderInspector(); });
+        radSlider.addEventListener('input', () => { state.radius = parseInt(radSlider.value, 10); renderBoard(); renderInspector(); });
+
+        document.querySelectorAll('.bg-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.bgColor = btn.dataset.bg; renderBoard(); renderInspector(); });
+        });
+
+        bgHexInput.addEventListener('input', () => {
+            const p = parseHex(bgHexInput.value);
+            if (p) { state.bgColor = p; renderBoard(); }
+        });
+        bgHexInput.addEventListener('blur', renderInspector);
+
+        paletteBarBtn.addEventListener('click', () => {
+            state.paletteBar = !state.paletteBar;
+            if (state.paletteBar) refreshExtractedPalette();
+            renderBoard(); renderInspector();
+        });
+
+        /* === Export Buttons === */
+        document.getElementById('export-png-btn').addEventListener('click', () => triggerDownload('image/png', 'png', 1));
+        document.getElementById('export-jpg-btn').addEventListener('click', () => triggerDownload('image/jpeg', 'jpg', 0.94));
+        document.getElementById('export-webp-btn').addEventListener('click', () => triggerDownload('image/webp', 'webp', 0.92));
+
+        document.getElementById('export-svg-btn').addEventListener('click', () => {
+            const cvs = renderFullResCanvas();
+            const dataUrl = cvs.toDataURL('image/png');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cvs.width}" height="${cvs.height}" viewBox="0 0 ${cvs.width} ${cvs.height}">\n  <image href="${dataUrl}" width="${cvs.width}" height="${cvs.height}"/>\n</svg>`;
+            const blob = new Blob([svg], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `colorwheel-collage-${cvs.width}x${cvs.height}.svg`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`Downloaded SVG (${cvs.width}×${cvs.height})`);
+        });
+
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            const cvs = renderFullResCanvas();
+            cvs.toBlob(async (blob) => {
+                if (!blob) { showToast('Copy failed'); return; }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast('Copied PNG collage to clipboard!');
+                    } else {
+                        showToast('Clipboard image copy unavailable — use Download PNG.');
+                    }
+                } catch (err) {
+                    showToast('Clipboard blocked — use Download PNG.');
+                }
+            }, 'image/png');
+        });
+
+        /* === Paste Clipboard Image into Selected Slot === */
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const blob = items[i].getAsFile();
+                    if (blob) {
+                        e.preventDefault();
+                        loadFileIntoSlot(blob, state.selectedSlot);
+                        showToast(`Pasted into Slot #${state.selectedSlot + 1}`);
+                        return;
+                    }
+                }
+            }
+        });
+
+        window.addEventListener('resize', renderBoard);
+
+        renderBoard();
+        renderInspector();
+    })();
+    </script>
+</body>
+</html>
