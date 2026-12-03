@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Free Notan &amp; Value Study Generator – Posterize Photos for Painting</title>
+    <meta name="description"
+        content="Turn any reference photo into a 2-value Notan or 3, 4, 5, and 9-value painting study online. Includes squint blur, value mass percentages, Munsell value probe, drawing grid, and PNG export." />
+    <link rel="canonical" href="https://colorwheel.app/tools/notan-value-study/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://colorwheel.app/tools/notan-value-study/" />
+    <meta property="og:title" content="Free Notan &amp; Value Study Generator – Posterize Photos for Painting" />
+    <meta property="og:description"
+        content="Simplify photos into 2-value Notan or multi-step painting value studies with live squint blur, grid overlays, and Munsell value inspection." />
+    <meta property="og:site_name" content="Color Wheel" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Notan &amp; Value Study Generator" />
+    <meta name="twitter:description"
+        content="Instant browser-based Notanizer and painting value study tool with squint blur, grid overlay, and PNG download." />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Notan & Value Study Generator",
+          "url": "https://colorwheel.app/tools/notan-value-study/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online Notan maker and value study generator that simplifies photos into 2, 3, 4, 5, or 9 perceptual value steps with squint blur, drawing grids, and Munsell value inspection."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a Notan study in painting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Notan is a Japanese design principle meaning light-dark harmony. A 2-value Notan study strips a reference image down to pure black and white shapes so painters and illustrators can judge composition and balance before adding midtones or color."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many values should I use for a painting value study?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Start with 2 values (Notan) to test silhouette and big shadow shapes, move to 3 or 4 values (dark, midtone, light) to block in a painting, and use 5 or 9 Munsell values when refining subtle form transitions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why use a squint blur before posterizing values?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Painters squint to suppress fine texture and merge small details into larger light and shadow masses. Adding 2 to 8 pixels of squint blur before grouping values mimics squinting and produces cleaner, more paintable shapes."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    </noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Color Wheel" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../../css/styles.v1.css" />
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved.-->
+
+    <style>
+        .notan-section {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            padding: 16px 20px;
+            box-sizing: border-box;
+            background-color: var(--color-bg);
+            transition: background-color 0.15s ease;
+            overflow: hidden;
+        }
+
+        .notan-section.bg-gray {
+            background-color: #737373;
+        }
+
+        .notan-section.bg-dark {
+            background-color: #27272a;
+        }
+
+        .notan-section.bg-light {
+            background-color: #d4d4d8;
+        }
+
+        .top-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .control-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .control-divider {
+            width: 1px;
+            height: 28px;
+            background-color: rgba(29, 29, 31, 0.2);
+            margin: 0 4px;
+        }
+
+        .notan-section.bg-gray .control-divider,
+        .notan-section.bg-dark .control-divider {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .tool-button.compact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: auto;
+            height: 39px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #ffffff;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .upload-wrapper {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .file-input-hidden {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Main Canvas Workspace */
+        .stage-wrapper {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .canvas-stage {
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed transparent;
+            box-sizing: border-box;
+        }
+
+        .canvas-stage.is-dragging {
+            border-color: var(--color-text);
+            background-color: rgba(29, 29, 31, 0.08);
+        }
+
+        .notan-section.bg-gray .canvas-stage.is-dragging,
+        .notan-section.bg-dark .canvas-stage.is-dragging {
+            border-color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        #study-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+            cursor: crosshair;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+            background-color: #18181b;
+        }
+
+        .probe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 39px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            color: var(--color-text);
+            font-size: 14px;
+            font-weight: 500;
+            user-select: none;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        #probe-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .probe-swatch {
+            width: 14px;
+            height: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* Value Distribution Bar */
+        .distribution-bar {
+            display: flex;
+            width: 100%;
+            height: 28px;
+            background-color: #ffffff;
+            padding: 2px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .dist-segment {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 500;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: width 0.12s ease;
+            user-select: none;
+        }
+
+        /* Bottom Sliders */
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .slider-group {
+            width: 100%;
+            margin: 0;
+        }
+
+        .slider-label {
+            background-color: #ffffff;
+            color: var(--color-text);
+            padding: 5px 8px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 6px;
+            user-select: none;
+        }
+
+        .slider {
+            width: 100%;
+            margin: 4px 0 0;
+            background: var(--color-text);
+        }
+
+        .slider::-webkit-slider-thumb {
+            background: var(--color-text);
+        }
+
+        .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        .notan-section.bg-gray .slider,
+        .notan-section.bg-dark .slider {
+            background: #ffffff;
+        }
+
+        .notan-section.bg-gray .slider::-webkit-slider-thumb,
+        .notan-section.bg-dark .slider::-webkit-slider-thumb {
+            background: #ffffff;
+        }
+
+        .notan-section.bg-gray .slider::-moz-range-thumb,
+        .notan-section.bg-dark .slider::-moz-range-thumb {
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* SEO Section */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin-top: 36px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .seo-container p {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-list {
+            margin: 0 0 18px 20px;
+            padding: 0;
+            color: #d4d4d8;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        .seo-list li {
+            margin-bottom: 8px;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px), (max-height: 620px) {
+            .notan-section {
+                height: auto;
+                min-height: calc(100vh - 50px);
+                overflow: visible;
+            }
+
+            .canvas-stage {
+                min-height: 300px;
+                max-height: 55vh;
+            }
+
+            .sliders-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .control-divider {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <!-- Left block -->
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+
+        <!-- Right block -->
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+
+    <!-- Full-Viewport Notan & Value Study Generator -->
+    <main id="notan-section" class="notan-section">
+
+        <div class="top-controls">
+            <div class="control-row">
+                <div class="upload-wrapper">
+                    <button type="button" class="tool-button compact is-active" tabindex="-1">UPLOAD PHOTO</button>
+                    <input type="file" id="image-upload" class="file-input-hidden" accept="image/*" aria-label="Upload reference photo">
+                </div>
+                <button id="sample-btn" class="tool-button compact" title="Switch built-in artist reference study">SAMPLE</button>
+                <button id="original-btn" class="tool-button compact" aria-pressed="false" title="Toggle original image (O)">ORIGINAL</button>
+                <button id="reset-btn" class="tool-button compact">RESET</button>
+                <button id="download-btn" class="tool-button compact">DOWNLOAD PNG</button>
+
+                <span class="control-divider" aria-hidden="true"></span>
+
+                <div class="control-group" role="tablist" aria-label="Value steps">
+                    <button class="tool-button compact" data-levels="2" role="tab" aria-selected="false">2 NOTAN</button>
+                    <button class="tool-button compact is-active" data-levels="3" role="tab" aria-selected="true">3 VAL</button>
+                    <button class="tool-button compact" data-levels="4" role="tab" aria-selected="false">4 VAL</button>
+                    <button class="tool-button compact" data-levels="5" role="tab" aria-selected="false">5 VAL</button>
+                    <button class="tool-button compact" data-levels="9" role="tab" aria-selected="false">9 MUNSELL</button>
+                    <button class="tool-button compact" data-levels="0" role="tab" aria-selected="false">GRAY</button>
+                </div>
+
+                <span class="control-divider" aria-hidden="true"></span>
+
+                <div class="control-group" role="group" aria-label="Color style">
+                    <button class="tool-button compact is-active" data-style="bw" aria-pressed="true">B&amp;W</button>
+                    <button class="tool-button compact" data-style="color" aria-pressed="false">COLOR</button>
+                    <button class="tool-button compact" data-style="warmcool" aria-pressed="false">WARM/COOL</button>
+                </div>
+
+                <span class="control-divider" aria-hidden="true"></span>
+
+                <button id="grid-btn" class="tool-button compact" title="Toggle compositional drawing grid">GRID: OFF</button>
+                <button id="bg-btn" class="tool-button compact" title="Switch viewing backdrop">BG: DEFAULT</button>
+                <div id="probe-badge" class="probe-badge">
+                    <span id="probe-swatch" class="probe-swatch" style="background-color: #808080;"></span>
+                    <span id="probe-text">Hover image to inspect value · Drop or paste photo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-wrapper">
+            <div id="canvas-stage" class="canvas-stage" aria-label="Value study preview canvas (drag and drop or paste an image)">
+                <canvas id="study-canvas"></canvas>
+            </div>
+
+            <div id="distribution-bar" class="distribution-bar" aria-label="Value mass percentage breakdown"></div>
+        </div>
+
+        <div class="sliders-grid">
+            <div class="slider-group">
+                <span id="blur-label" class="slider-label">Squint Blur: 2 px</span>
+                <input type="range" class="slider" id="blur-slider" min="0" max="16" step="1" value="2">
+            </div>
+            <div class="slider-group">
+                <span id="bias-label" class="slider-label">Value Shift: 0</span>
+                <input type="range" class="slider" id="bias-slider" min="-40" max="40" step="1" value="0">
+            </div>
+            <div class="slider-group">
+                <span id="contrast-label" class="slider-label">Contrast: 100%</span>
+                <input type="range" class="slider" id="contrast-slider" min="50" max="200" step="1" value="100">
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div id="toast-message" class="toast" role="status" aria-live="polite">Saved!</div>
+
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Notan &amp; Value Study Generator – Posterize Photos for Painting</h1>
+            <p>
+                Upload, drag-and-drop, or paste any reference photo directly from your clipboard to break it down into a clean <strong>2-value Notan</strong> or a <strong>3, 4, 5, or 9-step Munsell value study</strong>. All image processing runs locally inside your browser—your photos are never uploaded to a server.
+            </p>
+
+            <h2>How Painters &amp; Illustrators Use Value Studies</h2>
+            <p>
+                Value does the heavy lifting in a painting while color gets the credit. Before mixing pigments or rendering details, checking your composition in flat value shapes reveals whether the focal point reads clearly from across the room:
+            </p>
+            <ul class="seo-list">
+                <li><strong>2-Value Notan (Black &amp; White):</strong> Tests big light-and-shadow design. Avoid an exact 50/50 split—aim for a dominant mass (around 60%–70% light or dark) using the live value distribution bar above.</li>
+                <li><strong>3-Value &amp; 4-Value Studies:</strong> Separates shadow shapes, midtones, and direct light planes for fast oil, watercolor, gouache, or digital block-ins.</li>
+                <li><strong>Squint Blur Slider:</strong> Mimics squinting at your subject so noisy leaf, fabric, or skin textures merge into cohesive, paintable shapes.</li>
+                <li><strong>Posterized Color &amp; Warm/Cool Modes:</strong> Keep hue relationships visible while locking every region to strict OKLab perceptual value steps, or preview a classic cool-shadow / warm-light underpainting.</li>
+                <li><strong>Munsell Value Probe &amp; Drawing Grid:</strong> Hover anywhere on the canvas to read exact CIE Lightness (L*), Munsell Value (V1–V9), and HEX—or toggle a 3×3, 4×4, or 6×6 transfer grid.</li>
+            </ul>
+
+            <h2>Perceptual Value vs. Simple Desaturation</h2>
+            <p>
+                Standard image editors often average red, green, and blue channels equally, which makes pure yellow appear too dark and deep blue appear too bright. This tool computes <strong>CIE L* perceptual lightness</strong> from linearized sRGB values so your quantized value map matches how the human eye and Munsell value scale judge brightness.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/munsell-converter/" class="link-button">Munsell Converter</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+                <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
+                <a href="/tools/contrast-grid/" class="link-button">Contrast Grid</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        const sectionEl = document.getElementById('notan-section');
+        const canvasStage = document.getElementById('canvas-stage');
+        const canvas = document.getElementById('study-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        const uploadInput = document.getElementById('image-upload');
+        const sampleBtn = document.getElementById('sample-btn');
+        const originalBtn = document.getElementById('original-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const gridBtn = document.getElementById('grid-btn');
+        const bgBtn = document.getElementById('bg-btn');
+
+        const levelButtons = document.querySelectorAll('[data-levels]');
+        const styleButtons = document.querySelectorAll('[data-style]');
+
+        const blurSlider = document.getElementById('blur-slider');
+        const biasSlider = document.getElementById('bias-slider');
+        const contrastSlider = document.getElementById('contrast-slider');
+        const blurLabel = document.getElementById('blur-label');
+        const biasLabel = document.getElementById('bias-label');
+        const contrastLabel = document.getElementById('contrast-label');
+
+        const distributionBar = document.getElementById('distribution-bar');
+        const probeSwatch = document.getElementById('probe-swatch');
+        const probeText = document.getElementById('probe-text');
+        const toastMessage = document.getElementById('toast-message');
+
+        const STORAGE_KEY = 'notan-value-study-v1';
+        const MAX_WORK_DIM = 960;
+        const GRID_OPTIONS = [0, 3, 4, 6];
+        const BG_OPTIONS = [
+            { id: 'site', label: 'BG: DEFAULT', cls: '' },
+            { id: 'gray', label: 'BG: 50% GRAY', cls: 'bg-gray' },
+            { id: 'dark', label: 'BG: DARK', cls: 'bg-dark' },
+            { id: 'light', label: 'BG: LIGHT', cls: 'bg-light' }
+        ];
+
+        let state = {
+            levels: 3,         // 2, 3, 4, 5, 9, or 0 (continuous grayscale)
+            style: 'bw',       // 'bw' | 'color' | 'warmcool'
+            blur: 2,
+            bias: 0,
+            contrast: 100,
+            gridIndex: 0,
+            bgIndex: 0,
+            showOriginal: false,
+            sampleIndex: 0
+        };
+
+        let sourceCanvas = document.createElement('canvas');
+        let sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+        let basePixels = null;
+        let blurredCache = { radius: -1, data: null };
+        let lastHoverHex = null;
+        let toastTimer = null;
+        let renderQueued = false;
+
+        // ---------- Perceptual Luminance & OKLab Helpers ----------
+
+        // Precompute sRGB -> Linear LUT (0..255) for fast pixel loops
+        const SRGB_TO_LIN = new Float32Array(256);
+        for (let i = 0; i < 256; i++) {
+            const c = i / 255;
+            SRGB_TO_LIN[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function linearToSrgb255(c) {
+            const cl = c < 0 ? 0 : (c > 1 ? 1 : c);
+            const s = cl <= 0.0031308 ? 12.92 * cl : 1.055 * Math.pow(cl, 1 / 2.4) - 0.055;
+            return Math.round((s < 0 ? 0 : (s > 1 ? 1 : s)) * 255);
+        }
+
+        // CIE L* (0..100) from sRGB 0..255
+        function rgbToLightness(r, g, b) {
+            const y = 0.2126 * SRGB_TO_LIN[r] + 0.7152 * SRGB_TO_LIN[g] + 0.0722 * SRGB_TO_LIN[b];
+            return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
+        }
+
+        // Replace OKLab lightness L while preserving chromaticity (a, b)
+        function setOklabLightness(r, g, b, targetL01) {
+            const lr = SRGB_TO_LIN[r];
+            const lg = SRGB_TO_LIN[g];
+            const lb = SRGB_TO_LIN[b];
+
+            const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+
+            const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+            const b_ = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+
+            // Gently taper chroma near pure black/white to avoid harsh clipping
+            const edgeScale = Math.min(1, targetL01 * 3.2, (1 - targetL01) * 3.2);
+            const aa = a * edgeScale;
+            const bb = b_ * edgeScale;
+
+            const l2 = targetL01 + 0.3963377774 * aa + 0.2158037573 * bb;
+            const m2 = targetL01 - 0.1055613458 * aa - 0.0638541728 * bb;
+            const s2 = targetL01 - 0.0894841775 * aa - 1.2914855480 * bb;
+
+            const l3 = l2 * l2 * l2;
+            const m3 = m2 * m2 * m2;
+            const s3 = s2 * s2 * s2;
+
+            return [
+                linearToSrgb255(4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3),
+                linearToSrgb255(-1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3),
+                linearToSrgb255(-0.0041960863 * l3 - 0.7034186147 * m3 + 1.7076147010 * s3)
+            ];
+        }
+
+        // Warm/Cool Atelier Palette (Cool Ultramarine Shadows -> Warm Parchment Lights)
+        function warmCoolTint(t) {
+            const stops = [
+                [21, 28, 43],     // Deep cool slate
+                [66, 78, 96],     // Cool shadow mid-dark
+                [142, 138, 132],  // Neutral halftone
+                [210, 196, 174],  // Warm mid-light
+                [248, 240, 224]   // Warm sunlit parchment
+            ];
+            const scaled = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+            const idx = Math.min(stops.length - 2, Math.floor(scaled));
+            const f = scaled - idx;
+            const c0 = stops[idx], c1 = stops[idx + 1];
+            return [
+                Math.round(c0[0] + (c1[0] - c0[0]) * f),
+                Math.round(c0[1] + (c1[1] - c0[1]) * f),
+                Math.round(c0[2] + (c1[2] - c0[2]) * f)
+            ];
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+        }
+
+        // ---------- Fast Pure-JS 2-Pass Separable Box Blur (Safari/iOS Safe) ----------
+
+        function boxBlurPass(src, dst, w, h, radius) {
+            const temp = new Uint8ClampedArray(src.length);
+            const div = radius * 2 + 1;
+
+            // Horizontal pass
+            for (let y = 0; y < h; y++) {
+                const rowOff = y * w;
+                let rSum = 0, gSum = 0, bSum = 0;
+
+                for (let x = -radius; x <= radius; x++) {
+                    const cx = x < 0 ? 0 : (x >= w ? w - 1 : x);
+                    const p = (rowOff + cx) * 4;
+                    rSum += src[p];
+                    gSum += src[p + 1];
+                    bSum += src[p + 2];
+                }
+
+                for (let x = 0; x < w; x++) {
+                    const out = (rowOff + x) * 4;
+                    temp[out] = (rSum / div) | 0;
+                    temp[out + 1] = (gSum / div) | 0;
+                    temp[out + 2] = (bSum / div) | 0;
+                    temp[out + 3] = 255;
+
+                    const xOut = x - radius < 0 ? 0 : x - radius;
+                    const xIn = x + radius + 1 >= w ? w - 1 : x + radius + 1;
+                    const pOut = (rowOff + xOut) * 4;
+                    const pIn = (rowOff + xIn) * 4;
+                    rSum += src[pIn] - src[pOut];
+                    gSum += src[pIn + 1] - src[pOut + 1];
+                    bSum += src[pIn + 2] - src[pOut + 2];
+                }
+            }
+
+            // Vertical pass
+            for (let x = 0; x < w; x++) {
+                let rSum = 0, gSum = 0, bSum = 0;
+
+                for (let y = -radius; y <= radius; y++) {
+                    const cy = y < 0 ? 0 : (y >= h ? h - 1 : y);
+                    const p = (cy * w + x) * 4;
+                    rSum += temp[p];
+                    gSum += temp[p + 1];
+                    bSum += temp[p + 2];
+                }
+
+                for (let y = 0; y < h; y++) {
+                    const out = (y * w + x) * 4;
+                    dst[out] = (rSum / div) | 0;
+                    dst[out + 1] = (gSum / div) | 0;
+                    dst[out + 2] = (bSum / div) | 0;
+                    dst[out + 3] = 255;
+
+                    const yOut = y - radius < 0 ? 0 : y - radius;
+                    const yIn = y + radius + 1 >= h ? h - 1 : y + radius + 1;
+                    const pOut = (yOut * w + x) * 4;
+                    const pIn = (yIn * w + x) * 4;
+                    rSum += temp[pIn] - temp[pOut];
+                    gSum += temp[pIn + 1] - temp[pOut + 1];
+                    bSum += temp[pIn + 2] - temp[pOut + 2];
+                }
+            }
+        }
+
+        function getBlurredSource(radius) {
+            if (!basePixels) return null;
+            if (radius <= 0) return basePixels.data;
+            if (blurredCache.radius === radius && blurredCache.data) {
+                return blurredCache.data;
+            }
+            const w = basePixels.width;
+            const h = basePixels.height;
+            const pass1 = new Uint8ClampedArray(basePixels.data.length);
+            const pass2 = new Uint8ClampedArray(basePixels.data.length);
+            boxBlurPass(basePixels.data, pass1, w, h, radius);
+            boxBlurPass(pass1, pass2, w, h, radius);
+            blurredCache = { radius, data: pass2 };
+            return pass2;
+        }
+
+        // ---------- Built-in Procedural Reference Studies ----------
+
+        function loadProceduralSample(index) {
+            const w = 900, h = 600;
+            sourceCanvas.width = w;
+            sourceCanvas.height = h;
+            const c = sourceCtx;
+
+            if (index % 2 === 0) {
+                // Sample 1: Sunlit Coastal Landscape (classic Notan composition)
+                const sky = c.createLinearGradient(0, 0, 0, h * 0.58);
+                sky.addColorStop(0, '#5B7FA6');
+                sky.addColorStop(0.55, '#B7CADB');
+                sky.addColorStop(1, '#F2E7D3');
+                c.fillStyle = sky;
+                c.fillRect(0, 0, w, h * 0.58);
+
+                // Sunlit clouds
+                c.fillStyle = '#FAF5EA';
+                c.beginPath();
+                c.ellipse(230, 145, 130, 42, -0.05, 0, Math.PI * 2);
+                c.ellipse(340, 160, 110, 32, 0.04, 0, Math.PI * 2);
+                c.ellipse(670, 120, 140, 36, 0.08, 0, Math.PI * 2);
+                c.fill();
+
+                // Distant hazy mountains
+                c.fillStyle = '#8998A8';
+                c.beginPath();
+                c.moveTo(0, 345);
+                c.lineTo(150, 275);
+                c.lineTo(310, 315);
+                c.lineTo(500, 250);
+                c.lineTo(710, 305);
+                c.lineTo(900, 265);
+                c.lineTo(900, 365);
+                c.lineTo(0, 365);
+                c.closePath();
+                c.fill();
+
+                // Sea with bright sunlit path
+                const sea = c.createLinearGradient(0, 345, 0, h);
+                sea.addColorStop(0, '#6E889C');
+                sea.addColorStop(0.5, '#3E5B73');
+                sea.addColorStop(1, '#1E3142');
+                c.fillStyle = sea;
+                c.fillRect(0, 345, w, h - 345);
+
+                const glare = c.createRadialGradient(260, 360, 10, 260, 420, 230);
+                glare.addColorStop(0, 'rgba(255, 248, 228, 0.92)');
+                glare.addColorStop(0.45, 'rgba(242, 224, 190, 0.35)');
+                glare.addColorStop(1, 'rgba(242, 224, 190, 0)');
+                c.fillStyle = glare;
+                c.fillRect(0, 345, w, h - 345);
+
+                // Dramatic foreground cliff in shadow (right)
+                c.fillStyle = '#252429';
+                c.beginPath();
+                c.moveTo(460, 600);
+                c.lineTo(525, 420);
+                c.lineTo(620, 330);
+                c.lineTo(745, 315);
+                c.lineTo(900, 290);
+                c.lineTo(900, 600);
+                c.closePath();
+                c.fill();
+
+                // Sunlit top plane of cliff
+                c.fillStyle = '#C9A878';
+                c.beginPath();
+                c.moveTo(525, 420);
+                c.lineTo(620, 330);
+                c.lineTo(745, 315);
+                c.lineTo(845, 335);
+                c.lineTo(715, 385);
+                c.lineTo(605, 415);
+                c.closePath();
+                c.fill();
+
+                // White lighthouse catching strong side light
+                c.fillStyle = '#F7F3EA';
+                c.fillRect(652, 215, 26, 115);
+                // Shadow side of lighthouse
+                c.fillStyle = '#737D8C';
+                c.fillRect(678, 215, 16, 115);
+                // Lantern cap
+                c.fillStyle = '#1C1E24';
+                c.fillRect(648, 198, 50, 18);
+                c.beginPath();
+                c.moveTo(648, 198);
+                c.lineTo(673, 175);
+                c.lineTo(698, 198);
+                c.closePath();
+                c.fill();
+
+                // Dark foreground rocks (left framing anchor)
+                c.fillStyle = '#1B1D22';
+                c.beginPath();
+                c.moveTo(0, 600);
+                c.lineTo(0, 470);
+                c.lineTo(95, 495);
+                c.lineTo(185, 555);
+                c.lineTo(240, 600);
+                c.closePath();
+                c.fill();
+            } else {
+                // Sample 2: Classical Atelier Still Life (Sphere, Cylinder, Drapery & Cast Shadows)
+                const wall = c.createLinearGradient(0, 0, w, h * 0.72);
+                wall.addColorStop(0, '#D7CEBE');
+                wall.addColorStop(0.55, '#8A8378');
+                wall.addColorStop(1, '#2D2B2A');
+                c.fillStyle = wall;
+                c.fillRect(0, 0, w, h * 0.7);
+
+                // Tabletop
+                const table = c.createLinearGradient(0, h * 0.68, w, h);
+                table.addColorStop(0, '#B9A589');
+                table.addColorStop(0.5, '#6E5B47');
+                table.addColorStop(1, '#271E17');
+                c.fillStyle = table;
+                c.fillRect(0, h * 0.68, w, h * 0.32);
+
+                // Dark backdrop drapery on left
+                c.fillStyle = '#21252F';
+                c.beginPath();
+                c.moveTo(0, 0);
+                c.lineTo(260, 0);
+                c.quadraticCurveTo(210, 220, 290, 415);
+                c.lineTo(0, 415);
+                c.closePath();
+                c.fill();
+
+                // Cast shadows on table
+                c.fillStyle = 'rgba(18, 16, 15, 0.78)';
+                c.beginPath();
+                c.ellipse(545, 465, 195, 36, 0.04, 0, Math.PI * 2);
+                c.fill();
+
+                // Tall ceramic vessel (cylinder shading)
+                const vaseGrad = c.createLinearGradient(340, 0, 500, 0);
+                vaseGrad.addColorStop(0, '#F5ECE0');
+                vaseGrad.addColorStop(0.32, '#DFC4A1');
+                vaseGrad.addColorStop(0.68, '#7A4F36');
+                vaseGrad.addColorStop(0.88, '#2C1C16');
+                vaseGrad.addColorStop(1, '#4C362C');
+                c.fillStyle = vaseGrad;
+                c.beginPath();
+                c.moveTo(375, 145);
+                c.lineTo(465, 145);
+                c.quadraticCurveTo(510, 290, 480, 445);
+                c.lineTo(360, 445);
+                c.quadraticCurveTo(330, 290, 375, 145);
+                c.closePath();
+                c.fill();
+
+                // Dark mouth of vessel
+                c.fillStyle = '#181412';
+                c.beginPath();
+                c.ellipse(420, 145, 45, 12, 0, 0, Math.PI * 2);
+                c.fill();
+
+                // Plaster sphere (classic light, halftone, core shadow, reflected light)
+                const sphGrad = c.createRadialGradient(275, 345, 14, 315, 395, 118);
+                sphGrad.addColorStop(0, '#FFFDF7');
+                sphGrad.addColorStop(0.38, '#DCD6CA');
+                sphGrad.addColorStop(0.68, '#6B6863');
+                sphGrad.addColorStop(0.86, '#232428');
+                sphGrad.addColorStop(1, '#4B4A48');
+                c.fillStyle = sphGrad;
+                c.beginPath();
+                c.arc(315, 390, 102, 0, Math.PI * 2);
+                c.fill();
+
+                // Small terracotta fruit foreground right
+                const fruitGrad = c.createRadialGradient(545, 412, 8, 565, 435, 58);
+                fruitGrad.addColorStop(0, '#F6A566');
+                fruitGrad.addColorStop(0.45, '#C7542A');
+                fruitGrad.addColorStop(0.82, '#4A1B11');
+                fruitGrad.addColorStop(1, '#6E2E1D');
+                c.fillStyle = fruitGrad;
+                c.beginPath();
+                c.arc(565, 435, 52, 0, Math.PI * 2);
+                c.fill();
+            }
+
+            captureSourceCanvas();
+        }
+
+        function loadImageElement(img) {
+            const scale = Math.min(1, MAX_WORK_DIM / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+            const w = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+            const h = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+            sourceCanvas.width = w;
+            sourceCanvas.height = h;
+            sourceCtx.clearRect(0, 0, w, h);
+            sourceCtx.drawImage(img, 0, 0, w, h);
+            captureSourceCanvas();
+        }
+
+        function captureSourceCanvas() {
+            canvas.width = sourceCanvas.width;
+            canvas.height = sourceCanvas.height;
+            basePixels = sourceCtx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height);
+            blurredCache = { radius: -1, data: null };
+            scheduleRender();
+        }
+
+        // ---------- Core Processing & Rendering ----------
+
+        function scheduleRender() {
+            if (renderQueued) return;
+            renderQueued = true;
+            requestAnimationFrame(() => {
+                renderQueued = false;
+                renderStudy();
+            });
+        }
+
+        function renderStudy() {
+            if (!basePixels) return;
+            const w = basePixels.width;
+            const h = basePixels.height;
+
+            if (state.showOriginal) {
+                ctx.putImageData(basePixels, 0, 0);
+                drawGridOverlay(w, h);
+                return;
+            }
+
+            const src = getBlurredSource(state.blur);
+            const outImg = ctx.createImageData(w, h);
+            const out = outImg.data;
+
+            const levels = state.levels;
+            const contrastFactor = state.contrast / 100;
+            const bias = state.bias;
+            const style = state.style;
+
+            const bucketCount = levels > 0 ? levels : 5;
+            const counts = new Uint32Array(bucketCount);
+            const totalPixels = w * h;
+
+            for (let i = 0; i < src.length; i += 4) {
+                const r = src[i];
+                const g = src[i + 1];
+                const b = src[i + 2];
+
+                let L = rgbToLightness(r, g, b);
+                L = ((L - 50) * contrastFactor) + 50 + bias;
+                if (L < 0) L = 0;
+                else if (L > 100) L = 100;
+
+                let normVal;
+                if (levels > 0) {
+                    let step = Math.floor((L / 100) * levels);
+                    if (step >= levels) step = levels - 1;
+                    counts[step]++;
+                    normVal = step / (levels - 1);
+                } else {
+                    let bIdx = Math.floor((L / 100) * 5);
+                    if (bIdx >= 5) bIdx = 4;
+                    counts[bIdx]++;
+                    normVal = L / 100;
+                }
+
+                if (style === 'bw') {
+                    const v = Math.round(normVal * 255);
+                    out[i] = v;
+                    out[i + 1] = v;
+                    out[i + 2] = v;
+                } else if (style === 'warmcool') {
+                    const wc = warmCoolTint(normVal);
+                    out[i] = wc[0];
+                    out[i + 1] = wc[1];
+                    out[i + 2] = wc[2];
+                } else {
+                    // Posterized Color via OKLab lightness snapping
+                    const col = setOklabLightness(r, g, b, normVal);
+                    out[i] = col[0];
+                    out[i + 1] = col[1];
+                    out[i + 2] = col[2];
+                }
+                out[i + 3] = 255;
+            }
+
+            ctx.putImageData(outImg, 0, 0);
+            drawGridOverlay(w, h);
+            renderDistributionBar(counts, totalPixels, levels, style);
+        }
+
+        function drawGridOverlay(w, h) {
+            const divs = GRID_OPTIONS[state.gridIndex];
+            if (!divs) return;
+
+            ctx.save();
+            ctx.lineWidth = Math.max(1, Math.round(Math.max(w, h) / 700));
+            for (let i = 1; i < divs; i++) {
+                const x = Math.round((w / divs) * i) + 0.5;
+                const y = Math.round((h / divs) * i) + 0.5;
+
+                // Dual-tone line (dark + light) so grid stays readable over both shadows and highlights
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            ctx.restore();
+        }
+
+        function renderDistributionBar(counts, total, levels, style) {
+            distributionBar.innerHTML = '';
+            const n = counts.length;
+            for (let i = 0; i < n; i++) {
+                const pct = (counts[i] / total) * 100;
+                if (pct < 0.2) continue;
+
+                const t = i / (n - 1);
+                let bgCss;
+                if (style === 'warmcool') {
+                    const wc = warmCoolTint(t);
+                    bgCss = `rgb(${wc[0]}, ${wc[1]}, ${wc[2]})`;
+                } else {
+                    const g = Math.round(t * 255);
+                    bgCss = `rgb(${g}, ${g}, ${g})`;
+                }
+
+                const seg = document.createElement('div');
+                seg.className = 'dist-segment';
+                seg.style.width = `${pct.toFixed(2)}%`;
+                seg.style.backgroundColor = bgCss;
+                seg.style.color = t > 0.52 ? '#000000' : '#ffffff';
+
+                const labelPrefix = levels === 2
+                    ? (i === 0 ? 'DARK ' : 'LIGHT ')
+                    : levels === 3
+                        ? (i === 0 ? 'DARK ' : i === 1 ? 'MID ' : 'LIGHT ')
+                        : `V${i + 1} `;
+
+                const roundedPct = Math.round(pct);
+                seg.textContent = pct >= 9 ? `${labelPrefix}${roundedPct}%` : (pct >= 4.5 ? `${roundedPct}%` : '');
+                seg.title = `${labelPrefix.trim()}: ${pct.toFixed(1)}% of image area`;
+                distributionBar.appendChild(seg);
+            }
+        }
+
+        // ---------- UI Sync & Persistence ----------
+
+        function syncControlsUI() {
+            levelButtons.forEach(btn => {
+                const active = Number(btn.dataset.levels) === state.levels;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+
+            styleButtons.forEach(btn => {
+                const active = btn.dataset.style === state.style;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+
+            originalBtn.classList.toggle('is-active', state.showOriginal);
+            originalBtn.setAttribute('aria-pressed', String(state.showOriginal));
+
+            const divs = GRID_OPTIONS[state.gridIndex];
+            gridBtn.textContent = divs ? `GRID: ${divs}×${divs}` : 'GRID: OFF';
+            gridBtn.classList.toggle('is-active', divs > 0);
+
+            const bg = BG_OPTIONS[state.bgIndex];
+            bgBtn.textContent = bg.label;
+            sectionEl.classList.remove('bg-gray', 'bg-dark', 'bg-light');
+            if (bg.cls) sectionEl.classList.add(bg.cls);
+
+            blurSlider.value = state.blur;
+            biasSlider.value = state.bias;
+            contrastSlider.value = state.contrast;
+
+            blurLabel.textContent = `Squint Blur: ${state.blur} px`;
+            biasLabel.textContent = `Value Shift: ${state.bias > 0 ? '+' : ''}${state.bias}`;
+            contrastLabel.textContent = `Contrast: ${state.contrast}%`;
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    levels: state.levels,
+                    style: state.style,
+                    blur: state.blur,
+                    bias: state.bias,
+                    contrast: state.contrast,
+                    gridIndex: state.gridIndex,
+                    bgIndex: state.bgIndex
+                }));
+            } catch (_) {}
+        }
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toastMessage.style.opacity = 1;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastMessage.style.opacity = 0;
+            }, 2200);
+        }
+
+        // ---------- File Handling ----------
+
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    state.showOriginal = false;
+                    syncControlsUI();
+                    loadImageElement(img);
+                    showToast('Photo loaded');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        uploadInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleImageFile(e.target.files[0]);
+                uploadInput.value = '';
+            }
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            canvasStage.addEventListener(evt, (e) => {
+                e.preventDefault();
+                canvasStage.classList.add('is-dragging');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+            canvasStage.addEventListener(evt, (e) => {
+                e.preventDefault();
+                canvasStage.classList.remove('is-dragging');
+            });
+        });
+
+        canvasStage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) handleImageFile(file);
+        });
+
+        document.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    e.preventDefault();
+                    handleImageFile(item.getAsFile());
+                    return;
+                }
+            }
+        });
+
+        // ---------- Control Listeners ----------
+
+        levelButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.levels = Number(btn.dataset.levels);
+                state.showOriginal = false;
+                syncControlsUI();
+                scheduleRender();
+            });
+        });
+
+        styleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.style = btn.dataset.style;
+                state.showOriginal = false;
+                syncControlsUI();
+                scheduleRender();
+            });
+        });
+
+        sampleBtn.addEventListener('click', () => {
+            state.sampleIndex = (state.sampleIndex + 1) % 2;
+            state.showOriginal = false;
+            syncControlsUI();
+            loadProceduralSample(state.sampleIndex);
+            showToast(state.sampleIndex === 0 ? 'Loaded Coastal Landscape study' : 'Loaded Atelier Still Life study');
+        });
+
+        originalBtn.addEventListener('click', () => {
+            state.showOriginal = !state.showOriginal;
+            syncControlsUI();
+            scheduleRender();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            state.blur = 2;
+            state.bias = 0;
+            state.contrast = 100;
+            state.showOriginal = false;
+            syncControlsUI();
+            scheduleRender();
+        });
+
+        gridBtn.addEventListener('click', () => {
+            state.gridIndex = (state.gridIndex + 1) % GRID_OPTIONS.length;
+            syncControlsUI();
+            scheduleRender();
+        });
+
+        bgBtn.addEventListener('click', () => {
+            state.bgIndex = (state.bgIndex + 1) % BG_OPTIONS.length;
+            syncControlsUI();
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            const tag = state.levels === 2 ? 'notan' : (state.levels === 0 ? 'grayscale' : `${state.levels}-value-study`);
+            link.download = `colorwheel-${tag}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Downloaded PNG');
+        });
+
+        blurSlider.addEventListener('input', () => {
+            state.blur = parseInt(blurSlider.value, 10);
+            state.showOriginal = false;
+            syncControlsUI();
+            scheduleRender();
+        });
+
+        biasSlider.addEventListener('input', () => {
+            state.bias = parseInt(biasSlider.value, 10);
+            state.showOriginal = false;
+            syncControlsUI();
+            scheduleRender();
+        });
+
+        contrastSlider.addEventListener('input', () => {
+            state.contrast = parseInt(contrastSlider.value, 10);
+            state.showOriginal = false;
+            syncControlsUI();
+            scheduleRender();
+        });
+
+        // Hover Value Inspector & Click-to-Copy HEX
+        canvas.addEventListener('pointermove', (e) => {
+            if (!basePixels) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width)));
+            const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height)));
+            const idx = (y * basePixels.width + x) * 4;
+            const r = basePixels.data[idx];
+            const g = basePixels.data[idx + 1];
+            const b = basePixels.data[idx + 2];
+            const L = rgbToLightness(r, g, b);
+            const munsellVal = (L / 10).toFixed(1);
+            const hex = rgbToHex(r, g, b);
+            lastHoverHex = hex;
+
+            probeSwatch.style.backgroundColor = hex;
+            probeText.textContent = `MUNSELL V${munsellVal} · L* ${Math.round(L)}% · ${hex} (click to copy)`;
+        });
+
+        canvas.addEventListener('click', async () => {
+            if (!lastHoverHex) return;
+            try {
+                await navigator.clipboard.writeText(lastHoverHex);
+                showToast(`Copied ${lastHoverHex}`);
+            } catch (_) {
+                showToast(lastHoverHex);
+            }
+        });
+
+        // Keyboard shortcut: O toggles original reference
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (e.key.toLowerCase() === 'o' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                state.showOriginal = !state.showOriginal;
+                syncControlsUI();
+                scheduleRender();
+            }
+        });
+
+        // ---------- Init ----------
+
+        (function init() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (saved) {
+                    if ([0, 2, 3, 4, 5, 9].includes(saved.levels)) state.levels = saved.levels;
+                    if (['bw', 'color', 'warmcool'].includes(saved.style)) state.style = saved.style;
+                    if (typeof saved.blur === 'number') state.blur = saved.blur;
+                    if (typeof saved.bias === 'number') state.bias = saved.bias;
+                    if (typeof saved.contrast === 'number') state.contrast = saved.contrast;
+                    if (typeof saved.gridIndex === 'number') state.gridIndex = saved.gridIndex % GRID_OPTIONS.length;
+                    if (typeof saved.bgIndex === 'number') state.bgIndex = saved.bgIndex % BG_OPTIONS.length;
+                }
+            } catch (_) {}
+
+            syncControlsUI();
+            loadProceduralSample(0);
+        })();
+    </script>
+
+</body>
+
+</html>
