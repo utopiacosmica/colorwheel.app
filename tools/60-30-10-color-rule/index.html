@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>60-30-10 Color Rule Generator – Visualize Dominant, Secondary &amp; Accent Colors</title>
+    <meta name="description"
+        content="Free 60-30-10 color rule generator and visualizer for UI designers, interior decorators, and painters. Preview dominant, secondary, and accent palettes with WCAG contrast checks, OKLCH sliders, and CSS export." />
+    <link rel="canonical" href="https://colorwheel.app/tools/60-30-10-color-rule/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://colorwheel.app/tools/60-30-10-color-rule/" />
+    <meta property="og:title" content="60-30-10 Color Rule Generator – Dominant, Secondary &amp; Accent Studio" />
+    <meta property="og:description"
+        content="Test balanced 60-30-10 color proportions across geometric blocks, UI layouts, interior rooms, and landscape paintings with live contrast checking." />
+    <meta property="og:site_name" content="Color Wheel" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="60-30-10 Color Rule Generator – Color Wheel" />
+    <meta name="twitter:description"
+        content="Design harmonious 60% dominant, 30% secondary, and 10% accent color palettes with live UI, interior, and painting previews." />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "60-30-10 Color Rule Generator & Proportion Studio",
+        "url": "https://colorwheel.app/tools/60-30-10-color-rule/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Interactive 60-30-10 color balance calculator and visualizer for web design, interior design, branding, and fine-art painting."
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 60-30-10 color rule?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 60-30-10 rule is a classic color proportion guideline: 60% of a composition uses a calm dominant color (walls, page canvas, or sky), 30% uses a supporting secondary color (furniture, UI cards, or midground masses), and 10% uses a high-contrast accent color (CTAs, focal highlights, or decorative accents)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the 60-30-10 rule for both UI design and painting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. In UI design, 60% sets the background canvas, 30% structures containers and typography surfaces, and 10% draws attention to primary buttons and links. In painting, the same ratio establishes a unifying mother color (60%), a subordinate shadow or secondary mass (30%), and a focal chromatic pop (10%)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ensure my 10% accent color is accessible?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the WCAG 2.1 contrast ratio between your 10% accent color and your 60% dominant surface. Aim for at least 4.5:1 (AA) for text and 3.0:1 for large UI elements, or click Auto-Fix Contrast to adjust the accent's OKLCH lightness while preserving its hue."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    </noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Color Wheel" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../../css/styles.v1.css" />
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved.-->
+
+    <style>
+        .rule-section {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 20px 14px;
+            box-sizing: border-box;
+            position: relative;
+            transition: background-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .action-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(128, 128, 128, 0.4);
+            margin: 0 2px;
+        }
+
+        .tool-button.compact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: auto;
+            height: 32px;
+            padding: 0 10px;
+            font-size: 12px;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #ffffff;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .tool-text-field.is-invalid {
+            outline: 2px solid #dc2626;
+            outline-offset: -2px;
+        }
+
+        .picker-wrapper {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .native-picker-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            border: 0;
+            padding: 0;
+        }
+
+        /* Main Split: Left Preview Stage + Right 3 Role Cards */
+        .studio-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+            gap: 16px;
+        }
+
+        .preview-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 0;
+        }
+
+        .preview-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .preview-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .contrast-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .contrast-pill {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 5px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .contrast-pill.is-pass {
+            box-shadow: inset 3px 0 0 #16a34a;
+        }
+
+        .contrast-pill.is-warn {
+            box-shadow: inset 3px 0 0 #d97706;
+        }
+
+        .contrast-pill.is-fail {
+            box-shadow: inset 3px 0 0 #dc2626;
+        }
+
+        .preview-stage {
+            flex: 1 1 auto;
+            min-height: 0;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* Mode 1: Exact Area Proportion Blocks */
+        .proportion-view {
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        .prop-block {
+            height: 100%;
+            border: 0;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            gap: 4px;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: flex-basis 0.2s ease, width 0.2s ease, background-color 0.12s ease;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .prop-block[data-select-role="accent"] {
+            min-width: 96px;
+            flex-shrink: 0;
+        }
+
+        .prop-tag {
+            background-color: #ffffff;
+            color: var(--color-text);
+            padding: 3px 6px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+        }
+
+        /* Mode 2: UI Layout Mockup */
+        .ui-view {
+            width: 100%;
+            height: 100%;
+            padding: 14px 16px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            grid-template-rows: auto 1fr;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            overflow: auto;
+        }
+
+        .ui-nav {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid currentColor;
+            opacity: 0.92;
+        }
+
+        .ui-brand {
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .ui-nav-links {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            align-items: center;
+        }
+
+        .ui-hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 8px;
+            min-height: 0;
+        }
+
+        .ui-badge {
+            padding: 3px 7px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .ui-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.18;
+        }
+
+        .ui-copy {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.4;
+            opacity: 0.82;
+            max-width: 34ch;
+        }
+
+        .ui-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .ui-cta {
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .ui-card {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            min-height: 0;
+        }
+
+        .ui-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 4px;
+        }
+
+        .ui-card-body {
+            font-size: 11px;
+            line-height: 1.4;
+            opacity: 0.86;
+            margin: 0;
+        }
+
+        .ui-metric {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .ui-bar-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(128, 128, 128, 0.25);
+            margin-top: 8px;
+        }
+
+        .ui-bar-fill {
+            height: 100%;
+            width: 68%;
+        }
+
+        /* Mode 3 & 4: SVG Interior & Painting */
+        .svg-view {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Right: 3 Role Cards */
+        .roles-column {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .role-card {
+            flex: 1 1 0;
+            min-height: 82px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            transition: border-color 0.12s ease;
+        }
+
+        .role-card.is-selected {
+            border-color: #ffffff;
+            box-shadow: inset 0 0 0 2px #000000;
+        }
+
+        .role-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .role-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-hex-input {
+            width: 104px;
+            height: 32px;
+            padding: 0 8px;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .role-btn {
+            height: 32px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+
+        /* Bottom Sliders */
+        .slider-container {
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .slider-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .slider-modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .slider-group {
+            width: 100%;
+            margin: 0;
+        }
+
+        .slider-label {
+            background-color: white;
+            color: var(--color-text);
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 4px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .slider {
+            width: 100%;
+            margin: 4px 0 0;
+        }
+
+        .rule-section.on-light-surface .slider {
+            background: var(--color-text);
+        }
+
+        .rule-section.on-light-surface .slider::-webkit-slider-thumb {
+            background: var(--color-text);
+        }
+
+        .rule-section.on-light-surface .slider::-moz-range-thumb {
+            background: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        /* SEO Section */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin-top: 36px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .seo-container p {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px), (max-height: 620px) {
+            .rule-section {
+                height: auto;
+                min-height: calc(100vh - 50px);
+                overflow: visible;
+            }
+
+            .studio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-stage {
+                min-height: 270px;
+            }
+
+            .ui-view {
+                grid-template-columns: 1fr;
+            }
+
+            .sliders-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport 60-30-10 Studio -->
+    <main id="rule-section" class="rule-section">
+
+        <div class="actions-bar">
+            <button type="button" class="tool-button compact" data-harmony="complementary">COMPLEMENTARY</button>
+            <button type="button" class="tool-button compact" data-harmony="split">SPLIT-COMP</button>
+            <button type="button" class="tool-button compact" data-harmony="analogous">ANALOGOUS</button>
+            <button type="button" class="tool-button compact" data-harmony="triadic">TRIADIC</button>
+            <button type="button" class="tool-button compact" data-harmony="earth">PAINTER EARTH</button>
+
+            <span class="action-divider" aria-hidden="true"></span>
+
+            <button type="button" id="shuffle-btn" class="tool-button compact is-active" title="Generate new balanced palette (Space)">SHUFFLE</button>
+            <button type="button" id="swap-btn" class="tool-button compact" title="Rotate roles">SWAP ROLES</button>
+            <button type="button" id="fix-contrast-btn" class="tool-button compact" title="Adjust Accent lightness in OKLCH to pass WCAG AA against Dominant">FIX CONTRAST</button>
+            <button type="button" id="undo-btn" class="tool-button compact" title="Undo (Ctrl/Cmd+Z)" disabled>UNDO</button>
+            <button type="button" id="copy-css-btn" class="tool-button compact">COPY CSS</button>
+            <button type="button" id="share-btn" class="tool-button compact">SHARE</button>
+        </div>
+
+        <div class="studio-grid">
+            <!-- Left: Live Visual Previews -->
+            <div class="preview-panel">
+                <div class="preview-toolbar">
+                    <div class="preview-tabs" role="tablist" aria-label="Preview layout mode">
+                        <button type="button" class="tool-button compact is-active" data-view="proportion" role="tab" aria-selected="true">PROPORTION</button>
+                        <button type="button" class="tool-button compact" data-view="ui" role="tab" aria-selected="false">UI LAYOUT</button>
+                        <button type="button" class="tool-button compact" data-view="interior" role="tab" aria-selected="false">INTERIOR</button>
+                        <button type="button" class="tool-button compact" data-view="painting" role="tab" aria-selected="false">PAINTING</button>
+                    </div>
+                    <div class="contrast-badges">
+                        <span id="badge-acc-dom" class="contrast-pill">10% on 60%: —</span>
+                        <span id="badge-sec-dom" class="contrast-pill">30% on 60%: —</span>
+                    </div>
+                </div>
+
+                <div id="preview-stage" class="preview-stage"></div>
+            </div>
+
+            <!-- Right: 3 Role Cards -->
+            <div class="roles-column">
+                <div id="card-dominant" class="role-card is-selected" data-role="dominant">
+                    <div class="role-card-header">
+                        <div class="role-badge-row">
+                            <span id="label-dominant" class="slider-label">DOMINANT · 60%</span>
+                            <span id="val-dominant" class="slider-label">L* 95</span>
+                        </div>
+                        <button type="button" class="tool-button compact role-btn" data-lock="dominant" aria-pressed="false">UNLOCKED</button>
+                    </div>
+                    <div class="role-controls-row">
+                        <input type="text" id="hex-dominant" class="tool-text-field role-hex-input" aria-label="Dominant HEX color" spellcheck="false" autocomplete="off">
+                        <div class="picker-wrapper">
+                            <button type="button" class="tool-button compact role-btn" tabindex="-1">PICK</button>
+                            <input type="color" id="picker-dominant" class="native-picker-input" aria-label="Pick dominant color">
+                        </div>
+                        <button type="button" class="tool-button compact role-btn" data-copy-role="dominant">COPY</button>
+                    </div>
+                </div>
+
+                <div id="card-secondary" class="role-card" data-role="secondary">
+                    <div class="role-card-header">
+                        <div class="role-badge-row">
+                            <span id="label-secondary" class="slider-label">SECONDARY · 30%</span>
+                            <span id="val-secondary" class="slider-label">L* 28</span>
+                        </div>
+                        <button type="button" class="tool-button compact role-btn" data-lock="secondary" aria-pressed="false">UNLOCKED</button>
+                    </div>
+                    <div class="role-controls-row">
+                        <input type="text" id="hex-secondary" class="tool-text-field role-hex-input" aria-label="Secondary HEX color" spellcheck="false" autocomplete="off">
+                        <div class="picker-wrapper">
+                            <button type="button" class="tool-button compact role-btn" tabindex="-1">PICK</button>
+                            <input type="color" id="picker-secondary" class="native-picker-input" aria-label="Pick secondary color">
+                        </div>
+                        <button type="button" class="tool-button compact role-btn" data-copy-role="secondary">COPY</button>
+                    </div>
+                </div>
+
+                <div id="card-accent" class="role-card" data-role="accent">
+                    <div class="role-card-header">
+                        <div class="role-badge-row">
+                            <span id="label-accent" class="slider-label">ACCENT · 10%</span>
+                            <span id="val-accent" class="slider-label">L* 54</span>
+                        </div>
+                        <button type="button" class="tool-button compact role-btn" data-lock="accent" aria-pressed="false">UNLOCKED</button>
+                    </div>
+                    <div class="role-controls-row">
+                        <input type="text" id="hex-accent" class="tool-text-field role-hex-input" aria-label="Accent HEX color" spellcheck="false" autocomplete="off">
+                        <div class="picker-wrapper">
+                            <button type="button" class="tool-button compact role-btn" tabindex="-1">PICK</button>
+                            <input type="color" id="picker-accent" class="native-picker-input" aria-label="Pick accent color">
+                        </div>
+                        <button type="button" class="tool-button compact role-btn" data-copy-role="accent">COPY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Sliders -->
+        <div class="slider-container">
+            <div class="slider-header">
+                <div class="slider-modes">
+                    <span id="editing-role-label" class="slider-label" style="margin-bottom:0;">EDITING: DOMINANT (60%)</span>
+                    <button type="button" class="tool-button compact is-active" data-space="hsb">HSB</button>
+                    <button type="button" class="tool-button compact" data-space="oklch">OKLCH</button>
+                    <button type="button" id="sync-hue-btn" class="tool-button compact is-active" aria-pressed="true" title="Automatically adapt other unlocked roles when changing Hue">SYNC HUE: ON</button>
+                </div>
+                <div class="slider-modes" aria-label="Proportion presets">
+                    <button type="button" class="tool-button compact is-active" data-ratio="60,30,10">60 / 30 / 10</button>
+                    <button type="button" class="tool-button compact" data-ratio="70,20,10">70 / 20 / 10</button>
+                    <button type="button" class="tool-button compact" data-ratio="50,35,15">50 / 35 / 15</button>
+                </div>
+            </div>
+
+            <div class="sliders-grid">
+                <div class="slider-group">
+                    <span id="slider-1-label" class="slider-label">Hue</span>
+                    <input type="range" class="slider" id="slider-1" min="0" max="360" step="1">
+                </div>
+                <div class="slider-group">
+                    <span id="slider-2-label" class="slider-label">Saturation</span>
+                    <input type="range" class="slider" id="slider-2" min="0" max="100" step="1">
+                </div>
+                <div class="slider-group">
+                    <span id="slider-3-label" class="slider-label">Brightness</span>
+                    <input type="range" class="slider" id="slider-3" min="0" max="100" step="1">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast-message" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>60-30-10 Color Rule Generator – Balance Dominant, Secondary &amp; Accent Colors</h1>
+            <p>
+                The <strong>60-30-10 color rule</strong> is a time-tested proportion framework used across web design, interior decorating, branding, and traditional painting to prevent visual clutter. By assigning <strong>60%</strong> of your canvas to a calm dominant color, <strong>30%</strong> to a supporting secondary color, and <strong>10%</strong> to a crisp focal accent, your eye moves naturally through the composition without competing hues fighting for attention.
+            </p>
+
+            <h2>How to Use the 60-30-10 Rule in Design, Interiors &amp; Painting</h2>
+            <p>
+                <strong>UI &amp; Web Design:</strong> Use the 60% dominant color for the page canvas and whitespace, the 30% secondary color for cards, navigation panels, and structural surfaces, and reserve the 10% accent strictly for primary call-to-action buttons, active indicators, and links. Use the built-in <strong>WCAG 2.1 contrast badges</strong> and <strong>Fix Contrast</strong> button to guarantee legible buttons and text in OKLCH space without drifting hue.
+            </p>
+            <p>
+                <strong>Interior Design:</strong> Switch to the <strong>Interior</strong> preview to test how wall and floor tones (60%) anchor major furnishings like sofas and rugs (30%), while artwork, textiles, and lighting fixtures deliver the energetic 10% accent.
+            </p>
+            <p>
+                <strong>Traditional &amp; Digital Painting:</strong> Switch to the <strong>Painting</strong> preview and try the <strong>Painter Earth</strong> harmony generator. Painters rely on the same dominant–subordinate–accent hierarchy: a unifying "mother color" atmosphere (60%), structured shadow and midground masses (30%), and a small, high-chroma sunlit focal point (10%). Lock any swatch to anchor your composition and press <strong>Space</strong> to explore fresh harmonies.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/contrast-of-extension/" class="link-button">Contrast of Extension</a>
+                <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/tools/color-mood-calculator/" class="link-button">Color Mood Studio</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const ruleSection = document.getElementById('rule-section');
+            const previewStage = document.getElementById('preview-stage');
+            const badgeAccDom = document.getElementById('badge-acc-dom');
+            const badgeSecDom = document.getElementById('badge-sec-dom');
+            const editingRoleLabel = document.getElementById('editing-role-label');
+            const shuffleBtn = document.getElementById('shuffle-btn');
+            const swapBtn = document.getElementById('swap-btn');
+            const fixContrastBtn = document.getElementById('fix-contrast-btn');
+            const undoBtn = document.getElementById('undo-btn');
+            const copyCssBtn = document.getElementById('copy-css-btn');
+            const shareBtn = document.getElementById('share-btn');
+            const syncHueBtn = document.getElementById('sync-hue-btn');
+            const toastMessage = document.getElementById('toast-message');
+
+            const ROLES = ['dominant', 'secondary', 'accent'];
+            const roleEls = {};
+            ROLES.forEach(role => {
+                roleEls[role] = {
+                    card: document.getElementById(`card-${role}`),
+                    label: document.getElementById(`label-${role}`),
+                    val: document.getElementById(`val-${role}`),
+                    hex: document.getElementById(`hex-${role}`),
+                    picker: document.getElementById(`picker-${role}`),
+                    lock: document.querySelector(`[data-lock="${role}"]`)
+                };
+            });
+
+            const sliders = [
+                document.getElementById('slider-1'),
+                document.getElementById('slider-2'),
+                document.getElementById('slider-3')
+            ];
+            const sliderLabels = [
+                document.getElementById('slider-1-label'),
+                document.getElementById('slider-2-label'),
+                document.getElementById('slider-3-label')
+            ];
+
+            const viewBtns = document.querySelectorAll('[data-view]');
+            const spaceBtns = document.querySelectorAll('[data-space]');
+            const ratioBtns = document.querySelectorAll('[data-ratio]');
+            const harmonyBtns = document.querySelectorAll('[data-harmony]');
+
+            const STORAGE_KEY = 'color-60-30-10-v1';
+            const MAX_UNDO = 40;
+
+            let undoStack = [];
+            let toastTimer = null;
+            let urlTimer = null;
+            let dragStartSnapshot = null;
+
+            let state = {
+                colors: {
+                    dominant: { r: 244, g: 241, b: 234 },
+                    secondary: { r: 46, g: 64, b: 82 },
+                    accent: { r: 217, g: 93, b: 57 }
+                },
+                locked: { dominant: false, secondary: false, accent: false },
+                ratios: [60, 30, 10],
+                activeRole: 'dominant',
+                viewMode: 'proportion',
+                sliderSpace: 'hsb',
+                syncHue: true,
+                preservedHues: { dominant: 42, secondary: 210, accent: 14 }
+            };
+
+            // ---------- Color Math ----------
+
+            function clamp(v, min, max) {
+                return Math.min(max, Math.max(min, v));
+            }
+
+            function wrapHue(h) {
+                const w = h % 360;
+                return w < 0 ? w + 360 : w;
+            }
+
+            function round(v, d = 0) {
+                const f = Math.pow(10, d);
+                const r = Math.round(v * f) / f;
+                return Object.is(r, -0) ? 0 : r;
+            }
+
+            function rgbToHex(r, g, b) {
+                return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+            }
+
+            function hexToRgb(str) {
+                let clean = str.trim().replace(/^#/, '');
+                if (/^[a-f\d]{3}$/i.test(clean)) {
+                    clean = clean.split('').map(c => c + c).join('');
+                }
+                if (!/^[a-f\d]{6}$/i.test(clean)) return null;
+                return {
+                    r: parseInt(clean.slice(0, 2), 16),
+                    g: parseInt(clean.slice(2, 4), 16),
+                    b: parseInt(clean.slice(4, 6), 16)
+                };
+            }
+
+            function srgbToLinear(c255) {
+                const c = c255 / 255;
+                return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            }
+
+            function linearToSrgb255(c) {
+                const cl = clamp(c, 0, 1);
+                const s = cl <= 0.0031308 ? 12.92 * cl : 1.055 * Math.pow(cl, 1 / 2.4) - 0.055;
+                return Math.round(clamp(s, 0, 1) * 255);
+            }
+
+            function rgbToHsb(r, g, b, fallbackHue = 0) {
+                const rn = r / 255, gn = g / 255, bn = b / 255;
+                const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+                const d = max - min;
+                let h = fallbackHue;
+                const s = max === 0 ? 0 : (d / max) * 100;
+                const v = max * 100;
+                if (d !== 0) {
+                    if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+                    else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+                    else h = ((rn - gn) / d + 4) * 60;
+                }
+                return { h: wrapHue(h), s, v };
+            }
+
+            function hsbToRgb(h, s, v) {
+                const hn = wrapHue(h) / 60;
+                const sn = clamp(s, 0, 100) / 100;
+                const vn = clamp(v, 0, 100) / 100;
+                const i = Math.floor(hn), f = hn - i;
+                const p = vn * (1 - sn), q = vn * (1 - f * sn), t = vn * (1 - (1 - f) * sn);
+                let r = 0, g = 0, b = 0;
+                switch (i % 6) {
+                    case 0: r = vn; g = t; b = p; break;
+                    case 1: r = q; g = vn; b = p; break;
+                    case 2: r = p; g = vn; b = t; break;
+                    case 3: r = p; g = q; b = vn; break;
+                    case 4: r = t; g = p; b = vn; break;
+                    case 5: r = vn; g = p; b = q; break;
+                }
+                return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+            }
+
+            function rgbToOklch(r, g, b, fallbackHue = 0) {
+                const lr = srgbToLinear(r), lg = srgbToLinear(g), lb = srgbToLinear(b);
+                const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
+                const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+                const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+                const l_ = Math.cbrt(l), m_ = Math.cbrt(m), s_ = Math.cbrt(s);
+                const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+                const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+                const b_ = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+                const C = Math.sqrt(a * a + b_ * b_);
+                const H = C < 0.0005 ? fallbackHue : wrapHue(Math.atan2(b_, a) * (180 / Math.PI));
+                return { l: clamp(L * 100, 0, 100), c: C, h: H };
+            }
+
+            function oklchToLinearRgb(L, C, H) {
+                const rad = (H * Math.PI) / 180;
+                const a = C * Math.cos(rad), b = C * Math.sin(rad);
+                const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+                const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+                const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+                const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+                return {
+                    lr: 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                    lg: -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                    lb: -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+                };
+            }
+
+            function inGamut(lin) {
+                const e = 0.0001;
+                return lin.lr >= -e && lin.lr <= 1 + e && lin.lg >= -e && lin.lg <= 1 + e && lin.lb >= -e && lin.lb <= 1 + e;
+            }
+
+            function oklchToRgb(lPct, c, h) {
+                const L = clamp(lPct, 0, 100) / 100;
+                const H = wrapHue(h);
+                let C = Math.max(0, c);
+                let lin = oklchToLinearRgb(L, C, H);
+                if (!inGamut(lin)) {
+                    let lo = 0, hi = C;
+                    for (let i = 0; i < 16; i++) {
+                        const mid = (lo + hi) / 2;
+                        const test = oklchToLinearRgb(L, mid, H);
+                        if (inGamut(test)) { lo = mid; lin = test; } else { hi = mid; }
+                    }
+                }
+                return { r: linearToSrgb255(lin.lr), g: linearToSrgb255(lin.lg), b: linearToSrgb255(lin.lb) };
+            }
+
+            function relLuminance(rgb) {
+                return 0.2126 * srgbToLinear(rgb.r) + 0.7152 * srgbToLinear(rgb.g) + 0.0722 * srgbToLinear(rgb.b);
+            }
+
+            function contrastRatio(c1, c2) {
+                const l1 = relLuminance(c1);
+                const l2 = relLuminance(c2);
+                return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+            }
+
+            function cieLStar(rgb) {
+                const y = relLuminance(rgb);
+                return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
+            }
+
+            function legibleText(rgb) {
+                const white = { r: 255, g: 255, b: 255 };
+                const dark = { r: 20, g: 20, b: 22 };
+                return contrastRatio(rgb, dark) >= contrastRatio(rgb, white) ? '#141416' : '#FFFFFF';
+            }
+
+            // ---------- History ----------
+
+            function cloneColors() {
+                return {
+                    dominant: { ...state.colors.dominant },
+                    secondary: { ...state.colors.secondary },
+                    accent: { ...state.colors.accent }
+                };
+            }
+
+            function pushUndo(snapshot) {
+                if (!snapshot) return;
+                undoStack.push(snapshot);
+                if (undoStack.length > MAX_UNDO) undoStack.shift();
+                undoBtn.disabled = undoStack.length === 0;
+            }
+
+            function undo() {
+                if (!undoStack.length) return;
+                state.colors = undoStack.pop();
+                undoBtn.disabled = undoStack.length === 0;
+                updateUI();
+            }
+
+            function rotateOtherRolesHue(sourceRole, deltaH) {
+                if (!state.syncHue || !deltaH) return;
+                ROLES.forEach(r => {
+                    if (r === sourceRole || state.locked[r]) return;
+                    const rgb = state.colors[r];
+                    const ok = rgbToOklch(rgb.r, rgb.g, rgb.b, state.preservedHues[r]);
+                    const nextH = wrapHue(ok.h + deltaH);
+                    state.preservedHues[r] = nextH;
+                    state.colors[r] = oklchToRgb(ok.l, ok.c, nextH);
+                });
+            }
+
+            // ---------- Harmony Generators ----------
+
+            function generateHarmony(type) {
+                pushUndo(cloneColors());
+                const rand = (min, max) => min + Math.random() * (max - min);
+                const anchorRole = state.activeRole;
+                const baseHue = rgbToHsb(
+                    state.colors[anchorRole].r,
+                    state.colors[anchorRole].g,
+                    state.colors[anchorRole].b,
+                    state.preservedHues[anchorRole]
+                ).h;
+
+                const isDarkMode = (anchorRole === 'dominant' || state.locked.dominant)
+                    ? relLuminance(state.colors.dominant) < 0.25
+                    : Math.random() < 0.35;
+
+                let hDom = baseHue, hSec = baseHue, hAcc = baseHue;
+
+                if (type === 'complementary') {
+                    hSec = wrapHue(baseHue + rand(-18, 18));
+                    hAcc = wrapHue(baseHue + 180 + rand(-10, 10));
+                } else if (type === 'split') {
+                    hSec = wrapHue(baseHue + 150);
+                    hAcc = wrapHue(baseHue + 210);
+                } else if (type === 'analogous') {
+                    hSec = wrapHue(baseHue + 28);
+                    hAcc = wrapHue(baseHue - 34);
+                } else if (type === 'triadic') {
+                    hSec = wrapHue(baseHue + 120);
+                    hAcc = wrapHue(baseHue + 240);
+                } else if (type === 'earth') {
+                    const warmBase = rand(28, 48);
+                    hDom = warmBase;
+                    hSec = wrapHue(warmBase + rand(165, 195));
+                    hAcc = wrapHue(rand(6, 22));
+                }
+
+                if (!state.locked.dominant && anchorRole !== 'dominant') {
+                    const domL = type === 'earth' ? (isDarkMode ? rand(18, 26) : rand(88, 94)) : (isDarkMode ? rand(15, 22) : rand(91, 96));
+                    const domC = type === 'earth' ? rand(0.02, 0.04) : rand(0.01, 0.03);
+                    state.colors.dominant = oklchToRgb(domL, domC, hDom);
+                    state.preservedHues.dominant = hDom;
+                }
+
+                if (!state.locked.secondary && anchorRole !== 'secondary') {
+                    const secL = isDarkMode ? rand(28, 38) : rand(26, 40);
+                    const secC = type === 'earth' ? rand(0.04, 0.08) : rand(0.05, 0.11);
+                    state.colors.secondary = oklchToRgb(secL, secC, hSec);
+                    state.preservedHues.secondary = hSec;
+                }
+
+                if (!state.locked.accent && anchorRole !== 'accent') {
+                    const accL = isDarkMode ? rand(66, 76) : rand(50, 62);
+                    const accC = type === 'earth' ? rand(0.13, 0.18) : rand(0.15, 0.22);
+                    state.colors.accent = oklchToRgb(accL, accC, hAcc);
+                    state.preservedHues.accent = hAcc;
+                }
+
+                updateUI();
+            }
+
+            function autoFixAccentContrast() {
+                const dom = state.colors.dominant;
+                const acc = state.colors.accent;
+                if (contrastRatio(acc, dom) >= 4.5) {
+                    showToast('Accent already passes WCAG AA (≥ 4.5:1)');
+                    return;
+                }
+
+                pushUndo(cloneColors());
+                const ok = rgbToOklch(acc.r, acc.g, acc.b, state.preservedHues.accent);
+                const domIsLight = relLuminance(dom) > 0.35;
+                const step = domIsLight ? -1.5 : 1.5;
+
+                let bestRgb = acc;
+                let bestRatio = contrastRatio(acc, dom);
+                let l = ok.l;
+
+                for (let i = 0; i < 65; i++) {
+                    l = clamp(l + step, 5, 97);
+                    const candidate = oklchToRgb(l, ok.c, ok.h);
+                    const ratio = contrastRatio(candidate, dom);
+                    if (ratio > bestRatio) {
+                        bestRatio = ratio;
+                        bestRgb = candidate;
+                    }
+                    if (ratio >= 4.6) {
+                        bestRgb = candidate;
+                        break;
+                    }
+                }
+
+                state.colors.accent = bestRgb;
+                updateUI();
+                showToast(`Adjusted Accent to ${round(contrastRatio(bestRgb, dom), 2)}:1`);
+            }
+
+            // ---------- Previews Rendering ----------
+
+            function renderPreview() {
+                const dHex = rgbToHex(state.colors.dominant.r, state.colors.dominant.g, state.colors.dominant.b);
+                const sHex = rgbToHex(state.colors.secondary.r, state.colors.secondary.g, state.colors.secondary.b);
+                const aHex = rgbToHex(state.colors.accent.r, state.colors.accent.g, state.colors.accent.b);
+                const [rD, rS, rA] = state.ratios;
+
+                if (state.viewMode === 'proportion') {
+                    previewStage.innerHTML = `
+                        <div class="proportion-view">
+                            <button type="button" class="prop-block" data-select-role="dominant" style="width:${rD}%;background:${dHex};">
+                                <span class="prop-tag">DOMINANT · ${rD}%</span>
+                                <span class="prop-tag">${dHex}</span>
+                            </button>
+                            <button type="button" class="prop-block" data-select-role="secondary" style="width:${rS}%;background:${sHex};">
+                                <span class="prop-tag">SECONDARY · ${rS}%</span>
+                                <span class="prop-tag">${sHex}</span>
+                            </button>
+                            <button type="button" class="prop-block" data-select-role="accent" style="width:${rA}%;background:${aHex};">
+                                <span class="prop-tag">${rA}%</span>
+                                <span class="prop-tag">${aHex}</span>
+                            </button>
+                        </div>`;
+                    previewStage.querySelectorAll('[data-select-role]').forEach(btn => {
+                        btn.addEventListener('click', () => selectRole(btn.dataset.selectRole));
+                    });
+                } else if (state.viewMode === 'ui') {
+                    const dText = legibleText(state.colors.dominant);
+                    const sText = legibleText(state.colors.secondary);
+                    const aText = legibleText(state.colors.accent);
+                    previewStage.innerHTML = `
+                        <div class="ui-view" style="background:${dHex};color:${dText};">
+                            <div class="ui-nav">
+                                <span class="ui-brand">STUDIO</span>
+                                <div class="ui-nav-links">
+                                    <span>Overview</span>
+                                    <span>Systems</span>
+                                    <span class="ui-badge" style="background:${aHex};color:${aText};">START</span>
+                                </div>
+                            </div>
+                            <div class="ui-hero">
+                                <span class="ui-badge" style="background:${sHex};color:${sText};">${rD} · ${rS} · ${rA} BALANCE</span>
+                                <h2 class="ui-title">Visual hierarchy without noise.</h2>
+                                <p class="ui-copy">Your ${rD}% surface creates calm breathing room while the ${rS}% card anchors structure and the ${rA}% accent guides action.</p>
+                                <div class="ui-cta-row">
+                                    <button type="button" class="ui-cta" style="background:${aHex};color:${aText};">PRIMARY ACTION</button>
+                                    <button type="button" class="ui-cta" style="background:${sHex};color:${sText};">SECONDARY</button>
+                                </div>
+                            </div>
+                            <div class="ui-card" style="background:${sHex};color:${sText};">
+                                <div>
+                                    <p class="ui-card-title">Palette Readiness</p>
+                                    <p class="ui-card-body">Secondary container holding dense information cleanly off the dominant ground.</p>
+                                </div>
+                                <div>
+                                    <div class="ui-metric">${round(contrastRatio(state.colors.accent, state.colors.dominant), 1)}:1</div>
+                                    <div class="ui-bar-track"><div class="ui-bar-fill" style="background:${aHex};"></div></div>
+                                </div>
+                            </div>
+                        </div>`;
+                } else if (state.viewMode === 'interior') {
+                    previewStage.innerHTML = `
+                        <svg class="svg-view" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-label="Interior room color preview">
+                            <!-- 60% Dominant: Walls & Floor -->
+                            <rect x="0" y="0" width="640" height="275" fill="${dHex}"/>
+                            <rect x="0" y="275" width="640" height="105" fill="${dHex}" fill-opacity="0.88"/>
+                            <line x1="0" y1="275" x2="640" y2="275" stroke="#000000" stroke-opacity="0.12" stroke-width="2"/>
+                            <!-- Framed Wall Art (Secondary frame + Accent painting) -->
+                            <rect x="235" y="42" width="170" height="110" fill="${sHex}"/>
+                            <rect x="247" y="54" width="146" height="86" fill="${dHex}"/>
+                            <circle cx="320" cy="97" r="28" fill="${aHex}"/>
+                            <!-- 30% Secondary: Floor Rug & Sofa -->
+                            <polygon points="75,355 565,355 520,295 120,295" fill="${sHex}" fill-opacity="0.55"/>
+                            <rect x="135" y="185" width="370" height="92" fill="${sHex}"/>
+                            <rect x="120" y="218" width="28" height="72" fill="${sHex}"/>
+                            <rect x="492" y="218" width="28" height="72" fill="${sHex}"/>
+                            <rect x="148" y="236" width="344" height="54" fill="${sHex}" stroke="#000000" stroke-opacity="0.14" stroke-width="2"/>
+                            <!-- Floor Lamp -->
+                            <rect x="556" y="135" width="5" height="158" fill="${sHex}"/>
+                            <rect x="536" y="290" width="45" height="6" fill="${sHex}"/>
+                            <!-- 10% Accent: Lamp Shade, Throw Pillows & Side Table Vase -->
+                            <polygon points="534,138 584,138 574,94 544,94" fill="${aHex}"/>
+                            <rect x="168" y="200" width="46" height="40" fill="${aHex}"/>
+                            <rect x="424" y="200" width="46" height="40" fill="${aHex}"/>
+                            <rect x="48" y="236" width="52" height="58" fill="${sHex}"/>
+                            <rect x="64" y="206" width="20" height="30" fill="${aHex}"/>
+                        </svg>`;
+                } else {
+                    previewStage.innerHTML = `
+                        <svg class="svg-view" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-label="Landscape painting composition preview">
+                            <!-- 60% Dominant: Sky & Atmospheric Light -->
+                            <rect x="0" y="0" width="640" height="380" fill="${dHex}"/>
+                            <!-- Distant Atmospheric Ridge -->
+                            <path d="M0,215 Q160,165 310,195 T640,175 L640,380 L0,380 Z" fill="${sHex}" fill-opacity="0.42"/>
+                            <!-- 30% Secondary: Midground & Foreground Masses -->
+                            <path d="M0,248 Q190,208 385,252 T640,226 L640,380 L0,380 Z" fill="${sHex}"/>
+                            <path d="M0,312 Q240,285 450,320 T640,295 L640,380 L0,380 Z" fill="${sHex}" stroke="#000000" stroke-opacity="0.16" stroke-width="2"/>
+                            <!-- 10% Accent: Sunlit Focal Mass, Sail / Cabin & Reflection -->
+                            <circle cx="445" cy="112" r="34" fill="${aHex}"/>
+                            <polygon points="182,256 226,256 226,222 204,202 182,222" fill="${aHex}"/>
+                            <rect x="412" y="294" width="66" height="8" fill="${aHex}" fill-opacity="0.9"/>
+                            <rect x="426" y="312" width="38" height="6" fill="${aHex}" fill-opacity="0.7"/>
+                        </svg>`;
+                }
+            }
+
+            // ---------- Sliders ----------
+
+            const SLIDER_CFGS = {
+                hsb: [
+                    { label: 'Hue', min: 0, max: 360, step: 1, fmt: v => `${round(v, 0)}°` },
+                    { label: 'Saturation', min: 0, max: 100, step: 1, fmt: v => `${round(v, 0)}%` },
+                    { label: 'Brightness', min: 0, max: 100, step: 1, fmt: v => `${round(v, 0)}%` }
+                ],
+                oklch: [
+                    { label: 'Lightness', min: 0, max: 100, step: 0.5, fmt: v => `${round(v, 1)}%` },
+                    { label: 'Chroma', min: 0, max: 0.34, step: 0.002, fmt: v => `${round(v, 3)}` },
+                    { label: 'Hue', min: 0, max: 360, step: 1, fmt: v => `${round(v, 0)}°` }
+                ]
+            };
+
+            function configureSliderRanges() {
+                const cfg = SLIDER_CFGS[state.sliderSpace];
+                cfg.forEach((c, idx) => {
+                    sliders[idx].min = c.min;
+                    sliders[idx].max = c.max;
+                    sliders[idx].step = c.step;
+                });
+                spaceBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.space === state.sliderSpace));
+            }
+
+            // ---------- Master UI Update ----------
+
+            function updateUI(activeSource = null) {
+                const domHex = rgbToHex(state.colors.dominant.r, state.colors.dominant.g, state.colors.dominant.b);
+                ruleSection.style.backgroundColor = domHex;
+                ruleSection.classList.toggle('on-light-surface', relLuminance(state.colors.dominant) > 0.35);
+
+                const roleNames = { dominant: 'DOMINANT', secondary: 'SECONDARY', accent: 'ACCENT' };
+                ROLES.forEach((role, i) => {
+                    const rgb = state.colors[role];
+                    const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+                    const el = roleEls[role];
+
+                    el.card.style.backgroundColor = hex;
+                    el.card.classList.toggle('is-selected', state.activeRole === role);
+                    el.label.textContent = `${roleNames[role]} · ${state.ratios[i]}%`;
+                    el.val.textContent = `L* ${Math.round(cieLStar(rgb))}`;
+                    el.picker.value = hex;
+
+                    if (activeSource !== `hex-${role}`) {
+                        el.hex.value = hex;
+                        el.hex.classList.remove('is-invalid');
+                    }
+
+                    const isLocked = state.locked[role];
+                    el.lock.textContent = isLocked ? 'LOCKED' : 'UNLOCKED';
+                    el.lock.classList.toggle('is-active', isLocked);
+                    el.lock.setAttribute('aria-pressed', String(isLocked));
+                });
+
+                // Contrast Badges
+                const accDom = contrastRatio(state.colors.accent, state.colors.dominant);
+                const secDom = contrastRatio(state.colors.secondary, state.colors.dominant);
+                applyContrastBadge(badgeAccDom, `${state.ratios[2]}% on ${state.ratios[0]}%`, accDom);
+                applyContrastBadge(badgeSecDom, `${state.ratios[1]}% on ${state.ratios[0]}%`, secDom);
+
+                // Sliders for active role
+                const activeIdx = ROLES.indexOf(state.activeRole);
+                editingRoleLabel.textContent = `EDITING: ${roleNames[state.activeRole]} (${state.ratios[activeIdx]}%)`;
+                const activeRgb = state.colors[state.activeRole];
+                const cfg = SLIDER_CFGS[state.sliderSpace];
+
+                let vals;
+                if (state.sliderSpace === 'hsb') {
+                    const hsb = rgbToHsb(activeRgb.r, activeRgb.g, activeRgb.b, state.preservedHues[state.activeRole]);
+                    vals = [round(hsb.h, 0), round(hsb.s, 0), round(hsb.v, 0)];
+                } else {
+                    const ok = rgbToOklch(activeRgb.r, activeRgb.g, activeRgb.b, state.preservedHues[state.activeRole]);
+                    vals = [round(ok.l, 1), round(ok.c, 3), round(ok.h, 0)];
+                }
+
+                cfg.forEach((c, idx) => {
+                    if (activeSource !== 'slider') {
+                        sliders[idx].value = vals[idx];
+                    }
+                    const shown = activeSource === 'slider' ? parseFloat(sliders[idx].value) : vals[idx];
+                    sliderLabels[idx].textContent = `${c.label}: ${c.fmt(shown)}`;
+                });
+
+                renderPreview();
+                persistState();
+            }
+
+            function applyContrastBadge(el, prefix, ratio) {
+                const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA LG' : 'LOW';
+                el.textContent = `${prefix}: ${round(ratio, 2)}:1 ${grade}`;
+                el.classList.remove('is-pass', 'is-warn', 'is-fail');
+                el.classList.add(ratio >= 4.5 ? 'is-pass' : ratio >= 3 ? 'is-warn' : 'is-fail');
+            }
+
+            function selectRole(role) {
+                if (!ROLES.includes(role)) return;
+                state.activeRole = role;
+                updateUI();
+            }
+
+            function persistState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        colors: state.colors,
+                        ratios: state.ratios,
+                        viewMode: state.viewMode,
+                        sliderSpace: state.sliderSpace
+                    }));
+                } catch (_) {}
+
+                clearTimeout(urlTimer);
+                urlTimer = setTimeout(() => {
+                    const hash = '#' + ROLES.map(r => rgbToHex(state.colors[r].r, state.colors[r].g, state.colors[r].b).slice(1)).join('-') + '-' + state.ratios.join('-');
+                    if (window.location.hash.toUpperCase() !== hash) {
+                        history.replaceState(null, '', hash);
+                    }
+                }, 150);
+            }
+
+            // ---------- Toast & Clipboard ----------
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toastMessage.style.opacity = 1;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { toastMessage.style.opacity = 0; }, 2200);
+            }
+
+            async function copyToClipboard(text, btn = null) {
+                let ok = false;
+                if (navigator.clipboard && window.isSecureContext) {
+                    try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
+                }
+                if (!ok) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { ok = document.execCommand('copy'); } catch (_) {}
+                    document.body.removeChild(ta);
+                }
+                if (ok) {
+                    showToast(text.includes('\n') ? 'Copied CSS tokens' : `Copied ${text}`);
+                    if (btn) {
+                        const orig = btn.dataset.orig || btn.textContent;
+                        btn.dataset.orig = orig;
+                        btn.textContent = 'COPIED';
+                        clearTimeout(btn._t);
+                        btn._t = setTimeout(() => { btn.textContent = orig; }, 1100);
+                    }
+                } else {
+                    showToast('Copying failed.');
+                }
+            }
+
+            // ---------- Event Listeners ----------
+
+            ROLES.forEach(role => {
+                const el = roleEls[role];
+
+                el.card.addEventListener('click', () => selectRole(role));
+
+                el.lock.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.locked[role] = !state.locked[role];
+                    updateUI();
+                });
+
+                let startSnap = null;
+                el.hex.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectRole(role);
+                });
+                el.hex.addEventListener('focus', () => { startSnap = cloneColors(); });
+                el.hex.addEventListener('input', () => {
+                    const parsed = hexToRgb(el.hex.value);
+                    if (parsed) {
+                        el.hex.classList.remove('is-invalid');
+                        state.colors[role] = parsed;
+                        state.preservedHues[role] = rgbToHsb(parsed.r, parsed.g, parsed.b, state.preservedHues[role]).h;
+                        updateUI(`hex-${role}`);
+                    } else {
+                        el.hex.classList.add('is-invalid');
+                    }
+                });
+                el.hex.addEventListener('blur', () => {
+                    const parsed = hexToRgb(el.hex.value);
+                    if (parsed) {
+                        pushUndo(startSnap);
+                        state.colors[role] = parsed;
+                    }
+                    el.hex.classList.remove('is-invalid');
+                    updateUI();
+                });
+                el.hex.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') el.hex.blur();
+                });
+
+                let pickSnap = null;
+                el.picker.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectRole(role);
+                    pickSnap = cloneColors();
+                });
+                el.picker.addEventListener('input', (e) => {
+                    const rgb = hexToRgb(e.target.value);
+                    if (rgb) {
+                        const prevH = state.preservedHues[role];
+                        const nextH = rgbToHsb(rgb.r, rgb.g, rgb.b, prevH).h;
+                        const deltaH = nextH - prevH;
+                        state.colors[role] = rgb;
+                        state.preservedHues[role] = nextH;
+                        rotateOtherRolesHue(role, deltaH);
+                        updateUI();
+                    }
+                });
+                el.picker.addEventListener('change', () => {
+                    if (pickSnap) pushUndo(pickSnap);
+                    pickSnap = null;
+                });
+            });
+
+            document.querySelectorAll('[data-copy-role]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const rgb = state.colors[btn.dataset.copyRole];
+                    copyToClipboard(rgbToHex(rgb.r, rgb.g, rgb.b), btn);
+                });
+            });
+
+            sliders.forEach((slider, sIdx) => {
+                slider.addEventListener('pointerdown', () => {
+                    dragStartSnapshot = cloneColors();
+                });
+                slider.addEventListener('input', () => {
+                    const v1 = parseFloat(sliders[0].value);
+                    const v2 = parseFloat(sliders[1].value);
+                    const v3 = parseFloat(sliders[2].value);
+                    const role = state.activeRole;
+
+                    if (state.sliderSpace === 'hsb') {
+                        const prevH = state.preservedHues[role];
+                        const deltaH = sIdx === 0 ? (v1 - prevH) : 0;
+                        state.preservedHues[role] = v1;
+                        state.colors[role] = hsbToRgb(v1, v2, v3);
+                        if (deltaH !== 0) rotateOtherRolesHue(role, deltaH);
+                    } else {
+                        const prevH = state.preservedHues[role];
+                        const deltaH = sIdx === 2 ? (v3 - prevH) : 0;
+                        state.preservedHues[role] = v3;
+                        state.colors[role] = oklchToRgb(v1, v2, v3);
+                        if (deltaH !== 0) rotateOtherRolesHue(role, deltaH);
+                    }
+                    updateUI('slider');
+                });
+                slider.addEventListener('change', () => {
+                    if (dragStartSnapshot) pushUndo(dragStartSnapshot);
+                    dragStartSnapshot = null;
+                    updateUI();
+                });
+            });
+
+            syncHueBtn.addEventListener('click', () => {
+                state.syncHue = !state.syncHue;
+                syncHueBtn.textContent = state.syncHue ? 'SYNC HUE: ON' : 'SYNC HUE: OFF';
+                syncHueBtn.classList.toggle('is-active', state.syncHue);
+                syncHueBtn.setAttribute('aria-pressed', String(state.syncHue));
+                showToast(state.syncHue
+                    ? 'Hue sync ON — other unlocked roles adapt with your color'
+                    : 'Hue sync OFF — edit each role independently');
+            });
+
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.viewMode = btn.dataset.view;
+                    viewBtns.forEach(b => {
+                        const active = b.dataset.view === state.viewMode;
+                        b.classList.toggle('is-active', active);
+                        b.setAttribute('aria-selected', String(active));
+                    });
+                    renderPreview();
+                    persistState();
+                });
+            });
+
+            spaceBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.sliderSpace = btn.dataset.space;
+                    configureSliderRanges();
+                    updateUI();
+                });
+            });
+
+            ratioBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.ratios = btn.dataset.ratio.split(',').map(Number);
+                    ratioBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+                    updateUI();
+                });
+            });
+
+            harmonyBtns.forEach(btn => {
+                btn.addEventListener('click', () => generateHarmony(btn.dataset.harmony));
+            });
+
+            shuffleBtn.addEventListener('click', () => {
+                const modes = ['complementary', 'split', 'analogous', 'triadic', 'earth'];
+                generateHarmony(modes[Math.floor(Math.random() * modes.length)]);
+            });
+
+            swapBtn.addEventListener('click', () => {
+                pushUndo(cloneColors());
+                const prev = cloneColors();
+                state.colors.dominant = prev.secondary;
+                state.colors.secondary = prev.accent;
+                state.colors.accent = prev.dominant;
+                updateUI();
+            });
+
+            fixContrastBtn.addEventListener('click', autoFixAccentContrast);
+            undoBtn.addEventListener('click', undo);
+
+            copyCssBtn.addEventListener('click', () => {
+                const d = rgbToHex(state.colors.dominant.r, state.colors.dominant.g, state.colors.dominant.b);
+                const s = rgbToHex(state.colors.secondary.r, state.colors.secondary.g, state.colors.secondary.b);
+                const a = rgbToHex(state.colors.accent.r, state.colors.accent.g, state.colors.accent.b);
+                const css = `:root {\n  --color-dominant: ${d};  /* ${state.ratios[0]}% */\n  --color-secondary: ${s}; /* ${state.ratios[1]}% */\n  --color-accent: ${a};    /* ${state.ratios[2]}% */\n}`;
+                copyToClipboard(css, copyCssBtn);
+            });
+
+            shareBtn.addEventListener('click', () => {
+                const hash = '#' + ROLES.map(r => rgbToHex(state.colors[r].r, state.colors[r].g, state.colors[r].b).slice(1)).join('-') + '-' + state.ratios.join('-');
+                copyToClipboard(`${window.location.origin}${window.location.pathname}${hash}`, shareBtn);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+                if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    e.preventDefault();
+                    shuffleBtn.click();
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+                    e.preventDefault();
+                    undo();
+                }
+            });
+
+            // ---------- Init ----------
+            (function init() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                    if (saved) {
+                        if (saved.colors && saved.colors.dominant && saved.colors.secondary && saved.colors.accent) {
+                            state.colors = saved.colors;
+                        }
+                        if (Array.isArray(saved.ratios) && saved.ratios.length === 3) {
+                            state.ratios = saved.ratios;
+                        }
+                        if (saved.viewMode) state.viewMode = saved.viewMode;
+                        if (saved.sliderSpace === 'hsb' || saved.sliderSpace === 'oklch') {
+                            state.sliderSpace = saved.sliderSpace;
+                        }
+                    }
+                } catch (_) {}
+
+                // Parse URL hash (#F4F1EA-2E4052-D95D39-60-30-10)
+                if (window.location.hash) {
+                    const parts = window.location.hash.replace(/^#/, '').split('-');
+                    if (parts.length >= 3) {
+                        const c1 = hexToRgb(parts[0]);
+                        const c2 = hexToRgb(parts[1]);
+                        const c3 = hexToRgb(parts[2]);
+                        if (c1 && c2 && c3) {
+                            state.colors = { dominant: c1, secondary: c2, accent: c3 };
+                        }
+                    }
+                    if (parts.length >= 6) {
+                        const r1 = parseInt(parts[3], 10), r2 = parseInt(parts[4], 10), r3 = parseInt(parts[5], 10);
+                        if (r1 + r2 + r3 === 100) state.ratios = [r1, r2, r3];
+                    }
+                }
+
+                viewBtns.forEach(b => {
+                    const active = b.dataset.view === state.viewMode;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-selected', String(active));
+                });
+
+                ratioBtns.forEach(b => {
+                    b.classList.toggle('is-active', b.dataset.ratio === state.ratios.join(','));
+                });
+
+                configureSliderRanges();
+                updateUI();
+            })();
+        })();
+    </script>
+
+</body>
+
+</html>

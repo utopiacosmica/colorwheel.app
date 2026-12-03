@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Color Palette Extractor – Extract Dominant Colors from Any Photo</title>
+    <meta name="description"
+        content="Extract color palettes from any image or photo instantly. Get dominant HEX, RGB, HSB, OKLCH codes, exact area percentages, CIE L* values for painters, CSS variables, and downloadable palette cards." />
+    <link rel="canonical" href="https://colorwheel.app/tools/image-palette-extractor/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://colorwheel.app/tools/image-palette-extractor/" />
+    <meta property="og:title" content="Image Color Palette Extractor – Extract Dominant Colors from Any Photo" />
+    <meta property="og:description"
+        content="Upload or paste any image to extract a perceptual color palette with area percentages, value breakdown, CSS export, and downloadable PNG cards." />
+    <meta property="og:site_name" content="Color Wheel" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Image Color Palette Extractor – Color Wheel" />
+    <meta name="twitter:description"
+        content="Extract dominant and vibrant color palettes from photos using perceptual CIE LAB clustering. 100% browser-based and free." />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Image Color Palette Extractor",
+        "url": "https://colorwheel.app/tools/image-palette-extractor/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based tool that extracts dominant and vibrant color palettes from uploaded or pasted images using perceptual CIE LAB clustering, reporting HEX, RGB, HSB, OKLCH, area percentage, and value."
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I extract a color palette from an image online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload a photo, drag and drop an image onto the canvas, or press Ctrl+V / Cmd+V to paste directly from your clipboard. The tool analyzes pixel colors in perceptual CIE LAB space and extracts 3 to 10 representative swatches with HEX, RGB, OKLCH, value, and exact area percentages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded images sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All image analysis, color quantization, and PNG palette card generation run 100% locally in your web browser. Your images never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Chroma Priority change the extracted palette?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 0% Chroma Priority, the extractor selects colors strictly by visual area dominance, which is ideal for painters studying overall color masses and neutrals. Increasing Chroma Priority gives extra weight to saturated accents, helping UI and brand designers surface highlight colors."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+    </noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Color Wheel" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../../css/styles.v1.css" />
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved.-->
+
+    <style>
+        .extractor-section {
+            height: calc(100vh - 50px);
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            padding: 16px 20px;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .action-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.35);
+            margin: 0 2px;
+        }
+
+        .tool-button.compact {
+            width: auto;
+            min-width: auto;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .tool-button.is-active {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .workspace-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+            gap: 16px;
+        }
+
+        /* Left: Image Stage */
+        .stage-panel {
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            min-height: 0;
+            box-sizing: border-box;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .stage-panel.is-dragover {
+            border-color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.45);
+        }
+
+        .stage-canvas-wrap {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            max-height: 100%;
+            line-height: 0;
+        }
+
+        #preview-canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            cursor: crosshair;
+            user-select: none;
+        }
+
+        #preview-canvas.is-grayscale {
+            filter: grayscale(100%);
+        }
+
+        .pins-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .pins-layer.is-hidden {
+            display: none;
+        }
+
+        .color-pin {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            transform: translate(-50%, -50%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px #000000, 0 2px 6px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            pointer-events: auto;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: transform 0.12s ease;
+        }
+
+        .color-pin.is-selected {
+            transform: translate(-50%, -50%) scale(1.25);
+            z-index: 5;
+            box-shadow: 0 0 0 2px #000000, 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .stage-hint {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #000000;
+            padding: 4px 8px;
+            font-size: 12px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Right: Palette Results */
+        .palette-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+        }
+
+        .proportion-bar {
+            display: flex;
+            width: 100%;
+            height: 24px;
+            flex-shrink: 0;
+            border: 2px solid #ffffff;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .proportion-segment {
+            height: 100%;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            transition: opacity 0.12s ease;
+        }
+
+        .proportion-segment:hover {
+            opacity: 0.85;
+        }
+
+        .swatches-list {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+        }
+
+        .swatch-row {
+            flex: 1 1 0;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 10px;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.12s ease;
+        }
+
+        .swatch-row.is-selected {
+            border-color: #ffffff;
+            box-shadow: inset 0 0 0 1px #000000;
+        }
+
+        .swatch-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .swatch-tag {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 3px 7px;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .swatch-tag.is-index {
+            background-color: #000000;
+            color: #ffffff;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .swatch-tag.is-sub {
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        .swatch-copy-btn {
+            height: 28px;
+            padding: 0 10px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Active Color Inspector */
+        .inspector-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .inspector-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .inspector-cell .slider-label {
+            margin-bottom: 0;
+            padding: 3px 6px;
+            font-size: 11px;
+            letter-spacing: 0.03em;
+        }
+
+        .inspector-cell .tool-text-field {
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 13px;
+            padding: 6px 8px;
+            height: auto;
+        }
+
+        /* Bottom Sliders */
+        .slider-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .slider-group {
+            width: 100%;
+            margin: 0;
+        }
+
+        .slider-label {
+            background-color: white;
+            color: black;
+            padding: 5px 8px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 6px;
+            user-select: none;
+        }
+
+        .slider {
+            width: 100%;
+            margin: 4px 0 0;
+        }
+
+        /* SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin-top: 36px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .seo-container p {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .extractor-section {
+                height: auto;
+                min-height: calc(100vh - 50px);
+            }
+
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-panel {
+                min-height: 280px;
+                max-height: 420px;
+            }
+
+            .inspector-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .slider-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Image Palette Extractor -->
+    <main id="extractor-section" class="extractor-section">
+
+        <div class="actions-bar">
+            <div class="file-upload-wrapper">
+                <button type="button" class="tool-button compact is-active" tabindex="-1">UPLOAD IMAGE</button>
+                <input type="file" id="image-upload" class="file-upload-input" accept="image/*" aria-label="Upload image">
+            </div>
+
+            <span class="action-divider" aria-hidden="true"></span>
+
+            <button type="button" class="tool-button compact is-active" data-sample="sunset">SUNSET</button>
+            <button type="button" class="tool-button compact" data-sample="vermeer">VERMEER</button>
+            <button type="button" class="tool-button compact" data-sample="forest">FOREST</button>
+            <button type="button" class="tool-button compact" data-sample="bauhaus">BAUHAUS</button>
+
+            <span class="action-divider" aria-hidden="true"></span>
+
+            <button type="button" id="sort-btn" class="tool-button compact" title="Cycle swatch sorting">SORT: AREA</button>
+            <button type="button" id="pins-btn" class="tool-button compact is-active" aria-pressed="true">PINS: ON</button>
+            <button type="button" id="gray-btn" class="tool-button compact" aria-pressed="false" title="Check tonal values in grayscale">VALUE VIEW</button>
+
+            <span class="action-divider" aria-hidden="true"></span>
+
+            <button type="button" id="copy-hex-btn" class="tool-button compact">COPY HEX</button>
+            <button type="button" id="copy-css-btn" class="tool-button compact">COPY CSS</button>
+            <button type="button" id="download-card-btn" class="tool-button compact">DOWNLOAD CARD</button>
+        </div>
+
+        <div class="workspace-grid">
+            <div id="stage-panel" class="stage-panel" aria-label="Image canvas. Drop, paste, or click to sample a color.">
+                <div id="stage-canvas-wrap" class="stage-canvas-wrap">
+                    <canvas id="preview-canvas"></canvas>
+                    <div id="pins-layer" class="pins-layer"></div>
+                </div>
+                <div class="stage-hint">Drop or paste (Ctrl/Cmd+V) any image · Click image to refine selected swatch</div>
+            </div>
+
+            <div class="palette-panel">
+                <div id="proportion-bar" class="proportion-bar" aria-label="Color area proportions"></div>
+                <div id="swatches-list" class="swatches-list" role="listbox" aria-label="Extracted palette swatches"></div>
+
+                <div class="inspector-bar" aria-label="Selected swatch details">
+                    <div class="inspector-cell">
+                        <span class="slider-label">HEX</span>
+                        <input type="text" id="info-hex" class="tool-text-field" readonly aria-label="Selected HEX">
+                    </div>
+                    <div class="inspector-cell">
+                        <span class="slider-label">RGB</span>
+                        <input type="text" id="info-rgb" class="tool-text-field" readonly aria-label="Selected RGB">
+                    </div>
+                    <div class="inspector-cell">
+                        <span class="slider-label">OKLCH</span>
+                        <input type="text" id="info-oklch" class="tool-text-field" readonly aria-label="Selected OKLCH">
+                    </div>
+                    <div class="inspector-cell">
+                        <span class="slider-label">VALUE / TEMP</span>
+                        <input type="text" id="info-value" class="tool-text-field" readonly aria-label="Selected Value and Temperature">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-row">
+            <div class="slider-group">
+                <span id="count-label" class="slider-label">Colors: 5</span>
+                <input type="range" id="count-slider" class="slider" min="3" max="10" step="1" value="5" aria-label="Number of extracted colors">
+            </div>
+            <div class="slider-group">
+                <span id="chroma-label" class="slider-label">Chroma Priority: 25% (Balanced)</span>
+                <input type="range" id="chroma-slider" class="slider" min="0" max="100" step="5" value="25" aria-label="Chroma priority weighting">
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast-message" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Image Color Palette Extractor – Extract Dominant Colors from Any Photo</h1>
+            <p>
+                Upload, drag and drop, or paste any photograph, illustration, or painting reference to automatically extract its core color palette. Unlike naive RGB averaging that produces muddy midtones, this extractor runs <strong>perceptual CIE LAB K-Means++ clustering</strong> directly in your browser so the extracted swatches match how the human eye actually perceives color harmony and proportion.
+            </p>
+
+            <h2>Built for Both Designers and Painters</h2>
+            <p>
+                <strong>For UI, Brand &amp; Graphic Designers:</strong> Slide <strong>Chroma Priority</strong> upward to pull punchy accent hues alongside your main neutral backgrounds, copy ready-to-use <strong>HEX</strong> and <strong>OKLCH</strong> tokens or <strong>CSS custom properties</strong> in one click, and export a clean <strong>PNG Palette Card</strong> for client moodboards.
+            </p>
+            <p>
+                <strong>For Traditional &amp; Digital Painters:</strong> Keep Chroma Priority at <strong>0% (True Area)</strong> to inspect the exact area percentages of your reference photo's dominant color masses. Toggle <strong>Value View</strong> to inspect light-and-shadow structure in grayscale, and read each swatch's <strong>CIE L* perceptual value (0–100)</strong> and <strong>Warm / Cool temperature</strong> before mixing pigments. You can also click anywhere on the image to manually adjust any extracted pin to capture a subtle highlight or shadow accent.
+            </p>
+
+            <h2>100% Private, Instant &amp; Offline-Capable</h2>
+            <p>
+                Every pixel sample, LAB calculation, and PNG card export happens locally on your device via HTML5 Canvas. No images are uploaded to external servers, making it safe for unreleased client work, private photography, and studio artwork.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/60-30-10-color-rule/" class="link-button">60-30-10 Color Rule</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const section = document.getElementById('extractor-section');
+            const stagePanel = document.getElementById('stage-panel');
+            const previewCanvas = document.getElementById('preview-canvas');
+            const previewCtx = previewCanvas.getContext('2d', { willReadFrequently: true });
+            const pinsLayer = document.getElementById('pins-layer');
+            const proportionBar = document.getElementById('proportion-bar');
+            const swatchesList = document.getElementById('swatches-list');
+            const uploadInput = document.getElementById('image-upload');
+            const sampleBtns = document.querySelectorAll('[data-sample]');
+            const sortBtn = document.getElementById('sort-btn');
+            const pinsBtn = document.getElementById('pins-btn');
+            const grayBtn = document.getElementById('gray-btn');
+            const copyHexBtn = document.getElementById('copy-hex-btn');
+            const copyCssBtn = document.getElementById('copy-css-btn');
+            const downloadCardBtn = document.getElementById('download-card-btn');
+            const countSlider = document.getElementById('count-slider');
+            const countLabel = document.getElementById('count-label');
+            const chromaSlider = document.getElementById('chroma-slider');
+            const chromaLabel = document.getElementById('chroma-label');
+            const infoHex = document.getElementById('info-hex');
+            const infoRgb = document.getElementById('info-rgb');
+            const infoOklch = document.getElementById('info-oklch');
+            const infoValue = document.getElementById('info-value');
+            const toastMessage = document.getElementById('toast-message');
+
+            const STORAGE_KEY = 'image-palette-extractor-v1';
+            const SORT_MODES = ['area', 'value', 'hue'];
+
+            let state = {
+                count: 5,
+                chromaPriority: 25,
+                sortMode: 'area',
+                showPins: true,
+                grayscale: false,
+                sampleName: 'sunset',
+                selectedIndex: 0
+            };
+
+            let sourceCanvas = document.createElement('canvas');
+            let sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+            let sampledPixels = [];
+            let palette = [];
+            let toastTimer = null;
+
+            // ---------- Color Math ----------
+
+            function clamp(v, min, max) {
+                return Math.min(max, Math.max(min, v));
+            }
+
+            function round(v, d = 0) {
+                const f = Math.pow(10, d);
+                const r = Math.round(v * f) / f;
+                return Object.is(r, -0) ? 0 : r;
+            }
+
+            function rgbToHex(r, g, b) {
+                return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+            }
+
+            function srgbToLinear(c255) {
+                const c = c255 / 255;
+                return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            }
+
+            function rgbToLab(r, g, b) {
+                const lr = srgbToLinear(r);
+                const lg = srgbToLinear(g);
+                const lb = srgbToLinear(b);
+                const x = (lr * 0.4124564 + lg * 0.3575761 + lb * 0.1804375) / 0.95047;
+                const y = (lr * 0.2126729 + lg * 0.7151522 + lb * 0.0721750);
+                const z = (lr * 0.0193339 + lg * 0.1191920 + lb * 0.9503041) / 1.08883;
+                const f = t => t > 0.0088564516 ? Math.cbrt(t) : (7.787037 * t) + 16 / 116;
+                const fx = f(x), fy = f(y), fz = f(z);
+                return {
+                    l: clamp(116 * fy - 16, 0, 100),
+                    a: 500 * (fx - fy),
+                    b: 200 * (fy - fz)
+                };
+            }
+
+            function rgbToOklch(r, g, b) {
+                const lr = srgbToLinear(r);
+                const lg = srgbToLinear(g);
+                const lb = srgbToLinear(b);
+                const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
+                const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+                const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+                const l_ = Math.cbrt(l), m_ = Math.cbrt(m), s_ = Math.cbrt(s);
+                const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+                const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+                const b_ = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+                const C = Math.sqrt(a * a + b_ * b_);
+                let H = C < 0.0005 ? 0 : Math.atan2(b_, a) * (180 / Math.PI);
+                if (H < 0) H += 360;
+                return { l: clamp(L * 100, 0, 100), c: C, h: H };
+            }
+
+            function rgbToHue(r, g, b) {
+                const rn = r / 255, gn = g / 255, bn = b / 255;
+                const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+                const d = max - min;
+                if (d === 0) return -1;
+                let h = 0;
+                if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+                else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+                else h = ((rn - gn) / d + 4) * 60;
+                return h;
+            }
+
+            function getTemperatureLabel(r, g, b) {
+                const lab = rgbToLab(r, g, b);
+                const chroma = Math.sqrt(lab.a * lab.a + lab.b * lab.b);
+                if (chroma < 8) return 'Neutral';
+                const hue = rgbToHue(r, g, b);
+                if (hue < 0) return 'Neutral';
+                if (hue <= 72 || hue >= 315) return 'Warm';
+                if (hue >= 145 && hue <= 265) return 'Cool';
+                return hue < 145 ? 'Warm-Green' : 'Cool-Violet';
+            }
+
+            function contrastText(r, g, b) {
+                const lum = 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+                return lum > 0.34 ? '#000000' : '#FFFFFF';
+            }
+
+            // Deterministic PRNG for stable clustering
+            function mulberry32(seed) {
+                let a = seed >>> 0;
+                return function () {
+                    a |= 0;
+                    a = (a + 0x6D2B79F5) | 0;
+                    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
+
+            // ---------- Built-in Procedural Art Samples ----------
+
+            function drawSampleImage(name) {
+                const w = 800, h = 540;
+                sourceCanvas.width = w;
+                sourceCanvas.height = h;
+                const ctx = sourceCtx;
+                ctx.clearRect(0, 0, w, h);
+
+                if (name === 'sunset') {
+                    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.64);
+                    sky.addColorStop(0, '#1D2B53');
+                    sky.addColorStop(0.38, '#7E2553');
+                    sky.addColorStop(0.72, '#FF5E5B');
+                    sky.addColorStop(1, '#FFCC5C');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, w, h * 0.65);
+
+                    // Glowing sun
+                    const sun = ctx.createRadialGradient(w * 0.56, h * 0.52, 8, w * 0.56, h * 0.52, 130);
+                    sun.addColorStop(0, '#FFF5C0');
+                    sun.addColorStop(0.35, '#FFCC5C');
+                    sun.addColorStop(1, 'rgba(255, 94, 91, 0)');
+                    ctx.fillStyle = sun;
+                    ctx.fillRect(0, 0, w, h * 0.65);
+
+                    // Distant mountains
+                    ctx.fillStyle = '#4B2848';
+                    ctx.beginPath();
+                    ctx.moveTo(0, h * 0.64);
+                    ctx.lineTo(140, h * 0.44);
+                    ctx.lineTo(310, h * 0.56);
+                    ctx.lineTo(500, h * 0.39);
+                    ctx.lineTo(680, h * 0.52);
+                    ctx.lineTo(w, h * 0.45);
+                    ctx.lineTo(w, h * 0.64);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Foreground ridge
+                    ctx.fillStyle = '#1B1931';
+                    ctx.beginPath();
+                    ctx.moveTo(0, h * 0.64);
+                    ctx.lineTo(95, h * 0.52);
+                    ctx.lineTo(250, h * 0.60);
+                    ctx.lineTo(420, h * 0.51);
+                    ctx.lineTo(610, h * 0.61);
+                    ctx.lineTo(w, h * 0.54);
+                    ctx.lineTo(w, h * 0.64);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Water reflection
+                    const water = ctx.createLinearGradient(0, h * 0.64, 0, h);
+                    water.addColorStop(0, '#D96B52');
+                    water.addColorStop(0.45, '#59294B');
+                    water.addColorStop(1, '#14192E');
+                    ctx.fillStyle = water;
+                    ctx.fillRect(0, h * 0.64, w, h * 0.36);
+
+                    // Shimmer bands
+                    for (let i = 0; i < 24; i++) {
+                        const y = h * 0.66 + i * 7.5;
+                        const span = Math.max(24, 150 - i * 4.5);
+                        ctx.fillStyle = i < 8 ? 'rgba(255, 224, 130, 0.72)' : 'rgba(255, 130, 92, 0.42)';
+                        ctx.fillRect(w * 0.56 - span / 2 + Math.sin(i * 1.9) * 14, y, span, 3.5);
+                    }
+                } else if (name === 'vermeer') {
+                    // Chiaroscuro Dutch studio lighting
+                    const wall = ctx.createLinearGradient(0, 0, w, h);
+                    wall.addColorStop(0, '#D9D3C2');
+                    wall.addColorStop(0.55, '#8A816D');
+                    wall.addColorStop(1, '#26211B');
+                    ctx.fillStyle = wall;
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Window light beam
+                    ctx.fillStyle = 'rgba(246, 241, 225, 0.35)';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 40);
+                    ctx.lineTo(470, 290);
+                    ctx.lineTo(470, h);
+                    ctx.lineTo(0, h);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Deep umber foreground table
+                    ctx.fillStyle = '#332418';
+                    ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+                    // Ultramarine drapery
+                    ctx.fillStyle = '#1D4273';
+                    ctx.beginPath();
+                    ctx.moveTo(150, h * 0.72);
+                    ctx.quadraticCurveTo(280, 190, 460, 260);
+                    ctx.lineTo(520, h * 0.72);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Ochre garment fold
+                    ctx.fillStyle = '#D49E3B';
+                    ctx.beginPath();
+                    ctx.moveTo(290, 230);
+                    ctx.quadraticCurveTo(430, 220, 490, h * 0.72);
+                    ctx.lineTo(310, h * 0.72);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Vermilion cloth accent
+                    ctx.fillStyle = '#A83226';
+                    ctx.fillRect(540, h * 0.56, 150, h * 0.26);
+
+                    // Luminous pearl / ceramic pitcher
+                    const pearl = ctx.createRadialGradient(365, 220, 6, 375, 235, 68);
+                    pearl.addColorStop(0, '#FFFDF5');
+                    pearl.addColorStop(0.55, '#E3D5BA');
+                    pearl.addColorStop(1, '#7A6B52');
+                    ctx.fillStyle = pearl;
+                    ctx.beginPath();
+                    ctx.arc(380, 238, 62, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (name === 'forest') {
+                    // Atmospheric sunlit woodland
+                    const bg = ctx.createLinearGradient(0, 0, 0, h);
+                    bg.addColorStop(0, '#C8DFD4');
+                    bg.addColorStop(0.45, '#5E8C7D');
+                    bg.addColorStop(1, '#1A332B');
+                    ctx.fillStyle = bg;
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Sunbeams
+                    ctx.fillStyle = 'rgba(235, 227, 152, 0.28)';
+                    ctx.beginPath();
+                    ctx.moveTo(460, 0);
+                    ctx.lineTo(660, 0);
+                    ctx.lineTo(380, h);
+                    ctx.lineTo(140, h);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Moss hills
+                    ctx.fillStyle = '#3C6E47';
+                    ctx.beginPath();
+                    ctx.ellipse(240, h * 0.82, 420, 170, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#7AA658';
+                    ctx.beginPath();
+                    ctx.ellipse(610, h * 0.88, 360, 150, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Cedar tree trunks
+                    const trunks = [
+                        { x: 90, w: 48, c: '#3B281E' },
+                        { x: 250, w: 30, c: '#543A2A' },
+                        { x: 430, w: 22, c: '#4F665B' },
+                        { x: 585, w: 58, c: '#332219' },
+                        { x: 715, w: 36, c: '#473024' }
+                    ];
+                    trunks.forEach(t => {
+                        ctx.fillStyle = t.c;
+                        ctx.fillRect(t.x, 0, t.w, h);
+                    });
+
+                    // Autumn fern accent
+                    ctx.fillStyle = '#C97B2E';
+                    ctx.beginPath();
+                    ctx.ellipse(390, h * 0.92, 165, 68, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    // Bauhaus geometric composition
+                    ctx.fillStyle = '#F2ECE1';
+                    ctx.fillRect(0, 0, w, h);
+
+                    ctx.fillStyle = '#1E4E8C';
+                    ctx.fillRect(50, 50, 310, 440);
+
+                    ctx.fillStyle = '#D93B2B';
+                    ctx.beginPath();
+                    ctx.arc(540, 210, 145, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#E8B225';
+                    ctx.beginPath();
+                    ctx.moveTo(260, 490);
+                    ctx.lineTo(520, 220);
+                    ctx.lineTo(740, 490);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#1C1C1E';
+                    ctx.fillRect(50, 340, 690, 44);
+                    ctx.fillRect(360, 50, 28, 440);
+                }
+
+                renderSourceToPreview();
+                sampleAndExtract();
+            }
+
+            function loadImageElement(img) {
+                const maxDim = 1200;
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (!w || !h) return;
+
+                if (w > maxDim || h > maxDim) {
+                    const scale = maxDim / Math.max(w, h);
+                    w = Math.round(w * scale);
+                    h = Math.round(h * scale);
+                }
+
+                sourceCanvas.width = w;
+                sourceCanvas.height = h;
+                sourceCtx.drawImage(img, 0, 0, w, h);
+
+                state.sampleName = 'custom';
+                sampleBtns.forEach(b => b.classList.remove('is-active'));
+                renderSourceToPreview();
+                sampleAndExtract();
+            }
+
+            function renderSourceToPreview() {
+                previewCanvas.width = sourceCanvas.width;
+                previewCanvas.height = sourceCanvas.height;
+                previewCtx.drawImage(sourceCanvas, 0, 0);
+            }
+
+            // ---------- Perceptual CIE LAB K-Means++ Extraction ----------
+
+            function buildPixelSamples() {
+                const maxSide = 110;
+                const sw = sourceCanvas.width;
+                const sh = sourceCanvas.height;
+                const scale = Math.min(1, maxSide / Math.max(sw, sh));
+                const w = Math.max(1, Math.round(sw * scale));
+                const h = Math.max(1, Math.round(sh * scale));
+
+                const tmp = document.createElement('canvas');
+                tmp.width = w;
+                tmp.height = h;
+                const tctx = tmp.getContext('2d', { willReadFrequently: true });
+                tctx.drawImage(sourceCanvas, 0, 0, w, h);
+                const data = tctx.getImageData(0, 0, w, h).data;
+
+                const pixels = [];
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const idx = (y * w + x) * 4;
+                        if (data[idx + 3] < 128) continue;
+                        const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                        const lab = rgbToLab(r, g, b);
+                        const chroma = Math.sqrt(lab.a * lab.a + lab.b * lab.b);
+                        pixels.push({
+                            r, g, b,
+                            l: lab.l, a: lab.a, bLab: lab.b,
+                            chroma,
+                            nx: (x + 0.5) / w,
+                            ny: (y + 0.5) / h
+                        });
+                    }
+                }
+                sampledPixels = pixels;
+            }
+
+            function labDistSq(p, c) {
+                const dl = p.l - c.l;
+                const da = p.a - c.a;
+                const db = p.bLab - c.bLab;
+                return dl * dl + da * da + db * db;
+            }
+
+            function extractPalette() {
+                const pixels = sampledPixels;
+                if (!pixels.length) return;
+
+                const k = clamp(state.count, 3, 10);
+                const chromaWeight = state.chromaPriority / 100;
+
+                // Seed PRNG from image dimensions & middle pixel for deterministic output
+                const mid = pixels[Math.floor(pixels.length / 2)];
+                const rand = mulberry32(sourceCanvas.width * 73856093 ^ sourceCanvas.height * 19349663 ^ (mid.r << 16) ^ (mid.g << 8) ^ mid.b ^ (k * 997));
+
+                // Precompute per-pixel importance weights
+                const weights = new Float32Array(pixels.length);
+                let totalWeight = 0;
+                for (let i = 0; i < pixels.length; i++) {
+                    const boost = 1 + chromaWeight * 4.5 * Math.pow(pixels[i].chroma / 60, 1.35);
+                    weights[i] = boost;
+                    totalWeight += boost;
+                }
+
+                // K-Means++ initialization
+                const centers = [];
+                let rPick = rand() * totalWeight;
+                let firstIdx = 0;
+                for (let i = 0; i < pixels.length; i++) {
+                    rPick -= weights[i];
+                    if (rPick <= 0) { firstIdx = i; break; }
+                }
+                centers.push({ l: pixels[firstIdx].l, a: pixels[firstIdx].a, bLab: pixels[firstIdx].bLab });
+
+                const minDist = new Float32Array(pixels.length);
+                minDist.fill(Infinity);
+
+                for (let c = 1; c < k; c++) {
+                    const last = centers[c - 1];
+                    let sumWeightedDist = 0;
+                    for (let i = 0; i < pixels.length; i++) {
+                        const d = labDistSq(pixels[i], last);
+                        if (d < minDist[i]) minDist[i] = d;
+                        sumWeightedDist += minDist[i] * weights[i];
+                    }
+                    if (sumWeightedDist <= 0.0001) break;
+
+                    let target = rand() * sumWeightedDist;
+                    let chosen = pixels.length - 1;
+                    for (let i = 0; i < pixels.length; i++) {
+                        target -= minDist[i] * weights[i];
+                        if (target <= 0) { chosen = i; break; }
+                    }
+                    centers.push({ l: pixels[chosen].l, a: pixels[chosen].a, bLab: pixels[chosen].bLab });
+                }
+
+                const clusterCount = centers.length;
+                const assignments = new Uint8Array(pixels.length);
+
+                // Lloyd's refinement iterations
+                for (let iter = 0; iter < 12; iter++) {
+                    const sumL = new Float64Array(clusterCount);
+                    const sumA = new Float64Array(clusterCount);
+                    const sumB = new Float64Array(clusterCount);
+                    const sumW = new Float64Array(clusterCount);
+
+                    for (let i = 0; i < pixels.length; i++) {
+                        const p = pixels[i];
+                        let bestC = 0;
+                        let bestD = Infinity;
+                        for (let c = 0; c < clusterCount; c++) {
+                            const d = labDistSq(p, centers[c]);
+                            if (d < bestD) { bestD = d; bestC = c; }
+                        }
+                        assignments[i] = bestC;
+                        const w = weights[i];
+                        sumL[bestC] += p.l * w;
+                        sumA[bestC] += p.a * w;
+                        sumB[bestC] += p.bLab * w;
+                        sumW[bestC] += w;
+                    }
+
+                    let moved = 0;
+                    for (let c = 0; c < clusterCount; c++) {
+                        if (sumW[c] > 0) {
+                            const nl = sumL[c] / sumW[c];
+                            const na = sumA[c] / sumW[c];
+                            const nb = sumB[c] / sumW[c];
+                            moved += Math.abs(nl - centers[c].l) + Math.abs(na - centers[c].a) + Math.abs(nb - centers[c].bLab);
+                            centers[c].l = nl;
+                            centers[c].a = na;
+                            centers[c].bLab = nb;
+                        }
+                    }
+                    if (moved < 0.25) break;
+                }
+
+                // Compute true area share & nearest actual pixel for clean, authentic swatches
+                const counts = new Uint32Array(clusterCount);
+                const sumR = new Float64Array(clusterCount);
+                const sumG = new Float64Array(clusterCount);
+                const sumB = new Float64Array(clusterCount);
+                const bestPinDist = new Float64Array(clusterCount).fill(Infinity);
+                const pinCoords = new Array(clusterCount);
+
+                for (let i = 0; i < pixels.length; i++) {
+                    const c = assignments[i];
+                    const p = pixels[i];
+                    counts[c]++;
+                    sumR[c] += p.r;
+                    sumG[c] += p.g;
+                    sumB[c] += p.b;
+                    const d = labDistSq(p, centers[c]);
+                    if (d < bestPinDist[c]) {
+                        bestPinDist[c] = d;
+                        pinCoords[c] = { nx: p.nx, ny: p.ny };
+                    }
+                }
+
+                const totalPixels = pixels.length;
+                const rawSwatches = [];
+                for (let c = 0; c < clusterCount; c++) {
+                    if (counts[c] === 0) continue;
+                    const r = Math.round(sumR[c] / counts[c]);
+                    const g = Math.round(sumG[c] / counts[c]);
+                    const b = Math.round(sumB[c] / counts[c]);
+                    const lab = rgbToLab(r, g, b);
+                    rawSwatches.push({
+                        r, g, b,
+                        hex: rgbToHex(r, g, b),
+                        pct: (counts[c] / totalPixels) * 100,
+                        value: lab.l,
+                        hue: rgbToHue(r, g, b),
+                        nx: pinCoords[c] ? pinCoords[c].nx : 0.5,
+                        ny: pinCoords[c] ? pinCoords[c].ny : 0.5
+                    });
+                }
+
+                palette = rawSwatches;
+                sortPalette();
+                if (state.selectedIndex >= palette.length) state.selectedIndex = 0;
+                renderUI();
+            }
+
+            function sampleAndExtract() {
+                buildPixelSamples();
+                extractPalette();
+            }
+
+            function sortPalette() {
+                if (state.sortMode === 'area') {
+                    palette.sort((a, b) => b.pct - a.pct);
+                } else if (state.sortMode === 'value') {
+                    palette.sort((a, b) => b.value - a.value);
+                } else if (state.sortMode === 'hue') {
+                    palette.sort((a, b) => a.hue - b.hue);
+                }
+            }
+
+            // ---------- UI Rendering ----------
+
+            function renderUI() {
+                if (!palette.length) return;
+
+                const selected = palette[state.selectedIndex] || palette[0];
+                section.style.backgroundColor = selected.hex;
+
+                // Proportion bar
+                proportionBar.innerHTML = '';
+                palette.forEach((sw, idx) => {
+                    const seg = document.createElement('button');
+                    seg.type = 'button';
+                    seg.className = 'proportion-segment';
+                    seg.style.width = `${Math.max(sw.pct, 1.5)}%`;
+                    seg.style.backgroundColor = sw.hex;
+                    seg.title = `${sw.hex} (${round(sw.pct, 1)}%)`;
+                    seg.setAttribute('aria-label', `Select swatch ${idx + 1}: ${sw.hex}, ${round(sw.pct, 1)}% area`);
+                    seg.addEventListener('click', () => selectSwatch(idx));
+                    proportionBar.appendChild(seg);
+                });
+
+                // Swatch rows
+                swatchesList.innerHTML = '';
+                palette.forEach((sw, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'swatch-row' + (idx === state.selectedIndex ? ' is-selected' : '');
+                    row.style.backgroundColor = sw.hex;
+                    row.setAttribute('role', 'option');
+                    row.setAttribute('aria-selected', String(idx === state.selectedIndex));
+                    row.addEventListener('click', () => selectSwatch(idx));
+
+                    const meta = document.createElement('div');
+                    meta.className = 'swatch-meta';
+
+                    const idxTag = document.createElement('span');
+                    idxTag.className = 'swatch-tag is-index';
+                    idxTag.textContent = String(idx + 1);
+
+                    const hexTag = document.createElement('span');
+                    hexTag.className = 'swatch-tag';
+                    hexTag.textContent = sw.hex;
+
+                    const pctTag = document.createElement('span');
+                    pctTag.className = 'swatch-tag is-sub';
+                    pctTag.textContent = `${round(sw.pct, 1)}%`;
+
+                    const valTag = document.createElement('span');
+                    valTag.className = 'swatch-tag is-sub';
+                    valTag.textContent = `L* ${Math.round(sw.value)}`;
+
+                    meta.append(idxTag, hexTag, pctTag, valTag);
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'tool-button compact swatch-copy-btn';
+                    copyBtn.textContent = 'COPY';
+                    copyBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        copyToClipboard(sw.hex, copyBtn);
+                    });
+
+                    row.append(meta, copyBtn);
+                    swatchesList.appendChild(row);
+                });
+
+                // Pins on canvas
+                pinsLayer.innerHTML = '';
+                pinsLayer.classList.toggle('is-hidden', !state.showPins);
+                palette.forEach((sw, idx) => {
+                    const pin = document.createElement('button');
+                    pin.type = 'button';
+                    pin.className = 'color-pin' + (idx === state.selectedIndex ? ' is-selected' : '');
+                    pin.style.left = `${sw.nx * 100}%`;
+                    pin.style.top = `${sw.ny * 100}%`;
+                    pin.style.backgroundColor = sw.hex;
+                    pin.style.color = contrastText(sw.r, sw.g, sw.b);
+                    pin.textContent = String(idx + 1);
+                    pin.title = `Swatch ${idx + 1}: ${sw.hex}`;
+                    pin.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        selectSwatch(idx);
+                    });
+                    pinsLayer.appendChild(pin);
+                });
+
+                // Inspector fields
+                const oklch = rgbToOklch(selected.r, selected.g, selected.b);
+                infoHex.value = selected.hex;
+                infoRgb.value = `${selected.r}, ${selected.g}, ${selected.b}`;
+                infoOklch.value = `${round(oklch.l, 1)}%, ${round(oklch.c, 3)}, ${round(oklch.h, 0)}°`;
+                infoValue.value = `L* ${Math.round(selected.value)} · ${getTemperatureLabel(selected.r, selected.g, selected.b)}`;
+
+                // Labels & toggles
+                countLabel.textContent = `Colors: ${state.count}`;
+                const chromaTag = state.chromaPriority === 0
+                    ? 'True Area'
+                    : state.chromaPriority >= 70 ? 'Vibrant Accents' : 'Balanced';
+                chromaLabel.textContent = `Chroma Priority: ${state.chromaPriority}% (${chromaTag})`;
+                sortBtn.textContent = `SORT: ${state.sortMode.toUpperCase()}`;
+                pinsBtn.textContent = state.showPins ? 'PINS: ON' : 'PINS: OFF';
+                pinsBtn.classList.toggle('is-active', state.showPins);
+                pinsBtn.setAttribute('aria-pressed', String(state.showPins));
+                grayBtn.classList.toggle('is-active', state.grayscale);
+                grayBtn.setAttribute('aria-pressed', String(state.grayscale));
+                previewCanvas.classList.toggle('is-grayscale', state.grayscale);
+
+                savePreferences();
+            }
+
+            function selectSwatch(idx) {
+                state.selectedIndex = clamp(idx, 0, palette.length - 1);
+                renderUI();
+            }
+
+            function savePreferences() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        count: state.count,
+                        chromaPriority: state.chromaPriority,
+                        sortMode: state.sortMode,
+                        showPins: state.showPins,
+                        grayscale: state.grayscale
+                    }));
+                } catch (_) {}
+            }
+
+            // ---------- Downloadable Palette Card PNG ----------
+
+            function downloadPaletteCard() {
+                if (!palette.length) return;
+                const cardW = 1200;
+                const pad = 40;
+                const innerW = cardW - pad * 2;
+                const aspect = sourceCanvas.height / sourceCanvas.width;
+                const imgH = Math.round(clamp(innerW * aspect, 360, 760));
+                const swatchH = 148;
+                const footerH = 44;
+                const cardH = pad + imgH + 24 + swatchH + footerH + pad;
+
+                const out = document.createElement('canvas');
+                out.width = cardW;
+                out.height = cardH;
+                const ctx = out.getContext('2d');
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, cardW, cardH);
+
+                // Draw image centered-fit inside innerW x imgH
+                const scale = Math.min(innerW / sourceCanvas.width, imgH / sourceCanvas.height);
+                const dw = Math.round(sourceCanvas.width * scale);
+                const dh = Math.round(sourceCanvas.height * scale);
+                const dx = pad + Math.round((innerW - dw) / 2);
+                const dy = pad + Math.round((imgH - dh) / 2);
+                ctx.fillStyle = '#18181B';
+                ctx.fillRect(pad, pad, innerW, imgH);
+                ctx.drawImage(sourceCanvas, dx, dy, dw, dh);
+
+                // Draw swatches strip
+                const stripY = pad + imgH + 24;
+                const swW = innerW / palette.length;
+                palette.forEach((sw, i) => {
+                    const x = pad + i * swW;
+                    ctx.fillStyle = sw.hex;
+                    ctx.fillRect(x, stripY, Math.ceil(swW), swatchH - 42);
+
+                    ctx.fillStyle = '#18181B';
+                    ctx.font = '600 18px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+                    ctx.fillText(sw.hex, x + 4, stripY + swatchH - 18);
+
+                    ctx.fillStyle = '#6E6E73';
+                    ctx.font = '400 14px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+                    ctx.fillText(`${round(sw.pct, 1)}% · L* ${Math.round(sw.value)}`, x + 4, stripY + swatchH + 2);
+                });
+
+                // Footer attribution
+                ctx.fillStyle = '#8E8E93';
+                ctx.font = '400 14px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.fillText('Extracted with ColorWheel.app', pad, cardH - pad + 8);
+
+                const link = document.createElement('a');
+                link.download = `colorwheel-palette-${palette.length}.png`;
+                link.href = out.toDataURL('image/png');
+                link.click();
+                showToast('Downloaded PNG palette card');
+            }
+
+            // ---------- Toast & Clipboard ----------
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toastMessage.style.opacity = 1;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastMessage.style.opacity = 0;
+                }, 2200);
+            }
+
+            async function copyToClipboard(text, btn = null) {
+                let ok = false;
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        ok = true;
+                    } catch (_) {}
+                }
+                if (!ok) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { ok = document.execCommand('copy'); } catch (_) {}
+                    document.body.removeChild(ta);
+                }
+                if (ok) {
+                    showToast(text.includes('\n') ? 'Copied CSS palette' : `Copied ${text}`);
+                    if (btn) {
+                        const orig = btn.dataset.orig || btn.textContent;
+                        btn.dataset.orig = orig;
+                        btn.textContent = 'COPIED';
+                        clearTimeout(btn._t);
+                        btn._t = setTimeout(() => { btn.textContent = orig; }, 1100);
+                    }
+                } else {
+                    showToast('Copying failed.');
+                }
+            }
+
+            // ---------- File Loading Helper ----------
+
+            function loadFile(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Please select a valid image file.');
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    loadImageElement(img);
+                    showToast(`Extracted ${state.count} colors`);
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    showToast('Could not read that image.');
+                };
+                img.src = url;
+            }
+
+            // ---------- Event Listeners ----------
+
+            uploadInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    loadFile(e.target.files[0]);
+                    uploadInput.value = '';
+                }
+            });
+
+            sampleBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sampleBtns.forEach(b => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    state.sampleName = btn.dataset.sample;
+                    state.selectedIndex = 0;
+                    drawSampleImage(state.sampleName);
+                });
+            });
+
+            // Drag & drop onto stage
+            ['dragenter', 'dragover'].forEach(evt => {
+                stagePanel.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    stagePanel.classList.add('is-dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evt => {
+                stagePanel.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    stagePanel.classList.remove('is-dragover');
+                });
+            });
+            stagePanel.addEventListener('drop', (e) => {
+                const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (file) loadFile(file);
+            });
+
+            // Clipboard paste anywhere on page
+            document.addEventListener('paste', (e) => {
+                const items = (e.clipboardData || window.clipboardData).items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.startsWith('image/')) {
+                        const file = items[i].getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            loadFile(file);
+                            break;
+                        }
+                    }
+                }
+            });
+
+            // Click on image to fine-tune the currently selected swatch
+            previewCanvas.addEventListener('click', (e) => {
+                if (!palette.length) return;
+                const rect = previewCanvas.getBoundingClientRect();
+                const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+                const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+                const px = clamp(Math.floor(nx * sourceCanvas.width), 0, sourceCanvas.width - 1);
+                const py = clamp(Math.floor(ny * sourceCanvas.height), 0, sourceCanvas.height - 1);
+                const d = sourceCtx.getImageData(px, py, 1, 1).data;
+                const lab = rgbToLab(d[0], d[1], d[2]);
+
+                const target = palette[state.selectedIndex];
+                target.r = d[0];
+                target.g = d[1];
+                target.b = d[2];
+                target.hex = rgbToHex(d[0], d[1], d[2]);
+                target.value = lab.l;
+                target.hue = rgbToHue(d[0], d[1], d[2]);
+                target.nx = nx;
+                target.ny = ny;
+
+                renderUI();
+                showToast(`Updated swatch #${state.selectedIndex + 1} to ${target.hex}`);
+            });
+
+            countSlider.addEventListener('input', () => {
+                state.count = parseInt(countSlider.value, 10);
+                extractPalette();
+            });
+
+            chromaSlider.addEventListener('input', () => {
+                state.chromaPriority = parseInt(chromaSlider.value, 10);
+                extractPalette();
+            });
+
+            sortBtn.addEventListener('click', () => {
+                const next = (SORT_MODES.indexOf(state.sortMode) + 1) % SORT_MODES.length;
+                state.sortMode = SORT_MODES[next];
+                sortPalette();
+                renderUI();
+            });
+
+            pinsBtn.addEventListener('click', () => {
+                state.showPins = !state.showPins;
+                renderUI();
+            });
+
+            grayBtn.addEventListener('click', () => {
+                state.grayscale = !state.grayscale;
+                renderUI();
+            });
+
+            copyHexBtn.addEventListener('click', () => {
+                const hexes = palette.map(s => s.hex).join(', ');
+                copyToClipboard(hexes, copyHexBtn);
+            });
+
+            copyCssBtn.addEventListener('click', () => {
+                const lines = palette.map((s, i) => `  --palette-${i + 1}: ${s.hex}; /* ${round(s.pct, 1)}% */`);
+                copyToClipboard(`:root {\n${lines.join('\n')}\n}`, copyCssBtn);
+            });
+
+            downloadCardBtn.addEventListener('click', downloadPaletteCard);
+
+            // Click inspector fields to copy individual value
+            [infoHex, infoRgb, infoOklch].forEach(el => {
+                el.addEventListener('click', () => {
+                    el.select();
+                    copyToClipboard(el.value);
+                });
+            });
+
+            // ---------- Init ----------
+            (function init() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                    if (saved) {
+                        if (typeof saved.count === 'number') state.count = clamp(saved.count, 3, 10);
+                        if (typeof saved.chromaPriority === 'number') state.chromaPriority = clamp(saved.chromaPriority, 0, 100);
+                        if (SORT_MODES.includes(saved.sortMode)) state.sortMode = saved.sortMode;
+                        if (typeof saved.showPins === 'boolean') state.showPins = saved.showPins;
+                        if (typeof saved.grayscale === 'boolean') state.grayscale = saved.grayscale;
+                    }
+                } catch (_) {}
+
+                countSlider.value = state.count;
+                chromaSlider.value = state.chromaPriority;
+                drawSampleImage(state.sampleName);
+            })();
+        })();
+    </script>
+
+</body>
+
+</html>
