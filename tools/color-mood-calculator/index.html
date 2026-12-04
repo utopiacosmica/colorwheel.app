@@ -78,6 +78,7 @@
 
         .tool-text-field { all: unset; background-color: white; color: var(--color-text); padding: 7px 10px; font-weight: 500; font-size: 13px; width: 102px; text-align: center; cursor: text; box-sizing: border-box; }
         .tool-text-field:focus { box-shadow: 0 0 0 2px var(--color-text); }
+        .swatch-stack .tool-text-field { min-width: 118px; width: 118px; padding: 7px 12px; font-weight: 600; }
 
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: var(--color-text); color: white; padding: 10px 20px; z-index: 1000; opacity: 0; transition: opacity 0.35s; pointer-events: none; font-size: 14px; }
 
@@ -248,15 +249,15 @@
             <div class="sliders-grid">
                 <div class="slider-block">
                     <div class="slider-header">
-                        <div id="hue-label" class="tool-text-box auto-width">Dominant — Hue (34°)</div>
-                        <input type="text" id="hex-input" class="tool-text-field" aria-label="Selected Color HEX">
+                        <div id="hue-label" class="tool-text-box auto-width">Palette — Hue (34°)</div>
+                        <input type="text" id="hex-input" class="tool-text-field" spellcheck="false" autocomplete="off" aria-label="Selected Color HEX">
                     </div>
                     <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" aria-label="Hue">
                 </div>
 
                 <div class="slider-block">
                     <div class="slider-header">
-                        <div id="sat-label" class="tool-text-box auto-width">Saturation — 38%</div>
+                        <div id="sat-label" class="tool-text-box auto-width">Palette Sat — 38%</div>
                         <button id="copy-hex-btn" class="tool-button auto-width" type="button">COPY HEX</button>
                     </div>
                     <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" aria-label="Saturation">
@@ -264,8 +265,8 @@
 
                 <div class="slider-block">
                     <div class="slider-header">
-                        <div id="bri-label" class="tool-text-box auto-width">Brightness — 86%</div>
-                        <div id="lab-box" class="tool-text-box auto-width">L* 81 · C* 26</div>
+                        <div id="bri-label" class="tool-text-box auto-width">Palette Bri — 86%</div>
+                        <div id="lab-box" class="tool-text-box auto-width">Avg L* 81 · C* 26</div>
                     </div>
                     <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" aria-label="Brightness">
                 </div>
@@ -298,7 +299,7 @@
                 <thead><tr><th>Framework</th><th>Primary Variables</th><th>What It Predicts</th></tr></thead>
                 <tbody>
                     <tr><td><strong>Valdez &amp; Mehrabian (1994)</strong></td><td>Perceptual Brightness (<i>B</i>) &amp; Saturation (<i>S</i>)</td><td><code>Pleasure = +0.69B + 0.22S</code> · <code>Arousal = -0.31B + 0.60S</code> · <code>Dominance = -0.76B + 0.32S</code></td></tr>
-                    <tr><td><strong>Ou, Luo, Woodcock &amp; Wright (2004)</strong></td><td>CIELAB <i>L*</i>, <i>C*<sub>ab</sub></i>, and hue angle <i>h<sub>ab</sub></i></td><td>Cross-cultural <strong>Warm–Cool</strong> (<code>WC = -0.5 + 0.02·C*·cos(h - 50°)</code>), <strong>Heavy–Light</strong> (<code>HL = -2.1 + 0.05(100 - L*)</code>), and palette additivity</td></tr>
+                    <tr><td><strong>Ou, Luo, Woodcock &amp; Wright (2004)</strong></td><td>CIELAB <i>L*</i>, <i>C*<sub>ab</sub></i>, and hue angle <i>h<sub>ab</sub></i></td><td>Cross-cultural <strong>Warm–Cool</strong> (<code>WC = -0.5 + 0.02·(C*)<sup>1.07</sup>·cos(h - 50°)</code>), <strong>Heavy–Light</strong> (<code>HL = -2.1 + 0.05(100 - L*)</code>), and palette additivity</td></tr>
                     <tr><td><strong>Kobayashi Color Image Scale (1981 / 1990)</strong></td><td>Warm–Cool × Soft–Hard × Clear–Grayish</td><td>12 design &amp; painting mood archetypes: Romantic, Natural, Casual, Dynamic, Gorgeous, Classic, Chic, Dandy, Modern, Cool Casual, Clear, and Elegant</td></tr>
                 </tbody>
             </table>
@@ -311,7 +312,7 @@
             <h3>Why do value and chroma matter more to mood than hue?</h3>
             <p>In Valdez &amp; Mehrabian’s experiments, brightness and saturation accounted for far larger, more consistent emotional shifts than hue alone. Raising lightness boosts <em>Pleasure</em> and reduces <em>Dominance</em> (making a painting or interface feel welcoming and airy), while raising saturation boosts <em>Arousal</em> and energy.</p>
             <h3>How does palette mood combine three different colors?</h3>
-            <p>Following Ou et al.’s <strong>Additivity of Colour Emotion</strong> finding (Part II, 2004), the emotional temperature and weight of a multi-color combination is closely predicted by the average of its component colors. Switch to <strong>SELECTED COLOR</strong> at any time to inspect a single swatch on its own.</p>
+            <p>Following Ou et al.’s <strong>Additivity of Colour Emotion</strong> finding (Part II, 2004), the emotional temperature and weight of a multi-color combination is closely predicted by the weighted average of its component colors (45% Dominant, 30% Secondary, 25% Accent). Switch to <strong>SELECTED COLOR</strong> at any time to inspect a single swatch on its own.</p>
             <h3>How can painters and UI designers apply this?</h3>
             <p>Painters can establish a unified emotional key before mixing pigments—keeping a melancholic or nostalgic scene in the <em>Classic / Chic</em> lower-chroma region rather than accidentally adding a high-arousal neon accent. Brand and UI designers can verify that their palette’s PAD profile matches the product’s voice.</p>
 
@@ -333,6 +334,9 @@
         const RAD2DEG = 180 / Math.PI;
         const ROLES = ['DOMINANT', 'SECONDARY', 'ACCENT'];
         const WEIGHTS = [45, 30, 25];
+        const TOTAL_WEIGHT = WEIGHTS.reduce((s, w) => s + w, 0);
+        const WC_SCALE = 2.15;
+        const HL_SCALE = 2.35;
 
         // Classic Kobayashi 2D Mood Zones: x in [-1 Warm .. +1 Cool], y in [-1 Soft .. +1 Hard], cPref in [0 Muted .. 1 Clear]
         const ZONES = [
@@ -388,7 +392,7 @@
         function analyzeColor(hsb) {
             const rgb = hsbToRgb(...hsb), hex = rgbToHex(rgb), lum = relativeLuminance(rgb), lab = rgbToLab(rgb);
             // Ou, Luo, Woodcock & Wright (2004) CIELAB Emotion Equations
-            const wc = -0.5 + 0.02 * lab.C * Math.cos((lab.h - 50) * DEG2RAD);
+            const wc = -0.5 + 0.02 * Math.pow(lab.C, 1.07) * Math.cos((lab.h - 50) * DEG2RAD);
             const hl = -2.1 + 0.05 * (100 - lab.L);
 
             // Valdez & Mehrabian (1994) PAD standardized variables derived from perceptual L* and C*
@@ -399,8 +403,8 @@
             const dominance = clamp(-0.76 * Bz + 0.32 * Sz, -1, 1);
 
             // Normalized Kobayashi Map coordinates
-            const mapX = clamp(-wc / 1.65, -0.96, 0.96);
-            const mapY = clamp(hl / 2.35, -0.96, 0.96);
+            const mapX = clamp(-wc / WC_SCALE, -0.96, 0.96);
+            const mapY = clamp(hl / HL_SCALE, -0.96, 0.96);
             const clarity = clamp((lab.C - 34) / 42, -1, 1);
 
             return { hsb, rgb, hex, lum, lab, wc, hl, pleasure, arousal, dominance, mapX, mapY, clarity };
@@ -417,10 +421,9 @@
             return best;
         }
 
-        function synthesizePaletteFromMap(mapX, mapY, seedOffset) {
+        function synthesizeColorFromMap(mapX, mapY, seedOffset) {
             const warmth = -mapX;
             const hardness = mapY;
-
             let baseHue;
             if (warmth >= 0) {
                 baseHue = (34 + (1 - warmth) * 26 + seedOffset) % 360;
@@ -432,11 +435,46 @@
             const baseV = clamp(0.62 - hardness * 0.34, 0.16, 0.96);
             const edgeIntensity = Math.hypot(mapX, mapY);
             const baseS = clamp(0.24 + edgeIntensity * 0.56 + (hardness > 0.3 ? 0.08 : -0.05), 0.08, 0.92);
+            return [baseHue, baseS, baseV];
+        }
+
+        function synthesizePaletteFromMap(mapX, mapY, seedOffset) {
+            const warmth = -mapX;
+            const hardness = mapY;
+            const [baseHue, baseS, baseV] = synthesizeColorFromMap(mapX, mapY, seedOffset);
 
             const c1 = [baseHue, clamp(baseS * 0.82, 0.07, 0.90), clamp(baseV + (hardness < 0 ? 0.08 : -0.04), 0.14, 0.97)];
             const c2 = [(baseHue + (warmth >= 0 ? 28 : -26) + 360) % 360, clamp(baseS * 0.65, 0.06, 0.84), clamp(baseV + (hardness > 0.2 ? 0.18 : -0.10), 0.16, 0.95)];
             const c3 = [(baseHue + (Math.abs(mapX) < 0.25 ? 18 : (warmth >= 0 ? -24 : 32)) + 360) % 360, clamp(baseS * 1.12, 0.12, 0.94), clamp(baseV + (hardness > 0 ? 0.12 : -0.18), 0.18, 0.95)];
             return [c1, c2, c3];
+        }
+
+        function getPaletteAvg(colors, channel) {
+            return colors.reduce((sum, c, i) => sum + c[channel] * WEIGHTS[i], 0) / TOTAL_WEIGHT;
+        }
+
+        function getPaletteHue(colors) {
+            let sx = 0, sy = 0;
+            colors.forEach((c, i) => {
+                const w = (c[1] * c[2] + 0.01) * WEIGHTS[i];
+                sx += w * Math.cos(c[0] * DEG2RAD);
+                sy += w * Math.sin(c[0] * DEG2RAD);
+            });
+            if (Math.hypot(sx, sy) < 0.02) return ((colors[0][0] % 360) + 360) % 360;
+            return ((Math.atan2(sy, sx) * RAD2DEG) + 360) % 360;
+        }
+
+        function scaleChannelValue(v, baseAvg, targetAvg) {
+            if (Math.abs(targetAvg - baseAvg) < 1e-6) return v;
+            if (targetAvg > baseAvg) {
+                if (baseAvg >= 0.9999) return clamp(targetAvg, 0, 1);
+                const t = (targetAvg - baseAvg) / (1 - baseAvg);
+                return clamp(v + t * (1 - v), 0, 1);
+            } else {
+                if (baseAvg <= 0.0001) return clamp(targetAvg, 0, 1);
+                const t = (baseAvg - targetAvg) / baseAvg;
+                return clamp(v * (1 - t), 0, 1);
+            }
         }
 
         const state = {
@@ -475,6 +513,17 @@
         function showToast(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1600); }
         function copyText(txt, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); showToast(msg || ('Copied ' + txt)); }
 
+        let sliderDrag = null;
+        function beginSliderDrag(type) {
+            if (state.scope !== 'palette') { sliderDrag = null; return; }
+            const colorsCopy = state.colors.map(c => [c[0], c[1], c[2]]);
+            const baseVal = type === 'h'
+                ? getPaletteHue(colorsCopy)
+                : getPaletteAvg(colorsCopy, type === 's' ? 1 : 2);
+            sliderDrag = { type, colors: colorsCopy, baseVal };
+        }
+        function endSliderDrag() { sliderDrag = null; }
+
         ZONES.forEach(z => {
             const el = document.createElement('div');
             el.className = 'zone-label';
@@ -483,6 +532,64 @@
             el.style.left = ((z.x + 1) * 50) + '%';
             el.style.top  = ((z.y + 1) * 50) + '%';
             mapZones.appendChild(el);
+        });
+
+        // Build swatch columns once so inline HEX inputs keep focus while typing
+        const swatchEls = ROLES.map((role, idx) => {
+            const col = document.createElement('div');
+            col.className = 'swatch-col';
+            col.style.flex = WEIGHTS[idx] + ' 1 0%';
+            col.setAttribute('role', 'button');
+            col.setAttribute('tabindex', '0');
+            col.innerHTML =
+                '<div class="swatch-stack">' +
+                    '<div class="tool-text-box">' + role + '</div>' +
+                    '<input type="text" class="tool-text-field swatch-hex-input" spellcheck="false" autocomplete="off" aria-label="' + role + ' Color HEX">' +
+                '</div>' +
+                '<div class="swatch-stack">' +
+                    '<div class="swatch-meta"></div>' +
+                    '<button class="tool-button band-copy" type="button">COPY</button>' +
+                '</div>';
+
+            const hexEl = col.querySelector('.swatch-hex-input');
+            const metaEl = col.querySelector('.swatch-meta');
+            const copyBtn = col.querySelector('.band-copy');
+
+            col.addEventListener('click', () => {
+                if (state.activeIndex !== idx) {
+                    state.activeIndex = idx;
+                    update();
+                }
+            });
+
+            copyBtn.addEventListener('click', e => {
+                e.stopPropagation();
+                copyText(rgbToHex(hsbToRgb(...state.colors[idx])));
+            });
+
+            hexEl.addEventListener('click', e => e.stopPropagation());
+            hexEl.addEventListener('focus', () => {
+                if (state.activeIndex !== idx) {
+                    state.activeIndex = idx;
+                    update(idx);
+                }
+            });
+            hexEl.addEventListener('input', () => {
+                endSliderDrag();
+                const p = parseHex(hexEl.value);
+                if (p) {
+                    const prev = state.colors[idx], next = rgbToHsb(p);
+                    state.colors[idx] = [next[1] === 0 ? prev[0] : next[0], next[1], next[2]];
+                    update(idx);
+                }
+            });
+            hexEl.addEventListener('keydown', e => {
+                if (e.key === 'Enter') hexEl.blur();
+            });
+            hexEl.addEventListener('blur', () => update());
+
+            paletteStage.appendChild(col);
+            return { col, hexEl, metaEl };
         });
 
         function setBar(id, valNorm) {
@@ -498,51 +605,35 @@
                 const it = items[state.activeIndex];
                 return { wc: it.wc, hl: it.hl, pleasure: it.pleasure, arousal: it.arousal, dominance: it.dominance, mapX: it.mapX, mapY: it.mapY, clarity: it.clarity };
             }
-            const avg = key => items.reduce((s, it) => s + it[key], 0) / items.length;
-            const wc = avg('wc'), hl = avg('hl');
+            const wAvg = key => items.reduce((s, it, i) => s + it[key] * WEIGHTS[i], 0) / TOTAL_WEIGHT;
+            const wc = wAvg('wc'), hl = wAvg('hl');
             return {
                 wc, hl,
-                pleasure: avg('pleasure'),
-                arousal: avg('arousal'),
-                dominance: avg('dominance'),
-                mapX: clamp(-wc / 1.65, -0.96, 0.96),
-                mapY: clamp(hl / 2.35, -0.96, 0.96),
-                clarity: avg('clarity')
+                pleasure: wAvg('pleasure'),
+                arousal: wAvg('arousal'),
+                dominance: wAvg('dominance'),
+                mapX: clamp(-wc / WC_SCALE, -0.96, 0.96),
+                mapY: clamp(hl / HL_SCALE, -0.96, 0.96),
+                clarity: wAvg('clarity')
             };
         }
 
-        function update(skipHex) {
+        function update(skipHexSource, activeSlider) {
             const items = state.colors.map(analyzeColor);
             const agg = computeAggregate(items);
             const zone = classifyMood(agg.mapX, agg.mapY, agg.clarity);
 
-            paletteStage.innerHTML = '';
             items.forEach((it, idx) => {
-                const col = document.createElement('div');
-                col.className = 'swatch-col' + (idx === state.activeIndex ? ' is-selected' : '');
-                col.style.backgroundColor = it.hex;
-                col.style.color = it.lum > 0.34 ? '#1D1D1F' : '#FFFFFF';
-                col.style.flex = WEIGHTS[idx] + ' 1 0%';
-                col.setAttribute('role', 'button');
-                col.setAttribute('tabindex', '0');
+                const sw = swatchEls[idx];
+                sw.col.classList.toggle('is-selected', idx === state.activeIndex);
+                sw.col.style.backgroundColor = it.hex;
+                sw.col.style.color = it.lum > 0.34 ? '#1D1D1F' : '#FFFFFF';
+
+                if (skipHexSource !== idx) sw.hexEl.value = it.hex;
 
                 const tempWord = it.wc > 0.18 ? 'Warm' : it.wc < -0.18 ? 'Cool' : 'Neutral';
                 const weightWord = it.hl > 0.25 ? 'Heavy' : it.hl < -0.25 ? 'Light' : 'Mid';
-                col.innerHTML =
-                    '<div class="swatch-stack">' +
-                        '<div class="tool-text-box">' + ROLES[idx] + '</div>' +
-                        '<div class="tool-text-box">' + it.hex + '</div>' +
-                    '</div>' +
-                    '<div class="swatch-stack">' +
-                        '<div class="swatch-meta">' + tempWord + ' · ' + weightWord + '<br>P ' + fmtSign(it.pleasure) + ' · A ' + fmtSign(it.arousal) + '</div>' +
-                        '<button class="tool-button band-copy" type="button">COPY</button>' +
-                    '</div>';
-
-                col.addEventListener('click', e => {
-                    if (e.target.classList.contains('band-copy')) { e.stopPropagation(); copyText(it.hex); return; }
-                    state.activeIndex = idx; update();
-                });
-                paletteStage.appendChild(col);
+                sw.metaEl.innerHTML = tempWord + ' · ' + weightWord + '<br>P ' + fmtSign(it.pleasure) + ' · A ' + fmtSign(it.arousal);
             });
 
             moodArchetype.textContent = zone.name;
@@ -577,9 +668,9 @@
             setBar('bar-p', agg.pleasure);
             setBar('bar-a', agg.arousal);
             setBar('bar-d', agg.dominance);
-            setBar('bar-wc', -agg.mapX);
-            setBar('bar-hl', -agg.mapY);
-            setBar('bar-cl', agg.clarity);
+            setBar('bar-wc', agg.mapX);      // Left = Warm (mapX < 0), Right = Cool (mapX > 0)
+            setBar('bar-hl', -agg.mapY);     // Left = Heavy (mapY > 0), Right = Light (mapY < 0)
+            setBar('bar-cl', -agg.clarity);  // Left = Clear (clarity > 0), Right = Grayish (clarity < 0)
 
             const active = items[state.activeIndex];
             controlsSection.style.backgroundColor = active.hex;
@@ -591,21 +682,40 @@
             scopePaletteBtn.classList.toggle('is-active', state.scope === 'palette');
             scopeSingleBtn.classList.toggle('is-active', state.scope === 'single');
 
-            hueLabel.textContent = ROLES[state.activeIndex] + ' — Hue (' + Math.round(active.hsb[0]) + '°)';
-            satLabel.textContent = 'Saturation — ' + Math.round(active.hsb[1] * 100) + '%';
-            briLabel.textContent = 'Brightness — ' + Math.round(active.hsb[2] * 100) + '%';
-            labBox.textContent = 'L* ' + Math.round(active.lab.L) + ' · C* ' + Math.round(active.lab.C);
+            if (state.scope === 'palette') {
+                const palH = activeSlider === 'h' ? parseFloat(hueSlider.value) : getPaletteHue(state.colors);
+                const palS = activeSlider === 's' ? parseFloat(satSlider.value) : getPaletteAvg(state.colors, 1);
+                const palV = activeSlider === 'b' ? parseFloat(briSlider.value) : getPaletteAvg(state.colors, 2);
+                const avgL = items.reduce((s, it, i) => s + it.lab.L * WEIGHTS[i], 0) / TOTAL_WEIGHT;
+                const avgC = items.reduce((s, it, i) => s + it.lab.C * WEIGHTS[i], 0) / TOTAL_WEIGHT;
 
-            if (!skipHex) hexInput.value = active.hex;
-            hueSlider.value = Math.round(active.hsb[0]);
-            satSlider.value = active.hsb[1].toFixed(2);
-            briSlider.value = active.hsb[2].toFixed(2);
+                hueLabel.textContent = 'Palette — Hue (' + Math.round(palH) + '°)';
+                satLabel.textContent = 'Palette Sat — ' + Math.round(palS * 100) + '%';
+                briLabel.textContent = 'Palette Bri — ' + Math.round(palV * 100) + '%';
+                labBox.textContent = 'Avg L* ' + Math.round(avgL) + ' · C* ' + Math.round(avgC);
+
+                if (activeSlider !== 'h') hueSlider.value = Math.round(palH);
+                if (activeSlider !== 's') satSlider.value = palS.toFixed(2);
+                if (activeSlider !== 'b') briSlider.value = palV.toFixed(2);
+            } else {
+                hueLabel.textContent = ROLES[state.activeIndex] + ' — Hue (' + Math.round(active.hsb[0]) + '°)';
+                satLabel.textContent = 'Saturation — ' + Math.round(active.hsb[1] * 100) + '%';
+                briLabel.textContent = 'Brightness — ' + Math.round(active.hsb[2] * 100) + '%';
+                labBox.textContent = 'L* ' + Math.round(active.lab.L) + ' · C* ' + Math.round(active.lab.C);
+
+                if (activeSlider !== 'h') hueSlider.value = Math.round(active.hsb[0]);
+                if (activeSlider !== 's') satSlider.value = active.hsb[1].toFixed(2);
+                if (activeSlider !== 'b') briSlider.value = active.hsb[2].toFixed(2);
+            }
+
+            if (skipHexSource !== 'bottom') hexInput.value = active.hex;
 
             const toneDesc = (agg.pleasure >= 0.15 ? 'Pleasant' : agg.pleasure <= -0.15 ? 'Somber' : 'Balanced') + ', ' +
                              (agg.arousal >= 0.15 ? 'Energized' : agg.arousal <= -0.15 ? 'Calm' : 'Steady') + ', ' +
                              (agg.dominance >= 0.15 ? 'Commanding' : agg.dominance <= -0.15 ? 'Gentle' : 'Grounded');
-            explainText.textContent = (state.scope === 'palette' ? 'Palette Mood: ' : ROLES[state.activeIndex] + ' Mood: ') +
-                zone.name + ' (' + toneDesc + ') — Drag inside the Kobayashi map to generate by mood.';
+            explainText.textContent = (state.scope === 'palette'
+                ? 'Palette Mood: ' + zone.name + ' (' + toneDesc + ') — Sliders and map adjust the entire palette.'
+                : ROLES[state.activeIndex] + ' Mood: ' + zone.name + ' (' + toneDesc + ') — Sliders and map adjust only the selected color.');
         }
 
         let draggingMap = false;
@@ -613,8 +723,11 @@
             const rect = moodMap.getBoundingClientRect();
             const nx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -0.95, 0.95);
             const ny = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -0.95, 0.95);
-            state.scope = 'palette';
-            state.colors = synthesizePaletteFromMap(nx, ny, state.varyStep * 17);
+            if (state.scope === 'single') {
+                state.colors[state.activeIndex] = synthesizeColorFromMap(nx, ny, 0);
+            } else {
+                state.colors = synthesizePaletteFromMap(nx, ny, state.varyStep * 17);
+            }
             update();
         }
         moodMap.addEventListener('pointerdown', e => { draggingMap = true; moodMap.setPointerCapture(e.pointerId); applyMapPointer(e); });
@@ -622,29 +735,80 @@
         moodMap.addEventListener('pointerup', () => { draggingMap = false; });
         moodMap.addEventListener('pointercancel', () => { draggingMap = false; });
 
-        scopePaletteBtn.addEventListener('click', () => { state.scope = 'palette'; update(); });
-        scopeSingleBtn.addEventListener('click', () => { state.scope = 'single'; update(); });
+        function bindSlider(slider, type, onApplySingle, onApplyPalette) {
+            slider.addEventListener('pointerdown', () => beginSliderDrag(type));
+            slider.addEventListener('keydown', () => { if (!sliderDrag || sliderDrag.type !== type) beginSliderDrag(type); });
+            slider.addEventListener('pointerup', endSliderDrag);
+            slider.addEventListener('pointercancel', endSliderDrag);
+            slider.addEventListener('keyup', endSliderDrag);
+            slider.addEventListener('blur', endSliderDrag);
+            slider.addEventListener('change', endSliderDrag);
+            slider.addEventListener('input', () => {
+                const val = parseFloat(slider.value);
+                if (state.scope === 'palette') {
+                    if (!sliderDrag || sliderDrag.type !== type) beginSliderDrag(type);
+                    onApplyPalette(val, sliderDrag);
+                } else {
+                    onApplySingle(val);
+                }
+                update(null, type);
+            });
+        }
+
+        bindSlider(
+            hueSlider, 'h',
+            val => { const c = state.colors[state.activeIndex]; state.colors[state.activeIndex] = [val, c[1], c[2]]; },
+            (val, snap) => {
+                const delta = val - snap.baseVal;
+                state.colors = snap.colors.map(c => [((c[0] + delta) % 360 + 360) % 360, c[1], c[2]]);
+            }
+        );
+
+        bindSlider(
+            satSlider, 's',
+            val => { const c = state.colors[state.activeIndex]; state.colors[state.activeIndex] = [c[0], val, c[2]]; },
+            (val, snap) => {
+                state.colors = snap.colors.map(c => [c[0], scaleChannelValue(c[1], snap.baseVal, val), c[2]]);
+            }
+        );
+
+        bindSlider(
+            briSlider, 'b',
+            val => { const c = state.colors[state.activeIndex]; state.colors[state.activeIndex] = [c[0], c[1], val]; },
+            (val, snap) => {
+                state.colors = snap.colors.map(c => [c[0], c[1], scaleChannelValue(c[2], snap.baseVal, val)]);
+            }
+        );
+
+        scopePaletteBtn.addEventListener('click', () => { endSliderDrag(); state.scope = 'palette'; update(); });
+        scopeSingleBtn.addEventListener('click', () => { endSliderDrag(); state.scope = 'single'; update(); });
         toggleMapBtn.addEventListener('click', () => { state.showMap = !state.showMap; update(); });
         document.getElementById('vary-mood-btn').addEventListener('click', () => {
             const agg = computeAggregate(state.colors.map(analyzeColor));
             state.varyStep = (state.varyStep + 1) % 6;
-            state.scope = 'palette';
-            state.colors = synthesizePaletteFromMap(agg.mapX, agg.mapY, state.varyStep * 19);
-            update();
-            showToast('Generated variation in current mood');
+            if (state.scope === 'single') {
+                const singleOffsets = [0, 16, -16, 30, -30, 8];
+                state.colors[state.activeIndex] = synthesizeColorFromMap(agg.mapX, agg.mapY, singleOffsets[state.varyStep]);
+                update();
+                showToast('Generated variation for selected color');
+            } else {
+                state.colors = synthesizePaletteFromMap(agg.mapX, agg.mapY, state.varyStep * 19);
+                update();
+                showToast('Generated variation in current mood');
+            }
         });
 
-        hueSlider.addEventListener('input', () => { const c = state.colors[state.activeIndex]; state.colors[state.activeIndex] = [parseFloat(hueSlider.value), c[1], c[2]]; update(); });
-        satSlider.addEventListener('input', () => { const c = state.colors[state.activeIndex]; state.colors[state.activeIndex] = [c[0], parseFloat(satSlider.value), c[2]]; update(); });
-        briSlider.addEventListener('input', () => { const c = state.colors[state.activeIndex]; state.colors[state.activeIndex] = [c[0], c[1], parseFloat(briSlider.value)]; update(); });
-
         hexInput.addEventListener('input', () => {
+            endSliderDrag();
             const p = parseHex(hexInput.value);
             if (p) {
                 const prev = state.colors[state.activeIndex], next = rgbToHsb(p);
                 state.colors[state.activeIndex] = [next[1] === 0 ? prev[0] : next[0], next[1], next[2]];
-                update(true);
+                update('bottom');
             }
+        });
+        hexInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') hexInput.blur();
         });
         hexInput.addEventListener('blur', () => update());
         document.getElementById('copy-hex-btn').addEventListener('click', () => copyText(hexInput.value));
@@ -672,6 +836,7 @@
         });
 
         document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            endSliderDrag();
             state.colors = btn.dataset.colors.split(',').map(h => rgbToHsb(parseHex(h)));
             state.activeIndex = 0;
             state.scope = 'palette';

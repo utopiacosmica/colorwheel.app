@@ -16,7 +16,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Free Color Tools for Painters & Designers</title>
+    <title>Free Color Tools for Painters &amp; Designers</title>
     <meta name="description"
         content="Free online tools to help painters and designers explore, combine, and refine colors more easily." />
 
@@ -43,8 +43,36 @@
         .tools-container {
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 28px;
             margin: 20px 20px 40px;
+        }
+
+        main.tools-container .tools-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        main.tools-container .tools-section[hidden] {
+            display: none !important;
+        }
+
+        main.tools-container .tools-section-title {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 400 !important;
+            line-height: 1.4 !important;
+            letter-spacing: 0.03em !important;
+            text-align: left !important;
+            color: var(--color-text, #1d1d1f) !important;
+            background: transparent !important;
+            opacity: 1 !important;
+            visibility: visible !important;
         }
 
         .tools-grid {
@@ -239,60 +267,71 @@
             </div>
         </div>
 
-        <div id="starred-tools" class="tools-grid" aria-label="Bookmarked tools" hidden></div>
+        <div id="favorites-section" class="tools-section" role="region" aria-labelledby="favorites-heading" hidden>
+            <span id="favorites-heading" class="tools-section-title" role="heading" aria-level="2">Favorites</span>
+            <div id="starred-tools" class="tools-grid"></div>
+        </div>
 
-        <div id="all-tools" class="tools-grid" aria-label="All tools">
-            <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
-            <a href="/tools/color-converter/" class="link-button">Color Converter</a>
-            <a href="/tools/hex-editor/" class="link-button">HEX Editor</a>
-            <a href="/tools/value-checker/" class="link-button">Value Checker</a>
-            <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
-            <a href="/tools/complementary-finder/" class="link-button">Complementary Finder</a>
-            <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
-            <a href="/tools/tint-tone-shade/" class="link-button">Tint, Tone &amp; Shade</a>
-            <a href="/tools/munsell-converter/" class="link-button">Munsell Converter</a>
-            <a href="/tools/atmospheric-perspective/" class="link-button">Atmospheric Perspective</a>
-            <a href="/tools/simultaneous-contrast/" class="link-button">Simultaneous Contrast</a>
-            <a href="/tools/oklch-converter/" class="link-button">OKLCH Converter</a>
-            <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
-            <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
-            <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
-            <a href="/tools/pigment-finder/" class="link-button">Pigment &amp; RAL Finder</a>
-            <a href="/tools/color-blindness-simulator/" class="link-button">Color Blindness Simulator</a>
-            <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
-            <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
-            <a href="/tools/kelvin-light-calculator/" class="link-button">Kelvin &amp; Purkinje Calculator</a>
-            <a href="/tools/chromatic-black-mixer/" class="link-button">Chromatic Black Mixer</a>
-            <a href="/tools/contrast-of-extension/" class="link-button">Contrast of Extension Calculator</a>
-            <a href="/tools/glazing-scumbling-simulator/" class="link-button">Optical Glazing &amp; Turbid Medium (Scumbling) Simulator</a>
-            <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
-            <a href="/tools/helmholtz-kohlrausch-calculator/" class="link-button">Helmholtz–Kohlrausch &amp; Abney Effect Calculator</a>
-            <a href="/tools/albers-transparency/" class="link-button">Albers Illusion of Transparency Calculator</a>
-            <a href="/tools/isoluminance-hk-calculator/" class="link-button">Helmholtz–Kohlrausch &amp; Isoluminance Lab</a>
-            <a href="/tools/hue-shift-compensator/" class="link-button">Abney Effect &amp; Bezold–Brücke Hue-Shift Lab</a>
-            <a href="/tools/optical-mixing-bezold/" class="link-button">Chevreul Optical Mixing &amp; Bezold Effect Simulator</a>
-            <a href="/tools/color-scale-generator/" class="link-button">Perceptual Color Scale &amp; Hue-Shift Ramp Generator</a>
-            <a href="/tools/delta-e-calculator/" class="link-button">Delta E Color Difference &amp; Match Calculator</a>
-            <a href="/tools/color-mood-calculator/" class="link-button">Color Mood &amp; Emotion Palette Studio</a>
-            <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
-            <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel &amp; Picker</a>
-            <a href="/tools/color-blender/" class="link-button">Color Blender &amp; Midpoint Calculator</a>
-            <a href="/tools/color-name-finder/" class="link-button">Color Name Finder</a>
-            <a href="/tools/color-inverter/" class="link-button">Color Inverter</a>
-            <a href="/tools/opacity-calculator/" class="link-button">HEX Opacity &amp; Alpha Calculator</a>
-            <a href="/tools/dark-mode-converter/" class="link-button">Dark Mode Color Converter</a>
-            <a href="/tools/tailwind-color-finder/" class="link-button">Tailwind CSS Color Finder</a>
-            <a href="/tools/color-eyedropper/" class="link-button">Color Eyedropper</a>
-            <a href="/tools/css-filter-generator/" class="link-button">CSS Filter Generator</a>
-            <a href="/tools/material-color-finder/" class="link-button">Material Design Color Finder</a>
-            <a href="/tools/random-color-generator/" class="link-button">Random Color Generator</a>
-            <a href="/tools/skin-tone-palette/" class="link-button">Skin Tone Palette Studio</a>
-            <a href="/tools/mesh-gradient-generator/" class="link-button">Mesh Gradient Generator</a>
-            <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
-            <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
-            <a href="/tools/notan-value-study/" class="link-button">Notan & Value Study Generator</a>
-            <a href="/tools/image-palette-extractor/" class="link-button">Image Color Palette Extractor</a>
-            <a href="/tools/60-30-10-color-rule/" class="link-button">60-30-10 Color Rule Generator</a>
+        <div id="popular-section" class="tools-section" role="region" aria-labelledby="popular-heading" hidden>
+            <span id="popular-heading" class="tools-section-title" role="heading" aria-level="2">Popular</span>
+            <div id="popular-tools" class="tools-grid"></div>
+        </div>
+
+        <div id="all-section" class="tools-section" role="region" aria-labelledby="all-heading">
+            <span id="all-heading" class="tools-section-title" role="heading" aria-level="2">All</span>
+            <div id="all-tools" class="tools-grid">
+                <a href="/tools/contrast-checker/" class="link-button">Contrast Checker</a>
+                <a href="/tools/color-converter/" class="link-button">Color Converter</a>
+                <a href="/tools/hex-editor/" class="link-button">HEX Editor</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
+                <a href="/tools/complementary-finder/" class="link-button">Complementary Finder</a>
+                <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+                <a href="/tools/tint-tone-shade/" class="link-button">Tint, Tone &amp; Shade</a>
+                <a href="/tools/munsell-converter/" class="link-button">Munsell Converter</a>
+                <a href="/tools/atmospheric-perspective/" class="link-button">Atmospheric Perspective</a>
+                <a href="/tools/simultaneous-contrast/" class="link-button">Simultaneous Contrast</a>
+                <a href="/tools/oklch-converter/" class="link-button">OKLCH Converter</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
+                <a href="/tools/pigment-finder/" class="link-button">Pigment &amp; RAL Finder</a>
+                <a href="/tools/color-blindness-simulator/" class="link-button">Color Blindness Simulator</a>
+                <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
+                <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
+                <a href="/tools/kelvin-light-calculator/" class="link-button">Kelvin &amp; Purkinje Calculator</a>
+                <a href="/tools/chromatic-black-mixer/" class="link-button">Chromatic Black Mixer</a>
+                <a href="/tools/contrast-of-extension/" class="link-button">Contrast of Extension Calculator</a>
+                <a href="/tools/glazing-scumbling-simulator/" class="link-button">Optical Glazing &amp; Turbid Medium (Scumbling) Simulator</a>
+                <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
+                <a href="/tools/helmholtz-kohlrausch-calculator/" class="link-button">Helmholtz–Kohlrausch &amp; Abney Effect Calculator</a>
+                <a href="/tools/albers-transparency/" class="link-button">Albers Illusion of Transparency Calculator</a>
+                <a href="/tools/isoluminance-hk-calculator/" class="link-button">Helmholtz–Kohlrausch &amp; Isoluminance Lab</a>
+                <a href="/tools/hue-shift-compensator/" class="link-button">Abney Effect &amp; Bezold–Brücke Hue-Shift Lab</a>
+                <a href="/tools/optical-mixing-bezold/" class="link-button">Chevreul Optical Mixing &amp; Bezold Effect Simulator</a>
+                <a href="/tools/color-scale-generator/" class="link-button">Perceptual Color Scale &amp; Hue-Shift Ramp Generator</a>
+                <a href="/tools/delta-e-calculator/" class="link-button">Delta E Color Difference &amp; Match Calculator</a>
+                <a href="/tools/color-mood-calculator/" class="link-button">Color Mood &amp; Emotion Palette Studio</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel &amp; Picker</a>
+                <a href="/tools/color-blender/" class="link-button">Color Blender &amp; Midpoint Calculator</a>
+                <a href="/tools/color-name-finder/" class="link-button">Color Name Finder</a>
+                <a href="/tools/color-inverter/" class="link-button">Color Inverter</a>
+                <a href="/tools/opacity-calculator/" class="link-button">HEX Opacity &amp; Alpha Calculator</a>
+                <a href="/tools/dark-mode-converter/" class="link-button">Dark Mode Color Converter</a>
+                <a href="/tools/tailwind-color-finder/" class="link-button">Tailwind CSS Color Finder</a>
+                <a href="/tools/color-eyedropper/" class="link-button">Color Eyedropper</a>
+                <a href="/tools/css-filter-generator/" class="link-button">CSS Filter Generator</a>
+                <a href="/tools/material-color-finder/" class="link-button">Material Design Color Finder</a>
+                <a href="/tools/random-color-generator/" class="link-button">Random Color Generator</a>
+                <a href="/tools/skin-tone-palette/" class="link-button">Skin Tone Palette Studio</a>
+                <a href="/tools/mesh-gradient-generator/" class="link-button">Mesh Gradient Generator</a>
+                <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
+                <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Color Palette Extractor</a>
+                <a href="/tools/60-30-10-color-rule/" class="link-button">60-30-10 Color Rule Generator</a>
+            </div>
         </div>
 
         <p id="tools-empty" class="tools-empty" hidden>No tools match your search.</p>
@@ -303,8 +342,26 @@
             const STORAGE_KEY = 'tools-starred';
             const BOOKMARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3h13v18L12 16.5 5.5 21V3z"/></svg>';
 
+            // Edit this list to choose which tools appear in the "Popular" section (in order).
+            // Add or remove any tool's href from #all-tools above (with or without leading "/").
+            const POPULAR_TOOL_IDS = [
+                '/tools/collage-maker/',
+                '/tools/notan-value-study/',
+            ];
+
+            function normalizeToolId(id) {
+                const cleaned = String(id).trim().replace(/^\/+|\/+$/g, '');
+                return cleaned ? `/${cleaned}/` : '';
+            }
+
+            const favoritesSection = document.getElementById('favorites-section');
+            const popularSection = document.getElementById('popular-section');
+            const allSection = document.getElementById('all-section');
+
             const starredGrid = document.getElementById('starred-tools');
+            const popularGrid = document.getElementById('popular-tools');
             const allGrid = document.getElementById('all-tools');
+
             const searchInput = document.getElementById('tools-search');
             const searchClearBtn = document.getElementById('tools-search-clear');
             const emptyState = document.getElementById('tools-empty');
@@ -319,7 +376,9 @@
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return [];
                     const parsed = JSON.parse(raw);
-                    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+                    return Array.isArray(parsed)
+                        ? parsed.filter((id) => typeof id === 'string').map(normalizeToolId)
+                        : [];
                 } catch (e) {
                     return [];
                 }
@@ -340,7 +399,7 @@
             let starredIds = loadStarred();
 
             function buildToolItem(link) {
-                const id = link.getAttribute('href');
+                const id = normalizeToolId(link.getAttribute('href'));
                 const label = link.textContent.trim();
 
                 const wrapper = document.createElement('div');
@@ -384,14 +443,27 @@
                 const validStarred = [];
                 const starredSet = new Set();
 
-                for (const id of starredIds) {
+                for (const rawId of starredIds) {
+                    const id = normalizeToolId(rawId);
                     if (itemsById.has(id) && !starredSet.has(id)) {
                         validStarred.push(id);
                         starredSet.add(id);
                     }
                 }
 
+                const validPopular = [];
+                const popularSet = new Set();
+
+                for (const rawId of POPULAR_TOOL_IDS) {
+                    const id = normalizeToolId(rawId);
+                    if (itemsById.has(id) && !starredSet.has(id) && !popularSet.has(id)) {
+                        validPopular.push(id);
+                        popularSet.add(id);
+                    }
+                }
+
                 const starredFragment = document.createDocumentFragment();
+                const popularFragment = document.createDocumentFragment();
                 const allFragment = document.createDocumentFragment();
 
                 for (const id of validStarred) {
@@ -402,8 +474,16 @@
                     }
                 }
 
+                for (const id of validPopular) {
+                    const item = itemsById.get(id);
+                    updateStarButton(item, false);
+                    if (matchesSearch(item)) {
+                        popularFragment.appendChild(item.wrapper);
+                    }
+                }
+
                 for (const item of originalOrder) {
-                    if (!starredSet.has(item.id)) {
+                    if (!starredSet.has(item.id) && !popularSet.has(item.id)) {
                         updateStarButton(item, false);
                         if (matchesSearch(item)) {
                             allFragment.appendChild(item.wrapper);
@@ -412,11 +492,14 @@
                 }
 
                 starredGrid.replaceChildren(starredFragment);
+                popularGrid.replaceChildren(popularFragment);
                 allGrid.replaceChildren(allFragment);
 
-                starredGrid.hidden = starredGrid.children.length === 0;
-                allGrid.hidden = allGrid.children.length === 0;
-                emptyState.hidden = !(starredGrid.hidden && allGrid.hidden);
+                favoritesSection.hidden = starredGrid.children.length === 0;
+                popularSection.hidden = popularGrid.children.length === 0;
+                allSection.hidden = allGrid.children.length === 0;
+
+                emptyState.hidden = !(favoritesSection.hidden && popularSection.hidden && allSection.hidden);
                 searchClearBtn.classList.toggle('has-query', searchQuery.length > 0);
             }
 
