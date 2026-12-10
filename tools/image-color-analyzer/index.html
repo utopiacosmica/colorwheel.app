@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Photo Color Wheel &amp; Harmony Analyzer – Gamut Map, Temperature &amp; Value Study</title>
+    <meta name="description" content="Analyze the color theory of any painting, film still, or photo online for free. Plot every pixel on an RYB or RGB Color Wheel, detect its gamut mask and color harmony scheme, measure Warm vs. Cool temperature balance and Value Key, isolate color zones, and export a studio Color Study Card.">
+    <link rel="canonical" href="https://colorwheel.app/tools/image-color-analyzer/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/image-color-analyzer/">
+    <meta property="og:title" content="Free Photo Color Wheel &amp; Harmony Analyzer – Gamut Map &amp; Value Key">
+    <meta property="og:description" content="Plot any painting or photograph onto an interactive RYB/RGB Color Wheel to reveal its gamut mask, harmony scheme, warm/cool ratio, value histogram, and exportable color study sheet.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Photo Color Wheel &amp; Color Harmony Analyzer">
+    <meta name="twitter:description" content="Reveal the exact color wheel gamut plot, harmony scheme, temperature balance, and value distribution of any image locally in your browser.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Photo Color Wheel & Harmony Analyzer",
+          "url": "https://colorwheel.app/tools/image-color-analyzer/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based color theory analyzer for paintings, film frames, and photographs. Maps image pixels onto an RYB traditional or RGB digital color wheel, computes the convex gamut mask polygon, detects dominant color harmony schemes, measures warm vs. cool color temperature and value key, isolates pixels by temperature or chroma, and exports high-resolution Color Study Cards."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Color Wheel Analyzer",
+              "item": "https://colorwheel.app/tools/image-color-analyzer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do you read a Color Wheel gamut plot of a painting or photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every sampled pixel is plotted by its Hue angle around the circle and its Chroma (saturation) from the neutral gray center outward to the vivid rim. Master paintings and cinematic film stills usually occupy a tight, intentional gamut shape—such as a narrow complementary bridge across the center—rather than filling the entire wheel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should I analyze a painting on the RYB or RGB Color Wheel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use RYB (Painter's Wheel) when studying oil, acrylic, watercolor, or gouache artwork because it places traditional pigment complements directly opposite each other (Blue opposite Orange, Red opposite Green, Yellow opposite Violet). Use RGB (Digital Wheel) for cinema color grading, photography vectorscopes, and UI design."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does the Warm, Cool, and Vivid isolation filter do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clicking WARM, COOL, VIVID, SHADOWS, or LIGHTS keeps only those pixels in full color while muting the rest of the image to soft grayscale. This lets you immediately verify where your focal chroma sits and whether warm lights balance cool shadows."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my uploaded artworks or photos sent to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All pixel sampling, gamut plotting, harmony detection, and study-card PNG exports run 100% locally in your browser using HTML5 Canvas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            width: 100%;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 9px 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 11px 0 4px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        .caption-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .inline-action {
+            all: unset;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* === Full-Viewport Studio Layout (Canvas Left, Scrollable Controls Right) === */
+        .tool-workspace {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            background-color: var(--color-bg);
+            padding: 18px 18px 28px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 16px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            border-left: 1px solid rgba(29, 29, 31, 0.14);
+        }
+
+        .control-group {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .control-group + .control-group {
+            padding-top: 16px;
+            border-top: 1px solid rgba(29, 29, 31, 0.1);
+        }
+
+        .slider-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        /* Color Theory Diagnostics Cards */
+        .metric-card {
+            background-color: white;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .metric-kicker {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #6E6E73;
+        }
+
+        .metric-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.25;
+        }
+
+        .metric-sub {
+            font-size: 11.5px;
+            font-weight: 400;
+            color: #52525B;
+            line-height: 1.35;
+        }
+
+        .metric-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        /* Warm / Neutral / Cool Ratio Bar */
+        .ratio-bar {
+            display: flex;
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            background-color: #E4E4E7;
+        }
+
+        .ratio-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* Interactive Extracted Palette Grid */
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .swatch-card {
+            all: unset;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: white;
+            padding: 6px 8px;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+            transition: background-color 0.12s;
+        }
+
+        .swatch-card:hover {
+            background-color: #f4f4f5;
+        }
+
+        .swatch-card.is-selected {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .swatch-square {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .swatch-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .swatch-hex {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .swatch-pct {
+            font-size: 10px;
+            opacity: 0.72;
+        }
+
+        /* Canvas Stage */
+        .canvas-stage {
+            background-color: #18181B;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 46px 22px 22px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .stage-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #A1A1AA;
+            background-color: #1F1F23;
+            border-bottom: 1px solid #2C2C31;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        #stage-meta {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stage-hint {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        #study-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 16px;
+            background-color: rgba(29, 29, 31, 0.88);
+            border: 2px dashed white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 20;
+        }
+
+        .canvas-stage.is-dragging .drop-overlay {
+            opacity: 1;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-workspace {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+            .controls-panel {
+                height: auto;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.14);
+                overflow-y: visible;
+                padding: 18px 16px 28px;
+            }
+            .canvas-stage {
+                min-height: 48dvh;
+                padding: 46px 12px 14px;
+            }
+            .stage-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Viewport Tool Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left Interactive Study & Wheel Canvas Stage -->
+        <section id="stage" class="canvas-stage" aria-label="Color Wheel Analysis Canvas">
+            <div class="stage-bar">
+                <span id="stage-meta">SAMPLE VENICE DUSK · COMPLEMENTARY · RYB WHEEL</span>
+                <span class="stage-hint">DROP OR PASTE IMAGE</span>
+            </div>
+            <canvas id="study-canvas"></canvas>
+            <div class="drop-overlay">Drop Painting or Photo to Analyze</div>
+        </section>
+
+        <!-- Right Scrollable Control Panel -->
+        <aside class="controls-panel" aria-label="Color Theory Analysis Controls">
+            <input type="file" id="file-input" accept="image/*" hidden>
+
+            <!-- Upload -->
+            <div class="control-group">
+                <div class="btn-row">
+                    <button id="upload-btn" class="tool-button primary-btn" type="button">UPLOAD IMAGE</button>
+                    <button id="reset-btn" class="tool-button half-btn" type="button" style="flex: 0 0 74px;">RESET</button>
+                </div>
+            </div>
+
+            <!-- Live Color Theory Diagnosis -->
+            <div class="control-group">
+                <span class="slider-caption">Color Theory Diagnosis</span>
+                <div class="metric-card">
+                    <span class="metric-kicker">Detected Harmony</span>
+                    <span id="harmony-title" class="metric-value">Complementary</span>
+                    <span id="harmony-desc" class="metric-sub">Warm orange accents oppose cool blue shadows across the neutral center.</span>
+                </div>
+                <div class="metric-grid-2">
+                    <div class="metric-card">
+                        <span class="metric-kicker">Value Key</span>
+                        <span id="value-key-val" class="metric-value">Mid-Key</span>
+                        <span id="value-key-sub" class="metric-sub">Avg 48% L</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-kicker">Gamut Area</span>
+                        <span id="gamut-area-val" class="metric-value">24%</span>
+                        <span id="gamut-area-sub" class="metric-sub">Focused Palette</span>
+                    </div>
+                </div>
+                <div class="metric-card" style="gap:7px;">
+                    <span class="metric-kicker">Temperature Balance</span>
+                    <div class="ratio-bar">
+                        <div id="bar-warm" style="width:40%; background:#E06B3B;"></div>
+                        <div id="bar-neutral" style="width:20%; background:#A1A1AA;"></div>
+                        <div id="bar-cool" style="width:40%; background:#2C6FB8;"></div>
+                    </div>
+                    <div class="ratio-legend">
+                        <span id="lbl-warm">Warm 40%</span>
+                        <span id="lbl-neutral">Neut 20%</span>
+                        <span id="lbl-cool">Cool 40%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View & Color Wheel Model -->
+            <div class="control-group">
+                <span class="slider-caption">Canvas Layout</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-view="study" type="button">STUDY</button>
+                    <button class="tool-button half-btn" data-view="wheel" type="button">WHEEL</button>
+                    <button class="tool-button half-btn" data-view="photo" type="button">PHOTO</button>
+                </div>
+                <span class="slider-caption" style="margin-top:4px;">Color Wheel Model</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-space="ryb" type="button" title="Traditional painter's Red-Yellow-Blue wheel">RYB PAINTER</button>
+                    <button class="tool-button half-btn" data-space="rgb" type="button" title="Digital RGB / cinema vectorscope wheel">RGB DIGITAL</button>
+                </div>
+            </div>
+
+            <!-- Photo Isolation Filter (Inspect Color Theory Directly on Photo) -->
+            <div class="control-group">
+                <span class="slider-caption">Isolate on Photo</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-iso="all" type="button">ALL</button>
+                    <button class="tool-button half-btn" data-iso="warm" type="button">WARM</button>
+                    <button class="tool-button half-btn" data-iso="cool" type="button">COOL</button>
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-iso="vivid" type="button">VIVID</button>
+                    <button class="tool-button half-btn" data-iso="darks" type="button">SHADOWS</button>
+                    <button class="tool-button half-btn" data-iso="lights" type="button">LIGHTS</button>
+                </div>
+            </div>
+
+            <!-- Wheel Overlay Toggles & Sliders -->
+            <div class="control-group">
+                <span class="slider-caption">Gamut Plot Overlays</span>
+                <div class="btn-row">
+                    <button id="toggle-hull-btn" class="tool-button half-btn is-active" type="button">GAMUT HULL</button>
+                    <button id="toggle-peaks-btn" class="tool-button half-btn is-active" type="button">HARMONY</button>
+                </div>
+                <div class="slider-stack" style="margin-top:4px;">
+                    <div class="slider-col">
+                        <span id="density-label" class="slider-caption">Plot Brightness 100%</span>
+                        <input type="range" class="slider" id="density-slider" min="40" max="180" step="10" value="100" aria-label="Wheel Plot Brightness">
+                    </div>
+                    <div class="slider-col">
+                        <span id="colors-label" class="slider-caption">Key Swatches 8</span>
+                        <input type="range" class="slider" id="colors-slider" min="4" max="12" step="1" value="8" aria-label="Extracted Palette Swatch Count">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Dominant Palette (Click to Isolate & Copy) -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span class="slider-caption">Key Colors (Click to Isolate)</span>
+                    <button id="copy-all-btn" class="inline-action" type="button">Copy All</button>
+                </div>
+                <div id="palette-grid" class="palette-grid" aria-label="Dominant image colors"></div>
+            </div>
+
+            <!-- Download Study Sheet -->
+            <div class="control-group">
+                <span class="slider-caption">Download Study</span>
+                <div class="btn-row">
+                    <button id="download-png-btn" class="tool-button primary-btn half-btn" type="button">PNG</button>
+                    <button id="download-jpg-btn" class="tool-button half-btn" type="button">JPG</button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold Color Theory SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Photo Color Wheel &amp; Harmony Analyzer – Reverse-Engineer Any Painting</h1>
+            <p>
+                Discover why master paintings, iconic film stills, and balanced photographs look harmonious by plotting their real pixels onto an interactive <strong>Color Wheel</strong>. Upload any image to map its exact <strong>Gamut Mask polygon</strong> on either a traditional <strong>RYB Painter's Wheel</strong> or a digital <strong>RGB Vectorscope</strong>, auto-detect its <strong>Color Harmony scheme</strong>, measure <strong>Warm vs. Cool temperature balance</strong> and <strong>Value Key</strong>, isolate color zones directly on the photo, and export a studio-ready <strong>Color Study Card</strong>—100% locally in your browser.
+            </p>
+
+            <h2>How Artists &amp; Colorists Read a Gamut Plot</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Gamut Footprint on Wheel</th>
+                        <th>Color Theory Pattern</th>
+                        <th>Visual Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tight Bridge Across Center</strong></td>
+                        <td>Complementary / Split-Complementary</td>
+                        <td>Vibrant focal contrast grounded by rich muted grays in the middle (classic cinematic Teal &amp; Orange or Vermeer Blue &amp; Gold)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Single Wedge / Slice</strong></td>
+                        <td>Analogous or Monochromatic</td>
+                        <td>Unified atmospheric mood; relies on value contrast and subtle warm/cool shifts rather than competing hues</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compact Near-Center Cloud</strong></td>
+                        <td>Low-Chroma / Neutral Key</td>
+                        <td>Sophisticated painterly restraint where even a single medium-chroma accent reads as luminous</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Three Anchored Points</strong></td>
+                        <td>Triadic Harmony</td>
+                        <td>Energetic, balanced distribution typical of vintage travel posters and lively editorial illustration</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>RYB Painter's Wheel vs. RGB Digital Wheel</h2>
+            <p>
+                In traditional oil, watercolor, and gouache painting, artists organize pigments on the <strong>RYB wheel</strong> so <strong>Blue opposes Orange</strong>, <strong>Red opposes Green</strong>, and <strong>Yellow opposes Violet</strong>. In digital video color grading and screen design, the <strong>RGB wheel</strong> places Cyan opposite Red and Blue opposite Yellow. Switching between <strong>RYB PAINTER</strong> and <strong>RGB DIGITAL</strong> lets you inspect the exact same artwork through whichever color theory system matches your medium.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I study a master painting with this tool?</h3>
+            <p>
+                Upload a high-resolution image of any painting or movie still, switch to <strong>RYB PAINTER</strong>, and inspect the white <strong>Gamut Hull</strong> polygon. Notice how rarely masters fill the whole wheel—most of their pixels cluster near neutral gray with only a small percentage reaching high saturation. Click <strong>VIVID</strong> under <em>Isolate on Photo</em> to see exactly where the painter placed their strongest chroma accents.
+            </p>
+
+            <h3>What does Value Key (High-Key, Mid-Key, Low-Key) mean?</h3>
+            <p>
+                Value Key measures the overall brightness distribution of an image. <strong>Low-Key</strong> images keep most values in dark shadows for dramatic mood; <strong>High-Key</strong> images live in luminous pale tones for airy daylight; <strong>Mid-Key</strong> images balance light and dark across the middle range.
+            </p>
+
+            <h3>Are my uploaded artworks or photos private?</h3>
+            <p>
+                Yes. All pixel sampling, wheel plotting, and study-card exports happen 100% locally in your browser—your images are never sent to any server.
+            </p>
+
+            <h2>Explore More Free Color Theory Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
+                <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
+                <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const canvas = document.getElementById('study-canvas');
+        const ctx = canvas.getContext('2d');
+        const stage = document.getElementById('stage');
+        const stageMeta = document.getElementById('stage-meta');
+        const fileInput = document.getElementById('file-input');
+        const toast = document.getElementById('toast');
+
+        const viewBtns = Array.from(document.querySelectorAll('[data-view]'));
+        const spaceBtns = Array.from(document.querySelectorAll('[data-space]'));
+        const isoBtns = Array.from(document.querySelectorAll('[data-iso]'));
+
+        const toggleHullBtn = document.getElementById('toggle-hull-btn');
+        const togglePeaksBtn = document.getElementById('toggle-peaks-btn');
+        const densitySlider = document.getElementById('density-slider');
+        const colorsSlider = document.getElementById('colors-slider');
+        const densityLabel = document.getElementById('density-label');
+        const colorsLabel = document.getElementById('colors-label');
+
+        const harmonyTitle = document.getElementById('harmony-title');
+        const harmonyDesc = document.getElementById('harmony-desc');
+        const valueKeyVal = document.getElementById('value-key-val');
+        const valueKeySub = document.getElementById('value-key-sub');
+        const gamutAreaVal = document.getElementById('gamut-area-val');
+        const gamutAreaSub = document.getElementById('gamut-area-sub');
+        const barWarm = document.getElementById('bar-warm');
+        const barNeutral = document.getElementById('bar-neutral');
+        const barCool = document.getElementById('bar-cool');
+        const lblWarm = document.getElementById('lbl-warm');
+        const lblNeutral = document.getElementById('lbl-neutral');
+        const lblCool = document.getElementById('lbl-cool');
+        const paletteGrid = document.getElementById('palette-grid');
+
+        let fullSource = null;
+        let sourceName = 'sample-venice-dusk';
+        let analysis = null;
+        let selectedSwatchIdx = -1;
+
+        const state = {
+            view: 'study',      // 'study' | 'wheel' | 'photo'
+            space: 'ryb',       // 'ryb' | 'rgb'
+            isolate: 'all',     // 'all' | 'warm' | 'cool' | 'vivid' | 'darks' | 'lights'
+            showHull: true,
+            showPeaks: true,
+            density: 100,
+            swatchCount: 8
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
+        }
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsv(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            const s = max === 0 ? 0 : d / max;
+            const chroma = d * 0.55 + s * 0.45 * Math.min(1, max * 1.4);
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            return { h: mod360(h), s, v: max, chroma: clamp(chroma, 0, 1), lum };
+        }
+
+        function hsvToRgb(h, s, v) {
+            h = mod360(h);
+            const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        /* === Piecewise RGB Hue <-> Traditional RYB Painter's Wheel Hue === */
+        const RGB_STOPS = [0, 30, 60, 120, 180, 240, 270, 300, 360];
+        const RYB_STOPS = [0, 60, 120, 180, 210, 240, 285, 315, 360];
+
+        function rgbHueToRyb(h) {
+            h = mod360(h);
+            for (let i = 0; i < RGB_STOPS.length - 1; i++) {
+                if (h >= RGB_STOPS[i] && h <= RGB_STOPS[i + 1]) {
+                    const t = (h - RGB_STOPS[i]) / (RGB_STOPS[i + 1] - RGB_STOPS[i]);
+                    return RYB_STOPS[i] + t * (RYB_STOPS[i + 1] - RYB_STOPS[i]);
+                }
+            }
+            return h;
+        }
+
+        function rybHueToRgb(h) {
+            h = mod360(h);
+            for (let i = 0; i < RYB_STOPS.length - 1; i++) {
+                if (h >= RYB_STOPS[i] && h <= RYB_STOPS[i + 1]) {
+                    const t = (h - RYB_STOPS[i]) / (RYB_STOPS[i + 1] - RYB_STOPS[i]);
+                    return RGB_STOPS[i] + t * (RGB_STOPS[i + 1] - RGB_STOPS[i]);
+                }
+            }
+            return h;
+        }
+
+        function wheelHue(rgbH) {
+            return state.space === 'ryb' ? rgbHueToRyb(rgbH) : rgbH;
+        }
+
+        function isWarmHue(rgbH) {
+            return rgbH >= 320 || rgbH <= 88;
+        }
+
+        function hueAngleDiff(a, b) {
+            const d = Math.abs(mod360(a) - mod360(b));
+            return Math.min(d, 360 - d);
+        }
+
+        /* === Andrew's Monotone Chain Convex Hull (for Gamut Mask Polygon) === */
+        function convexHull(pts) {
+            if (pts.length < 3) return pts;
+            const sorted = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+            const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+            const lower = [];
+            for (let i = 0; i < sorted.length; i++) {
+                while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], sorted[i]) <= 0) lower.pop();
+                lower.push(sorted[i]);
+            }
+            const upper = [];
+            for (let i = sorted.length - 1; i >= 0; i--) {
+                while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], sorted[i]) <= 0) upper.pop();
+                upper.push(sorted[i]);
+            }
+            lower.pop();
+            upper.pop();
+            return lower.concat(upper);
+        }
+
+        function polygonArea(poly) {
+            let area = 0;
+            for (let i = 0; i < poly.length; i++) {
+                const j = (i + 1) % poly.length;
+                area += poly[i][0] * poly[j][1] - poly[j][0] * poly[i][1];
+            }
+            return Math.abs(area) * 0.5;
+        }
+
+        /* === Median-Cut Dominant Palette Extraction (with Pixel Share %) === */
+        function extractPalette(pixels, k) {
+            if (!pixels.length) return [];
+            let buckets = [pixels];
+            while (buckets.length < k) {
+                let bestIdx = -1, bestRange = -1, bestChan = 0;
+                for (let b = 0; b < buckets.length; b++) {
+                    const arr = buckets[b];
+                    if (arr.length < 2) continue;
+                    let r0 = 255, r1 = 0, g0 = 255, g1 = 0, b0 = 255, b1 = 0;
+                    for (let i = 0; i < arr.length; i++) {
+                        const p = arr[i];
+                        if (p[0] < r0) r0 = p[0]; if (p[0] > r1) r1 = p[0];
+                        if (p[1] < g0) g0 = p[1]; if (p[1] > g1) g1 = p[1];
+                        if (p[2] < b0) b0 = p[2]; if (p[2] > b1) b1 = p[2];
+                    }
+                    const rr = r1 - r0, gr = g1 - g0, br = b1 - b0;
+                    const mx = Math.max(rr, gr, br);
+                    if (mx > bestRange) {
+                        bestRange = mx; bestIdx = b;
+                        bestChan = rr >= gr && rr >= br ? 0 : (gr >= br ? 1 : 2);
+                    }
+                }
+                if (bestIdx === -1 || bestRange <= 1) break;
+                const bucket = buckets.splice(bestIdx, 1)[0];
+                bucket.sort((a, b) => a[bestChan] - b[bestChan]);
+                const mid = Math.floor(bucket.length / 2);
+                buckets.push(bucket.slice(0, mid), bucket.slice(mid));
+            }
+
+            const total = pixels.length;
+            return buckets.map(arr => {
+                let sr = 0, sg = 0, sb = 0;
+                for (let i = 0; i < arr.length; i++) { sr += arr[i][0]; sg += arr[i][1]; sb += arr[i][2]; }
+                const n = Math.max(1, arr.length);
+                const rgb = [Math.round(sr / n), Math.round(sg / n), Math.round(sb / n)];
+                const hsv = rgbToHsv(rgb[0], rgb[1], rgb[2]);
+                return { rgb, hex: rgbToHex(rgb), pct: (arr.length / total) * 100, hsv };
+            }).sort((a, b) => b.pct - a.pct);
+        }
+
+        /* === Detect Color Harmony Scheme from Weighted Hue Histogram === */
+        function detectHarmony(hueBins, avgChroma) {
+            const totalW = hueBins.reduce((a, b) => a + b, 0);
+            if (totalW < 1e-3 || avgChroma < 0.11) {
+                return {
+                    name: 'Achromatic / Neutral',
+                    desc: 'Minimal chromatic saturation; composition is driven almost entirely by tonal value contrast.',
+                    peaks: []
+                };
+            }
+
+            const smooth = new Float64Array(36);
+            for (let i = 0; i < 36; i++) {
+                smooth[i] = hueBins[(i + 35) % 36] * 0.25 + hueBins[i] * 0.5 + hueBins[(i + 1) % 36] * 0.25;
+            }
+
+            const cand = [];
+            for (let i = 0; i < 36; i++) {
+                if (smooth[i] >= smooth[(i + 35) % 36] && smooth[i] >= smooth[(i + 1) % 36] && smooth[i] > totalW * 0.025) {
+                    cand.push({ angle: i * 10 + 5, weight: smooth[i] });
+                }
+            }
+            cand.sort((a, b) => b.weight - a.weight);
+
+            const peaks = [];
+            for (const c of cand) {
+                if (peaks.every(p => hueAngleDiff(p.angle, c.angle) >= 35)) {
+                    peaks.push(c);
+                }
+                if (peaks.length >= 4) break;
+            }
+
+            if (peaks.length <= 1) {
+                return {
+                    name: 'Monochromatic',
+                    desc: 'Color energy clusters tightly around a single dominant hue family with unified atmosphere.',
+                    peaks
+                };
+            }
+
+            const d01 = hueAngleDiff(peaks[0].angle, peaks[1].angle);
+
+            let maxArc = 0;
+            for (let start = 0; start < 36; start++) {
+                let sum = 0;
+                for (let k = 0; k < 10; k++) sum += hueBins[(start + k) % 36];
+                if (sum > maxArc) maxArc = sum;
+            }
+            if (maxArc / totalW >= 0.84 && d01 < 105) {
+                return {
+                    name: 'Analogous',
+                    desc: 'Neighboring hues sit within a single 90° slice of the wheel for calm, cohesive transitions.',
+                    peaks: peaks.slice(0, 3)
+                };
+            }
+
+            if (peaks.length >= 3) {
+                const d02 = hueAngleDiff(peaks[0].angle, peaks[2].angle);
+                const d12 = hueAngleDiff(peaks[1].angle, peaks[2].angle);
+                const minSep = Math.min(d01, d02, d12);
+                const maxSep = Math.max(d01, d02, d12);
+                if (minSep >= 85 && maxSep <= 155) {
+                    return {
+                        name: 'Triadic',
+                        desc: 'Three balanced hue anchors form a triangle across the wheel for lively chromatic energy.',
+                        peaks: peaks.slice(0, 3)
+                    };
+                }
+                const pairs = [
+                    [d01, d02, d12],
+                    [d02, d01, d12],
+                    [d12, d01, d02]
+                ];
+                for (const [near, farA, farB] of pairs) {
+                    if (near <= 80 && farA >= 120 && farB >= 120) {
+                        return {
+                            name: 'Split-Complementary',
+                            desc: 'One dominant color family plays against two adjacent hues on the opposite side of the wheel.',
+                            peaks: peaks.slice(0, 3)
+                        };
+                    }
+                }
+            }
+
+            if (d01 >= 140) {
+                return {
+                    name: 'Complementary',
+                    desc: 'Two opposing hue poles cross the neutral center, creating bold warm-versus-cool contrast.',
+                    peaks: peaks.slice(0, 2)
+                };
+            }
+
+            return {
+                name: 'Polychromatic / Broad',
+                desc: 'Colors span multiple hue families across the wheel; balance relies on saturation and value hierarchy.',
+                peaks: peaks.slice(0, 3)
+            };
+        }
+
+        /* === Full Image Color Theory Analysis === */
+        function analyzeImage() {
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const maxDim = 260;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            const sw = Math.max(32, Math.round(natW * scale));
+            const sh = Math.max(32, Math.round(natH * scale));
+
+            const samp = document.createElement('canvas');
+            samp.width = sw;
+            samp.height = sh;
+            const sCtx = samp.getContext('2d', { willReadFrequently: true });
+            sCtx.drawImage(fullSource, 0, 0, sw, sh);
+            const data = sCtx.getImageData(0, 0, sw, sh).data;
+
+            const hueBins = new Float64Array(36);
+            const valBins = new Int32Array(24);
+            const gridCounts = new Map();
+            const rgbSamples = [];
+
+            let warmCnt = 0, coolCnt = 0, neutCnt = 0;
+            let lumSum = 0, chromaSum = 0, totalPix = 0;
+
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] < 128) continue;
+                const r = data[i], g = data[i + 1], b = data[i + 2];
+                const hsv = rgbToHsv(r, g, b);
+                totalPix++;
+                lumSum += hsv.lum;
+                chromaSum += hsv.chroma;
+
+                const vBin = Math.min(23, Math.floor(hsv.lum * 24));
+                valBins[vBin]++;
+
+                if (hsv.chroma < 0.13) {
+                    neutCnt++;
+                } else if (isWarmHue(hsv.h)) {
+                    warmCnt++;
+                } else {
+                    coolCnt++;
+                }
+
+                const wh = wheelHue(hsv.h);
+                if (hsv.chroma >= 0.08) {
+                    const hBin = Math.floor(wh / 10) % 36;
+                    hueBins[hBin] += hsv.chroma;
+                }
+
+                const rad = ((wh - 90) * Math.PI) / 180;
+                const ux = Math.cos(rad) * hsv.chroma;
+                const uy = Math.sin(rad) * hsv.chroma;
+
+                const gx = Math.round(ux * 38);
+                const gy = Math.round(uy * 38);
+                const key = gx * 200 + gy;
+                let cell = gridCounts.get(key);
+                if (!cell) {
+                    cell = { ux, uy, sr: r, sg: g, sb: b, count: 1 };
+                    gridCounts.set(key, cell);
+                } else {
+                    cell.sr += r; cell.sg += g; cell.sb += b; cell.count++;
+                }
+
+                if ((totalPix & 3) === 0) rgbSamples.push([r, g, b]);
+            }
+
+            const cells = [];
+            const hullPts = [];
+            const minHullCount = Math.max(2, Math.floor(totalPix * 0.00035));
+            gridCounts.forEach(c => {
+                const avgRgb = [Math.round(c.sr / c.count), Math.round(c.sg / c.count), Math.round(c.sb / c.count)];
+                cells.push({ ux: c.ux, uy: c.uy, rgb: avgRgb, count: c.count });
+                if (c.count >= minHullCount) hullPts.push([c.ux, c.uy]);
+            });
+            if (neutCnt > totalPix * 0.03) hullPts.push([0, 0]);
+
+            const hull = convexHull(hullPts.length >= 3 ? hullPts : cells.map(c => [c.ux, c.uy]));
+            const gamutPct = clamp(Math.round((polygonArea(hull) / Math.PI) * 100), 1, 100);
+
+            const avgLum = totalPix ? lumSum / totalPix : 0.5;
+            const avgChroma = totalPix ? chromaSum / totalPix : 0;
+            const valueKey = avgLum < 0.37 ? 'Low-Key' : (avgLum > 0.63 ? 'High-Key' : 'Mid-Key');
+
+            const warmPct = totalPix ? Math.round((warmCnt / totalPix) * 100) : 0;
+            const coolPct = totalPix ? Math.round((coolCnt / totalPix) * 100) : 0;
+            const neutPct = Math.max(0, 100 - warmPct - coolPct);
+
+            const harmony = detectHarmony(hueBins, avgChroma);
+            const palette = extractPalette(rgbSamples, state.swatchCount);
+
+            return {
+                cells,
+                hull,
+                gamutPct,
+                valBins,
+                avgLum,
+                valueKey,
+                warmPct,
+                coolPct,
+                neutPct,
+                harmony,
+                palette,
+                totalPix
+            };
+        }
+
+        /* === Offscreen Pre-Rendered Color Wheel Backdrop === */
+        let cachedWheelCanvas = null;
+        let cachedWheelSpace = null;
+
+        function getWheelBackdrop(size) {
+            if (cachedWheelCanvas && cachedWheelCanvas.width === size && cachedWheelSpace === state.space) {
+                return cachedWheelCanvas;
+            }
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const g = c.getContext('2d');
+            const img = g.createImageData(size, size);
+            const d = img.data;
+            const cx = size * 0.5, cy = size * 0.5;
+            const radius = size * 0.44;
+
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const dx = x - cx, dy = y - cy;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > radius + 1.5) continue;
+
+                    const normR = Math.min(1, dist / radius);
+                    const deg = mod360((Math.atan2(dy, dx) * 180) / Math.PI + 90);
+                    const rgbH = state.space === 'ryb' ? rybHueToRgb(deg) : deg;
+                    const rgb = hsvToRgb(rgbH, normR, 0.85);
+
+                    const ringFade = normR > 0.9 ? 0.52 : 0.14 + normR * 0.16;
+                    const bg = 28;
+                    const alpha = dist > radius ? clamp(1 - (dist - radius) / 1.5, 0, 1) : 1;
+
+                    const idx = (y * size + x) * 4;
+                    d[idx]     = Math.round(bg + (rgb[0] - bg) * ringFade);
+                    d[idx + 1] = Math.round(bg + (rgb[1] - bg) * ringFade);
+                    d[idx + 2] = Math.round(bg + (rgb[2] - bg) * ringFade);
+                    d[idx + 3] = Math.round(alpha * 255);
+                }
+            }
+            g.putImageData(img, 0, 0);
+
+            g.save();
+            g.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+            g.lineWidth = 1;
+            [0.33, 0.66, 0.9, 1.0].forEach(r => {
+                g.beginPath();
+                g.arc(cx, cy, radius * r, 0, Math.PI * 2);
+                g.stroke();
+            });
+            for (let a = 0; a < 360; a += 30) {
+                const rad = ((a - 90) * Math.PI) / 180;
+                g.beginPath();
+                g.moveTo(cx, cy);
+                g.lineTo(cx + Math.cos(rad) * radius, cy + Math.sin(rad) * radius);
+                g.stroke();
+            }
+
+            const labels = state.space === 'ryb'
+                ? [[0,'R'],[60,'O'],[120,'Y'],[180,'G'],[240,'B'],[300,'V']]
+                : [[0,'R'],[60,'Y'],[120,'G'],[180,'C'],[240,'B'],[300,'M']];
+            g.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            g.font = `600 ${Math.round(size * 0.032)}px Inter, sans-serif`;
+            g.textAlign = 'center';
+            g.textBaseline = 'middle';
+            labels.forEach(([deg, txt]) => {
+                const rad = ((deg - 90) * Math.PI) / 180;
+                const lr = radius + size * 0.038;
+                g.fillText(txt, cx + Math.cos(rad) * lr, cy + Math.sin(rad) * lr);
+            });
+            g.restore();
+
+            cachedWheelCanvas = c;
+            cachedWheelSpace = state.space;
+            return c;
+        }
+
+        /* === Draw Photo with Optional Color Theory Isolation Mask === */
+        function drawIsolatedPhoto(targetCtx, x, y, w, h) {
+            if (state.isolate === 'all' && selectedSwatchIdx < 0) {
+                targetCtx.drawImage(fullSource, x, y, w, h);
+                return;
+            }
+
+            const tmp = document.createElement('canvas');
+            tmp.width = Math.max(1, Math.round(w));
+            tmp.height = Math.max(1, Math.round(h));
+            const tCtx = tmp.getContext('2d', { willReadFrequently: true });
+            tCtx.drawImage(fullSource, 0, 0, tmp.width, tmp.height);
+            const img = tCtx.getImageData(0, 0, tmp.width, tmp.height);
+            const d = img.data;
+
+            const selRgb = selectedSwatchIdx >= 0 && analysis.palette[selectedSwatchIdx]
+                ? analysis.palette[selectedSwatchIdx].rgb
+                : null;
+
+            for (let i = 0; i < d.length; i += 4) {
+                if (d[i + 3] === 0) continue;
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                const hsv = rgbToHsv(r, g, b);
+                let keep = false;
+
+                if (selRgb) {
+                    const dist = Math.hypot(r - selRgb[0], g - selRgb[1], b - selRgb[2]);
+                    keep = dist < 68;
+                } else if (state.isolate === 'warm') {
+                    keep = hsv.chroma >= 0.13 && isWarmHue(hsv.h);
+                } else if (state.isolate === 'cool') {
+                    keep = hsv.chroma >= 0.13 && !isWarmHue(hsv.h);
+                } else if (state.isolate === 'vivid') {
+                    keep = hsv.chroma >= 0.44;
+                } else if (state.isolate === 'darks') {
+                    keep = hsv.lum <= 0.34;
+                } else if (state.isolate === 'lights') {
+                    keep = hsv.lum >= 0.66;
+                }
+
+                if (!keep) {
+                    const gray = Math.round((0.299 * r + 0.587 * g + 0.114 * b) * 0.42 + 18);
+                    d[i] = gray; d[i + 1] = gray; d[i + 2] = gray;
+                }
+            }
+            tCtx.putImageData(img, 0, 0);
+            targetCtx.drawImage(tmp, x, y, w, h);
+        }
+
+        /* === Draw Color Wheel Gamut Scatter + Hull + Harmony Peaks === */
+        function drawWheelPlot(targetCtx, cx, cy, size) {
+            const backdrop = getWheelBackdrop(size);
+            targetCtx.drawImage(backdrop, cx - size / 2, cy - size / 2);
+
+            const radius = size * 0.44 * 0.9;
+            const dotScale = (state.density / 100);
+            const maxCount = Math.max(1, ...analysis.cells.map(c => c.count));
+
+            analysis.cells.forEach(c => {
+                const px = cx + c.ux * radius;
+                const py = cy + c.uy * radius;
+                const norm = Math.sqrt(c.count / maxCount);
+                const r = clamp((1.6 + norm * 3.8) * (size / 420) * Math.sqrt(dotScale), 1.1, 7.5);
+                const alpha = clamp((0.42 + norm * 0.58) * dotScale, 0.25, 1);
+                targetCtx.fillStyle = `rgba(${c.rgb[0]},${c.rgb[1]},${c.rgb[2]},${alpha.toFixed(2)})`;
+                targetCtx.beginPath();
+                targetCtx.arc(px, py, r, 0, Math.PI * 2);
+                targetCtx.fill();
+            });
+
+            if (state.showHull && analysis.hull.length >= 3) {
+                targetCtx.save();
+                targetCtx.beginPath();
+                analysis.hull.forEach(([ux, uy], i) => {
+                    const px = cx + ux * radius;
+                    const py = cy + uy * radius;
+                    if (i === 0) targetCtx.moveTo(px, py);
+                    else targetCtx.lineTo(px, py);
+                });
+                targetCtx.closePath();
+                targetCtx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                targetCtx.fill();
+                targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+                targetCtx.lineWidth = Math.max(1.5, size * 0.0045);
+                targetCtx.stroke();
+                targetCtx.restore();
+            }
+
+            if (state.showPeaks && analysis.harmony.peaks.length > 0) {
+                targetCtx.save();
+                analysis.harmony.peaks.forEach(pk => {
+                    const rad = ((pk.angle - 90) * Math.PI) / 180;
+                    const x1 = cx + Math.cos(rad) * (radius * 1.06);
+                    const y1 = cy + Math.sin(rad) * (radius * 1.06);
+                    targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                    targetCtx.setLineDash([4, 4]);
+                    targetCtx.lineWidth = 1.5;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(cx, cy);
+                    targetCtx.lineTo(x1, y1);
+                    targetCtx.stroke();
+                });
+                targetCtx.restore();
+            }
+
+            if (selectedSwatchIdx >= 0 && analysis.palette[selectedSwatchIdx]) {
+                const sw = analysis.palette[selectedSwatchIdx];
+                const wh = wheelHue(sw.hsv.h);
+                const rad = ((wh - 90) * Math.PI) / 180;
+                const px = cx + Math.cos(rad) * sw.hsv.chroma * radius;
+                const py = cy + Math.sin(rad) * sw.hsv.chroma * radius;
+                targetCtx.save();
+                targetCtx.fillStyle = sw.hex;
+                targetCtx.strokeStyle = '#FFFFFF';
+                targetCtx.lineWidth = 3;
+                targetCtx.beginPath();
+                targetCtx.arc(px, py, Math.max(7, size * 0.022), 0, Math.PI * 2);
+                targetCtx.fill();
+                targetCtx.stroke();
+                targetCtx.restore();
+            }
+        }
+
+        /* === Render Full Study Card, Wheel Only, or Photo Only === */
+        function renderCanvas(targetCanvas, targetCtx, scaleMult) {
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+
+            if (state.view === 'wheel') {
+                const size = Math.round(760 * scaleMult);
+                targetCanvas.width = size;
+                targetCanvas.height = size;
+                targetCtx.fillStyle = '#141417';
+                targetCtx.fillRect(0, 0, size, size);
+                drawWheelPlot(targetCtx, size / 2, size / 2, Math.round(size * 0.92));
+                return;
+            }
+
+            if (state.view === 'photo') {
+                const maxD = Math.round(920 * scaleMult);
+                const s = Math.min(1, maxD / Math.max(natW, natH));
+                const pw = Math.round(natW * s);
+                const ph = Math.round(natH * s);
+                targetCanvas.width = pw;
+                targetCanvas.height = ph;
+                drawIsolatedPhoto(targetCtx, 0, 0, pw, ph);
+                return;
+            }
+
+            // === STUDY CARD LAYOUT (Clean Vertical Spacing in Footer) ===
+            const W = Math.round(1200 * scaleMult);
+            const H = Math.round(760 * scaleMult);
+            const pad = Math.round(28 * scaleMult);
+            const footerH = Math.round(152 * scaleMult);
+            const topAreaH = H - pad * 2 - footerH;
+
+            targetCanvas.width = W;
+            targetCanvas.height = H;
+            targetCtx.fillStyle = '#141417';
+            targetCtx.fillRect(0, 0, W, H);
+
+            // Right wheel panel dimensions
+            const wheelSize = Math.round(Math.min(topAreaH * 0.98, W * 0.44));
+            const photoMaxW = W - pad * 3 - wheelSize;
+            const photoScale = Math.min(photoMaxW / natW, topAreaH / natH);
+            const pw = Math.round(natW * photoScale);
+            const ph = Math.round(natH * photoScale);
+            const px = pad + Math.round((photoMaxW - pw) / 2);
+            const py = pad + Math.round((topAreaH - ph) / 2);
+
+            drawIsolatedPhoto(targetCtx, px, py, pw, ph);
+            targetCtx.strokeStyle = 'rgba(255,255,255,0.14)';
+            targetCtx.lineWidth = Math.max(1, scaleMult);
+            targetCtx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+
+            const wheelCx = W - pad - wheelSize / 2;
+            const wheelCy = pad + topAreaH / 2;
+            drawWheelPlot(targetCtx, wheelCx, wheelCy, wheelSize);
+
+            // Bottom Studio Footer
+            const footY = H - footerH;
+            targetCtx.fillStyle = '#1C1C20';
+            targetCtx.fillRect(0, footY, W, footerH);
+            targetCtx.fillStyle = '#2E2E35';
+            targetCtx.fillRect(0, footY, W, Math.max(1, scaleMult));
+
+            // Footer Left: Palette Swatches + Non-Overlapping HEX & Summary Rows
+            const swTop = footY + Math.round(20 * scaleMult);
+            const swAreaW = Math.round(W * 0.57);
+            const swCount = analysis.palette.length;
+            const gap = Math.round((swCount > 10 ? 5 : 8) * scaleMult);
+            const swW = (swAreaW - gap * (swCount - 1)) / Math.max(1, swCount);
+            const swH = Math.round(48 * scaleMult);
+            const hexY = swTop + swH + Math.round(16 * scaleMult);
+            const captionY = footY + Math.round(122 * scaleMult);
+            const hexFontPx = Math.round((swCount > 10 ? 8.2 : (swCount > 8 ? 9.2 : 10.5)) * scaleMult);
+
+            targetCtx.save();
+            targetCtx.textBaseline = 'middle';
+
+            analysis.palette.forEach((item, idx) => {
+                const sx = pad + idx * (swW + gap);
+                targetCtx.fillStyle = item.hex;
+                targetCtx.fillRect(sx, swTop, swW, swH);
+                if (selectedSwatchIdx === idx) {
+                    targetCtx.strokeStyle = '#FFFFFF';
+                    targetCtx.lineWidth = Math.max(2, 2 * scaleMult);
+                    targetCtx.strokeRect(sx, swTop, swW, swH);
+                }
+                targetCtx.fillStyle = '#E4E4E7';
+                targetCtx.font = `500 ${hexFontPx}px Inter, sans-serif`;
+                targetCtx.textAlign = 'center';
+                targetCtx.fillText(item.hex, sx + swW / 2, hexY);
+            });
+
+            targetCtx.font = `600 ${Math.round(11 * scaleMult)}px Inter, sans-serif`;
+            targetCtx.fillStyle = '#A1A1AA';
+            targetCtx.textAlign = 'left';
+            targetCtx.fillText(
+                `${analysis.harmony.name.toUpperCase()}  ·  ${state.space.toUpperCase()} WHEEL  ·  GAMUT ${analysis.gamutPct}%`,
+                pad,
+                captionY
+            );
+
+            // Footer Right: Value Key Histogram + Aligned Bottom Caption
+            const histX = pad + swAreaW + Math.round(32 * scaleMult);
+            const histW = W - histX - pad;
+            const histTop = swTop;
+            const histH = Math.round(68 * scaleMult);
+            const maxBin = Math.max(1, ...analysis.valBins);
+            const barW = histW / 24;
+
+            for (let b = 0; b < 24; b++) {
+                const bh = (analysis.valBins[b] / maxBin) * histH;
+                const shade = Math.round(45 + (b / 23) * 205);
+                targetCtx.fillStyle = `rgb(${shade},${shade},${shade})`;
+                targetCtx.fillRect(histX + b * barW, histTop + histH - bh, Math.max(1, barW - 2 * scaleMult), bh);
+            }
+
+            targetCtx.fillStyle = '#A1A1AA';
+            targetCtx.font = `600 ${Math.round(11 * scaleMult)}px Inter, sans-serif`;
+            targetCtx.textAlign = 'left';
+            targetCtx.fillText(
+                `VALUE: ${analysis.valueKey.toUpperCase()}  ·  WARM ${analysis.warmPct}% / COOL ${analysis.coolPct}%`,
+                histX,
+                captionY
+            );
+            targetCtx.restore();
+        }
+
+        /* === Built-In Impressionist Sunset Canal Sample === */
+        function createSampleCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 960;
+            c.height = 720;
+            const g = c.getContext('2d');
+
+            const sky = g.createLinearGradient(0, 0, 960, 460);
+            sky.addColorStop(0, '#1B3A63');
+            sky.addColorStop(0.42, '#4A6E8C');
+            sky.addColorStop(0.75, '#D98E54');
+            sky.addColorStop(1, '#F7CE76');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, 960, 460);
+
+            const sun = g.createRadialGradient(710, 350, 15, 710, 350, 210);
+            sun.addColorStop(0, '#FFF8D6');
+            sun.addColorStop(0.45, '#F5A642');
+            sun.addColorStop(1, 'rgba(230, 110, 50, 0)');
+            g.fillStyle = sun;
+            g.beginPath();
+            g.arc(710, 350, 210, 0, Math.PI * 2);
+            g.fill();
+
+            g.fillStyle = '#2B3F5E';
+            g.beginPath();
+            g.arc(380, 370, 82, Math.PI, 0);
+            g.lineTo(462, 460);
+            g.lineTo(298, 460);
+            g.closePath();
+            g.fill();
+            g.fillRect(495, 210, 42, 250);
+            g.beginPath();
+            g.moveTo(490, 210); g.lineTo(516, 155); g.lineTo(542, 210);
+            g.closePath();
+            g.fill();
+
+            g.fillStyle = '#162740';
+            g.fillRect(0, 220, 270, 250);
+            g.fillStyle = '#B85D3B';
+            g.fillRect(235, 240, 48, 230);
+            g.fillStyle = '#F7C65E';
+            [[65,280],[125,280],[185,280],[65,355],[125,355]].forEach(([wx, wy]) => {
+                g.fillRect(wx, wy, 26, 38);
+            });
+
+            const water = g.createLinearGradient(0, 460, 0, 720);
+            water.addColorStop(0, '#2A4E75');
+            water.addColorStop(0.55, '#183354');
+            water.addColorStop(1, '#0E1F36');
+            g.fillStyle = water;
+            g.fillRect(0, 460, 960, 260);
+
+            for (let y = 472; y < 705; y += 11) {
+                const t = (y - 472) / 235;
+                const w = 180 + Math.sin(y * 0.4) * 55 + t * 140;
+                g.fillStyle = t < 0.45 ? 'rgba(247, 185, 86, 0.78)' : 'rgba(224, 114, 58, 0.62)';
+                g.fillRect(710 - w / 2, y, w, 6);
+            }
+
+            g.fillStyle = '#121A26';
+            g.beginPath();
+            g.moveTo(220, 610);
+            g.quadraticCurveTo(380, 668, 565, 596);
+            g.lineTo(548, 632);
+            g.quadraticCurveTo(380, 686, 238, 636);
+            g.closePath();
+            g.fill();
+
+            return c;
+        }
+
+        function renderSidebarPalette() {
+            const frag = document.createDocumentFragment();
+            analysis.palette.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'swatch-card' + (selectedSwatchIdx === idx ? ' is-selected' : '');
+                btn.title = `Isolate & Copy ${item.hex}`;
+
+                const sq = document.createElement('span');
+                sq.className = 'swatch-square';
+                sq.style.backgroundColor = item.hex;
+
+                const meta = document.createElement('span');
+                meta.className = 'swatch-meta';
+
+                const hexEl = document.createElement('span');
+                hexEl.className = 'swatch-hex';
+                hexEl.textContent = item.hex;
+
+                const pctEl = document.createElement('span');
+                pctEl.className = 'swatch-pct';
+                pctEl.textContent = `${Math.round(item.pct)}%`;
+
+                meta.appendChild(hexEl);
+                meta.appendChild(pctEl);
+                btn.appendChild(sq);
+                btn.appendChild(meta);
+
+                btn.addEventListener('click', () => {
+                    if (selectedSwatchIdx === idx) {
+                        selectedSwatchIdx = -1;
+                        showToast('Swatch isolation cleared');
+                    } else {
+                        selectedSwatchIdx = idx;
+                        state.isolate = 'all';
+                        if (navigator.clipboard) navigator.clipboard.writeText(item.hex);
+                        showToast(`Isolated & copied ${item.hex}`);
+                    }
+                    renderUI();
+                });
+                frag.appendChild(btn);
+            });
+            paletteGrid.replaceChildren(frag);
+        }
+
+        function renderUI() {
+            if (!analysis) return;
+
+            renderCanvas(canvas, ctx, 1);
+            renderSidebarPalette();
+
+            harmonyTitle.textContent = analysis.harmony.name;
+            harmonyDesc.textContent = analysis.harmony.desc;
+            valueKeyVal.textContent = analysis.valueKey;
+            valueKeySub.textContent = `Avg ${Math.round(analysis.avgLum * 100)}% L`;
+            gamutAreaVal.textContent = `${analysis.gamutPct}%`;
+            gamutAreaSub.textContent = analysis.gamutPct < 22 ? 'Tight / Focused' : (analysis.gamutPct < 45 ? 'Balanced Gamut' : 'Wide / Vibrant');
+
+            barWarm.style.width = `${analysis.warmPct}%`;
+            barNeutral.style.width = `${analysis.neutPct}%`;
+            barCool.style.width = `${analysis.coolPct}%`;
+            lblWarm.textContent = `Warm ${analysis.warmPct}%`;
+            lblNeutral.textContent = `Neut ${analysis.neutPct}%`;
+            lblCool.textContent = `Cool ${analysis.coolPct}%`;
+
+            viewBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.view === state.view));
+            spaceBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.space === state.space));
+            isoBtns.forEach(btn => btn.classList.toggle('is-active', selectedSwatchIdx < 0 && btn.dataset.iso === state.isolate));
+            toggleHullBtn.classList.toggle('is-active', state.showHull);
+            togglePeaksBtn.classList.toggle('is-active', state.showPeaks);
+
+            densityLabel.textContent = `Plot Brightness ${state.density}%`;
+            colorsLabel.textContent = `Key Swatches ${state.swatchCount}`;
+
+            stageMeta.textContent = `${sourceName.toUpperCase()} · ${analysis.harmony.name.toUpperCase()} · ${state.space.toUpperCase()} WHEEL`;
+        }
+
+        function recompute() {
+            selectedSwatchIdx = -1;
+            analysis = analyzeImage();
+            renderUI();
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    fullSource = img;
+                    sourceName = (file.name || 'artwork').replace(/\.[^.]+$/, '');
+                    recompute();
+                    showToast(`Analyzed ${img.naturalWidth} × ${img.naturalHeight}`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function exportStudy(format) {
+            if (!analysis) return;
+            const out = document.createElement('canvas');
+            const oCtx = out.getContext('2d');
+            renderCanvas(out, oCtx, 1.8);
+
+            const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+            const ext = format === 'jpg' ? 'jpg' : 'png';
+            const a = document.createElement('a');
+            a.download = `${sourceName}-color-study-${state.space}.${ext}`;
+            a.href = out.toDataURL(mime, 0.94);
+            a.click();
+            showToast(`Exported ${out.width}×${out.height} ${ext.toUpperCase()}`);
+        }
+
+        /* === Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            Object.assign(state, {
+                view: 'study', space: 'ryb', isolate: 'all',
+                showHull: true, showPeaks: true, density: 100, swatchCount: 8
+            });
+            densitySlider.value = 100;
+            colorsSlider.value = 8;
+            recompute();
+            showToast('Reset to defaults');
+        });
+
+        viewBtns.forEach(btn => btn.addEventListener('click', () => { state.view = btn.dataset.view; renderUI(); }));
+        spaceBtns.forEach(btn => btn.addEventListener('click', () => { state.space = btn.dataset.space; recompute(); }));
+        isoBtns.forEach(btn => btn.addEventListener('click', () => {
+            selectedSwatchIdx = -1;
+            state.isolate = btn.dataset.iso;
+            renderUI();
+        }));
+
+        toggleHullBtn.addEventListener('click', () => { state.showHull = !state.showHull; renderUI(); });
+        togglePeaksBtn.addEventListener('click', () => { state.showPeaks = !state.showPeaks; renderUI(); });
+
+        densitySlider.addEventListener('input', () => { state.density = parseInt(densitySlider.value, 10); renderUI(); });
+        colorsSlider.addEventListener('input', () => {
+            state.swatchCount = parseInt(colorsSlider.value, 10);
+            recompute();
+        });
+
+        document.getElementById('copy-all-btn').addEventListener('click', () => {
+            if (!analysis) return;
+            const list = analysis.palette.map(p => p.hex).join(', ');
+            if (navigator.clipboard) navigator.clipboard.writeText(list);
+            showToast(`Copied ${analysis.palette.length} HEX colors!`);
+        });
+
+        document.getElementById('download-png-btn').addEventListener('click', () => exportStudy('png'));
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportStudy('jpg'));
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.remove('is-dragging'); });
+        });
+        stage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { loadFile(item.getAsFile()); break; }
+            }
+        });
+
+        fullSource = createSampleCanvas();
+        recompute();
+    })();
+    </script>
+</body>
+</html>
