@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Halftone Effect Generator – CMYK, Risograph &amp; Pop Art Dots (PNG + SVG)</title>
+    <meta name="description" content="Convert any photo into crisp halftone dots, CMYK offset print rosettes, 2-color Risograph prints, or engraving lines online for free. Customize dot size, screen angle, ink colors, transparent background, and export lossless PNG or vector SVG.">
+    <link rel="canonical" href="https://colorwheel.app/tools/halftone-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/halftone-generator/">
+    <meta property="og:title" content="Free Halftone &amp; CMYK Print Effect Generator – PNG &amp; Vector SVG">
+    <meta property="og:description" content="Turn photos into comic book halftones, 4-plate CMYK offset prints, or 2-ink Risograph artwork with dots, squares, diamonds, or lines. Export high-res PNG or editable SVG locally in your browser.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Halftone, CMYK &amp; Risograph Effect Generator">
+    <meta name="twitter:description" content="Create comic halftone dots, CMYK rosettes, and Risograph prints online with live sliders and vector SVG + transparent PNG export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Halftone & CMYK Effect Generator",
+          "url": "https://colorwheel.app/tools/halftone-generator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based halftone effect generator. Convert photos into monochrome screenprint halftones, 4-plate CMYK offset rosettes, or 2-color Risograph prints using circle dots, squares, diamonds, or engraving lines, with transparent PNG and vector SVG export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Halftone Generator",
+              "item": "https://colorwheel.app/tools/halftone-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I export halftone dots as a scalable vector SVG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click SVG under Download to export crisp mathematical vector shapes (circles, squares, diamonds, or engraving lines) ready to open in Adobe Illustrator, Figma, Inkscape, or vinyl and screenprinting software."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does CMYK halftone mode work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CMYK mode separates your image into Cyan, Magenta, Yellow, and Black ink plates screened at traditional commercial offset angles (15°, 75°, 0°, and 45°) and blended multiplicatively to produce authentic vintage newspaper and comic rosette patterns."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I make a transparent halftone for T-shirts or screenprinting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Select MONO mode, set your desired Dot Size and Screen Angle (45° is standard for screenprinting), enable ALPHA BG to remove the paper background, and click PNG or SVG under Download."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my uploaded images sent to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Every halftone pass and vector SVG export runs 100% locally inside your browser using HTML5 Canvas. Your artwork never leaves your device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            width: 100%;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 9px 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .tool-text-field {
+            all: unset;
+            display: block;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 8px;
+            font-weight: 600;
+            font-size: 12px;
+            width: 100%;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .tool-text-field:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 11px 0 4px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* === Full-Viewport Studio Layout (Canvas Left, Scrollable Controls Right) === */
+        .tool-workspace {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: grid;
+            grid-template-columns: 1fr 336px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            background-color: var(--color-bg);
+            padding: 18px 18px 28px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 16px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            border-left: 1px solid rgba(29, 29, 31, 0.14);
+        }
+
+        .control-group {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .control-group + .control-group {
+            padding-top: 16px;
+            border-top: 1px solid rgba(29, 29, 31, 0.1);
+        }
+
+        .control-group[hidden] {
+            display: none;
+        }
+
+        .slider-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .color-row {
+            display: grid;
+            grid-template-columns: 32px 1fr 28px 28px 28px;
+            gap: 5px;
+            align-items: stretch;
+        }
+
+        .swatch-preview {
+            width: 32px;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.25);
+            box-sizing: border-box;
+        }
+
+        .swatch-btn {
+            all: unset;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.25);
+        }
+
+        .swatch-btn.is-active {
+            box-shadow: inset 0 0 0 2px var(--color-text), inset 0 0 0 4px white;
+        }
+
+        /* Canvas Stage with Checkerboard for Alpha BG */
+        .canvas-stage {
+            background-color: #18181B;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 38px 22px 22px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .stage-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #A1A1AA;
+            background-color: #1F1F23;
+            border-bottom: 1px solid #2C2C31;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+            background-image:
+                linear-gradient(45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(-45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #2d2d32 75%),
+                linear-gradient(-45deg, transparent 75%, #2d2d32 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #202024;
+        }
+
+        #halftone-canvas {
+            max-width: 100%;
+            max-height: calc(100dvh - 114px);
+            display: block;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 16px;
+            background-color: rgba(29, 29, 31, 0.88);
+            border: 2px dashed white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 20;
+        }
+
+        .canvas-stage.is-dragging .drop-overlay {
+            opacity: 1;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-workspace {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+            .controls-panel {
+                height: auto;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.14);
+                overflow-y: visible;
+                padding: 18px 16px 28px;
+            }
+            .canvas-stage {
+                min-height: 46dvh;
+                padding: 40px 12px 14px;
+            }
+            #halftone-canvas {
+                max-height: 55dvh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Viewport Tool Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left Interactive Canvas Stage -->
+        <section id="stage" class="canvas-stage" aria-label="Halftone Preview Canvas">
+            <div class="stage-bar">
+                <span id="stage-meta">SAMPLE POP ART · CMYK · 10PX DOT</span>
+                <span>DROP OR PASTE IMAGE ANYWHERE</span>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="halftone-canvas"></canvas>
+            </div>
+            <div class="drop-overlay">Drop Photo for Halftone</div>
+        </section>
+
+        <!-- Right Scrollable Control Panel -->
+        <aside class="controls-panel" aria-label="Halftone Controls">
+            <input type="file" id="file-input" accept="image/*" hidden>
+
+            <!-- Upload -->
+            <div class="control-group">
+                <div class="btn-row">
+                    <button id="upload-btn" class="tool-button primary-btn" type="button">UPLOAD PHOTO</button>
+                    <button id="reset-btn" class="tool-button half-btn" type="button" style="flex: 0 0 74px;">RESET</button>
+                </div>
+            </div>
+
+            <!-- Print Process Mode -->
+            <div class="control-group">
+                <span class="slider-caption">Print Process</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-mode="mono" type="button">MONO</button>
+                    <button class="tool-button half-btn is-active" data-mode="cmyk" type="button">CMYK</button>
+                    <button class="tool-button half-btn" data-mode="riso" type="button">RISO 2-INK</button>
+                </div>
+            </div>
+
+            <!-- Halftone Screen Shape -->
+            <div class="control-group">
+                <span class="slider-caption">Screen Shape</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-shape="dot" type="button">DOT</button>
+                    <button class="tool-button half-btn" data-shape="square" type="button">SQUARE</button>
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-shape="diamond" type="button">DIAMOND</button>
+                    <button class="tool-button half-btn" data-shape="line" type="button">LINE</button>
+                </div>
+            </div>
+
+            <!-- Screen Sliders -->
+            <div class="control-group">
+                <div class="slider-stack">
+                    <div class="slider-col">
+                        <span id="size-label" class="slider-caption">Dot Size 10px</span>
+                        <input type="range" class="slider" id="size-slider" min="5" max="28" step="1" value="10" aria-label="Halftone Dot Size">
+                    </div>
+                    <div class="slider-col">
+                        <span id="angle-label" class="slider-caption">Screen Angle 15°</span>
+                        <input type="range" class="slider" id="angle-slider" min="0" max="90" step="1" value="15" aria-label="Halftone Screen Angle">
+                    </div>
+                    <div class="slider-col">
+                        <span id="contrast-label" class="slider-caption">Contrast 115%</span>
+                        <input type="range" class="slider" id="contrast-slider" min="60" max="200" step="5" value="115" aria-label="Image Contrast">
+                    </div>
+                    <div class="slider-col">
+                        <span id="spread-label" class="slider-caption">Ink Gain 105%</span>
+                        <input type="range" class="slider" id="spread-slider" min="65" max="145" step="5" value="105" aria-label="Ink Spread Gain">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ink & Paper Colors -->
+            <div id="ink1-group" class="control-group" hidden>
+                <span id="ink1-caption" class="slider-caption">Ink Color</span>
+                <div class="color-row">
+                    <div id="ink1-preview" class="swatch-preview" style="background:#1D1D1F;"></div>
+                    <input type="text" id="ink1-input" class="tool-text-field" value="#1D1D1F" aria-label="Primary Ink HEX Color">
+                    <button class="swatch-btn is-active" data-target="ink1" data-hex="#1D1D1F" style="background:#1D1D1F" title="Black Ink" type="button"></button>
+                    <button class="swatch-btn" data-target="ink1" data-hex="#0066B3" style="background:#0066B3" title="Riso Blue" type="button"></button>
+                    <button class="swatch-btn" data-target="ink1" data-hex="#007A6E" style="background:#007A6E" title="Riso Teal" type="button"></button>
+                </div>
+            </div>
+
+            <div id="ink2-group" class="control-group" hidden>
+                <span class="slider-caption">Second Riso Ink</span>
+                <div class="color-row">
+                    <div id="ink2-preview" class="swatch-preview" style="background:#FF4C65;"></div>
+                    <input type="text" id="ink2-input" class="tool-text-field" value="#FF4C65" aria-label="Secondary Risograph Ink HEX Color">
+                    <button class="swatch-btn is-active" data-target="ink2" data-hex="#FF4C65" style="background:#FF4C65" title="Fluorescent Pink" type="button"></button>
+                    <button class="swatch-btn" data-target="ink2" data-hex="#FF6A2B" style="background:#FF6A2B" title="Bright Red Orange" type="button"></button>
+                    <button class="swatch-btn" data-target="ink2" data-hex="#FFB800" style="background:#FFB800" title="Sunflower Yellow" type="button"></button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="slider-caption">Paper Background</span>
+                <div class="color-row">
+                    <div id="paper-preview" class="swatch-preview" style="background:#F7F3E9;"></div>
+                    <input type="text" id="paper-input" class="tool-text-field" value="#F7F3E9" aria-label="Paper Background HEX Color">
+                    <button class="swatch-btn is-active" data-target="paper" data-hex="#F7F3E9" style="background:#F7F3E9" title="Warm Newsprint" type="button"></button>
+                    <button class="swatch-btn" data-target="paper" data-hex="#FFFFFF" style="background:#FFFFFF" title="Pure White" type="button"></button>
+                    <button class="swatch-btn" data-target="paper" data-hex="#18181B" style="background:#18181B" title="Dark Paper" type="button"></button>
+                </div>
+                <div class="btn-row">
+                    <button id="invert-btn" class="tool-button half-btn" type="button" title="Invert light and shadow dot sizes">INVERT</button>
+                    <button id="alpha-btn" class="tool-button half-btn" type="button" title="Transparent background for screenprinting and PNG overlays">ALPHA BG</button>
+                    <button id="compare-btn" class="tool-button half-btn" type="button" title="Press and hold to view original image">COMPARE</button>
+                </div>
+            </div>
+
+            <!-- Export (PNG, Vector SVG, JPG) -->
+            <div class="control-group">
+                <span class="slider-caption">Download</span>
+                <div class="btn-row">
+                    <button id="download-png-btn" class="tool-button primary-btn half-btn" type="button">PNG</button>
+                    <button id="download-svg-btn" class="tool-button half-btn" type="button" title="Export crisp editable vector SVG">SVG</button>
+                    <button id="download-jpg-btn" class="tool-button half-btn" type="button">JPG</button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Halftone Effect Generator – CMYK Offset, Risograph &amp; Vector SVG</h1>
+            <p>
+                Transform any photo or graphic into authentic <strong>halftone art</strong> right in your browser. Switch between classic <strong>Monochrome screenprint dots</strong>, commercial <strong>4-plate CMYK offset rosettes</strong>, and <strong>2-ink Risograph prints</strong>. Choose from <strong>Dot, Square, Diamond, or Engraving Line</strong> screens, toggle a <strong>transparent PNG background</strong> for apparel and stickers, or download a pure mathematical <strong>vector SVG</strong> for Adobe Illustrator and Figma—100% private with zero uploads.
+            </p>
+
+            <h2>Print Modes &amp; Traditional Screen Angles</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Screen Angles</th>
+                        <th>Best Creative Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CMYK (4-Plate Offset)</strong></td>
+                        <td>Cyan <code>15°</code>, Magenta <code>75°</code>, Yellow <code>0°</code>, Black <code>45°</code></td>
+                        <td>Vintage comic books, retro magazine posters, pop art, and newsprint typography</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RISO 2-INK</strong></td>
+                        <td>Primary Ink at <code>Angle</code>, Second Ink at <code>Angle + 30°</code></td>
+                        <td>Indie zines, Risograph posters, gig flyers, and bold two-tone editorial illustrations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MONO (1-Ink)</strong></td>
+                        <td>Custom <code>0° – 90°</code> (<code>45°</code> classic screenprint)</td>
+                        <td>T-shirt screenprinting films, engraving/woodcut lines, and high-contrast portraits</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Tips for Screenprinting &amp; Vector SVG Export</h2>
+            <ul>
+                <li><strong>For T-shirt &amp; apparel films:</strong> Switch to <strong>MONO</strong>, set <strong>Screen Angle</strong> to <code>45°</code>, enable <strong>ALPHA BG</strong>, and export as <strong>PNG</strong> or <strong>SVG</strong> for razor-sharp transparent dots.</li>
+                <li><strong>For engraving or woodcut portraits:</strong> Choose <strong>MONO</strong> with the <strong>LINE</strong> shape and set Screen Angle to <code>0°</code> (horizontal) or <code>30°</code> (diagonal etching).</li>
+                <li><strong>For editable vector files:</strong> Click <strong>SVG</strong> under Download—every halftone dot or line is saved as a clean geometric vector element that scales infinitely without pixelation.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why do CMYK halftones use different angles for each ink?</h3>
+            <p>
+                Commercial offset presses rotate Cyan (<code>15°</code>), Magenta (<code>75°</code>), Yellow (<code>0°</code>), and Black (<code>45°</code>) to prevent distracting moiré interference patterns, forming the classic tiny circular rosette texture visible in vintage printmaking.
+            </p>
+
+            <h3>Will SVG export preserve CMYK and Risograph color blending?</h3>
+            <p>
+                Yes. Each ink plate is exported inside its own grouped <code>&lt;g&gt;</code> layer with <code>mix-blend-mode: multiply</code>, so you can toggle, recolor, or separate individual ink plates directly inside Illustrator, Figma, or Inkscape.
+            </p>
+
+            <h3>Are my uploaded photos uploaded to a server?</h3>
+            <p>
+                No. All image sampling, canvas rendering, and SVG generation run 100% locally in your browser.
+            </p>
+
+            <h2>Explore More Free Print &amp; Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
+                <a href="/tools/photo-to-line-art/" class="link-button">Photo to Line Art</a>
+                <a href="/tools/pixel-art-converter/" class="link-button">Pixel Art Converter</a>
+                <a href="/tools/paint-by-numbers-generator/" class="link-button">Paint by Numbers Generator</a>
+                <a href="/tools/image-color-replacer/" class="link-button">Image Color Replacer</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const canvas = document.getElementById('halftone-canvas');
+        const ctx = canvas.getContext('2d');
+        const stage = document.getElementById('stage');
+        const stageMeta = document.getElementById('stage-meta');
+        const fileInput = document.getElementById('file-input');
+        const toast = document.getElementById('toast');
+
+        const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+        const shapeBtns = Array.from(document.querySelectorAll('[data-shape]'));
+        const swatches = Array.from(document.querySelectorAll('.swatch-btn'));
+
+        const sizeSlider = document.getElementById('size-slider');
+        const angleSlider = document.getElementById('angle-slider');
+        const contrastSlider = document.getElementById('contrast-slider');
+        const spreadSlider = document.getElementById('spread-slider');
+
+        const sizeLabel = document.getElementById('size-label');
+        const angleLabel = document.getElementById('angle-label');
+        const contrastLabel = document.getElementById('contrast-label');
+        const spreadLabel = document.getElementById('spread-label');
+
+        const ink1Group = document.getElementById('ink1-group');
+        const ink2Group = document.getElementById('ink2-group');
+        const ink1Caption = document.getElementById('ink1-caption');
+        const ink1Preview = document.getElementById('ink1-preview');
+        const ink2Preview = document.getElementById('ink2-preview');
+        const paperPreview = document.getElementById('paper-preview');
+        const ink1Input = document.getElementById('ink1-input');
+        const ink2Input = document.getElementById('ink2-input');
+        const paperInput = document.getElementById('paper-input');
+
+        const invertBtn = document.getElementById('invert-btn');
+        const alphaBtn = document.getElementById('alpha-btn');
+        const compareBtn = document.getElementById('compare-btn');
+
+        let fullSource = null;
+        let sourceName = 'sample-pop-art';
+        let previewData = null;
+        let showOriginal = false;
+
+        const state = {
+            mode: 'cmyk',       // 'mono' | 'cmyk' | 'riso'
+            shape: 'dot',       // 'dot' | 'square' | 'diamond' | 'line'
+            dotSize: 10,
+            angle: 15,
+            contrast: 115,
+            spread: 105,
+            ink1: '#1D1D1F',
+            ink2: '#FF4C65',
+            paper: '#F7F3E9',
+            invert: false,
+            alphaBg: false
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
+        }
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return '#' + clean.split('').map(c => c + c).join('').toUpperCase();
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return '#' + clean.toUpperCase();
+            }
+            return null;
+        }
+
+        /* === Built-In Mid-Century Pop-Art Botanical Sample === */
+        function createSampleCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 1000;
+            c.height = 760;
+            const g = c.getContext('2d');
+
+            // Warm vintage poster sky
+            const bg = g.createLinearGradient(0, 0, 1000, 760);
+            bg.addColorStop(0, '#FFE7A8');
+            bg.addColorStop(0.55, '#F9B98A');
+            bg.addColorStop(1, '#E87E6B');
+            g.fillStyle = bg;
+            g.fillRect(0, 0, 1000, 760);
+
+            // Radiant concentric sun disc
+            const sun = g.createRadialGradient(500, 320, 40, 500, 320, 270);
+            sun.addColorStop(0, '#FFFDF0');
+            sun.addColorStop(0.5, '#FFD34E');
+            sun.addColorStop(1, 'rgba(255, 130, 60, 0)');
+            g.fillStyle = sun;
+            g.beginPath();
+            g.arc(500, 320, 270, 0, Math.PI * 2);
+            g.fill();
+
+            // Bold teal diagonal geometric wave
+            const wave = g.createLinearGradient(0, 420, 1000, 760);
+            wave.addColorStop(0, '#008C99');
+            wave.addColorStop(1, '#123A5A');
+            g.fillStyle = wave;
+            g.beginPath();
+            g.moveTo(0, 540);
+            g.bezierCurveTo(260, 430, 560, 620, 1000, 470);
+            g.lineTo(1000, 760);
+            g.lineTo(0, 760);
+            g.closePath();
+            g.fill();
+
+            // Shaded Cobalt-Blue Ceramic Sphere
+            const sphere = g.createRadialGradient(340, 340, 25, 395, 395, 195);
+            sphere.addColorStop(0, '#96E8FF');
+            sphere.addColorStop(0.38, '#1B74C4');
+            sphere.addColorStop(0.82, '#142663');
+            sphere.addColorStop(1, '#09102E');
+            g.fillStyle = sphere;
+            g.beginPath();
+            g.arc(395, 395, 175, 0, Math.PI * 2);
+            g.fill();
+
+            // Shaded Magenta/Coral Pop Sphere
+            const coral = g.createRadialGradient(615, 425, 18, 650, 465, 155);
+            coral.addColorStop(0, '#FFD4DC');
+            coral.addColorStop(0.38, '#F23869');
+            coral.addColorStop(0.85, '#8A123E');
+            coral.addColorStop(1, '#470822');
+            g.fillStyle = coral;
+            g.beginPath();
+            g.arc(650, 465, 138, 0, Math.PI * 2);
+            g.fill();
+
+            // Crisp golden accent moon & geometric silhouette
+            const gold = g.createRadialGradient(695, 220, 10, 715, 240, 88);
+            gold.addColorStop(0, '#FFF8C9');
+            gold.addColorStop(0.6, '#F4A922');
+            gold.addColorStop(1, '#9E4C0B');
+            g.fillStyle = gold;
+            g.beginPath();
+            g.arc(715, 240, 74, 0, Math.PI * 2);
+            g.fill();
+
+            // Foreground cream/ink botanical stems
+            g.fillStyle = '#182436';
+            g.beginPath();
+            g.ellipse(225, 595, 95, 34, -0.45, 0, Math.PI * 2);
+            g.ellipse(790, 610, 110, 36, 0.35, 0, Math.PI * 2);
+            g.fill();
+
+            return c;
+        }
+
+        /* === 5-Point Sample Average from ImageData for Smooth Halftone Tones === */
+        function sampleRgb(imgData, x, y, step) {
+            const w = imgData.width, h = imgData.height, d = imgData.data;
+            const rOff = Math.max(1, Math.round(step * 0.25));
+            const pts = [
+                [x, y],
+                [x - rOff, y],
+                [x + rOff, y],
+                [x, y - rOff],
+                [x, y + rOff]
+            ];
+            let sr = 0, sg = 0, sb = 0, sa = 0, n = 0;
+            for (let i = 0; i < 5; i++) {
+                const px = Math.round(pts[i][0]);
+                const py = Math.round(pts[i][1]);
+                if (px < 0 || py < 0 || px >= w || py >= h) continue;
+                const idx = (py * w + px) * 4;
+                sr += d[idx]; sg += d[idx + 1]; sb += d[idx + 2]; sa += d[idx + 3];
+                n++;
+            }
+            if (n === 0) return null;
+            const a = sa / (n * 255);
+            if (a < 0.08) return null;
+            const cFactor = state.contrast / 100;
+            const adj = (v) => clamp((v / n - 128) * cFactor + 128, 0, 255);
+            return [adj(sr), adj(sg), adj(sb), a];
+        }
+
+        /* === Define Ink Plates for Current Print Mode === */
+        function getPlates() {
+            const baseA = state.angle;
+            if (state.mode === 'mono') {
+                return [{
+                    name: 'Ink',
+                    color: state.ink1,
+                    angle: baseA,
+                    coverage: (r, g, b) => {
+                        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                        return state.invert ? lum : (1 - lum);
+                    }
+                }];
+            }
+            if (state.mode === 'riso') {
+                return [
+                    {
+                        name: 'Riso-Ink-1',
+                        color: state.ink1,
+                        angle: baseA,
+                        coverage: (r, g, b) => {
+                            // Cool/shadow separation (absorbs red)
+                            const v = (0.65 * r + 0.25 * g + 0.10 * b) / 255;
+                            return state.invert ? v : (1 - v);
+                        }
+                    },
+                    {
+                        name: 'Riso-Ink-2',
+                        color: state.ink2,
+                        angle: (baseA + 30) % 180,
+                        coverage: (r, g, b) => {
+                            // Warm/midtone separation (absorbs green)
+                            const v = (0.15 * r + 0.65 * g + 0.20 * b) / 255;
+                            return state.invert ? v : (1 - v);
+                        }
+                    }
+                ];
+            }
+            // Authentic 4-Plate Commercial CMYK Offset (15°, 75°, 0°, 45° shifted by angle offset)
+            const shift = baseA - 15;
+            const toCmyk = (r, g, b) => {
+                let rn = r / 255, gn = g / 255, bn = b / 255;
+                if (state.invert) { rn = 1 - rn; gn = 1 - gn; bn = 1 - bn; }
+                const kRaw = 1 - Math.max(rn, gn, bn);
+                const k = Math.pow(kRaw, 1.35) * 0.85; // Gentle GCR keeps colors vibrant
+                const denom = Math.max(0.001, 1 - k);
+                return [
+                    clamp((1 - rn - k) / denom, 0, 1),
+                    clamp((1 - gn - k) / denom, 0, 1),
+                    clamp((1 - bn - k) / denom, 0, 1),
+                    clamp(k, 0, 1)
+                ];
+            };
+            return [
+                { name: 'Yellow',  color: '#FFE600', angle: (0 + shift + 360) % 180,  coverage: (r, g, b) => toCmyk(r, g, b)[2] },
+                { name: 'Cyan',    color: '#00AEEF', angle: (15 + shift + 360) % 180, coverage: (r, g, b) => toCmyk(r, g, b)[0] },
+                { name: 'Magenta', color: '#EC008C', angle: (75 + shift + 360) % 180, coverage: (r, g, b) => toCmyk(r, g, b)[1] },
+                { name: 'Black',   color: '#1D1D1F', angle: (45 + shift + 360) % 180, coverage: (r, g, b) => toCmyk(r, g, b)[3] }
+            ];
+        }
+
+        /* === Iterate Grid Cells for a Single Rotated Halftone Plate === */
+        function forEachPlateCell(srcData, outW, outH, step, plate, emit) {
+            const srcW = srcData.width, srcH = srcData.height;
+            const sx = srcW / outW, sy = srcH / outH;
+            const rad = (plate.angle * Math.PI) / 180;
+            const cos = Math.cos(rad), sin = Math.sin(rad);
+            const cx = outW * 0.5, cy = outH * 0.5;
+            const diag = Math.hypot(outW, outH) * 0.5 + step;
+            const spread = state.spread / 100;
+
+            for (let v = -diag; v <= diag; v += step) {
+                for (let u = -diag; u <= diag; u += step) {
+                    const x = cx + u * cos - v * sin;
+                    const y = cy + u * sin + v * cos;
+                    if (x < -step || y < -step || x > outW + step || y > outH + step) continue;
+
+                    const sample = sampleRgb(srcData, x * sx, y * sy, step * sx);
+                    if (!sample) continue;
+                    const cov = clamp(plate.coverage(sample[0], sample[1], sample[2]) * sample[3], 0, 1);
+                    if (cov < 0.035) continue;
+
+                    emit(x, y, cov, step, spread, rad);
+                }
+            }
+        }
+
+        /* === Render Halftone onto Any Target Canvas === */
+        function renderHalftoneCanvas(targetCanvas, targetCtx, srcData, outW, outH, step) {
+            targetCanvas.width = outW;
+            targetCanvas.height = outH;
+            targetCtx.clearRect(0, 0, outW, outH);
+
+            if (!state.alphaBg) {
+                targetCtx.fillStyle = state.paper;
+                targetCtx.fillRect(0, 0, outW, outH);
+            }
+
+            const plates = getPlates();
+            const useMultiply = plates.length > 1 && !state.alphaBg;
+
+            plates.forEach(plate => {
+                targetCtx.save();
+                targetCtx.fillStyle = plate.color;
+                targetCtx.globalCompositeOperation = useMultiply ? 'multiply' : 'source-over';
+                if (plates.length > 1 && state.alphaBg) targetCtx.globalAlpha = 0.85;
+
+                const shape = state.shape;
+                const rad = (plate.angle * Math.PI) / 180;
+
+                if (shape === 'dot') {
+                    targetCtx.beginPath();
+                    forEachPlateCell(srcData, outW, outH, step, plate, (x, y, cov, s, sp) => {
+                        const r = Math.min(s * 0.62, Math.sqrt(cov) * s * 0.54 * sp);
+                        if (r < 0.35) return;
+                        targetCtx.moveTo(x + r, y);
+                        targetCtx.arc(x, y, r, 0, Math.PI * 2);
+                    });
+                    targetCtx.fill();
+                } else {
+                    const rot = shape === 'diamond' ? rad + Math.PI / 4 : rad;
+                    forEachPlateCell(srcData, outW, outH, step, plate, (x, y, cov, s, sp) => {
+                        targetCtx.save();
+                        targetCtx.translate(x, y);
+                        targetCtx.rotate(rot);
+                        if (shape === 'line') {
+                            const h = Math.min(s * 0.96, cov * s * 0.9 * sp);
+                            if (h >= 0.4) targetCtx.fillRect(-s * 0.54, -h * 0.5, s * 1.08, h);
+                        } else if (shape === 'square') {
+                            const side = Math.min(s * 1.05, Math.sqrt(cov) * s * 0.92 * sp);
+                            if (side >= 0.5) targetCtx.fillRect(-side * 0.5, -side * 0.5, side, side);
+                        } else {
+                            const side = Math.min(s * 0.9, Math.sqrt(cov) * s * 0.8 * sp);
+                            if (side >= 0.5) targetCtx.fillRect(-side * 0.5, -side * 0.5, side, side);
+                        }
+                        targetCtx.restore();
+                    });
+                }
+                targetCtx.restore();
+            });
+        }
+
+        /* === Build Editable Vector SVG String === */
+        function buildHalftoneSvg(srcData, outW, outH, step) {
+            const plates = getPlates();
+            const useMultiply = plates.length > 1 && !state.alphaBg;
+            const fmt = (n) => Number(n.toFixed(2));
+            const parts = [
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${outW} ${outH}" width="${outW}" height="${outH}">`
+            ];
+            if (!state.alphaBg) {
+                parts.push(`  <rect width="${outW}" height="${outH}" fill="${state.paper}"/>`);
+            }
+
+            plates.forEach(plate => {
+                const styleAttr = useMultiply
+                    ? ' style="mix-blend-mode:multiply"'
+                    : (plates.length > 1 && state.alphaBg ? ' fill-opacity="0.85"' : '');
+                parts.push(`  <g id="${plate.name}" fill="${plate.color}"${styleAttr}>`);
+
+                const shape = state.shape;
+                const deg = shape === 'diamond' ? plate.angle + 45 : plate.angle;
+
+                forEachPlateCell(srcData, outW, outH, step, plate, (x, y, cov, s, sp) => {
+                    if (shape === 'dot') {
+                        const r = Math.min(s * 0.62, Math.sqrt(cov) * s * 0.54 * sp);
+                        if (r >= 0.35) parts.push(`    <circle cx="${fmt(x)}" cy="${fmt(y)}" r="${fmt(r)}"/>`);
+                    } else if (shape === 'line') {
+                        const h = Math.min(s * 0.96, cov * s * 0.9 * sp);
+                        const w = s * 1.08;
+                        if (h >= 0.4) {
+                            parts.push(`    <rect x="${fmt(-w * 0.5)}" y="${fmt(-h * 0.5)}" width="${fmt(w)}" height="${fmt(h)}" transform="translate(${fmt(x)} ${fmt(y)}) rotate(${fmt(deg)})"/>`);
+                        }
+                    } else {
+                        const factor = shape === 'square' ? 0.92 : 0.8;
+                        const maxF = shape === 'square' ? 1.05 : 0.9;
+                        const side = Math.min(s * maxF, Math.sqrt(cov) * s * factor * sp);
+                        if (side >= 0.5) {
+                            parts.push(`    <rect x="${fmt(-side * 0.5)}" y="${fmt(-side * 0.5)}" width="${fmt(side)}" height="${fmt(side)}" transform="translate(${fmt(x)} ${fmt(y)}) rotate(${fmt(deg)})"/>`);
+                        }
+                    }
+                });
+                parts.push('  </g>');
+            });
+
+            parts.push('</svg>');
+            return parts.join('\n');
+        }
+
+        function setupPreview() {
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const maxDim = 920;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            const pw = Math.round(natW * scale);
+            const ph = Math.round(natH * scale);
+
+            const tmp = document.createElement('canvas');
+            tmp.width = pw;
+            tmp.height = ph;
+            const tCtx = tmp.getContext('2d', { willReadFrequently: true });
+            tCtx.drawImage(fullSource, 0, 0, pw, ph);
+            previewData = tCtx.getImageData(0, 0, pw, ph);
+            render();
+        }
+
+        let rafId = null;
+        function scheduleRender() {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                render();
+            });
+        }
+
+        function render() {
+            if (!previewData) return;
+
+            if (showOriginal) {
+                canvas.width = previewData.width;
+                canvas.height = previewData.height;
+                ctx.putImageData(previewData, 0, 0);
+            } else {
+                renderHalftoneCanvas(canvas, ctx, previewData, previewData.width, previewData.height, state.dotSize);
+            }
+
+            // Sync UI
+            modeBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.mode === state.mode));
+            shapeBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.shape === state.shape));
+            invertBtn.classList.toggle('is-active', state.invert);
+            alphaBtn.classList.toggle('is-active', state.alphaBg);
+
+            ink1Group.hidden = state.mode === 'cmyk';
+            ink2Group.hidden = state.mode !== 'riso';
+            ink1Caption.textContent = state.mode === 'riso' ? 'First Riso Ink' : 'Ink Color';
+
+            ink1Preview.style.backgroundColor = state.ink1;
+            ink2Preview.style.backgroundColor = state.ink2;
+            paperPreview.style.backgroundColor = state.paper;
+            paperInput.disabled = state.alphaBg;
+
+            swatches.forEach(btn => {
+                const current = state[btn.dataset.target];
+                btn.classList.toggle('is-active', current.toUpperCase() === btn.dataset.hex.toUpperCase());
+            });
+
+            sizeLabel.textContent = `Dot Size ${state.dotSize}px`;
+            angleLabel.textContent = `Screen Angle ${state.angle}°`;
+            contrastLabel.textContent = `Contrast ${state.contrast}%`;
+            spreadLabel.textContent = `Ink Gain ${state.spread}%`;
+
+            const modeLabel = state.mode === 'riso' ? 'RISO 2-INK' : state.mode.toUpperCase();
+            stageMeta.textContent = `${sourceName.toUpperCase()} · ${modeLabel} · ${state.dotSize}PX ${state.shape.toUpperCase()}`;
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    fullSource = img;
+                    sourceName = (file.name || 'image').replace(/\.[^.]+$/, '');
+                    setupPreview();
+                    showToast(`Loaded ${img.naturalWidth} × ${img.naturalHeight}`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function exportRaster(format) {
+            if (!fullSource || !previewData) return;
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            // Scale up cleanly to full original size (capped at 2400px max edge for instant browser export)
+            const maxOut = 2400;
+            const scale = Math.min(1, maxOut / Math.max(natW, natH));
+            const outW = Math.round(natW * scale);
+            const outH = Math.round(natH * scale);
+            const scaledStep = state.dotSize * (outW / previewData.width);
+
+            const out = document.createElement('canvas');
+            const oCtx = out.getContext('2d');
+            renderHalftoneCanvas(out, oCtx, previewData, outW, outH, scaledStep);
+
+            if (format === 'jpg') {
+                const flat = document.createElement('canvas');
+                flat.width = outW;
+                flat.height = outH;
+                const fCtx = flat.getContext('2d');
+                fCtx.fillStyle = state.paper;
+                fCtx.fillRect(0, 0, outW, outH);
+                fCtx.drawImage(out, 0, 0);
+                triggerDownload(flat.toDataURL('image/jpeg', 0.94), `${sourceName}-halftone-${state.mode}.jpg`);
+            } else {
+                triggerDownload(out.toDataURL('image/png'), `${sourceName}-halftone-${state.mode}.png`);
+            }
+            showToast(`Exported ${outW}×${outH} ${format.toUpperCase()}`);
+        }
+
+        function exportSvg() {
+            if (!previewData) return;
+            const svg = buildHalftoneSvg(previewData, previewData.width, previewData.height, state.dotSize);
+            const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            triggerDownload(url, `${sourceName}-halftone-${state.mode}.svg`);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Exported Vector SVG!');
+        }
+
+        function triggerDownload(url, filename) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+        }
+
+        /* === Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            Object.assign(state, {
+                mode: 'cmyk', shape: 'dot', dotSize: 10, angle: 15,
+                contrast: 115, spread: 105, ink1: '#1D1D1F', ink2: '#FF4C65',
+                paper: '#F7F3E9', invert: false, alphaBg: false
+            });
+            sizeSlider.value = 10;
+            angleSlider.value = 15;
+            contrastSlider.value = 115;
+            spreadSlider.value = 105;
+            ink1Input.value = '#1D1D1F';
+            ink2Input.value = '#FF4C65';
+            paperInput.value = '#F7F3E9';
+            render();
+            showToast('Reset to defaults');
+        });
+
+        modeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const next = btn.dataset.mode;
+                state.mode = next;
+                if (next === 'riso' && state.ink1 === '#1D1D1F') {
+                    state.ink1 = '#0066B3';
+                    ink1Input.value = '#0066B3';
+                } else if (next === 'mono' && state.ink1 === '#0066B3') {
+                    state.ink1 = '#1D1D1F';
+                    ink1Input.value = '#1D1D1F';
+                }
+                if (next === 'mono' && state.angle === 15) {
+                    state.angle = 45;
+                    angleSlider.value = 45;
+                } else if (next === 'cmyk' && state.angle === 45) {
+                    state.angle = 15;
+                    angleSlider.value = 15;
+                }
+                render();
+            });
+        });
+
+        shapeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.shape = btn.dataset.shape;
+                render();
+            });
+        });
+
+        sizeSlider.addEventListener('input', () => { state.dotSize = parseInt(sizeSlider.value, 10); scheduleRender(); });
+        angleSlider.addEventListener('input', () => { state.angle = parseInt(angleSlider.value, 10); scheduleRender(); });
+        contrastSlider.addEventListener('input', () => { state.contrast = parseInt(contrastSlider.value, 10); scheduleRender(); });
+        spreadSlider.addEventListener('input', () => { state.spread = parseInt(spreadSlider.value, 10); scheduleRender(); });
+
+        [
+            [ink1Input, 'ink1'],
+            [ink2Input, 'ink2'],
+            [paperInput, 'paper']
+        ].forEach(([el, key]) => {
+            el.addEventListener('input', () => {
+                const parsed = parseHex(el.value);
+                if (parsed) { state[key] = parsed; render(); }
+            });
+            el.addEventListener('blur', () => { el.value = state[key]; });
+        });
+
+        swatches.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.target;
+                state[key] = btn.dataset.hex;
+                if (key === 'ink1') ink1Input.value = state.ink1;
+                if (key === 'ink2') ink2Input.value = state.ink2;
+                if (key === 'paper') {
+                    state.alphaBg = false;
+                    paperInput.value = state.paper;
+                }
+                render();
+            });
+        });
+
+        invertBtn.addEventListener('click', () => { state.invert = !state.invert; render(); });
+        alphaBtn.addEventListener('click', () => { state.alphaBg = !state.alphaBg; render(); });
+
+        const startCompare = () => { showOriginal = true; compareBtn.classList.add('is-active'); render(); };
+        const endCompare = () => { if (!showOriginal) return; showOriginal = false; compareBtn.classList.remove('is-active'); render(); };
+        compareBtn.addEventListener('pointerdown', startCompare);
+        window.addEventListener('pointerup', endCompare);
+        compareBtn.addEventListener('pointerleave', endCompare);
+
+        document.getElementById('download-png-btn').addEventListener('click', () => exportRaster('png'));
+        document.getElementById('download-svg-btn').addEventListener('click', () => exportSvg());
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportRaster('jpg'));
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.remove('is-dragging'); });
+        });
+        stage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { loadFile(item.getAsFile()); break; }
+            }
+        });
+
+        fullSource = createSampleCanvas();
+        setupPreview();
+    })();
+    </script>
+</body>
+</html>

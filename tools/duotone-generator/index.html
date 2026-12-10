@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Duotone &amp; Tritone Photo Effect Generator – Two-Color Gradient Map Online</title>
+    <meta name="description" content="Apply bold Spotify-style duotone and 3-color tritone gradient maps to any photo online for free. Customize shadow, midtone, and highlight HEX colors with perceptual OKLab blending, film grain, contrast, SVG filter code, and full-resolution PNG, JPG, or WebP export.">
+    <link rel="canonical" href="https://colorwheel.app/tools/duotone-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/duotone-generator/">
+    <meta property="og:title" content="Free Duotone &amp; Tritone Photo Effect Generator Online">
+    <meta property="og:description" content="Map shadows, midtones, and highlights to custom brand colors with perceptual OKLab blending, 8 one-click presets, film grain, and watermark-free full-resolution export.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Duotone &amp; Tritone Gradient Map Photo Editor">
+    <meta name="twitter:description" content="Create Spotify-style duotone posters, album covers, and brand hero graphics in seconds. 100% browser-based with no signup or watermarks.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Duotone & Tritone Photo Effect Generator",
+          "url": "https://colorwheel.app/tools/duotone-generator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based duotone and tritone photo editor. Maps image luminance to custom 2-color or 3-color gradient maps in perceptual OKLab space with contrast, midtone balance, blend strength, film grain, live SVG filter code export, and lossless full-resolution PNG, JPG, and WebP downloads."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Duotone Generator",
+              "item": "https://colorwheel.app/tools/duotone-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I create a Spotify-style duotone photo effect online?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload, drag and drop, or paste your photo, select a preset like SPOTIFY or CYBER (or enter custom Shadow and Highlight HEX codes), fine-tune Contrast and Midtone Balance, and click PNG, JPG, or WEBP under Download. No account or watermark is added."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Duotone and Tritone mode?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Duotone maps dark shadows to one color and bright highlights to a second color, blending smoothly between them. Tritone adds an independent Midtone color stop in the middle of the tonal range for richer poster gradients, infrared looks, and cinematic split-toning."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does this duotone generator blend colors in OKLab instead of standard RGB?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Standard RGB linear blending often produces dull, muddy gray midtones when pairing complementary colors such as purple and lime or navy and coral. Perceptual OKLab interpolation preserves smooth lightness and clean chroma across the entire gradient map."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my uploaded photos sent to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All gradient mapping, film grain, and full-resolution image exports run 100% locally in your browser using HTML5 Canvas. Your photos never leave your device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            width: 100%;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 9px 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .tool-text-field {
+            all: unset;
+            display: block;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 8px;
+            font-weight: 600;
+            font-size: 12px;
+            width: 100%;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 11px 0 4px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        .caption-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .inline-action {
+            all: unset;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* === Full-Viewport Studio Layout (Canvas Left, Scrollable Controls Right) === */
+        .tool-workspace {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: grid;
+            grid-template-columns: 1fr 336px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            background-color: var(--color-bg);
+            padding: 18px 18px 28px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 16px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            border-left: 1px solid rgba(29, 29, 31, 0.14);
+        }
+
+        .control-group {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .control-group + .control-group {
+            padding-top: 16px;
+            border-top: 1px solid rgba(29, 29, 31, 0.1);
+        }
+
+        .slider-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        /* Live Gradient Map Ramp Bar */
+        .gradient-bar {
+            width: 100%;
+            height: 22px;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.2);
+            box-sizing: border-box;
+        }
+
+        /* Color Stop Cards */
+        .stop-tabs {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .stop-tab {
+            all: unset;
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.14);
+            transition: background-color 0.12s, color 0.12s;
+        }
+
+        .stop-tab[hidden] {
+            display: none;
+        }
+
+        .stop-tab.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .stop-dot {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.25);
+        }
+
+        .hex-edit-row {
+            display: grid;
+            grid-template-columns: 34px 1fr 66px;
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        .active-swatch {
+            width: 34px;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.22);
+            box-sizing: border-box;
+        }
+
+        /* Curated Duotone Preset Grid */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .preset-btn {
+            all: unset;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 6px 8px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+            transition: background-color 0.12s;
+        }
+
+        .preset-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .preset-btn.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .preset-swatch {
+            width: 24px;
+            height: 16px;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Canvas Stage */
+        .canvas-stage {
+            background-color: #18181B;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 38px 22px 22px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .stage-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #A1A1AA;
+            background-color: #1F1F23;
+            border-bottom: 1px solid #2C2C31;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+            background-image:
+                linear-gradient(45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(-45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #2d2d32 75%),
+                linear-gradient(-45deg, transparent 75%, #2d2d32 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #202024;
+        }
+
+        #duotone-canvas {
+            max-width: 100%;
+            max-height: calc(100dvh - 114px);
+            display: block;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 16px;
+            background-color: rgba(29, 29, 31, 0.88);
+            border: 2px dashed white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 20;
+        }
+
+        .canvas-stage.is-dragging .drop-overlay {
+            opacity: 1;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-workspace {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+            .controls-panel {
+                height: auto;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.14);
+                overflow-y: visible;
+                padding: 18px 16px 28px;
+            }
+            .canvas-stage {
+                min-height: 46dvh;
+                padding: 40px 12px 14px;
+            }
+            #duotone-canvas {
+                max-height: 55dvh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Viewport Tool Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left Interactive Canvas Stage -->
+        <section id="stage" class="canvas-stage" aria-label="Duotone Preview Canvas">
+            <div class="stage-bar">
+                <span id="stage-meta">SAMPLE EDITORIAL · DUOTONE · #19143A → #E3FFBF</span>
+                <span>DROP OR PASTE IMAGE ANYWHERE</span>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="duotone-canvas"></canvas>
+            </div>
+            <div class="drop-overlay">Drop Photo for Duotone</div>
+        </section>
+
+        <!-- Right Scrollable Control Panel -->
+        <aside class="controls-panel" aria-label="Duotone & Tritone Controls">
+            <input type="file" id="file-input" accept="image/*" hidden>
+
+            <!-- Upload & Reset -->
+            <div class="control-group">
+                <div class="btn-row">
+                    <button id="upload-btn" class="tool-button primary-btn" type="button">UPLOAD PHOTO</button>
+                    <button id="reset-btn" class="tool-button half-btn" type="button" style="flex: 0 0 74px;">RESET</button>
+                </div>
+            </div>
+
+            <!-- Mode (Duotone vs Tritone) + Quick Actions -->
+            <div class="control-group">
+                <span class="slider-caption">Gradient Map Mode</span>
+                <div class="btn-row">
+                    <button id="mode-duo-btn" class="tool-button half-btn is-active" type="button">DUOTONE (2)</button>
+                    <button id="mode-tri-btn" class="tool-button half-btn" type="button">TRITONE (3)</button>
+                </div>
+                <div class="btn-row">
+                    <button id="swap-btn" class="tool-button half-btn" type="button" title="Swap shadow and highlight colors">SWAP</button>
+                    <button id="random-btn" class="tool-button half-btn" type="button" title="Generate a fresh high-contrast color pair">RANDOM</button>
+                    <button id="compare-btn" class="tool-button half-btn" type="button" title="Press and hold to view original photo">COMPARE</button>
+                </div>
+            </div>
+
+            <!-- Color Stop Editor (Shadow / Midtone / Highlight) -->
+            <div class="control-group">
+                <span class="slider-caption">Gradient Colors (OKLab Blending)</span>
+                <div id="gradient-bar" class="gradient-bar" aria-label="Active duotone gradient ramp"></div>
+                <div class="stop-tabs">
+                    <button class="stop-tab is-active" data-stop="shadow" type="button">
+                        <span id="dot-shadow" class="stop-dot" style="background:#19143A;"></span>SHADOW
+                    </button>
+                    <button id="tab-midtone" class="stop-tab" data-stop="midtone" type="button" hidden>
+                        <span id="dot-midtone" class="stop-dot" style="background:#9C2F7B;"></span>MID
+                    </button>
+                    <button class="stop-tab" data-stop="highlight" type="button">
+                        <span id="dot-highlight" class="stop-dot" style="background:#E3FFBF;"></span>LIGHT
+                    </button>
+                </div>
+                <div class="hex-edit-row">
+                    <div id="active-swatch" class="active-swatch" style="background:#19143A;"></div>
+                    <input type="text" id="hex-input" class="tool-text-field" value="#19143A" aria-label="Selected Stop HEX Color">
+                    <button id="copy-hex-btn" class="tool-button half-btn" type="button">COPY</button>
+                </div>
+                <div class="slider-stack">
+                    <div class="slider-col">
+                        <span id="hue-label" class="slider-caption">Hue 248°</span>
+                        <input type="range" class="slider" id="hue-slider" min="0" max="360" step="1" value="248" aria-label="Selected Color Hue">
+                    </div>
+                    <div class="slider-col">
+                        <span id="sat-label" class="slider-caption">Saturation 66%</span>
+                        <input type="range" class="slider" id="sat-slider" min="0" max="1" step="0.01" value="0.66" aria-label="Selected Color Saturation">
+                    </div>
+                    <div class="slider-col">
+                        <span id="bri-label" class="slider-caption">Brightness 23%</span>
+                        <input type="range" class="slider" id="bri-slider" min="0" max="1" step="0.01" value="0.23" aria-label="Selected Color Brightness">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curated Presets -->
+            <div class="control-group">
+                <span class="slider-caption">Curated Presets</span>
+                <div id="preset-grid" class="preset-grid"></div>
+            </div>
+
+            <!-- Tone & Texture Sliders -->
+            <div class="control-group">
+                <span class="slider-caption">Tone &amp; Texture</span>
+                <div class="slider-stack">
+                    <div class="slider-col">
+                        <span id="contrast-label" class="slider-caption">Contrast 115%</span>
+                        <input type="range" class="slider" id="contrast-slider" min="60" max="200" step="5" value="115" aria-label="Contrast">
+                    </div>
+                    <div class="slider-col">
+                        <span id="balance-label" class="slider-caption">Midtone Balance 0</span>
+                        <input type="range" class="slider" id="balance-slider" min="-50" max="50" step="2" value="0" aria-label="Midtone Balance">
+                    </div>
+                    <div class="slider-col">
+                        <span id="strength-label" class="slider-caption">Effect Strength 100%</span>
+                        <input type="range" class="slider" id="strength-slider" min="10" max="100" step="5" value="100" aria-label="Duotone Strength">
+                    </div>
+                    <div class="slider-col">
+                        <span id="grain-label" class="slider-caption">Film Grain 0%</span>
+                        <input type="range" class="slider" id="grain-slider" min="0" max="40" step="2" value="0" aria-label="Analog Film Grain">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export & CSS/SVG Filter -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span class="slider-caption">Download</span>
+                    <button id="copy-svg-btn" class="inline-action" type="button" title="Copy live CSS/SVG feColorMatrix code for websites">Copy SVG Filter</button>
+                </div>
+                <div class="btn-row">
+                    <button id="download-png-btn" class="tool-button primary-btn half-btn" type="button">PNG</button>
+                    <button id="download-jpg-btn" class="tool-button half-btn" type="button">JPG</button>
+                    <button id="download-webp-btn" class="tool-button half-btn" type="button">WEBP</button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Duotone &amp; Tritone Photo Effect Generator – Gradient Map Online</h1>
+            <p>
+                Transform any portrait, album cover, product shot, or hero image into a striking <strong>Spotify-style duotone</strong> or <strong>3-color tritone gradient map</strong> in seconds. Instead of washing out midtones in muddy RGB gray, our tool interpolates your custom <strong>Shadow</strong>, <strong>Midtone</strong>, and <strong>Highlight</strong> colors in perceptual <strong>OKLab space</strong>, adds optional analog <strong>Film Grain</strong>, and exports at full original resolution as <strong>PNG, JPG, or WebP</strong>—100% private in your browser with zero signups or watermarks.
+            </p>
+
+            <h2>Popular Duotone &amp; Tritone Color Pairings</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Style</th>
+                        <th>Shadow → Highlight HEX</th>
+                        <th>Best Design Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Spotify Acid</strong></td>
+                        <td><code>#19143A</code> → <code>#E3FFBF</code></td>
+                        <td>Playlist covers, music festival posters, bold landing-page hero banners</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cyber Magenta</strong></td>
+                        <td><code>#120A38</code> → <code>#FF4FD8</code></td>
+                        <td>Synthwave album art, podcast thumbnails, nightlife flyers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sunset Coral</strong></td>
+                        <td><code>#162A4C</code> → <code>#FF9E6D</code></td>
+                        <td>Editorial portraits, warm brand campaigns, lifestyle social graphics</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cyanotype Print</strong></td>
+                        <td><code>#0B2242</code> → <code>#EAF6FF</code></td>
+                        <td>Classic Prussian-blue photographic prints, architectural studies, zines</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Tips for Better Duotone &amp; Gradient Map Photos</h2>
+            <ul>
+                <li><strong>Maximize tonal separation:</strong> Pair a dark shadow color (under 30% brightness) with a luminous highlight (above 80% brightness) so faces and contours stay razor-sharp.</li>
+                <li><strong>Try subtle split-toning:</strong> Lower <strong>Effect Strength</strong> to <code>35%–55%</code> to tint shadows and highlights gently while keeping natural photo colors visible underneath.</li>
+                <li><strong>Use live SVG filters on websites:</strong> Click <strong>Copy SVG Filter</strong> to grab an inline SVG <code>&lt;feColorMatrix&gt;</code> snippet that applies your exact duotone effect to HTML images dynamically via CSS.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What is a duotone effect and how is it different from a color overlay?</h3>
+            <p>
+                A simple color overlay tints an entire photo with one flat hue, lowering contrast. A true <strong>duotone gradient map</strong> reads each pixel's brightness and remaps dark shadows to one color and bright highlights to another, preserving crisp graphic contrast.
+            </p>
+
+            <h3>Does this tool keep transparent PNG backgrounds?</h3>
+            <p>
+                Yes. Existing transparency on uploaded PNG or WebP images is preserved pixel-for-pixel when exporting as <strong>PNG</strong> or <strong>WEBP</strong>.
+            </p>
+
+            <h3>Are my uploaded photos sent to a server?</h3>
+            <p>
+                Never. All pixel mapping happens locally on your device via HTML5 Canvas—your photos are never uploaded, stored, or watermarked.
+            </p>
+
+            <h2>Explore More Free Color &amp; Photo Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/halftone-generator/" class="link-button">Halftone Effect Generator</a>
+                <a href="/tools/image-color-replacer/" class="link-button">Image Color Replacer</a>
+                <a href="/tools/photo-to-line-art/" class="link-button">Photo to Line Art</a>
+                <a href="/tools/pixel-art-converter/" class="link-button">Pixel Art Converter</a>
+                <a href="/tools/paint-by-numbers-generator/" class="link-button">Paint by Numbers Generator</a>
+                <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const canvas = document.getElementById('duotone-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const stage = document.getElementById('stage');
+        const stageMeta = document.getElementById('stage-meta');
+        const fileInput = document.getElementById('file-input');
+        const toast = document.getElementById('toast');
+
+        const modeDuoBtn = document.getElementById('mode-duo-btn');
+        const modeTriBtn = document.getElementById('mode-tri-btn');
+        const tabMidtone = document.getElementById('tab-midtone');
+        const stopTabs = Array.from(document.querySelectorAll('.stop-tab'));
+
+        const dotShadow = document.getElementById('dot-shadow');
+        const dotMidtone = document.getElementById('dot-midtone');
+        const dotHighlight = document.getElementById('dot-highlight');
+        const gradientBar = document.getElementById('gradient-bar');
+        const activeSwatch = document.getElementById('active-swatch');
+        const hexInput = document.getElementById('hex-input');
+        const presetGrid = document.getElementById('preset-grid');
+
+        const hueSlider = document.getElementById('hue-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const briSlider = document.getElementById('bri-slider');
+        const contrastSlider = document.getElementById('contrast-slider');
+        const balanceSlider = document.getElementById('balance-slider');
+        const strengthSlider = document.getElementById('strength-slider');
+        const grainSlider = document.getElementById('grain-slider');
+
+        const hueLabel = document.getElementById('hue-label');
+        const satLabel = document.getElementById('sat-label');
+        const briLabel = document.getElementById('bri-label');
+        const contrastLabel = document.getElementById('contrast-label');
+        const balanceLabel = document.getElementById('balance-label');
+        const strengthLabel = document.getElementById('strength-label');
+        const grainLabel = document.getElementById('grain-label');
+        const compareBtn = document.getElementById('compare-btn');
+
+        const PRESETS = [
+            { id: 'acid',      name: 'ACID LIME',  s: '#19143A', m: '#5D3575', h: '#E3FFBF' },
+            { id: 'cyber',     name: 'CYBER PINK', s: '#120A38', m: '#941E8A', h: '#FF5CE1' },
+            { id: 'sunset',    name: 'SUNSET',     s: '#162A4C', m: '#C94452', h: '#FFB673' },
+            { id: 'cyanotype', name: 'CYANOTYPE',  s: '#0A2040', m: '#2366A8', h: '#EBF7FF' },
+            { id: 'crimson',   name: 'POP RED',    s: '#1A0B14', m: '#D4223B', h: '#FFE8B8' },
+            { id: 'emerald',   name: 'SPOTIFY',    s: '#0B241E', m: '#148A5E', h: '#7BFFB0' },
+            { id: 'sepia',     name: 'AMBER FILM', s: '#21150E', m: '#8F5A32', h: '#FAF0DC' },
+            { id: 'cobalt',    name: 'COBALT',     s: '#0D1333', m: '#2E5BFF', h: '#8CF4FF' }
+        ];
+
+        /* === Color Math & Perceptual OKLab Interpolation === */
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+        function mod360(h) { return ((h % 360) + 360) % 360; }
+
+        function parseHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsb(rgb) {
+            const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            if (d !== 0) {
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                else if (max === g) h = ((b - r) / d + 2) * 60;
+                else h = ((r - g) / d + 4) * 60;
+            }
+            return [mod360(h), max === 0 ? 0 : d / max, max];
+        }
+
+        function hsbToRgb(h, s, v) {
+            h = mod360(h); s = clamp(s, 0, 1); v = clamp(v, 0, 1);
+            const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        function srgbToLinear(c) {
+            c /= 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function linearToSrgb(c) {
+            c = clamp(c, 0, 1);
+            return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255);
+        }
+
+        function rgbToOklab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+            return [
+                0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+            ];
+        }
+
+        function oklabToRgb(L, a, b) {
+            const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+            const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+            const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+            const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+            const lr = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+            const lg = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+            const lb = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+            return [linearToSrgb(lr), linearToSrgb(lg), linearToSrgb(lb)];
+        }
+
+        function buildGradientLut() {
+            const sLab = rgbToOklab(hsbToRgb(...state.shadow));
+            const mLab = rgbToOklab(hsbToRgb(...state.midtone));
+            const hLab = rgbToOklab(hsbToRgb(...state.highlight));
+
+            const lut = new Uint8Array(256 * 3);
+            const cFactor = state.contrast / 100;
+            const gamma = Math.pow(2, -state.balance / 50);
+
+            for (let i = 0; i < 256; i++) {
+                let u = i / 255;
+                u = clamp((u - 0.5) * cFactor + 0.5, 0, 1);
+                u = Math.pow(u, gamma);
+
+                let L, a, b;
+                if (state.mode === 'tritone') {
+                    if (u < 0.5) {
+                        const t = u * 2;
+                        L = sLab[0] + (mLab[0] - sLab[0]) * t;
+                        a = sLab[1] + (mLab[1] - sLab[1]) * t;
+                        b = sLab[2] + (mLab[2] - sLab[2]) * t;
+                    } else {
+                        const t = (u - 0.5) * 2;
+                        L = mLab[0] + (hLab[0] - mLab[0]) * t;
+                        a = mLab[1] + (hLab[1] - mLab[1]) * t;
+                        b = mLab[2] + (hLab[2] - mLab[2]) * t;
+                    }
+                } else {
+                    L = sLab[0] + (hLab[0] - sLab[0]) * u;
+                    a = sLab[1] + (hLab[1] - sLab[1]) * u;
+                    b = sLab[2] + (hLab[2] - sLab[2]) * u;
+                }
+
+                const rgb = oklabToRgb(L, a, b);
+                lut[i * 3]     = rgb[0];
+                lut[i * 3 + 1] = rgb[1];
+                lut[i * 3 + 2] = rgb[2];
+            }
+            return lut;
+        }
+
+        function applyDuotoneToImageData(imgData, lut) {
+            const d = imgData.data;
+            const strength = state.strength / 100;
+            const grainAmp = state.grain * 1.45;
+            const hasGrain = grainAmp > 0;
+            let seed = 1337;
+
+            for (let i = 0; i < d.length; i += 4) {
+                if (d[i + 3] === 0) continue;
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                const lum = (r * 77 + g * 150 + b * 29) >> 8;
+                const li = lum * 3;
+                let nr = lut[li], ng = lut[li + 1], nb = lut[li + 2];
+
+                if (strength < 1) {
+                    nr = r + (nr - r) * strength;
+                    ng = g + (ng - g) * strength;
+                    nb = b + (nb - b) * strength;
+                }
+
+                if (hasGrain) {
+                    seed = (seed * 1664525 + 1013904223) | 0;
+                    const n = (((seed >>> 16) & 255) / 255 - 0.5) * grainAmp;
+                    nr = clamp(nr + n, 0, 255);
+                    ng = clamp(ng + n, 0, 255);
+                    nb = clamp(nb + n, 0, 255);
+                }
+
+                d[i]     = Math.round(nr);
+                d[i + 1] = Math.round(ng);
+                d[i + 2] = Math.round(nb);
+            }
+        }
+
+        /* === Built-In High-Contrast Editorial Architectural Sample === */
+        function createSampleCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 1100;
+            c.height = 820;
+            const g = c.getContext('2d');
+
+            // Luminous gallery sky gradient
+            const sky = g.createLinearGradient(0, 0, 1100, 820);
+            sky.addColorStop(0, '#FAFAFA');
+            sky.addColorStop(0.55, '#BFBFBF');
+            sky.addColorStop(1, '#585858');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, 1100, 820);
+
+            // Dramatic architectural light beam
+            const beam = g.createLinearGradient(150, 0, 920, 740);
+            beam.addColorStop(0, 'rgba(255,255,255,0.85)');
+            beam.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = beam;
+            g.beginPath();
+            g.moveTo(220, 0);
+            g.lineTo(680, 0);
+            g.lineTo(1100, 620);
+            g.lineTo(540, 820);
+            g.closePath();
+            g.fill();
+
+            // Left shadowed colonnade pillar
+            const pillar = g.createLinearGradient(0, 0, 280, 0);
+            pillar.addColorStop(0, '#0C0C0C');
+            pillar.addColorStop(0.7, '#2A2A2A');
+            pillar.addColorStop(1, '#686868');
+            g.fillStyle = pillar;
+            g.fillRect(0, 0, 240, 820);
+
+            // Deep archway silhouette frame
+            g.fillStyle = '#141414';
+            g.beginPath();
+            g.moveTo(240, 0);
+            g.lineTo(1100, 0);
+            g.lineTo(1100, 230);
+            g.arc(670, 380, 290, -0.54, Math.PI, true);
+            g.lineTo(240, 380);
+            g.closePath();
+            g.fill();
+
+            // Classical sculptural sphere + pedestal in bright studio key light
+            const floor = g.createLinearGradient(0, 620, 0, 820);
+            floor.addColorStop(0, '#9E9E9E');
+            floor.addColorStop(1, '#1A1A1A');
+            g.fillStyle = floor;
+            g.fillRect(240, 620, 860, 200);
+
+            // Long crisp cast shadow
+            g.fillStyle = 'rgba(10, 10, 10, 0.72)';
+            g.beginPath();
+            g.ellipse(735, 690, 240, 44, 0.04, 0, Math.PI * 2);
+            g.fill();
+
+            // Pedestal cylinder
+            const ped = g.createLinearGradient(515, 510, 745, 510);
+            ped.addColorStop(0, '#F5F5F5');
+            ped.addColorStop(0.45, '#A0A0A0');
+            ped.addColorStop(0.85, '#262626');
+            ped.addColorStop(1, '#121212');
+            g.fillStyle = ped;
+            g.fillRect(520, 505, 220, 185);
+            g.fillStyle = '#EBEBEB';
+            g.beginPath();
+            g.ellipse(630, 505, 110, 24, 0, 0, Math.PI * 2);
+            g.fill();
+
+            // High-contrast shaded hero sphere
+            const sphere = g.createRadialGradient(570, 330, 20, 630, 380, 170);
+            sphere.addColorStop(0, '#FFFFFF');
+            sphere.addColorStop(0.32, '#DCDCDC');
+            sphere.addColorStop(0.68, '#5C5C5C');
+            sphere.addColorStop(0.92, '#141414');
+            sphere.addColorStop(1, '#2E2E2E');
+            g.fillStyle = sphere;
+            g.beginPath();
+            g.arc(630, 380, 150, 0, Math.PI * 2);
+            g.fill();
+
+            // Foreground palm-frond shadow silhouette
+            g.fillStyle = '#0A0A0A';
+            for (let i = 0; i < 6; i++) {
+                g.beginPath();
+                g.ellipse(980 - i * 24, 650 - i * 42, 145, 22, -0.55 - i * 0.12, 0, Math.PI * 2);
+                g.fill();
+            }
+
+            return c;
+        }
+
+        /* === State === */
+        let fullSource = null;
+        let sourceName = 'sample-editorial';
+        let previewOriginalData = null;
+        let showOriginal = false;
+
+        const state = {
+            mode: 'duotone', // 'duotone' | 'tritone'
+            activeStop: 'shadow',
+            shadow: rgbToHsb(parseHex('#19143A')),
+            midtone: rgbToHsb(parseHex('#5D3575')),
+            highlight: rgbToHsb(parseHex('#E3FFBF')),
+            contrast: 115,
+            balance: 0,
+            strength: 100,
+            grain: 0
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
+        }
+
+        function buildPresetButtons() {
+            const frag = document.createDocumentFragment();
+            PRESETS.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'preset-btn';
+                btn.dataset.presetId = p.id;
+
+                const sw = document.createElement('span');
+                sw.className = 'preset-swatch';
+                sw.style.background = `linear-gradient(90deg, ${p.s}, ${p.m}, ${p.h})`;
+
+                const txt = document.createElement('span');
+                txt.textContent = p.name;
+
+                btn.appendChild(sw);
+                btn.appendChild(txt);
+                btn.addEventListener('click', () => {
+                    state.shadow = rgbToHsb(parseHex(p.s));
+                    state.midtone = rgbToHsb(parseHex(p.m));
+                    state.highlight = rgbToHsb(parseHex(p.h));
+                    render();
+                });
+                frag.appendChild(btn);
+            });
+            presetGrid.replaceChildren(frag);
+        }
+
+        function setupPreview() {
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const maxDim = 1040;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            canvas.width = Math.round(natW * scale);
+            canvas.height = Math.round(natH * scale);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(fullSource, 0, 0, canvas.width, canvas.height);
+            previewOriginalData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            render();
+        }
+
+        let rafId = null;
+        function scheduleRender() {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                render();
+            });
+        }
+
+        function render(skipHexInput) {
+            if (!previewOriginalData) return;
+
+            const lut = buildGradientLut();
+
+            if (showOriginal) {
+                ctx.putImageData(previewOriginalData, 0, 0);
+            } else {
+                const frame = new ImageData(
+                    new Uint8ClampedArray(previewOriginalData.data),
+                    previewOriginalData.width,
+                    previewOriginalData.height
+                );
+                applyDuotoneToImageData(frame, lut);
+                ctx.putImageData(frame, 0, 0);
+            }
+
+            // Sync UI colors & gradient bar
+            const sHex = rgbToHex(hsbToRgb(...state.shadow));
+            const mHex = rgbToHex(hsbToRgb(...state.midtone));
+            const hHex = rgbToHex(hsbToRgb(...state.highlight));
+
+            dotShadow.style.backgroundColor = sHex;
+            dotMidtone.style.backgroundColor = mHex;
+            dotHighlight.style.backgroundColor = hHex;
+
+            // Render accurate OKLab sampled CSS gradient in bar
+            const rampStops = [];
+            for (let step = 0; step <= 8; step++) {
+                const idx = Math.round((step / 8) * 255) * 3;
+                rampStops.push(`rgb(${lut[idx]}, ${lut[idx + 1]}, ${lut[idx + 2]})`);
+            }
+            gradientBar.style.background = `linear-gradient(90deg, ${rampStops.join(', ')})`;
+
+            modeDuoBtn.classList.toggle('is-active', state.mode === 'duotone');
+            modeTriBtn.classList.toggle('is-active', state.mode === 'tritone');
+            tabMidtone.hidden = state.mode !== 'tritone';
+            if (state.mode !== 'tritone' && state.activeStop === 'midtone') {
+                state.activeStop = 'shadow';
+            }
+
+            stopTabs.forEach(tab => {
+                tab.classList.toggle('is-active', tab.dataset.stop === state.activeStop);
+            });
+
+            const curHsb = state[state.activeStop];
+            const curHex = rgbToHex(hsbToRgb(...curHsb));
+            activeSwatch.style.backgroundColor = curHex;
+            if (!skipHexInput) hexInput.value = curHex;
+
+            hueSlider.value = Math.round(curHsb[0]);
+            satSlider.value = curHsb[1].toFixed(2);
+            briSlider.value = curHsb[2].toFixed(2);
+            hueLabel.textContent = `Hue ${Math.round(curHsb[0])}°`;
+            satLabel.textContent = `Saturation ${Math.round(curHsb[1] * 100)}%`;
+            briLabel.textContent = `Brightness ${Math.round(curHsb[2] * 100)}%`;
+
+            contrastLabel.textContent = `Contrast ${state.contrast}%`;
+            balanceLabel.textContent = `Midtone Balance ${state.balance > 0 ? '+' + state.balance : state.balance}`;
+            strengthLabel.textContent = `Effect Strength ${state.strength}%`;
+            grainLabel.textContent = `Film Grain ${state.grain}%`;
+
+            // Highlight matching preset if active
+            Array.from(presetGrid.children).forEach(btn => {
+                const p = PRESETS.find(item => item.id === btn.dataset.presetId);
+                const match = p && p.s === sHex && p.h === hHex && (state.mode === 'duotone' || p.m === mHex);
+                btn.classList.toggle('is-active', Boolean(match));
+            });
+
+            const stopsText = state.mode === 'tritone' ? `${sHex} → ${mHex} → ${hHex}` : `${sHex} → ${hHex}`;
+            stageMeta.textContent = `${sourceName.toUpperCase()} · ${state.mode.toUpperCase()} · ${stopsText}`;
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    fullSource = img;
+                    sourceName = (file.name || 'photo').replace(/\.[^.]+$/, '');
+                    setupPreview();
+                    showToast(`Loaded ${img.naturalWidth} × ${img.naturalHeight}`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function exportFullRes(format) {
+            if (!fullSource) return;
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const out = document.createElement('canvas');
+            out.width = natW;
+            out.height = natH;
+            const oCtx = out.getContext('2d', { willReadFrequently: true });
+
+            if (format === 'jpg') {
+                oCtx.fillStyle = '#FFFFFF';
+                oCtx.fillRect(0, 0, natW, natH);
+            }
+            oCtx.drawImage(fullSource, 0, 0, natW, natH);
+
+            const imgData = oCtx.getImageData(0, 0, natW, natH);
+            const lut = buildGradientLut();
+            applyDuotoneToImageData(imgData, lut);
+            oCtx.putImageData(imgData, 0, 0);
+
+            const mimeMap = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
+            const a = document.createElement('a');
+            a.download = `${sourceName}-${state.mode}.${format}`;
+            a.href = out.toDataURL(mimeMap[format], 0.94);
+            a.click();
+            showToast(`Exported ${natW}×${natH} ${format.toUpperCase()}`);
+        }
+
+        function buildSvgFilterSnippet() {
+            const lut = buildGradientLut();
+            const samples = 9;
+            const rVals = [], gVals = [], bVals = [];
+            for (let i = 0; i < samples; i++) {
+                const idx = Math.round((i / (samples - 1)) * 255) * 3;
+                rVals.push((lut[idx] / 255).toFixed(3));
+                gVals.push((lut[idx + 1] / 255).toFixed(3));
+                bVals.push((lut[idx + 2] / 255).toFixed(3));
+            }
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+  <filter id="duotone-filter" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="${rVals.join(' ')}"/>
+      <feFuncG type="table" tableValues="${gVals.join(' ')}"/>
+      <feFuncB type="table" tableValues="${bVals.join(' ')}"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+/* CSS: img { filter: url(#duotone-filter); } */`;
+        }
+
+        /* === Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            Object.assign(state, {
+                mode: 'duotone',
+                activeStop: 'shadow',
+                shadow: rgbToHsb(parseHex('#19143A')),
+                midtone: rgbToHsb(parseHex('#5D3575')),
+                highlight: rgbToHsb(parseHex('#E3FFBF')),
+                contrast: 115,
+                balance: 0,
+                strength: 100,
+                grain: 0
+            });
+            contrastSlider.value = 115;
+            balanceSlider.value = 0;
+            strengthSlider.value = 100;
+            grainSlider.value = 0;
+            render();
+            showToast('Reset to defaults');
+        });
+
+        modeDuoBtn.addEventListener('click', () => { state.mode = 'duotone'; render(); });
+        modeTriBtn.addEventListener('click', () => { state.mode = 'tritone'; render(); });
+
+        stopTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                state.activeStop = tab.dataset.stop;
+                render();
+            });
+        });
+
+        document.getElementById('swap-btn').addEventListener('click', () => {
+            const tmp = state.shadow;
+            state.shadow = state.highlight;
+            state.highlight = tmp;
+            render();
+        });
+
+        document.getElementById('random-btn').addEventListener('click', () => {
+            const h1 = Math.floor(Math.random() * 360);
+            const offset = [130, 165, 195, 225][Math.floor(Math.random() * 4)];
+            const h2 = mod360(h1 + offset);
+            const hMid = mod360(h1 + offset * 0.5);
+            state.shadow = [h1, +(0.55 + Math.random() * 0.35).toFixed(2), +(0.14 + Math.random() * 0.14).toFixed(2)];
+            state.midtone = [hMid, +(0.5 + Math.random() * 0.35).toFixed(2), +(0.45 + Math.random() * 0.18).toFixed(2)];
+            state.highlight = [h2, +(0.18 + Math.random() * 0.45).toFixed(2), +(0.90 + Math.random() * 0.10).toFixed(2)];
+            render();
+        });
+
+        hexInput.addEventListener('input', () => {
+            const parsed = parseHex(hexInput.value);
+            if (parsed) {
+                const hsb = rgbToHsb(parsed);
+                const cur = state[state.activeStop];
+                state[state.activeStop] = [hsb[1] === 0 ? cur[0] : hsb[0], hsb[1], hsb[2]];
+                render(true);
+            }
+        });
+        hexInput.addEventListener('blur', () => render());
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => {
+            const hex = rgbToHex(hsbToRgb(...state[state.activeStop]));
+            if (navigator.clipboard) navigator.clipboard.writeText(hex);
+            showToast('Copied ' + hex);
+        });
+
+        [hueSlider, satSlider, briSlider].forEach(el => {
+            el.addEventListener('input', () => {
+                state[state.activeStop] = [
+                    parseFloat(hueSlider.value),
+                    parseFloat(satSlider.value),
+                    parseFloat(briSlider.value)
+                ];
+                scheduleRender();
+            });
+        });
+
+        contrastSlider.addEventListener('input', () => { state.contrast = parseInt(contrastSlider.value, 10); scheduleRender(); });
+        balanceSlider.addEventListener('input', () => { state.balance = parseInt(balanceSlider.value, 10); scheduleRender(); });
+        strengthSlider.addEventListener('input', () => { state.strength = parseInt(strengthSlider.value, 10); scheduleRender(); });
+        grainSlider.addEventListener('input', () => { state.grain = parseInt(grainSlider.value, 10); scheduleRender(); });
+
+        const startCompare = () => { showOriginal = true; compareBtn.classList.add('is-active'); render(); };
+        const endCompare = () => { if (!showOriginal) return; showOriginal = false; compareBtn.classList.remove('is-active'); render(); };
+        compareBtn.addEventListener('pointerdown', startCompare);
+        window.addEventListener('pointerup', endCompare);
+        compareBtn.addEventListener('pointerleave', endCompare);
+
+        document.getElementById('copy-svg-btn').addEventListener('click', () => {
+            const code = buildSvgFilterSnippet();
+            if (navigator.clipboard) navigator.clipboard.writeText(code);
+            showToast('Copied SVG/CSS Duotone Filter!');
+        });
+
+        document.getElementById('download-png-btn').addEventListener('click', () => exportFullRes('png'));
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportFullRes('jpg'));
+        document.getElementById('download-webp-btn').addEventListener('click', () => exportFullRes('webp'));
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.remove('is-dragging'); });
+        });
+        stage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { loadFile(item.getAsFile()); break; }
+            }
+        });
+
+        buildPresetButtons();
+        fullSource = createSampleCanvas();
+        setupPreview();
+    })();
+    </script>
+</body>
+</html>
