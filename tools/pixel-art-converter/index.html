@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Image to Pixel Art Converter – Crop, Game Sprite Sizes, Palettes &amp; Dithering</title>
+    <meta name="description" content="Convert any photo or PNG into crisp 8-bit pixel art and game assets online for free. Includes freehand and 1:1 square cropping, 16×16 to 256×256 sprite presets, PICO-8, Game Boy, NES &amp; Zorn palettes, Bayer dithering, and 1× to 16× integer-scaled PNG export.">
+    <link rel="canonical" href="https://colorwheel.app/tools/pixel-art-converter/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/pixel-art-converter/">
+    <meta property="og:title" content="Free Image to Pixel Art Converter – Crop, Game Assets &amp; Retro Palettes">
+    <meta property="og:description" content="Crop freehand or 1:1 square, pick exact 16×16–256×256 game sprite resolutions, apply retro palettes and Bayer dithering, and export crisp 1×–16× or HD PNGs locally in your browser.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Image to Pixel Art &amp; Game Sprite Converter Online">
+    <meta name="twitter:description" content="Crop to square or freehand, convert photos to 16×16–256×256 pixel sprites with Game Boy, PICO-8, NES, or Zorn palettes, and export 1×–16× PNGs.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Image to Pixel Art & Game Sprite Converter",
+          "url": "https://colorwheel.app/tools/pixel-art-converter/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based image to pixel art and game asset converter. Crop images freehand or 1:1 square, set exact pixel widths (8px to 256px with 16, 32, 64, 128, 256 presets), quantize colors via Median-Cut or retro palettes (PICO-8, Game Boy, NES, Zorn), apply Bayer 4x4 dithering, and export nearest-neighbor PNGs at 1x, 2x, 4x, 8x, 16x, or HD."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Pixel Art Converter",
+              "item": "https://colorwheel.app/tools/pixel-art-converter/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I make an exact 32×32 or 64×64 game sprite from a photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click SQUARE under Crop, drag or resize the 1:1 box around your subject, and click APPLY. Then click the 32 or 64 sprite size preset, select 1× under Export Scale for native game-engine resolution (or 4×/8× for crisp upscaled UI icons), and click PNG."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What Export Scale should I choose for Unity, Godot, or Aseprite?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Choose 1× for native sprite sheets, tilesets, and Aseprite editing so one image pixel equals one art pixel. Choose 2×, 4×, 8×, or 16× for sharp nearest-neighbor upscaled icons and high-DPI UI assets, or HD for social sharing and printing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Bayer dithering improve pixel art?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When reducing an image to a limited palette (such as 4-color Game Boy or 16-color PICO-8), Bayer 4×4 ordered dithering blends adjacent palette colors in a crisp geometric crosshatch pattern, creating smooth retro shading without muddy noise."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the converter keep transparent backgrounds on PNG sprites?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Transparent pixels in uploaded PNG images remain completely transparent across all crop modes and all PNG export scales from 1× to HD."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            width: 100%;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 9px 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .tool-text-box {
+            all: unset;
+            display: block;
+            background-color: white;
+            color: var(--color-text);
+            padding: 9px 10px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 12px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: none;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 11px 0 4px;
+            display: block;
+        }
+
+        .slider:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        .caption-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .caption-meta {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--color-text);
+            user-select: none;
+        }
+
+        .inline-action {
+            all: unset;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .inline-action[hidden] {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* === Full-Viewport Studio Layout (Canvas Left, Scrollable Controls Right) === */
+        .tool-workspace {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: grid;
+            grid-template-columns: 1fr 336px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            background-color: var(--color-bg);
+            padding: 18px 18px 28px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 16px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            border-left: 1px solid rgba(29, 29, 31, 0.14);
+        }
+
+        .control-group {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .control-group + .control-group {
+            padding-top: 16px;
+            border-top: 1px solid rgba(29, 29, 31, 0.1);
+        }
+
+        .slider-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        /* Extracted Click-to-Copy Palette Strip */
+        .palette-strip {
+            display: flex;
+            width: 100%;
+            height: 26px;
+            background-color: white;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.18);
+            overflow: hidden;
+        }
+
+        .palette-chip {
+            flex: 1 1 0;
+            height: 100%;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .palette-chip:hover {
+            outline: 2px solid white;
+            outline-offset: -2px;
+            z-index: 2;
+        }
+
+        /* Canvas Stage */
+        .canvas-stage {
+            background-color: #18181B;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 38px 22px 22px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .stage-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #A1A1AA;
+            background-color: #1F1F23;
+            border-bottom: 1px solid #2C2C31;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+            background-image:
+                linear-gradient(45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(-45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #2d2d32 75%),
+                linear-gradient(-45deg, transparent 75%, #2d2d32 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #202024;
+        }
+
+        #pixel-canvas {
+            max-width: 100%;
+            max-height: calc(100dvh - 114px);
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        #pixel-canvas.is-cropping {
+            image-rendering: auto;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 16px;
+            background-color: rgba(29, 29, 31, 0.88);
+            border: 2px dashed white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 20;
+        }
+
+        .canvas-stage.is-dragging .drop-overlay {
+            opacity: 1;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-workspace {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+            .controls-panel {
+                height: auto;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.14);
+                overflow-y: visible;
+                padding: 18px 16px 28px;
+            }
+            .canvas-stage {
+                min-height: 46dvh;
+                padding: 40px 12px 14px;
+            }
+            #pixel-canvas {
+                max-height: 55dvh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Viewport Tool Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left Interactive Canvas Stage -->
+        <section id="stage" class="canvas-stage" aria-label="Pixel Art Preview Canvas">
+            <div class="stage-bar">
+                <span id="stage-meta">SAMPLE SUNSET · 64 × 48 PIXELS</span>
+                <span id="stage-hint">DROP OR PASTE IMAGE ANYWHERE</span>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="pixel-canvas"></canvas>
+            </div>
+            <div class="drop-overlay">Drop Image to Pixelate</div>
+        </section>
+
+        <!-- Right Scrollable Control Panel -->
+        <aside class="controls-panel" aria-label="Pixel Art & Game Asset Controls">
+            <input type="file" id="file-input" accept="image/*" hidden>
+
+            <!-- Upload & Status -->
+            <div class="control-group">
+                <div class="btn-row">
+                    <button id="upload-btn" class="tool-button primary-btn" type="button">UPLOAD IMAGE</button>
+                    <button id="reset-btn" class="tool-button half-btn" type="button" style="flex: 0 0 74px;">RESET</button>
+                </div>
+                <div id="info-box" class="tool-text-box">64 × 48 SPRITE · 12 COLORS</div>
+            </div>
+
+            <!-- Crop (Freehand or 1:1 Square + Apply & Reset) -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span class="slider-caption">Crop</span>
+                    <button id="cancel-crop-btn" class="inline-action" type="button" hidden>Cancel</button>
+                </div>
+                <div class="btn-row">
+                    <button id="crop-free-btn" class="tool-button half-btn" type="button" title="Draw or resize a freehand crop area">FREE</button>
+                    <button id="crop-square-btn" class="tool-button half-btn" type="button" title="Lock crop to a 1:1 square for game sprites">SQUARE</button>
+                </div>
+                <div class="btn-row">
+                    <button id="crop-apply-btn" class="tool-button half-btn" type="button" disabled title="Apply crop selection">APPLY</button>
+                    <button id="crop-reset-btn" class="tool-button half-btn" type="button" disabled title="Reset crop back to full image">RESET CROP</button>
+                </div>
+            </div>
+
+            <!-- Sprite Resolution & Game Asset Presets -->
+            <div class="control-group">
+                <div class="slider-col">
+                    <span id="width-label" class="slider-caption">Sprite Width 64px</span>
+                    <input type="range" class="slider" id="width-slider" min="8" max="256" step="1" value="64" aria-label="Sprite Pixel Width">
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-size="16" type="button">16</button>
+                    <button class="tool-button half-btn" data-size="32" type="button">32</button>
+                    <button class="tool-button half-btn is-active" data-size="64" type="button">64</button>
+                    <button class="tool-button half-btn" data-size="128" type="button">128</button>
+                    <button class="tool-button half-btn" data-size="256" type="button">256</button>
+                </div>
+            </div>
+
+            <!-- Palette Modes -->
+            <div class="control-group">
+                <span class="slider-caption">Palette</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-palette="auto" type="button">AUTO</button>
+                    <button class="tool-button half-btn" data-palette="full" type="button">FULL</button>
+                    <button class="tool-button half-btn" data-palette="pico8" type="button">PICO-8</button>
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-palette="gameboy" type="button">GAME BOY</button>
+                    <button class="tool-button half-btn" data-palette="nes" type="button">NES</button>
+                    <button class="tool-button half-btn" data-palette="zorn" type="button">ZORN</button>
+                </div>
+            </div>
+
+            <!-- Quantization & Dither Controls -->
+            <div class="control-group">
+                <div class="slider-stack">
+                    <div class="slider-col">
+                        <span id="colors-label" class="slider-caption">Max Colors 12</span>
+                        <input type="range" class="slider" id="colors-slider" min="2" max="32" step="1" value="12" aria-label="Max Colors">
+                    </div>
+                    <div class="slider-col">
+                        <span id="dither-label" class="slider-caption">Bayer Dither 30%</span>
+                        <input type="range" class="slider" id="dither-slider" min="0" max="100" step="5" value="30" aria-label="Bayer Dither Strength">
+                    </div>
+                    <div class="slider-col">
+                        <span id="contrast-label" class="slider-caption">Contrast 105%</span>
+                        <input type="range" class="slider" id="contrast-slider" min="70" max="160" step="5" value="105" aria-label="Contrast">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extracted Palette & View Toggles -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span class="slider-caption">Extracted Palette</span>
+                    <button id="copy-hex-btn" class="inline-action" type="button">Copy All HEX</button>
+                </div>
+                <div id="palette-strip" class="palette-strip" aria-label="Extracted pixel art colors"></div>
+                <div class="btn-row">
+                    <button id="grid-btn" class="tool-button half-btn" type="button">GRID</button>
+                    <button id="compare-btn" class="tool-button half-btn" type="button" title="Press and hold to view original image">COMPARE</button>
+                </div>
+            </div>
+
+            <!-- Export Resolution Scale & Download -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span class="slider-caption">Export Scale</span>
+                    <span id="export-dim-label" class="caption-meta">64 × 48 PX</span>
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-scale="1" type="button" title="Native 1:1 game sprite resolution">1×</button>
+                    <button class="tool-button half-btn" data-scale="2" type="button" title="2× integer nearest-neighbor upscale">2×</button>
+                    <button class="tool-button half-btn" data-scale="4" type="button" title="4× integer nearest-neighbor upscale">4×</button>
+                    <button class="tool-button half-btn" data-scale="8" type="button" title="8× integer nearest-neighbor upscale">8×</button>
+                    <button class="tool-button half-btn" data-scale="16" type="button" title="16× integer nearest-neighbor upscale">16×</button>
+                    <button class="tool-button half-btn" data-scale="hd" type="button" title="High-resolution integer upscale (1200px+)">HD</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="slider-caption">Download</span>
+                <div class="btn-row">
+                    <button id="download-png-btn" class="tool-button primary-btn half-btn" type="button">PNG</button>
+                    <button id="download-jpg-btn" class="tool-button half-btn" type="button">JPG</button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Image to Pixel Art &amp; Game Sprite Converter</h1>
+            <p>
+                Convert any photo, illustration, or transparent PNG into clean <strong>8-bit and 16-bit pixel art</strong> and ready-to-import <strong>game assets</strong> right in your browser. Crop any region <strong>freehand</strong> or lock to an exact <strong>1:1 square</strong>, dial in power-of-two sprite dimensions (<code>16×16</code>, <code>32×32</code>, <code>64×64</code>, <code>128×128</code>, <code>256×256</code>), quantize colors with <strong>Median-Cut</strong> or classic <strong>PICO-8, Game Boy, NES, and Zorn palettes</strong>, and export sharp nearest-neighbor PNGs at <strong>1×, 2×, 4×, 8×, 16×, or HD</strong>.
+            </p>
+
+            <h2>Game Asset Sprite &amp; Export Resolution Guide</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Sprite Size</th>
+                        <th>Recommended Export Scale</th>
+                        <th>Best Game &amp; Craft Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>16×16 / 32×32</strong></td>
+                        <td><code>1×</code> (native) or <code>4×–8×</code></td>
+                        <td>RPG inventory icons, tilesets, favicons, NES/GBC sprites, and Perler bead patterns</td>
+                    </tr>
+                    <tr>
+                        <td><strong>64×64</strong></td>
+                        <td><code>1×</code> (64px) or <code>4×</code> (256px)</td>
+                        <td>Character portraits, dialogue avatars, Godot/Unity sprites, and cross-stitch charts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>128×128 / 256×256</strong></td>
+                        <td><code>1×</code>–<code>4×</code> or <code>HD</code></td>
+                        <td>Detailed boss sprites, parallax backgrounds, Steam thumbnails, and retro posters</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Built-In Pixel Art Palettes</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Palette Mode</th>
+                        <th>Colors</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AUTO (Median-Cut)</strong></td>
+                        <td>2 – 32 custom</td>
+                        <td>Faithful photo-to-sprite conversions, custom game palettes, and cross-stitch patterns</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PICO-8</strong></td>
+                        <td>16 fixed</td>
+                        <td>Vibrant indie game art, icons, and punchy modern retro illustrations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GAME BOY (DMG)</strong></td>
+                        <td>4 olive greens</td>
+                        <td>Classic handheld 4-value aesthetics and high-readability monochrome studies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NES</strong></td>
+                        <td>16 curated</td>
+                        <td>Classic 8-bit arcade backgrounds, portraits, and nostalgic console art</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ZORN</strong></td>
+                        <td>12 painterly mixes</td>
+                        <td>Warm traditional portrait palettes built from Black, White, Yellow Ochre &amp; Vermilion</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I crop a photo into an exact square game sprite?</h3>
+            <p>
+                Click <strong>SQUARE</strong> under Crop, drag the handles or move the 1:1 square frame over your subject, and click <strong>APPLY</strong> (or double-click inside the frame). Then pick <strong>16</strong>, <strong>32</strong>, <strong>64</strong>, <strong>128</strong>, or <strong>256</strong> to lock exact square pixel dimensions. Click <strong>RESET CROP</strong> anytime to restore the full image.
+            </p>
+
+            <h3>What Export Scale should I use for game engines like Unity, Godot, or GameMaker?</h3>
+            <p>
+                Use <strong>1×</strong> so each art pixel equals one file pixel, ensuring crisp nearest-neighbor filtering and small texture atlases. Use <strong>2×–16×</strong> or <strong>HD</strong> when exporting upscaled sprites for UI, store pages, or social sharing.
+            </p>
+
+            <h3>Does the tool keep transparent PNG backgrounds and stay private?</h3>
+            <p>
+                Yes. Everything runs 100% locally in your browser via HTML5 Canvas—your images are never uploaded, and PNG alpha transparency is preserved at every export resolution.
+            </p>
+
+            <h2>Explore More Free Color &amp; Pixel Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/photo-to-line-art/" class="link-button">Photo to Line Art</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/image-color-replacer/" class="link-button">Image Color Replacer</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const displayCanvas = document.getElementById('pixel-canvas');
+        const dCtx = displayCanvas.getContext('2d');
+        const stage = document.getElementById('stage');
+        const stageMeta = document.getElementById('stage-meta');
+        const stageHint = document.getElementById('stage-hint');
+        const infoBox = document.getElementById('info-box');
+        const paletteStrip = document.getElementById('palette-strip');
+        const fileInput = document.getElementById('file-input');
+        const toast = document.getElementById('toast');
+
+        const cropFreeBtn = document.getElementById('crop-free-btn');
+        const cropSquareBtn = document.getElementById('crop-square-btn');
+        const cropApplyBtn = document.getElementById('crop-apply-btn');
+        const cropResetBtn = document.getElementById('crop-reset-btn');
+        const cancelCropBtn = document.getElementById('cancel-crop-btn');
+
+        const widthSlider = document.getElementById('width-slider');
+        const colorsSlider = document.getElementById('colors-slider');
+        const ditherSlider = document.getElementById('dither-slider');
+        const contrastSlider = document.getElementById('contrast-slider');
+
+        const widthLabel = document.getElementById('width-label');
+        const colorsLabel = document.getElementById('colors-label');
+        const ditherLabel = document.getElementById('dither-label');
+        const contrastLabel = document.getElementById('contrast-label');
+        const exportDimLabel = document.getElementById('export-dim-label');
+
+        const sizeBtns = Array.from(document.querySelectorAll('[data-size]'));
+        const paletteBtns = Array.from(document.querySelectorAll('[data-palette]'));
+        const scaleBtns = Array.from(document.querySelectorAll('[data-scale]'));
+        const gridBtn = document.getElementById('grid-btn');
+        const compareBtn = document.getElementById('compare-btn');
+
+        /* === Built-In Palettes === */
+        const PRESET_PALETTES = {
+            pico8: [
+                [0,0,0],[29,43,83],[126,37,83],[0,135,81],
+                [171,82,54],[95,87,79],[194,195,199],[255,241,232],
+                [255,0,77],[255,163,0],[255,236,39],[0,228,54],
+                [41,173,255],[131,118,156],[255,119,168],[255,204,170]
+            ],
+            gameboy: [
+                [15,56,15],[48,98,48],[139,172,15],[155,188,15]
+            ],
+            nes: [
+                [15,15,15],[0,60,138],[32,56,236],[136,20,176],
+                [168,16,0],[228,92,16],[240,188,60],[0,120,0],
+                [0,168,68],[60,188,252],[152,120,248],[248,120,88],
+                [248,216,120],[184,248,24],[188,188,188],[252,252,252]
+            ],
+            zorn: [
+                [24,25,27],[68,65,60],[124,122,114],[190,184,170],
+                [244,239,228],[116,42,32],[196,58,42],[226,122,94],
+                [146,102,44],[206,154,54],[232,202,124],[96,104,88]
+            ]
+        };
+
+        const BAYER_4 = [
+             0/16 - 0.5,  8/16 - 0.5,  2/16 - 0.5, 10/16 - 0.5,
+            12/16 - 0.5,  4/16 - 0.5, 14/16 - 0.5,  6/16 - 0.5,
+             3/16 - 0.5, 11/16 - 0.5,  1/16 - 0.5,  9/16 - 0.5,
+            15/16 - 0.5,  7/16 - 0.5, 13/16 - 0.5,  5/16 - 0.5
+        ];
+
+        let fullSource = null;
+        let sourceName = 'sample-sunset';
+        let tinyCanvas = document.createElement('canvas');
+        let tinyCtx = tinyCanvas.getContext('2d', { willReadFrequently: true });
+        let extractedHexes = [];
+        let showOriginal = false;
+
+        // Crop state in source-image pixel coordinates
+        let crop = { x: 0, y: 0, w: 960, h: 720 };
+        let draftCrop = null;
+        let cropMode = null; // null | 'free' | 'square'
+        let dragState = null;
+
+        const state = {
+            palette: 'auto',
+            pixelWidth: 64,
+            maxColors: 12,
+            dither: 30,
+            contrast: 105,
+            grid: false,
+            exportScale: '1' // '1' | '2' | '4' | '8' | '16' | 'hd'
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
+        }
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function getSourceSize() {
+            return {
+                w: fullSource.naturalWidth || fullSource.width,
+                h: fullSource.naturalHeight || fullSource.height
+            };
+        }
+
+        function isCropped(box) {
+            const { w, h } = getSourceSize();
+            const b = box || crop;
+            return b.x > 0 || b.y > 0 || b.w < w || b.h < h;
+        }
+
+        function resetCropToFull() {
+            const { w, h } = getSourceSize();
+            crop = { x: 0, y: 0, w, h };
+            draftCrop = null;
+            cropMode = null;
+            displayCanvas.style.cursor = '';
+        }
+
+        /* === Fast Deterministic Median-Cut Quantizer === */
+        function medianCutPalette(pixels, maxColors) {
+            if (pixels.length === 0) return [[29, 29, 31]];
+            let buckets = [pixels];
+
+            while (buckets.length < maxColors) {
+                let bestIdx = -1, bestRange = -1, bestChan = 0;
+                for (let b = 0; b < buckets.length; b++) {
+                    const arr = buckets[b];
+                    if (arr.length < 2) continue;
+                    let rMin = 255, rMax = 0, gMin = 255, gMax = 0, bMin = 255, bMax = 0;
+                    for (let i = 0; i < arr.length; i++) {
+                        const p = arr[i];
+                        if (p[0] < rMin) rMin = p[0]; if (p[0] > rMax) rMax = p[0];
+                        if (p[1] < gMin) gMin = p[1]; if (p[1] > gMax) gMax = p[1];
+                        if (p[2] < bMin) bMin = p[2]; if (p[2] > bMax) bMax = p[2];
+                    }
+                    const rr = rMax - rMin, gr = gMax - gMin, br = bMax - bMin;
+                    const maxR = Math.max(rr, gr, br);
+                    if (maxR > bestRange) {
+                        bestRange = maxR;
+                        bestIdx = b;
+                        bestChan = rr >= gr && rr >= br ? 0 : (gr >= br ? 1 : 2);
+                    }
+                }
+                if (bestIdx === -1 || bestRange <= 1) break;
+                const bucket = buckets.splice(bestIdx, 1)[0];
+                bucket.sort((a, b) => a[bestChan] - b[bestChan]);
+                const mid = Math.floor(bucket.length / 2);
+                buckets.push(bucket.slice(0, mid), bucket.slice(mid));
+            }
+
+            return buckets.map(arr => {
+                let r = 0, g = 0, b = 0;
+                for (let i = 0; i < arr.length; i++) {
+                    r += arr[i][0]; g += arr[i][1]; b += arr[i][2];
+                }
+                const n = Math.max(1, arr.length);
+                return [Math.round(r / n), Math.round(g / n), Math.round(b / n)];
+            });
+        }
+
+        function nearestColor(r, g, b, palette) {
+            let best = palette[0], bestDist = Infinity;
+            for (let i = 0; i < palette.length; i++) {
+                const c = palette[i];
+                const rm = (r + c[0]) * 0.5;
+                const dr = r - c[0], dg = g - c[1], db = b - c[2];
+                const d = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
+                if (d < bestDist) { bestDist = d; best = c; }
+            }
+            return best;
+        }
+
+        /* === Built-In Sunset Mountain Sample === */
+        function createSampleCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 960;
+            c.height = 720;
+            const g = c.getContext('2d');
+
+            const sky = g.createLinearGradient(0, 0, 0, 440);
+            sky.addColorStop(0, '#1D2247');
+            sky.addColorStop(0.4, '#6A2E5C');
+            sky.addColorStop(0.75, '#D95B43');
+            sky.addColorStop(1, '#F7C96B');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, 960, 460);
+
+            const sun = g.createRadialGradient(480, 340, 20, 480, 340, 125);
+            sun.addColorStop(0, '#FFF8D6');
+            sun.addColorStop(0.55, '#FFD36B');
+            sun.addColorStop(1, 'rgba(255, 160, 70, 0)');
+            g.fillStyle = sun;
+            g.beginPath();
+            g.arc(480, 340, 125, 0, Math.PI * 2);
+            g.fill();
+
+            g.fillStyle = '#FFF5C2';
+            g.beginPath();
+            g.arc(480, 340, 72, 0, Math.PI * 2);
+            g.fill();
+
+            g.fillStyle = '#4B2A52';
+            g.beginPath();
+            g.moveTo(0, 450);
+            g.lineTo(150, 290);
+            g.lineTo(310, 395);
+            g.lineTo(440, 325);
+            g.lineTo(610, 415);
+            g.lineTo(790, 270);
+            g.lineTo(960, 390);
+            g.lineTo(960, 470);
+            g.lineTo(0, 470);
+            g.closePath();
+            g.fill();
+
+            g.fillStyle = '#2A1D3D';
+            g.beginPath();
+            g.moveTo(0, 470);
+            g.lineTo(220, 360);
+            g.lineTo(400, 445);
+            g.lineTo(690, 355);
+            g.lineTo(960, 460);
+            g.lineTo(960, 500);
+            g.lineTo(0, 500);
+            g.closePath();
+            g.fill();
+
+            const water = g.createLinearGradient(0, 460, 0, 720);
+            water.addColorStop(0, '#D46652');
+            water.addColorStop(0.45, '#592B56');
+            water.addColorStop(1, '#181832');
+            g.fillStyle = water;
+            g.fillRect(0, 460, 960, 260);
+
+            g.fillStyle = '#FFE394';
+            for (let y = 472; y < 655; y += 16) {
+                const w = Math.max(18, 125 - (y - 472) * 0.55);
+                g.fillRect(480 - w / 2, y, w, 6);
+            }
+
+            g.fillStyle = '#121224';
+            g.beginPath();
+            g.moveTo(0, 580);
+            g.quadraticCurveTo(210, 610, 340, 720);
+            g.lineTo(0, 720);
+            g.closePath();
+            g.fill();
+
+            g.beginPath();
+            g.moveTo(960, 560);
+            g.quadraticCurveTo(750, 600, 640, 720);
+            g.lineTo(960, 720);
+            g.closePath();
+            g.fill();
+
+            return c;
+        }
+
+        function getSpriteDims() {
+            const box = cropMode && draftCrop ? draftCrop : crop;
+            const pw = state.pixelWidth;
+            const ph = box.w === box.h ? pw : Math.max(8, Math.round(pw * (box.h / box.w)));
+            return { pw, ph };
+        }
+
+        function getExportScaleMultiplier(pw) {
+            if (state.exportScale === 'hd') return Math.max(2, Math.ceil(1200 / pw));
+            return Math.max(1, parseInt(state.exportScale, 10) || 1);
+        }
+
+        function computePixelArt() {
+            const pw = state.pixelWidth;
+            const ph = crop.w === crop.h ? pw : Math.max(8, Math.round(pw * (crop.h / crop.w)));
+
+            tinyCanvas.width = pw;
+            tinyCanvas.height = ph;
+            tinyCtx.clearRect(0, 0, pw, ph);
+            tinyCtx.imageSmoothingEnabled = true;
+            tinyCtx.imageSmoothingQuality = 'high';
+            tinyCtx.drawImage(fullSource, crop.x, crop.y, crop.w, crop.h, 0, 0, pw, ph);
+
+            const imgData = tinyCtx.getImageData(0, 0, pw, ph);
+            const data = imgData.data;
+            const cFactor = state.contrast / 100;
+
+            const opaquePixels = [];
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] < 128) {
+                    data[i + 3] = 0;
+                    continue;
+                }
+                data[i + 3] = 255;
+                data[i]     = clamp(Math.round((data[i] - 128) * cFactor + 128), 0, 255);
+                data[i + 1] = clamp(Math.round((data[i + 1] - 128) * cFactor + 128), 0, 255);
+                data[i + 2] = clamp(Math.round((data[i + 2] - 128) * cFactor + 128), 0, 255);
+                opaquePixels.push([data[i], data[i + 1], data[i + 2]]);
+            }
+
+            const usedMap = new Map();
+            let activePalette = null;
+
+            if (state.palette === 'auto') {
+                activePalette = medianCutPalette(opaquePixels, state.maxColors);
+            } else if (state.palette !== 'full') {
+                activePalette = PRESET_PALETTES[state.palette];
+            }
+
+            if (activePalette) {
+                const ditherAmp = (state.dither / 100) * 64;
+                for (let y = 0; y < ph; y++) {
+                    for (let x = 0; x < pw; x++) {
+                        const idx = (y * pw + x) * 4;
+                        if (data[idx + 3] === 0) continue;
+                        const bayer = BAYER_4[((y & 3) << 2) | (x & 3)] * ditherAmp;
+                        const r = clamp(data[idx] + bayer, 0, 255);
+                        const g = clamp(data[idx + 1] + bayer, 0, 255);
+                        const b = clamp(data[idx + 2] + bayer, 0, 255);
+                        const c = nearestColor(r, g, b, activePalette);
+                        data[idx] = c[0]; data[idx + 1] = c[1]; data[idx + 2] = c[2];
+                        const hex = rgbToHex(c);
+                        usedMap.set(hex, (usedMap.get(hex) || 0) + 1);
+                    }
+                }
+            } else {
+                const summary = medianCutPalette(opaquePixels, 16);
+                summary.forEach(c => usedMap.set(rgbToHex(c), 1));
+            }
+
+            tinyCtx.putImageData(imgData, 0, 0);
+
+            extractedHexes = Array.from(usedMap.entries())
+                .sort((a, b) => b[1] - a[1])
+                .map(entry => entry[0]);
+
+            return { pw, ph };
+        }
+
+        function drawUpscaled(targetCanvas, targetCtx, pw, ph, pixelSize, drawGrid) {
+            targetCanvas.width = pw * pixelSize;
+            targetCanvas.height = ph * pixelSize;
+
+            targetCtx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+            targetCtx.imageSmoothingEnabled = false;
+            targetCtx.drawImage(tinyCanvas, 0, 0, targetCanvas.width, targetCanvas.height);
+
+            if (drawGrid && pixelSize >= 4) {
+                targetCtx.save();
+                targetCtx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+                targetCtx.lineWidth = 1;
+                targetCtx.beginPath();
+                for (let x = 1; x < pw; x++) {
+                    const px = x * pixelSize + 0.5;
+                    targetCtx.moveTo(px, 0);
+                    targetCtx.lineTo(px, targetCanvas.height);
+                }
+                for (let y = 1; y < ph; y++) {
+                    const py = y * pixelSize + 0.5;
+                    targetCtx.moveTo(0, py);
+                    targetCtx.lineTo(targetCanvas.width, py);
+                }
+                targetCtx.stroke();
+                targetCtx.restore();
+            }
+        }
+
+        /* === Interactive Crop Overlay Renderer === */
+        function renderCropOverlay() {
+            const { w: natW, h: natH } = getSourceSize();
+            const scale = Math.min(1, 960 / Math.max(natW, natH));
+            const cw = Math.round(natW * scale);
+            const ch = Math.round(natH * scale);
+
+            displayCanvas.width = cw;
+            displayCanvas.height = ch;
+            dCtx.imageSmoothingEnabled = true;
+            dCtx.clearRect(0, 0, cw, ch);
+            dCtx.drawImage(fullSource, 0, 0, cw, ch);
+
+            const sx = cw / natW;
+            const sy = ch / natH;
+            const rx = draftCrop.x * sx;
+            const ry = draftCrop.y * sy;
+            const rw = draftCrop.w * sx;
+            const rh = draftCrop.h * sy;
+
+            dCtx.save();
+            dCtx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+            dCtx.fillRect(0, 0, cw, ry);
+            dCtx.fillRect(0, ry + rh, cw, ch - (ry + rh));
+            dCtx.fillRect(0, ry, rx, rh);
+            dCtx.fillRect(rx + rw, ry, cw - (rx + rw), rh);
+
+            dCtx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+            dCtx.lineWidth = 1;
+            dCtx.beginPath();
+            dCtx.moveTo(rx + rw / 3, ry); dCtx.lineTo(rx + rw / 3, ry + rh);
+            dCtx.moveTo(rx + (2 * rw) / 3, ry); dCtx.lineTo(rx + (2 * rw) / 3, ry + rh);
+            dCtx.moveTo(rx, ry + rh / 3); dCtx.lineTo(rx + rw, ry + rh / 3);
+            dCtx.moveTo(rx, ry + (2 * rh) / 3); dCtx.lineTo(rx + rw, ry + (2 * rh) / 3);
+            dCtx.stroke();
+
+            dCtx.strokeStyle = '#FFFFFF';
+            dCtx.lineWidth = 2;
+            dCtx.strokeRect(rx + 1, ry + 1, Math.max(2, rw - 2), Math.max(2, rh - 2));
+
+            const hs = 12;
+            const drawHandle = (hx, hy) => {
+                const bx = clamp(hx - hs / 2, 1, cw - hs - 1);
+                const by = clamp(hy - hs / 2, 1, ch - hs - 1);
+                dCtx.fillStyle = '#FFFFFF';
+                dCtx.fillRect(bx, by, hs, hs);
+                dCtx.strokeStyle = '#1D1D1F';
+                dCtx.lineWidth = 2;
+                dCtx.strokeRect(bx, by, hs, hs);
+            };
+            drawHandle(rx, ry);
+            drawHandle(rx + rw, ry);
+            drawHandle(rx, ry + rh);
+            drawHandle(rx + rw, ry + rh);
+
+            if (cropMode === 'free') {
+                drawHandle(rx + rw / 2, ry);
+                drawHandle(rx + rw / 2, ry + rh);
+                drawHandle(rx, ry + rh / 2);
+                drawHandle(rx + rw, ry + rh / 2);
+            }
+            dCtx.restore();
+        }
+
+        function enterCropMode(mode) {
+            const { w: natW, h: natH } = getSourceSize();
+            const base = draftCrop ? { ...draftCrop } : { ...crop };
+
+            if (mode === 'square') {
+                const alreadyFullSquare = !isCropped(base) && natW === natH;
+                const side = Math.max(16, Math.round(Math.min(base.w, base.h) * (alreadyFullSquare ? 0.88 : 1)));
+                const cx = base.x + base.w / 2;
+                const cy = base.y + base.h / 2;
+                draftCrop = {
+                    x: clamp(Math.round(cx - side / 2), 0, natW - side),
+                    y: clamp(Math.round(cy - side / 2), 0, natH - side),
+                    w: side,
+                    h: side
+                };
+            } else {
+                if (!isCropped(base) && !cropMode) {
+                    const padX = Math.round(natW * 0.06);
+                    const padY = Math.round(natH * 0.06);
+                    draftCrop = { x: padX, y: padY, w: natW - padX * 2, h: natH - padY * 2 };
+                } else {
+                    draftCrop = base;
+                }
+            }
+            cropMode = mode;
+            render();
+        }
+
+        function applyCrop(silent) {
+            if (!cropMode || !draftCrop) return;
+            crop = {
+                x: Math.round(draftCrop.x),
+                y: Math.round(draftCrop.y),
+                w: Math.max(8, Math.round(draftCrop.w)),
+                h: Math.max(8, Math.round(draftCrop.h))
+            };
+            draftCrop = null;
+            cropMode = null;
+            displayCanvas.style.cursor = '';
+            render();
+            if (!silent) showToast(`Cropped to ${crop.w} × ${crop.h} px`);
+        }
+
+        function cancelCrop() {
+            if (!cropMode) return;
+            draftCrop = null;
+            cropMode = null;
+            displayCanvas.style.cursor = '';
+            render();
+        }
+
+        function getPointerInSource(e) {
+            const rect = displayCanvas.getBoundingClientRect();
+            const { w: natW, h: natH } = getSourceSize();
+            return {
+                x: clamp(((e.clientX - rect.left) / rect.width) * natW, 0, natW),
+                y: clamp(((e.clientY - rect.top) / rect.height) * natH, 0, natH),
+                tol: Math.max(14, (16 / Math.max(1, rect.width)) * natW)
+            };
+        }
+
+        function hitTestCrop(pt) {
+            const b = draftCrop;
+            const t = pt.tol;
+            const nearL = Math.abs(pt.x - b.x) <= t;
+            const nearR = Math.abs(pt.x - (b.x + b.w)) <= t;
+            const nearT = Math.abs(pt.y - b.y) <= t;
+            const nearB = Math.abs(pt.y - (b.y + b.h)) <= t;
+            const inX = pt.x >= b.x - t && pt.x <= b.x + b.w + t;
+            const inY = pt.y >= b.y - t && pt.y <= b.y + b.h + t;
+
+            if (nearL && nearT) return 'nw';
+            if (nearR && nearT) return 'ne';
+            if (nearL && nearB) return 'sw';
+            if (nearR && nearB) return 'se';
+            if (cropMode === 'free') {
+                if (nearT && inX) return 'n';
+                if (nearB && inX) return 's';
+                if (nearL && inY) return 'w';
+                if (nearR && inY) return 'e';
+            }
+            if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) return 'move';
+            return 'new';
+        }
+
+        function cursorForHandle(handle) {
+            if (handle === 'nw' || handle === 'se') return 'nwse-resize';
+            if (handle === 'ne' || handle === 'sw') return 'nesw-resize';
+            if (handle === 'n' || handle === 's') return 'ns-resize';
+            if (handle === 'w' || handle === 'e') return 'ew-resize';
+            if (handle === 'move') return 'move';
+            return 'crosshair';
+        }
+
+        function updateCropDrag(pt) {
+            const { w: natW, h: natH } = getSourceSize();
+            const minSize = Math.min(24, Math.floor(Math.min(natW, natH) / 4));
+            const o = dragState.orig;
+            const handle = dragState.handle;
+
+            if (handle === 'move') {
+                draftCrop.x = clamp(Math.round(o.x + (pt.x - dragState.startX)), 0, natW - o.w);
+                draftCrop.y = clamp(Math.round(o.y + (pt.y - dragState.startY)), 0, natH - o.h);
+                return;
+            }
+
+            if (cropMode === 'square') {
+                if (handle === 'se') {
+                    const ax = o.x, ay = o.y;
+                    const maxS = Math.min(natW - ax, natH - ay);
+                    const s = Math.round(clamp(Math.max(pt.x - ax, pt.y - ay), minSize, maxS));
+                    draftCrop = { x: ax, y: ay, w: s, h: s };
+                } else if (handle === 'nw') {
+                    const ax = o.x + o.w, ay = o.y + o.h;
+                    const maxS = Math.min(ax, ay);
+                    const s = Math.round(clamp(Math.max(ax - pt.x, ay - pt.y), minSize, maxS));
+                    draftCrop = { x: ax - s, y: ay - s, w: s, h: s };
+                } else if (handle === 'ne') {
+                    const ax = o.x, ay = o.y + o.h;
+                    const maxS = Math.min(natW - ax, ay);
+                    const s = Math.round(clamp(Math.max(pt.x - ax, ay - pt.y), minSize, maxS));
+                    draftCrop = { x: ax, y: ay - s, w: s, h: s };
+                } else if (handle === 'sw') {
+                    const ax = o.x + o.w, ay = o.y;
+                    const maxS = Math.min(ax, natH - ay);
+                    const s = Math.round(clamp(Math.max(ax - pt.x, pt.y - ay), minSize, maxS));
+                    draftCrop = { x: ax - s, y: ay, w: s, h: s };
+                } else if (handle === 'new') {
+                    const sx = dragState.startX, sy = dragState.startY;
+                    const dx = pt.x - sx, dy = pt.y - sy;
+                    const dirX = dx >= 0 ? 1 : -1;
+                    const dirY = dy >= 0 ? 1 : -1;
+                    const maxS = Math.min(dirX > 0 ? natW - sx : sx, dirY > 0 ? natH - sy : sy);
+                    const s = Math.round(clamp(Math.max(Math.abs(dx), Math.abs(dy)), minSize, maxS));
+                    draftCrop = {
+                        x: Math.round(dirX > 0 ? sx : sx - s),
+                        y: Math.round(dirY > 0 ? sy : sy - s),
+                        w: s,
+                        h: s
+                    };
+                }
+                return;
+            }
+
+            let x1 = o.x, y1 = o.y, x2 = o.x + o.w, y2 = o.y + o.h;
+            if (handle === 'new') {
+                x1 = Math.min(dragState.startX, pt.x);
+                x2 = Math.max(dragState.startX, pt.x);
+                y1 = Math.min(dragState.startY, pt.y);
+                y2 = Math.max(dragState.startY, pt.y);
+                if (x2 - x1 < minSize) x2 = Math.min(natW, x1 + minSize);
+                if (y2 - y1 < minSize) y2 = Math.min(natH, y1 + minSize);
+            } else {
+                if (handle.includes('w')) x1 = clamp(pt.x, 0, x2 - minSize);
+                if (handle.includes('e')) x2 = clamp(pt.x, x1 + minSize, natW);
+                if (handle.includes('n')) y1 = clamp(pt.y, 0, y2 - minSize);
+                if (handle.includes('s')) y2 = clamp(pt.y, y1 + minSize, natH);
+            }
+            draftCrop = {
+                x: Math.round(x1),
+                y: Math.round(y1),
+                w: Math.max(minSize, Math.round(x2 - x1)),
+                h: Math.max(minSize, Math.round(y2 - y1))
+            };
+        }
+
+        function renderPaletteStrip() {
+            const frag = document.createDocumentFragment();
+            extractedHexes.slice(0, 32).forEach(hex => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'palette-chip';
+                btn.style.backgroundColor = hex;
+                btn.title = `Copy ${hex}`;
+                btn.setAttribute('aria-label', `Copy color ${hex}`);
+                btn.addEventListener('click', () => {
+                    if (navigator.clipboard) navigator.clipboard.writeText(hex);
+                    showToast('Copied ' + hex);
+                });
+                frag.appendChild(btn);
+            });
+            paletteStrip.replaceChildren(frag);
+        }
+
+        let rafId = null;
+        function scheduleRender() {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                render();
+            });
+        }
+
+        function render() {
+            if (!fullSource) return;
+
+            displayCanvas.classList.toggle('is-cropping', Boolean(cropMode));
+
+            let pw, ph;
+            if (cropMode && draftCrop) {
+                renderCropOverlay();
+                const dims = getSpriteDims();
+                pw = dims.pw; ph = dims.ph;
+            } else {
+                const computed = computePixelArt();
+                pw = computed.pw; ph = computed.ph;
+
+                if (showOriginal) {
+                    const scale = Math.min(1, 960 / Math.max(crop.w, crop.h));
+                    displayCanvas.width = Math.round(crop.w * scale);
+                    displayCanvas.height = Math.round(crop.h * scale);
+                    dCtx.imageSmoothingEnabled = true;
+                    dCtx.clearRect(0, 0, displayCanvas.width, displayCanvas.height);
+                    dCtx.drawImage(fullSource, crop.x, crop.y, crop.w, crop.h, 0, 0, displayCanvas.width, displayCanvas.height);
+                } else {
+                    const previewPx = Math.max(2, Math.ceil(900 / pw));
+                    drawUpscaled(displayCanvas, dCtx, pw, ph, previewPx, state.grid);
+                }
+                renderPaletteStrip();
+            }
+
+            // Sync crop UI
+            cropFreeBtn.classList.toggle('is-active', cropMode === 'free');
+            cropSquareBtn.classList.toggle('is-active', cropMode === 'square');
+            cropApplyBtn.disabled = !cropMode;
+            cropApplyBtn.classList.toggle('primary-btn', Boolean(cropMode));
+            cropResetBtn.disabled = !cropMode && !isCropped();
+            cancelCropBtn.hidden = !cropMode;
+
+            // Sync sprite & palette UI
+            sizeBtns.forEach(btn => {
+                btn.classList.toggle('is-active', parseInt(btn.dataset.size, 10) === state.pixelWidth);
+            });
+            paletteBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.palette === state.palette);
+            });
+            scaleBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.scale === state.exportScale);
+            });
+            gridBtn.classList.toggle('is-active', state.grid);
+
+            const isAuto = state.palette === 'auto';
+            const isFull = state.palette === 'full';
+            colorsSlider.disabled = !isAuto;
+            ditherSlider.disabled = isFull;
+
+            widthLabel.textContent = `Sprite Width ${state.pixelWidth}px`;
+            colorsLabel.textContent = isAuto
+                ? `Max Colors ${state.maxColors}`
+                : (isFull ? 'Colors Full RGB' : `Palette ${extractedHexes.length} Colors`);
+            ditherLabel.textContent = `Bayer Dither ${state.dither}%`;
+            contrastLabel.textContent = `Contrast ${state.contrast}%`;
+
+            const mult = getExportScaleMultiplier(pw);
+            const outW = pw * mult;
+            const outH = ph * mult;
+            exportDimLabel.textContent = `${outW} × ${outH} PX`;
+
+            const colorText = isFull ? 'FULL RGB' : `${extractedHexes.length} COLORS`;
+            infoBox.textContent = `${pw} × ${ph} SPRITE · ${colorText}`;
+
+            if (cropMode && draftCrop) {
+                stageMeta.textContent = `CROP (${cropMode === 'square' ? '1:1 SQUARE' : 'FREEHAND'}) · ${draftCrop.w} × ${draftCrop.h} PX`;
+                stageHint.textContent = 'DRAG HANDLES · DOUBLE-CLICK OR APPLY';
+            } else {
+                stageMeta.textContent = `${sourceName.toUpperCase()} · ${pw} × ${ph} PX${isCropped() ? ' (CROPPED)' : ''}`;
+                stageHint.textContent = 'DROP OR PASTE IMAGE ANYWHERE';
+            }
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    fullSource = img;
+                    sourceName = (file.name || 'sprite').replace(/\.[^.]+$/, '');
+                    resetCropToFull();
+                    render();
+                    showToast(`Loaded ${img.naturalWidth} × ${img.naturalHeight}`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function exportFile(format) {
+            if (cropMode) applyCrop(true);
+            const { pw, ph } = computePixelArt();
+            const mult = getExportScaleMultiplier(pw);
+            const outW = pw * mult;
+            const outH = ph * mult;
+            const scaleTag = state.exportScale === 'hd' ? 'hd' : `${outW}x${outH}`;
+
+            const out = document.createElement('canvas');
+            const oCtx = out.getContext('2d');
+            drawUpscaled(out, oCtx, pw, ph, mult, state.grid && mult >= 4);
+
+            if (format === 'jpg') {
+                const flat = document.createElement('canvas');
+                flat.width = out.width;
+                flat.height = out.height;
+                const fCtx = flat.getContext('2d');
+                fCtx.fillStyle = '#FFFFFF';
+                fCtx.fillRect(0, 0, flat.width, flat.height);
+                fCtx.drawImage(out, 0, 0);
+                triggerDownload(flat.toDataURL('image/jpeg', 0.94), `${sourceName}-${scaleTag}.jpg`);
+            } else {
+                triggerDownload(out.toDataURL('image/png'), `${sourceName}-${scaleTag}.png`);
+            }
+            showToast(`Exported ${outW}×${outH} ${format.toUpperCase()}`);
+        }
+
+        function triggerDownload(url, filename) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+        }
+
+        /* === Crop Pointer Events === */
+        displayCanvas.addEventListener('pointerdown', (e) => {
+            if (!cropMode || !draftCrop) return;
+            e.preventDefault();
+            const pt = getPointerInSource(e);
+            const handle = hitTestCrop(pt);
+            dragState = {
+                handle,
+                startX: pt.x,
+                startY: pt.y,
+                orig: { ...draftCrop }
+            };
+            displayCanvas.setPointerCapture(e.pointerId);
+            if (handle === 'new') {
+                updateCropDrag(pt);
+                render();
+            }
+        });
+
+        displayCanvas.addEventListener('pointermove', (e) => {
+            if (!cropMode || !draftCrop) return;
+            const pt = getPointerInSource(e);
+            if (dragState) {
+                e.preventDefault();
+                updateCropDrag(pt);
+                render();
+            } else {
+                displayCanvas.style.cursor = cursorForHandle(hitTestCrop(pt));
+            }
+        });
+
+        const endCropDrag = () => { dragState = null; };
+        displayCanvas.addEventListener('pointerup', endCropDrag);
+        displayCanvas.addEventListener('pointercancel', endCropDrag);
+        displayCanvas.addEventListener('dblclick', () => { if (cropMode) applyCrop(); });
+
+        window.addEventListener('keydown', (e) => {
+            if (!cropMode) return;
+            if (e.key === 'Enter') { e.preventDefault(); applyCrop(); }
+            if (e.key === 'Escape') { e.preventDefault(); cancelCrop(); }
+        });
+
+        /* === Control Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            resetCropToFull();
+            Object.assign(state, {
+                palette: 'auto', pixelWidth: 64, maxColors: 12,
+                dither: 30, contrast: 105, grid: false, exportScale: '1'
+            });
+            widthSlider.value = 64;
+            colorsSlider.value = 12;
+            ditherSlider.value = 30;
+            contrastSlider.value = 105;
+            render();
+            showToast('Reset to defaults');
+        });
+
+        cropFreeBtn.addEventListener('click', () => enterCropMode('free'));
+        cropSquareBtn.addEventListener('click', () => enterCropMode('square'));
+        cropApplyBtn.addEventListener('click', () => applyCrop());
+        cropResetBtn.addEventListener('click', () => {
+            resetCropToFull();
+            render();
+            showToast('Crop reset to full image');
+        });
+        cancelCropBtn.addEventListener('click', () => cancelCrop());
+
+        const ensureNotCropping = () => { if (cropMode) applyCrop(true); };
+
+        sizeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                ensureNotCropping();
+                state.pixelWidth = parseInt(btn.dataset.size, 10);
+                widthSlider.value = state.pixelWidth;
+                render();
+            });
+        });
+
+        paletteBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                ensureNotCropping();
+                state.palette = btn.dataset.palette;
+                render();
+            });
+        });
+
+        scaleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.exportScale = btn.dataset.scale;
+                render();
+            });
+        });
+
+        widthSlider.addEventListener('input', () => {
+            ensureNotCropping();
+            state.pixelWidth = parseInt(widthSlider.value, 10);
+            scheduleRender();
+        });
+        colorsSlider.addEventListener('input', () => {
+            ensureNotCropping();
+            state.maxColors = parseInt(colorsSlider.value, 10);
+            scheduleRender();
+        });
+        ditherSlider.addEventListener('input', () => {
+            ensureNotCropping();
+            state.dither = parseInt(ditherSlider.value, 10);
+            scheduleRender();
+        });
+        contrastSlider.addEventListener('input', () => {
+            ensureNotCropping();
+            state.contrast = parseInt(contrastSlider.value, 10);
+            scheduleRender();
+        });
+
+        gridBtn.addEventListener('click', () => {
+            ensureNotCropping();
+            state.grid = !state.grid;
+            render();
+        });
+
+        document.getElementById('copy-hex-btn').addEventListener('click', () => {
+            if (!extractedHexes.length) return;
+            const list = extractedHexes.join(', ');
+            if (navigator.clipboard) navigator.clipboard.writeText(list);
+            showToast(`Copied ${extractedHexes.length} HEX colors!`);
+        });
+
+        const startCompare = () => {
+            if (cropMode) return;
+            showOriginal = true;
+            compareBtn.classList.add('is-active');
+            render();
+        };
+        const endCompare = () => {
+            if (!showOriginal) return;
+            showOriginal = false;
+            compareBtn.classList.remove('is-active');
+            render();
+        };
+        compareBtn.addEventListener('pointerdown', startCompare);
+        window.addEventListener('pointerup', endCompare);
+        compareBtn.addEventListener('pointerleave', endCompare);
+
+        document.getElementById('download-png-btn').addEventListener('click', () => exportFile('png'));
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportFile('jpg'));
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.remove('is-dragging'); });
+        });
+        stage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { loadFile(item.getAsFile()); break; }
+            }
+        });
+
+        fullSource = createSampleCanvas();
+        resetCropToFull();
+        render();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Photo to Line Art Converter – Turn Any Photo into Sketch, Outline or Stencil</title>
+    <meta name="description" content="Convert any photo into clean line art, pencil sketch, coloring page outline, or high-contrast stencil online for free. Customize line weight, detail, ink color, and transparent PNG background—100% private in your browser.">
+    <link rel="canonical" href="https://colorwheel.app/tools/photo-to-line-art/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/photo-to-line-art/">
+    <meta property="og:title" content="Free Photo to Line Art &amp; Sketch Converter Online">
+    <meta property="og:description" content="Turn photos into graphite pencil sketches, crisp coloring-page outlines, or bold stencils with transparent PNG export and studio print support.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Photo to Line Art, Sketch &amp; Stencil Converter">
+    <meta name="twitter:description" content="Convert any reference photo to pencil line art, outline, or stencil in seconds. Free, full-resolution PNG/JPG export, zero uploads.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Photo to Line Art & Sketch Converter",
+          "url": "https://colorwheel.app/tools/photo-to-line-art/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based photo to line art converter. Transform reference photos into realistic pencil sketches, crisp coloring page outlines, or traceable two-tone stencils with adjustable line weight, detail, smoothness, ink color, inverted chalk mode, and transparent PNG export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Photo to Line Art",
+              "item": "https://colorwheel.app/tools/photo-to-line-art/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I turn a photo into a coloring page or clean outline?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload or paste your photo, select OUTLINE mode, increase Smoothness slightly (1–3px) to clear away background noise, and adjust Detail and Line Weight until the main contours are crisp. Then click PNG or PRINT under Download."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export line art with a transparent background for Procreate or Photoshop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Enable the ALPHA BG toggle to remove the white paper background completely, leaving clean anti-aliased strokes ready to drop onto a new layer in Procreate, Photoshop, Clip Studio Paint, or Figma when downloaded as PNG."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Pencil, Outline, and Stencil modes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PENCIL uses a color-dodge tonal edge blend to mimic soft graphite shading and natural sketch lines. OUTLINE extracts crisp structural contours ideal for coloring pages and tracing. STENCIL produces bold two-tone light-and-shadow shapes for printmaking, vinyl cutting, and painting underdrawings."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my uploaded photos sent to a server or used to train AI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. This tool uses pure deterministic image processing directly inside your browser via HTML5 Canvas. Your photos never leave your device and are never uploaded or stored."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            width: 100%;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 7px 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tool-text-field {
+            all: unset;
+            display: block;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 8px;
+            font-weight: 600;
+            font-size: 12px;
+            width: 100%;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* === Full-Viewport Studio Layout (Canvas Left, Controls Right) === */
+        .tool-workspace {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            background-color: var(--color-bg);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            border-left: 1px solid rgba(29, 29, 31, 0.14);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .color-row {
+            display: grid;
+            grid-template-columns: 1fr 28px 28px 28px 28px;
+            gap: 5px;
+            align-items: stretch;
+        }
+
+        .swatch-btn {
+            all: unset;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.25);
+        }
+
+        .swatch-btn.is-active {
+            box-shadow: inset 0 0 0 2px var(--color-text), inset 0 0 0 4px white;
+        }
+
+        /* Canvas Stage with Checkerboard for Alpha Mode */
+        .canvas-stage {
+            background-color: #18181B;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 38px 22px 22px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .stage-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #A1A1AA;
+            background-color: #1F1F23;
+            border-bottom: 1px solid #2C2C31;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+            background-image:
+                linear-gradient(45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(-45deg, #2d2d32 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #2d2d32 75%),
+                linear-gradient(-45deg, transparent 75%, #2d2d32 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #202024;
+        }
+
+        #line-canvas {
+            max-width: 100%;
+            max-height: calc(100dvh - 114px);
+            display: block;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 16px;
+            background-color: rgba(29, 29, 31, 0.88);
+            border: 2px dashed white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 20;
+        }
+
+        .canvas-stage.is-dragging .drop-overlay {
+            opacity: 1;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-workspace {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+            .controls-panel {
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.14);
+                overflow-y: visible;
+                gap: 12px;
+            }
+            .canvas-stage {
+                min-height: 46dvh;
+                padding: 40px 12px 14px;
+            }
+            #line-canvas {
+                max-height: 55dvh;
+            }
+        }
+
+        @media print {
+            body {
+                padding-top: 0;
+                background: white;
+            }
+            .top-nav,
+            .controls-panel,
+            .stage-bar,
+            .seo-section,
+            .toast {
+                display: none !important;
+            }
+            .tool-workspace,
+            .canvas-stage {
+                display: block;
+                height: auto;
+                padding: 0;
+                background: white;
+            }
+            .canvas-wrap {
+                background: none;
+                box-shadow: none;
+            }
+            #line-canvas {
+                max-width: 100%;
+                max-height: 98vh;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Viewport Tool Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left Interactive Canvas Stage -->
+        <section id="stage" class="canvas-stage" aria-label="Line Art Preview Canvas">
+            <div class="stage-bar">
+                <span id="stage-meta">SAMPLE ARCHITECTURE · 1200 × 900 PX</span>
+                <span>DROP OR PASTE IMAGE ANYWHERE</span>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="line-canvas"></canvas>
+            </div>
+            <div class="drop-overlay">Drop Photo to Convert</div>
+        </section>
+
+        <!-- Right Control Panel -->
+        <aside class="controls-panel" aria-label="Line Art Controls">
+            <input type="file" id="file-input" accept="image/*" hidden>
+
+            <div class="control-group">
+                <div class="btn-row">
+                    <button id="upload-btn" class="tool-button primary-btn" type="button">UPLOAD PHOTO</button>
+                    <button id="reset-btn" class="tool-button half-btn" type="button" style="flex: 0 0 72px;">RESET</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="slider-caption">Style</span>
+                <div class="btn-row">
+                    <button id="mode-pencil-btn" class="tool-button half-btn is-active" type="button">PENCIL</button>
+                    <button id="mode-outline-btn" class="tool-button half-btn" type="button">OUTLINE</button>
+                    <button id="mode-stencil-btn" class="tool-button half-btn" type="button">STENCIL</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="slider-col">
+                    <span id="weight-label" class="slider-caption">Line Weight 5</span>
+                    <input type="range" class="slider" id="weight-slider" min="1" max="16" step="1" value="5" aria-label="Line Weight">
+                </div>
+                <div class="slider-col">
+                    <span id="detail-label" class="slider-caption">Detail 52%</span>
+                    <input type="range" class="slider" id="detail-slider" min="5" max="100" step="1" value="52" aria-label="Line Detail">
+                </div>
+                <div class="slider-col">
+                    <span id="contrast-label" class="slider-caption">Contrast 140%</span>
+                    <input type="range" class="slider" id="contrast-slider" min="60" max="260" step="5" value="140" aria-label="Stroke Contrast">
+                </div>
+                <div class="slider-col">
+                    <span id="smooth-label" class="slider-caption">Smoothness 1px</span>
+                    <input type="range" class="slider" id="smooth-slider" min="0" max="6" step="1" value="1" aria-label="Pre-Smooth Noise Reduction">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="slider-caption">Ink Color</span>
+                <div class="color-row">
+                    <input type="text" id="ink-hex-input" class="tool-text-field" value="#1D1D1F" aria-label="Ink HEX Color">
+                    <button class="swatch-btn is-active" data-hex="#1D1D1F" style="background:#1D1D1F" title="Graphite Black" type="button" aria-label="Graphite black ink"></button>
+                    <button class="swatch-btn" data-hex="#2B4C7E" style="background:#2B4C7E" title="Blue Sketch Pencil" type="button" aria-label="Blue pencil ink"></button>
+                    <button class="swatch-btn" data-hex="#8C2F23" style="background:#8C2F23" title="Sanguine Red Chalk" type="button" aria-label="Sanguine red ink"></button>
+                    <button class="swatch-btn" data-hex="#4E3A2C" style="background:#4E3A2C" title="Sepia Ink" type="button" aria-label="Sepia brown ink"></button>
+                </div>
+                <div class="btn-row">
+                    <button id="invert-btn" class="tool-button half-btn" type="button" title="Light chalk lines on dark paper">INVERT</button>
+                    <button id="alpha-btn" class="tool-button half-btn" type="button" title="Remove paper background for transparent PNG">ALPHA BG</button>
+                    <button id="compare-btn" class="tool-button half-btn" type="button" title="Press and hold to view original photo">COMPARE</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="slider-caption">Download</span>
+                <div class="btn-row">
+                    <button id="download-png-btn" class="tool-button primary-btn half-btn" type="button">PNG</button>
+                    <button id="download-jpg-btn" class="tool-button half-btn" type="button">JPG</button>
+                    <button id="print-btn" class="tool-button half-btn" type="button">PRINT</button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Photo to Line Art &amp; Sketch Converter Online</h1>
+            <p>
+                Turn any photograph into crisp <strong>line art</strong>, a natural <strong>graphite pencil sketch</strong>, a printable <strong>coloring page outline</strong>, or a bold <strong>transfer stencil</strong> in seconds. Fine-tune <strong>Line Weight</strong>, <strong>Detail</strong>, <strong>Contrast</strong>, and <strong>Smoothness</strong> live, pick traditional drawing inks (graphite, non-photo blue, sanguine chalk, sepia), or enable <strong>ALPHA BG</strong> to export clean transparent line art—100% locally in your browser.
+            </p>
+
+            <h2>Pencil vs. Outline vs. Stencil Mode</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Style</th>
+                        <th>Visual Result</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Pencil</strong></td>
+                        <td>Soft tonal sketch strokes with delicate shadow gradients</td>
+                        <td>Portraits, pet drawings, landscapes, and realistic pencil-sketch studies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Outline</strong></td>
+                        <td>Clean dark contours on bright white paper</td>
+                        <td>Printable coloring pages, cartoon/ink line work, embroidery, and tracing sheets</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stencil</strong></td>
+                        <td>High-contrast two-tone light and shadow shapes</td>
+                        <td>Woodblock/linocut prints, pumpkin &amp; craft stencils, and painting block-ins</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Tips for Cleaner Line Drawings &amp; Coloring Pages</h2>
+            <ul>
+                <li><strong>Clean busy textures with Smoothness:</strong> Raising <strong>Smoothness</strong> to 2–4px removes skin pores, grass noise, and JPEG grain before edges are traced, leaving bold, printable outlines.</li>
+                <li><strong>Export transparent layers for digital painting:</strong> Toggle <strong>ALPHA BG</strong> and download as <strong>PNG</strong> to import pure line art directly over a new canvas in Procreate, Photoshop, or Clip Studio Paint.</li>
+                <li><strong>Print traditional underdrawings:</strong> Switch to <strong>Blue (#2B4C7E)</strong> or <strong>Sepia (#4E3A2C)</strong> ink and click <strong>PRINT</strong> for light, non-intrusive transfer guides.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I turn a photo into a coloring page?</h3>
+            <p>
+                Upload your photo, choose <strong>OUTLINE</strong>, set <strong>Smoothness</strong> to <code>2px</code> or <code>3px</code>, lower <strong>Detail</strong> slightly to remove clutter, and click <strong>PNG</strong> or <strong>PRINT</strong> under Download.
+            </p>
+
+            <h3>Does this tool use AI or upload my photos to a server?</h3>
+            <p>
+                No. Every stroke is computed mathematically inside your browser using HTML5 Canvas without generative AI distortion, watermarks, or server uploads.
+            </p>
+
+            <h3>Will my downloaded line art keep full resolution?</h3>
+            <p>
+                Yes. Exporting to PNG or JPG re-renders your settings at your uploaded image's full original pixel dimensions with proportionally matched line weight.
+            </p>
+
+            <h2>Explore More Free Artist &amp; Image Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/tools/pixel-art-converter/" class="link-button">Pixel Art Converter</a>
+                <a href="/tools/image-color-replacer/" class="link-button">Image Color Replacer</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const canvas = document.getElementById('line-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const stage = document.getElementById('stage');
+        const stageMeta = document.getElementById('stage-meta');
+        const fileInput = document.getElementById('file-input');
+        const toast = document.getElementById('toast');
+
+        const modePencilBtn = document.getElementById('mode-pencil-btn');
+        const modeOutlineBtn = document.getElementById('mode-outline-btn');
+        const modeStencilBtn = document.getElementById('mode-stencil-btn');
+        const invertBtn = document.getElementById('invert-btn');
+        const alphaBtn = document.getElementById('alpha-btn');
+        const compareBtn = document.getElementById('compare-btn');
+
+        const weightSlider = document.getElementById('weight-slider');
+        const detailSlider = document.getElementById('detail-slider');
+        const contrastSlider = document.getElementById('contrast-slider');
+        const smoothSlider = document.getElementById('smooth-slider');
+
+        const weightLabel = document.getElementById('weight-label');
+        const detailLabel = document.getElementById('detail-label');
+        const contrastLabel = document.getElementById('contrast-label');
+        const smoothLabel = document.getElementById('smooth-label');
+
+        const inkHexInput = document.getElementById('ink-hex-input');
+        const swatches = Array.from(document.querySelectorAll('.swatch-btn'));
+
+        let fullSource = null;
+        let sourceName = 'sample-courtyard';
+        let previewImgData = null;
+        let showOriginal = false;
+
+        const state = {
+            mode: 'pencil',     // 'pencil' | 'outline' | 'stencil'
+            weight: 5,
+            detail: 52,
+            contrast: 140,
+            smooth: 1,
+            inkColor: '#1D1D1F',
+            invert: false,
+            alphaBg: false
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
+        }
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function parseHexRgb(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return [
+                    parseInt(clean[0] + clean[0], 16),
+                    parseInt(clean[1] + clean[1], 16),
+                    parseInt(clean[2] + clean[2], 16)
+                ];
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return [
+                    parseInt(clean.slice(0, 2), 16),
+                    parseInt(clean.slice(2, 4), 16),
+                    parseInt(clean.slice(4, 6), 16)
+                ];
+            }
+            return null;
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        /* === Fast Separable Box Blur (O(N), Radius-Independent) === */
+        function boxBlur1D(src, w, h, radius) {
+            const r = Math.max(0, Math.round(radius));
+            if (r === 0) return new Float32Array(src);
+            const tmp = new Float32Array(w * h);
+            const dst = new Float32Array(w * h);
+            const span = 2 * r + 1;
+
+            // Horizontal pass
+            for (let y = 0; y < h; y++) {
+                const row = y * w;
+                let sum = src[row] * (r + 1);
+                for (let x = 1; x <= r; x++) sum += src[row + Math.min(x, w - 1)];
+                for (let x = 0; x < w; x++) {
+                    tmp[row + x] = sum / span;
+                    const addIdx = Math.min(w - 1, x + r + 1);
+                    const subIdx = Math.max(0, x - r);
+                    sum += src[row + addIdx] - src[row + subIdx];
+                }
+            }
+
+            // Vertical pass
+            for (let x = 0; x < w; x++) {
+                let sum = tmp[x] * (r + 1);
+                for (let y = 1; y <= r; y++) sum += tmp[Math.min(y, h - 1) * w + x];
+                for (let y = 0; y < h; y++) {
+                    dst[y * w + x] = sum / span;
+                    const addY = Math.min(h - 1, y + r + 1);
+                    const subY = Math.max(0, y - r);
+                    sum += tmp[addY * w + x] - tmp[subY * w + x];
+                }
+            }
+            return dst;
+        }
+
+        function gaussianApprox(src, w, h, radius) {
+            const r = Math.max(0, Math.round(radius));
+            if (r === 0) return new Float32Array(src);
+            const p1 = boxBlur1D(src, w, h, r);
+            return boxBlur1D(p1, w, h, Math.max(1, Math.round(r * 0.7)));
+        }
+
+        /* === Core Line Art Renderer === */
+        function renderLineArt(srcImgData, scaleMult) {
+            const w = srcImgData.width;
+            const h = srcImgData.height;
+            const sData = srcImgData.data;
+            const count = w * h;
+
+            // Extract luminance
+            const lum = new Float32Array(count);
+            for (let i = 0; i < count; i++) {
+                const idx = i * 4;
+                const a = sData[idx + 3] / 255;
+                const r = sData[idx] * a + 255 * (1 - a);
+                const g = sData[idx + 1] * a + 255 * (1 - a);
+                const b = sData[idx + 2] * a + 255 * (1 - a);
+                lum[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+            }
+
+            const baseGray = state.smooth > 0
+                ? gaussianApprox(lum, w, h, state.smooth * scaleMult)
+                : lum;
+
+            const inkAmt = new Float32Array(count);
+            const detailNorm = state.detail / 100;       // 0.05 .. 1.0
+            const contrastNorm = state.contrast / 100;   // 0.6 .. 2.6
+
+            if (state.mode === 'pencil') {
+                // Classic Inverted Gaussian Color-Dodge Pencil Sketch
+                const inv = new Float32Array(count);
+                for (let i = 0; i < count; i++) inv[i] = 255 - baseGray[i];
+                const blurredInv = gaussianApprox(inv, w, h, Math.max(1, state.weight * 1.45 * scaleMult));
+
+                const whiteCut = 0.99 - (1 - detailNorm) * 0.14; // Keeps clean paper white
+                for (let i = 0; i < count; i++) {
+                    const denom = Math.max(1, 255 - blurredInv[i]);
+                    const dodge = Math.min(255, (baseGray[i] * 255) / denom) / 255;
+                    let stroke = Math.max(0, (whiteCut - dodge) / Math.max(0.08, whiteCut));
+                    stroke = Math.pow(clamp(stroke * (0.9 + detailNorm * 1.5), 0, 1), 1 / contrastNorm);
+                    inkAmt[i] = clamp(stroke, 0, 1);
+                }
+            } else if (state.mode === 'outline') {
+                // Hybrid Sobel Edge + Difference-of-Gaussians for Crisp Coloring-Page Outlines
+                const blurWide = gaussianApprox(baseGray, w, h, Math.max(1, state.weight * 0.9 * scaleMult));
+                const thresh = 14 + (1 - detailNorm) * 58;
+                const gain = (contrastNorm * 1.35) / Math.max(14, 72 - detailNorm * 45);
+
+                for (let y = 1; y < h - 1; y++) {
+                    const row = y * w;
+                    for (let x = 1; x < w - 1; x++) {
+                        const i = row + x;
+                        const tl = baseGray[i - w - 1], tc = baseGray[i - w], tr = baseGray[i - w + 1];
+                        const ml = baseGray[i - 1],                         mr = baseGray[i + 1];
+                        const bl = baseGray[i + w - 1], bc = baseGray[i + w], br = baseGray[i + w + 1];
+                        const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+                        const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+                        const sobel = Math.hypot(gx, gy) * 0.28;
+                        const dog = Math.max(0, blurWide[i] - baseGray[i]) * 2.1;
+                        const edge = Math.max(sobel, dog);
+                        const val = (edge - thresh * 0.45) * gain;
+                        inkAmt[i] = clamp(val, 0, 1);
+                    }
+                }
+            } else {
+                // Bold Stencil Mode (Adaptive + Global Threshold)
+                const localMean = gaussianApprox(baseGray, w, h, Math.max(2, state.weight * 3.5 * scaleMult));
+                const globalBias = 70 + detailNorm * 125;
+                const slope = 0.08 * contrastNorm;
+                for (let i = 0; i < count; i++) {
+                    const target = localMean[i] * 0.42 + globalBias * 0.58;
+                    const diff = target - baseGray[i];
+                    inkAmt[i] = clamp(0.5 + diff * slope, 0, 1);
+                }
+            }
+
+            const out = new ImageData(w, h);
+            const oData = out.data;
+            const inkRgb = state.invert
+                ? [255, 255, 255]
+                : (parseHexRgb(state.inkColor) || [29, 29, 31]);
+            const paperRgb = state.invert ? [24, 24, 27] : [255, 255, 255];
+
+            for (let i = 0; i < count; i++) {
+                const idx = i * 4;
+                const t = inkAmt[i];
+                if (state.alphaBg) {
+                    oData[idx]     = inkRgb[0];
+                    oData[idx + 1] = inkRgb[1];
+                    oData[idx + 2] = inkRgb[2];
+                    oData[idx + 3] = Math.round(t * 255);
+                } else {
+                    oData[idx]     = Math.round(paperRgb[0] + (inkRgb[0] - paperRgb[0]) * t);
+                    oData[idx + 1] = Math.round(paperRgb[1] + (inkRgb[1] - paperRgb[1]) * t);
+                    oData[idx + 2] = Math.round(paperRgb[2] + (inkRgb[2] - paperRgb[2]) * t);
+                    oData[idx + 3] = 255;
+                }
+            }
+            return out;
+        }
+
+        /* === Built-in Architectural Courtyard Sample === */
+        function createSampleCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 1200;
+            c.height = 900;
+            const g = c.getContext('2d');
+
+            // Sky
+            const sky = g.createLinearGradient(0, 0, 0, 520);
+            sky.addColorStop(0, '#6E9CC4');
+            sky.addColorStop(1, '#CFE2F0');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, 1200, 900);
+
+            // Distant hills
+            g.fillStyle = '#567488';
+            g.beginPath();
+            g.moveTo(0, 520);
+            g.quadraticCurveTo(320, 380, 620, 480);
+            g.quadraticCurveTo(920, 360, 1200, 490);
+            g.lineTo(1200, 900);
+            g.lineTo(0, 900);
+            g.closePath();
+            g.fill();
+
+            // Sunlit plaster wall with archway cutout
+            g.fillStyle = '#E8D8C3';
+            g.fillRect(0, 0, 1200, 900);
+            // Cut archway back to sky & hills
+            g.save();
+            g.beginPath();
+            g.arc(600, 360, 230, Math.PI, 0);
+            g.lineTo(830, 740);
+            g.lineTo(370, 740);
+            g.closePath();
+            g.clip();
+            g.fillStyle = sky;
+            g.fillRect(350, 100, 500, 660);
+            g.fillStyle = '#6A8396';
+            g.beginPath();
+            g.moveTo(350, 520);
+            g.quadraticCurveTo(540, 410, 850, 510);
+            g.lineTo(850, 750);
+            g.lineTo(350, 750);
+            g.closePath();
+            g.fill();
+            // Cypress tree silhouettes
+            g.fillStyle = '#2E4638';
+            g.beginPath();
+            g.ellipse(475, 480, 26, 115, 0, 0, Math.PI * 2);
+            g.ellipse(725, 500, 22, 95, 0, 0, Math.PI * 2);
+            g.fill();
+            g.restore();
+
+            // Arch depth shadow rim
+            g.strokeStyle = '#9E856B';
+            g.lineWidth = 22;
+            g.beginPath();
+            g.arc(600, 360, 241, Math.PI, 0);
+            g.lineTo(841, 740);
+            g.moveTo(359, 360);
+            g.lineTo(359, 740);
+            g.stroke();
+
+            // Stone courtyard steps
+            g.fillStyle = '#BFA992';
+            g.fillRect(0, 740, 1200, 160);
+            g.fillStyle = '#8C755E';
+            g.fillRect(0, 740, 1200, 10);
+            g.fillRect(0, 810, 1200, 8);
+
+            // Diagonal cast shadow
+            g.fillStyle = 'rgba(42, 34, 28, 0.25)';
+            g.beginPath();
+            g.moveTo(370, 740);
+            g.lineTo(740, 740);
+            g.lineTo(980, 900);
+            g.lineTo(520, 900);
+            g.closePath();
+            g.fill();
+
+            // Terracotta potted plant on right
+            const pot = g.createLinearGradient(835, 590, 985, 765);
+            pot.addColorStop(0, '#D4764C');
+            pot.addColorStop(1, '#7A381F');
+            g.fillStyle = pot;
+            g.beginPath();
+            g.moveTo(840, 610);
+            g.lineTo(980, 610);
+            g.lineTo(955, 765);
+            g.lineTo(865, 765);
+            g.closePath();
+            g.fill();
+            g.fillStyle = '#B85A34';
+            g.fillRect(830, 588, 160, 24);
+
+            // Botanical leaves
+            const leaves = [
+                [910, 520, 32, 92, -0.35],
+                [950, 515, 30, 86, 0.4],
+                [870, 540, 28, 76, -0.78],
+                [912, 470, 26, 84, 0.05]
+            ];
+            leaves.forEach(([x, y, rx, ry, rot], idx) => {
+                g.fillStyle = idx % 2 === 0 ? '#3E6B48' : '#294A32';
+                g.beginPath();
+                g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+                g.fill();
+            });
+
+            // Hanging wrought-iron lantern inside arch
+            g.strokeStyle = '#2A2A2E';
+            g.lineWidth = 4;
+            g.beginPath();
+            g.moveTo(600, 130);
+            g.lineTo(600, 225);
+            g.stroke();
+            g.fillStyle = '#2A2A2E';
+            g.beginPath();
+            g.moveTo(570, 242);
+            g.lineTo(630, 242);
+            g.lineTo(600, 218);
+            g.closePath();
+            g.fill();
+            g.fillStyle = '#FFF0B8';
+            g.fillRect(580, 242, 40, 52);
+            g.strokeRect(580, 242, 40, 52);
+
+            return c;
+        }
+
+        function setupPreview() {
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const maxDim = 960;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            canvas.width = Math.round(natW * scale);
+            canvas.height = Math.round(natH * scale);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(fullSource, 0, 0, canvas.width, canvas.height);
+            previewImgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            render();
+        }
+
+        let rafId = null;
+        function scheduleRender() {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                render();
+            });
+        }
+
+        function render() {
+            if (!previewImgData) return;
+
+            if (showOriginal) {
+                ctx.putImageData(previewImgData, 0, 0);
+            } else {
+                const out = renderLineArt(previewImgData, 1);
+                ctx.putImageData(out, 0, 0);
+            }
+
+            modePencilBtn.classList.toggle('is-active', state.mode === 'pencil');
+            modeOutlineBtn.classList.toggle('is-active', state.mode === 'outline');
+            modeStencilBtn.classList.toggle('is-active', state.mode === 'stencil');
+            invertBtn.classList.toggle('is-active', state.invert);
+            alphaBtn.classList.toggle('is-active', state.alphaBg);
+
+            weightLabel.textContent = `Line Weight ${state.weight}`;
+            detailLabel.textContent = `Detail ${state.detail}%`;
+            contrastLabel.textContent = `Contrast ${state.contrast}%`;
+            smoothLabel.textContent = `Smoothness ${state.smooth}px`;
+
+            swatches.forEach(btn => {
+                btn.classList.toggle('is-active', !state.invert && btn.dataset.hex.toUpperCase() === state.inkColor.toUpperCase());
+            });
+
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            stageMeta.textContent = `${sourceName.toUpperCase()} · ${natW} × ${natH} PX`;
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    fullSource = img;
+                    sourceName = (file.name || 'photo').replace(/\.[^.]+$/, '');
+                    setupPreview();
+                    showToast(`Loaded ${img.naturalWidth} × ${img.naturalHeight}`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function exportFullRes(format) {
+            if (!fullSource) return;
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = natW;
+            outCanvas.height = natH;
+            const oCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+            oCtx.drawImage(fullSource, 0, 0, natW, natH);
+
+            const srcData = oCtx.getImageData(0, 0, natW, natH);
+            const scaleMult = natW / canvas.width;
+            const result = renderLineArt(srcData, scaleMult);
+            oCtx.putImageData(result, 0, 0);
+
+            if (format === 'jpg') {
+                const flat = document.createElement('canvas');
+                flat.width = natW;
+                flat.height = natH;
+                const fCtx = flat.getContext('2d');
+                fCtx.fillStyle = state.invert ? '#18181B' : '#FFFFFF';
+                fCtx.fillRect(0, 0, natW, natH);
+                fCtx.drawImage(outCanvas, 0, 0);
+                triggerDownload(flat.toDataURL('image/jpeg', 0.94), `${sourceName}-${state.mode}.jpg`);
+            } else {
+                triggerDownload(outCanvas.toDataURL('image/png'), `${sourceName}-${state.mode}.png`);
+            }
+            showToast(`Exported ${natW}×${natH} ${format.toUpperCase()}`);
+        }
+
+        function triggerDownload(url, filename) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+        }
+
+        /* === Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            Object.assign(state, {
+                mode: 'pencil', weight: 5, detail: 52, contrast: 140,
+                smooth: 1, inkColor: '#1D1D1F', invert: false, alphaBg: false
+            });
+            weightSlider.value = 5;
+            detailSlider.value = 52;
+            contrastSlider.value = 140;
+            smoothSlider.value = 1;
+            inkHexInput.value = '#1D1D1F';
+            render();
+            showToast('Reset to defaults');
+        });
+
+        modePencilBtn.addEventListener('click', () => { state.mode = 'pencil'; render(); });
+        modeOutlineBtn.addEventListener('click', () => { state.mode = 'outline'; render(); });
+        modeStencilBtn.addEventListener('click', () => { state.mode = 'stencil'; render(); });
+
+        weightSlider.addEventListener('input', () => { state.weight = parseInt(weightSlider.value, 10); scheduleRender(); });
+        detailSlider.addEventListener('input', () => { state.detail = parseInt(detailSlider.value, 10); scheduleRender(); });
+        contrastSlider.addEventListener('input', () => { state.contrast = parseInt(contrastSlider.value, 10); scheduleRender(); });
+        smoothSlider.addEventListener('input', () => { state.smooth = parseInt(smoothSlider.value, 10); scheduleRender(); });
+
+        inkHexInput.addEventListener('input', () => {
+            const rgb = parseHexRgb(inkHexInput.value);
+            if (rgb) {
+                state.invert = false;
+                state.inkColor = rgbToHex(rgb);
+                render();
+            }
+        });
+        inkHexInput.addEventListener('blur', () => { inkHexInput.value = state.inkColor; });
+
+        swatches.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.invert = false;
+                state.inkColor = btn.dataset.hex;
+                inkHexInput.value = state.inkColor;
+                render();
+            });
+        });
+
+        invertBtn.addEventListener('click', () => { state.invert = !state.invert; render(); });
+        alphaBtn.addEventListener('click', () => { state.alphaBg = !state.alphaBg; render(); });
+
+        const startCompare = () => { showOriginal = true; compareBtn.classList.add('is-active'); render(); };
+        const endCompare = () => { if (!showOriginal) return; showOriginal = false; compareBtn.classList.remove('is-active'); render(); };
+        compareBtn.addEventListener('pointerdown', startCompare);
+        window.addEventListener('pointerup', endCompare);
+        compareBtn.addEventListener('pointerleave', endCompare);
+
+        document.getElementById('download-png-btn').addEventListener('click', () => exportFullRes('png'));
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportFullRes('jpg'));
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.remove('is-dragging'); });
+        });
+        stage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { loadFile(item.getAsFile()); break; }
+            }
+        });
+
+        fullSource = createSampleCanvas();
+        setupPreview();
+    })();
+    </script>
+</body>
+</html>
