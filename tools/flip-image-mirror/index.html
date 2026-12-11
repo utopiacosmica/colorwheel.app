@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip, Mirror &amp; Upside-Down Image Online – Free Reference Tool for Painters</title>
+    <meta name="description" content="Flip an image horizontally (mirror), vertically, or turn it 180° upside down in one click. Built for painters with live side-by-side comparison, split wipe, grayscale, squint blur, symmetry grid, and full-resolution PNG/JPG download.">
+    <link rel="canonical" href="https://colorwheel.app/tools/flip-image-mirror/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/flip-image-mirror/">
+    <meta property="og:title" content="Flip, Mirror &amp; Upside-Down Image Online – Free Artist Reference Tool">
+    <meta property="og:description" content="Mirror photos horizontally, flip upside down 180°, compare original vs. flipped side-by-side, and check drawing symmetry with grayscale &amp; squint blur. 100% local in your browser.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flip, Mirror &amp; Upside-Down Image Online – Free">
+    <meta name="twitter:description" content="Instant horizontal mirror, 180° upside-down drawing mode, split comparison, and lossless PNG/JPG download with zero uploads.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Flip, Mirror & Upside-Down Reference Tool",
+          "url": "https://colorwheel.app/tools/flip-image-mirror/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online tool to flip images horizontally (mirror), flip vertically, rotate 90°, or turn 180° upside down for drawing studies, with side-by-side comparison, grayscale, squint blur, symmetry guides, and lossless PNG/JPG export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Flip & Mirror Image",
+              "item": "https://colorwheel.app/tools/flip-image-mirror/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do painters mirror their artwork horizontally?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "After staring at a drawing or painting for hours, your brain adapts to subtle lean, asymmetrical eyes, or crooked ellipses. Mirroring the image horizontally resets your visual habits instantly so proportion and balance errors jump out immediately."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the upside-down drawing exercise?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Turning a reference photo 180° upside down prevents your brain from drawing memorized symbols (like an 'eye' or 'nose') and forces you to observe true angles, negative spaces, and relative proportions accurately."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does flipping an image reduce its resolution or quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Downloading as PNG exports your flipped or rotated image at its exact original pixel dimensions with lossless compression."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything runs 100% locally inside your web browser—your photos and artwork never leave your device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #6E6E73;
+            --color-line: rgba(29, 29, 31, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Full-Viewport Workspace (Fits Exactly Below 50px Top Bar) === */
+        .workspace {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-column {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .stage-viewport {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 26px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-viewport.is-dragover {
+            background-color: rgba(29, 29, 31, 0.06);
+        }
+
+        /* Dropzone */
+        .dropzone {
+            width: min(520px, 90%);
+            aspect-ratio: 4 / 3;
+            max-height: 100%;
+            background-color: #FFFFFF;
+            border: 2px solid var(--color-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .dropzone:hover {
+            background-color: #F7F7F7;
+        }
+
+        .dropzone[hidden] {
+            display: none;
+        }
+
+        .dropzone-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 6px 14px;
+            text-transform: uppercase;
+        }
+
+        .dropzone-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .dropzone-sub {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-muted);
+            max-width: 350px;
+            line-height: 1.45;
+        }
+
+        /* Preview Stage */
+        .preview-wrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .preview-wrap[hidden] {
+            display: none;
+        }
+
+        #stage-canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--color-text);
+            touch-action: none;
+            user-select: none;
+        }
+
+        #stage-canvas.is-split {
+            cursor: ew-resize;
+        }
+
+        /* Footer Bar */
+        .stage-footer {
+            flex: 0 0 auto;
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--color-line);
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--color-muted);
+        }
+
+        .stage-footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px 16px;
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* === Right Control Sidebar === */
+        .sidebar {
+            width: 356px;
+            flex: 0 0 356px;
+            height: 100%;
+            overflow-y: auto;
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+        }
+
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .ctrl-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ctrl-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            user-select: none;
+        }
+
+        .ctrl-meta {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .ctrl-divider {
+            height: 1px;
+            background-color: var(--color-line);
+            margin: 1px 0;
+            flex-shrink: 0;
+        }
+
+        /* Shared ColorWheel.app Buttons (Generous Horizontal Padding) */
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 14px;
+            min-height: 34px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #2C2C2E;
+        }
+
+        .tool-button.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 11px 18px;
+            min-height: 40px;
+            letter-spacing: 0.03em;
+        }
+
+        .tool-button.is-primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .btn-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .btn-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .btn-row-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .btn-row-4 .tool-button {
+            padding: 9px 10px;
+        }
+
+        /* Sliders */
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 4px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .export-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* === Below-the-Fold SEO Section === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .stage-viewport {
+                min-height: 52vh;
+                padding: 16px;
+            }
+            .sidebar {
+                width: 100%;
+                flex: none;
+                height: auto;
+                overflow: visible;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+
+        <!-- Left Interactive Stage -->
+        <section class="stage-column" aria-label="Flip and Mirror Image Stage">
+            <div id="stage-viewport" class="stage-viewport">
+                <input type="file" id="file-input" accept="image/*" hidden>
+
+                <!-- Empty State -->
+                <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload image to flip or mirror">
+                    <div class="dropzone-badge">FLIP · MIRROR · UPSIDE DOWN</div>
+                    <div class="dropzone-title">Drop photo or click to upload</div>
+                    <div class="dropzone-sub">
+                        Mirror horizontally, flip vertically, or turn 180° upside down in one click. Check drawing symmetry with live comparison, grayscale, and squint blur.
+                    </div>
+                    <button id="load-sample-btn" class="tool-button is-active" type="button">LOAD SAMPLE STUDY</button>
+                </div>
+
+                <!-- Live Stage Canvas -->
+                <div id="preview-wrap" class="preview-wrap" hidden>
+                    <canvas id="stage-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Bottom Status & Shortcuts Bar -->
+            <div class="stage-footer">
+                <div class="stage-footer-row">
+                    <span>Shortcuts: <strong>H</strong> Mirror · <strong>V</strong> Flip · <strong>U</strong> Upside Down · <strong>R</strong> Rotate 90° · <strong>⌘V / Ctrl+V</strong> Paste</span>
+                    <span id="state-badge">Original</span>
+                </div>
+                <div class="stage-footer-row">
+                    <span id="stage-summary">No image loaded · Lossless client-side processing</span>
+                    <span>Drag divider in <strong>Split</strong> mode to compare original vs. flipped</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Controls Sidebar -->
+        <aside class="sidebar" aria-label="Flip and Reference Controls">
+
+            <!-- Source Image -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Image</span>
+                    <span id="img-meta" class="ctrl-meta">NONE</span>
+                </div>
+                <div class="btn-row-2">
+                    <button id="upload-btn" class="tool-button" type="button">UPLOAD IMAGE</button>
+                    <button id="clear-btn" class="tool-button" type="button" disabled>CLEAR</button>
+                </div>
+            </div>
+
+            <div class="ctrl-divider"></div>
+
+            <!-- Flip & Rotate -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Flip &amp; Rotate</span>
+                    <span id="transform-meta" class="ctrl-meta">0°</span>
+                </div>
+
+                <div class="btn-row-2">
+                    <button id="flip-h-btn" class="tool-button" type="button">MIRROR H</button>
+                    <button id="flip-v-btn" class="tool-button" type="button">FLIP V</button>
+                </div>
+
+                <button id="upside-down-btn" class="tool-button" type="button">UPSIDE DOWN (180°)</button>
+
+                <div class="btn-row-3">
+                    <button id="rot-left-btn" class="tool-button" type="button">-90°</button>
+                    <button id="rot-right-btn" class="tool-button" type="button">+90°</button>
+                    <button id="reset-btn" class="tool-button" type="button">RESET</button>
+                </div>
+            </div>
+
+            <div class="ctrl-divider"></div>
+
+            <!-- Compare Mode -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Compare View</span>
+                    <span id="compare-meta" class="ctrl-meta">SINGLE</span>
+                </div>
+                <div class="btn-row-3">
+                    <button id="view-single-btn" class="tool-button is-active" type="button">SINGLE</button>
+                    <button id="view-split-btn" class="tool-button" type="button">SPLIT</button>
+                    <button id="view-side-btn" class="tool-button" type="button">SIDE</button>
+                </div>
+            </div>
+
+            <div class="ctrl-divider"></div>
+
+            <!-- Painter Reference Helpers -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Artist Reference View</span>
+                    <span id="filter-meta" class="ctrl-meta">COLOR</span>
+                </div>
+
+                <div class="btn-row-2">
+                    <button id="gray-btn" class="tool-button" type="button">GRAYSCALE</button>
+                    <button id="bake-btn" class="tool-button" type="button" title="Include grayscale & blur in downloaded file">BAKE FILTERS</button>
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-head">
+                        <span>Squint Blur</span>
+                        <span id="blur-val">0 px</span>
+                    </div>
+                    <input type="range" id="blur-slider" class="slider" min="0" max="16" step="1" value="0" aria-label="Squint Blur">
+                </div>
+
+                <div class="ctrl-header" style="margin-top: 2px;">
+                    <span class="ctrl-label">Symmetry Guide</span>
+                    <span id="grid-meta" class="ctrl-meta">OFF</span>
+                </div>
+                <div class="btn-row-4">
+                    <button class="tool-button grid-btn is-active" data-grid="none" type="button">OFF</button>
+                    <button class="tool-button grid-btn" data-grid="cross" type="button">CROSS</button>
+                    <button class="tool-button grid-btn" data-grid="3" type="button">3×3</button>
+                    <button class="tool-button grid-btn" data-grid="6" type="button">6×6</button>
+                </div>
+            </div>
+
+            <!-- Export Stack -->
+            <div class="export-stack">
+                <button id="download-png-btn" class="tool-button is-primary" type="button" disabled>DOWNLOAD PNG</button>
+                <div class="btn-row-2">
+                    <button id="download-jpg-btn" class="tool-button" type="button" disabled>SAVE JPG</button>
+                    <button id="copy-btn" class="tool-button" type="button" disabled>COPY IMAGE</button>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Flip, Mirror &amp; Upside-Down Image Online – Free Tool for Painters &amp; Designers</h1>
+            <p>
+                Instantly <strong>mirror any photo horizontally</strong>, <strong>flip vertically</strong>, <strong>rotate 90°</strong>, or turn your reference <strong>180° upside down</strong> directly in your browser. Designed for both quick everyday image flips and serious studio drawing checks, this tool includes live <strong>Side-by-Side</strong> and <strong>Split-Wipe</strong> comparison, <strong>Grayscale</strong>, <strong>Squint Blur</strong>, and <strong>Symmetry Crosshairs</strong>—with lossless full-resolution PNG/JPG export and zero server uploads.
+            </p>
+
+            <h2>4 Classic Ways Artists Use Flip &amp; Mirror Checks</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Technique</th>
+                        <th>Tool Mode</th>
+                        <th>What It Reveals</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>The Mirror Test</strong></td>
+                        <td><code>Mirror H</code> + <code>Cross</code></td>
+                        <td>Instantly exposes portrait lean, uneven eyes, and tilted vases that your eye stopped noticing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Upside-Down Drawing</strong></td>
+                        <td><code>Upside Down (180°)</code></td>
+                        <td>Silences left-brain symbols so you copy true angles, contours, and negative shapes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Value &amp; Mass Check</strong></td>
+                        <td><code>Grayscale</code> + <code>Squint Blur</code></td>
+                        <td>Strips away color and fine texture to judge whether your big light/dark composition reads clearly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Printmaking &amp; Transfer</strong></td>
+                        <td><code>Mirror H</code> → <code>Download PNG</code></td>
+                        <td>Prepares reversed templates for linocut, woodblock, gel-plate, and iron-on transfers</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Does flipping or rotating reduce my photo's quality?</h3>
+            <p>
+                No. When you click <strong>Download PNG</strong>, the tool renders your transformed image at its exact original pixel dimensions with lossless quality.
+            </p>
+
+            <h3>Are Grayscale and Squint Blur included when I download?</h3>
+            <p>
+                By default, <strong>Grayscale</strong> and <strong>Squint Blur</strong> are preview-only helpers so your downloaded flipped photo stays crisp and full-color. Turn on <strong>Bake Filters</strong> if you want to save the grayscale or blurred version as well.
+            </p>
+
+            <h3>What keyboard shortcuts can I use at the easel?</h3>
+            <p>
+                Press <code>H</code> to mirror horizontally, <code>V</code> to flip vertically, <code>U</code> to toggle 180° upside down, and <code>R</code> to rotate 90° clockwise. You can also paste any screenshot directly with <code>⌘V</code> / <code>Ctrl+V</code>.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/photo-to-stencil/" class="link-button">Photo to Stencil Maker</a>
+                <a href="/tools/print-image-multiple-pages/" class="link-button">Print Across Multiple Pages</a>
+                <a href="/tools/painting-photo-straightener/" class="link-button">Painting Straightener</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Crop Studio</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const state = {
+            img: null,
+            imgName: 'flipped-image',
+            flipH: false,
+            flipV: false,
+            rotation: 0,           // 0 | 90 | 180 | 270
+            compareMode: 'single', // 'single' | 'split' | 'side'
+            splitPos: 0.5,         // 0.05..0.95
+            grayscale: false,
+            blurPx: 0,
+            bakeFilters: false,
+            grid: 'none'           // 'none' | 'cross' | '3' | '6'
+        };
+
+        /* === DOM === */
+        const fileInput = document.getElementById('file-input');
+        const stageViewport = document.getElementById('stage-viewport');
+        const dropzone = document.getElementById('dropzone');
+        const previewWrap = document.getElementById('preview-wrap');
+        const canvas = document.getElementById('stage-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const imgMeta = document.getElementById('img-meta');
+        const transformMeta = document.getElementById('transform-meta');
+        const compareMeta = document.getElementById('compare-meta');
+        const filterMeta = document.getElementById('filter-meta');
+        const gridMeta = document.getElementById('grid-meta');
+        const stateBadge = document.getElementById('state-badge');
+        const stageSummary = document.getElementById('stage-summary');
+
+        const uploadBtn = document.getElementById('upload-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const loadSampleBtn = document.getElementById('load-sample-btn');
+        const flipHBtn = document.getElementById('flip-h-btn');
+        const flipVBtn = document.getElementById('flip-v-btn');
+        const upsideDownBtn = document.getElementById('upside-down-btn');
+        const rotLeftBtn = document.getElementById('rot-left-btn');
+        const rotRightBtn = document.getElementById('rot-right-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        const viewSingleBtn = document.getElementById('view-single-btn');
+        const viewSplitBtn = document.getElementById('view-split-btn');
+        const viewSideBtn = document.getElementById('view-side-btn');
+
+        const grayBtn = document.getElementById('gray-btn');
+        const bakeBtn = document.getElementById('bake-btn');
+        const blurSlider = document.getElementById('blur-slider');
+        const blurVal = document.getElementById('blur-val');
+        const gridBtns = Array.from(document.querySelectorAll('.grid-btn'));
+
+        const downloadPngBtn = document.getElementById('download-png-btn');
+        const downloadJpgBtn = document.getElementById('download-jpg-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+        }
+
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function getFilterStr(applyFilters) {
+            if (!applyFilters) return 'none';
+            const parts = [];
+            if (state.grayscale) parts.push('grayscale(100%)');
+            if (state.blurPx > 0) parts.push(`blur(${state.blurPx}px)`);
+            return parts.length ? parts.join(' ') : 'none';
+        }
+
+        function getTransformedCanvas(fullRes, applyFilters) {
+            const iw = state.img.naturalWidth;
+            const ih = state.img.naturalHeight;
+            const swap = (state.rotation === 90 || state.rotation === 270);
+            const rawW = swap ? ih : iw;
+            const rawH = swap ? iw : ih;
+
+            let outW = rawW, outH = rawH;
+            if (!fullRes) {
+                const maxSide = 1400;
+                const sc = Math.min(1, maxSide / Math.max(rawW, rawH));
+                outW = Math.max(1, Math.round(rawW * sc));
+                outH = Math.max(1, Math.round(rawH * sc));
+            }
+
+            const c = document.createElement('canvas');
+            c.width = outW;
+            c.height = outH;
+            const g = c.getContext('2d');
+            g.fillStyle = '#FFFFFF';
+            g.fillRect(0, 0, outW, outH);
+
+            g.save();
+            g.filter = getFilterStr(applyFilters);
+            g.translate(outW / 2, outH / 2);
+            g.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+            g.rotate((state.rotation * Math.PI) / 180);
+
+            const drawW = swap ? outH : outW;
+            const drawH = swap ? outW : outH;
+            g.drawImage(state.img, -drawW / 2, -drawH / 2, drawW, drawH);
+            g.restore();
+
+            return c;
+        }
+
+        function drawGuideOverlay(g, x, y, w, h) {
+            if (state.grid === 'none') return;
+            g.save();
+            g.strokeStyle = 'rgba(29, 29, 31, 0.55)';
+            g.lineWidth = 1;
+            if (state.grid === 'cross') {
+                const cx = Math.round(x + w / 2) + 0.5;
+                const cy = Math.round(y + h / 2) + 0.5;
+                g.beginPath();
+                g.moveTo(cx, y); g.lineTo(cx, y + h);
+                g.moveTo(x, cy); g.lineTo(x + w, cy);
+                g.stroke();
+            } else {
+                const divs = parseInt(state.grid, 10);
+                for (let i = 1; i < divs; i++) {
+                    const gx = Math.round(x + (w * i) / divs) + 0.5;
+                    const gy = Math.round(y + (h * i) / divs) + 0.5;
+                    g.beginPath();
+                    g.moveTo(gx, y); g.lineTo(gx, y + h);
+                    g.moveTo(x, gy); g.lineTo(x + w, gy);
+                    g.stroke();
+                }
+            }
+            g.restore();
+        }
+
+        function drawCornerBadge(g, text, x, y) {
+            g.save();
+            g.font = '600 11px Inter, sans-serif';
+            const tw = g.measureText(text).width + 14;
+            g.fillStyle = 'rgba(29, 29, 31, 0.86)';
+            g.fillRect(x, y, tw, 22);
+            g.fillStyle = '#FFFFFF';
+            g.textBaseline = 'middle';
+            g.fillText(text, x + 7, y + 11);
+            g.restore();
+        }
+
+        function render() {
+            updateUI();
+            if (!state.img) {
+                dropzone.hidden = false;
+                previewWrap.hidden = true;
+                return;
+            }
+
+            dropzone.hidden = true;
+            previewWrap.hidden = false;
+            canvas.classList.toggle('is-split', state.compareMode === 'split');
+
+            const transformed = getTransformedCanvas(false, true);
+            const availW = Math.max(240, stageViewport.clientWidth - 52);
+            const availH = Math.max(200, stageViewport.clientHeight - 44);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            if (state.compareMode === 'side') {
+                const gap = 14;
+                const aspect = transformed.width / transformed.height;
+                let panelW = (availW - gap) / 2;
+                let panelH = panelW / aspect;
+                if (panelH > availH) {
+                    panelH = availH;
+                    panelW = panelH * aspect;
+                }
+                const totalW = Math.round(panelW * 2 + gap);
+                const totalH = Math.round(panelH);
+
+                canvas.style.width = totalW + 'px';
+                canvas.style.height = totalH + 'px';
+                canvas.width = Math.round(totalW * dpr);
+                canvas.height = Math.round(totalH * dpr);
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.fillStyle = '#FAECF6';
+                ctx.fillRect(0, 0, totalW, totalH);
+
+                // Left: Original
+                ctx.save();
+                ctx.filter = getFilterStr(true);
+                ctx.drawImage(state.img, 0, 0, panelW, panelH);
+                ctx.restore();
+                drawGuideOverlay(ctx, 0, 0, panelW, panelH);
+                drawCornerBadge(ctx, 'ORIGINAL', 8, 8);
+
+                // Right: Transformed
+                const rx = panelW + gap;
+                ctx.drawImage(transformed, rx, 0, panelW, panelH);
+                drawGuideOverlay(ctx, rx, 0, panelW, panelH);
+                drawCornerBadge(ctx, 'FLIPPED', rx + 8, 8);
+            } else {
+                const aspect = transformed.width / transformed.height;
+                let drawW = availW;
+                let drawH = drawW / aspect;
+                if (drawH > availH) {
+                    drawH = availH;
+                    drawW = drawH * aspect;
+                }
+                drawW = Math.round(drawW);
+                drawH = Math.round(drawH);
+
+                canvas.style.width = drawW + 'px';
+                canvas.style.height = drawH + 'px';
+                canvas.width = Math.round(drawW * dpr);
+                canvas.height = Math.round(drawH * dpr);
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, drawW, drawH);
+
+                if (state.compareMode === 'split') {
+                    const splitX = Math.round(drawW * state.splitPos);
+
+                    // Left: Original
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(0, 0, splitX, drawH);
+                    ctx.clip();
+                    ctx.filter = getFilterStr(true);
+                    ctx.drawImage(state.img, 0, 0, drawW, drawH);
+                    ctx.restore();
+
+                    // Right: Transformed
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(splitX, 0, drawW - splitX, drawH);
+                    ctx.clip();
+                    ctx.drawImage(transformed, 0, 0, drawW, drawH);
+                    ctx.restore();
+
+                    drawGuideOverlay(ctx, 0, 0, drawW, drawH);
+
+                    // Crisp Split Divider Line + Handle
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillRect(splitX - 1, 0, 2, drawH);
+                    ctx.fillRect(splitX - 10, drawH / 2 - 16, 20, 32);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(splitX - 3, drawH / 2 - 7, 2, 14);
+                    ctx.fillRect(splitX + 1, drawH / 2 - 7, 2, 14);
+
+                    if (splitX > 76) drawCornerBadge(ctx, 'ORIGINAL', 8, 8);
+                    if (drawW - splitX > 76) drawCornerBadge(ctx, 'FLIPPED', drawW - 72, 8);
+                } else {
+                    ctx.drawImage(transformed, 0, 0, drawW, drawH);
+                    drawGuideOverlay(ctx, 0, 0, drawW, drawH);
+                }
+            }
+        }
+
+        function updateUI() {
+            const hasImg = Boolean(state.img);
+            clearBtn.disabled = !hasImg;
+            downloadPngBtn.disabled = !hasImg;
+            downloadJpgBtn.disabled = !hasImg;
+            copyBtn.disabled = !hasImg;
+
+            flipHBtn.classList.toggle('is-active', state.flipH);
+            flipVBtn.classList.toggle('is-active', state.flipV);
+            upsideDownBtn.classList.toggle('is-active', state.rotation === 180);
+            grayBtn.classList.toggle('is-active', state.grayscale);
+            bakeBtn.classList.toggle('is-active', state.bakeFilters);
+
+            viewSingleBtn.classList.toggle('is-active', state.compareMode === 'single');
+            viewSplitBtn.classList.toggle('is-active', state.compareMode === 'split');
+            viewSideBtn.classList.toggle('is-active', state.compareMode === 'side');
+
+            gridBtns.forEach(b => b.classList.toggle('is-active', b.dataset.grid === state.grid));
+
+            blurVal.textContent = `${state.blurPx} px`;
+            compareMeta.textContent = state.compareMode.toUpperCase();
+            filterMeta.textContent = state.grayscale ? 'GRAYSCALE' : 'COLOR';
+            gridMeta.textContent = state.grid === 'none' ? 'OFF' : (state.grid === 'cross' ? 'CROSS' : `${state.grid}×${state.grid}`);
+
+            const tags = [];
+            if (state.flipH) tags.push('Mirrored H');
+            if (state.flipV) tags.push('Flipped V');
+            if (state.rotation !== 0) tags.push(`Rotated ${state.rotation}°`);
+            const statusText = tags.length ? tags.join(' · ') : 'Original';
+
+            transformMeta.textContent = `${state.rotation}°${state.flipH ? ' · H' : ''}${state.flipV ? ' · V' : ''}`;
+            stateBadge.textContent = statusText;
+
+            if (hasImg) {
+                const swap = state.rotation === 90 || state.rotation === 270;
+                const ow = swap ? state.img.naturalHeight : state.img.naturalWidth;
+                const oh = swap ? state.img.naturalWidth : state.img.naturalHeight;
+                imgMeta.textContent = `${ow}×${oh}px`;
+                stageSummary.innerHTML = `<strong>${ow} × ${oh} px</strong> · ${statusText} · Export filters: ${state.bakeFilters ? 'Baked' : 'Clean'}`;
+            } else {
+                imgMeta.textContent = 'NONE';
+                stageSummary.textContent = 'No image loaded · Lossless client-side processing';
+            }
+        }
+
+        /* === Image Loading & Sample === */
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    state.img = img;
+                    state.imgName = (file.name || 'image').replace(/\.[^.]+$/, '');
+                    render();
+                    showToast('Image loaded');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadSampleStudy() {
+            const c = document.createElement('canvas');
+            c.width = 960;
+            c.height = 1200;
+            const g = c.getContext('2d');
+
+            // Asymmetrical painterly still-life so Mirror H & 180° flips are immediately clear
+            const bg = g.createLinearGradient(0, 0, 960, 1200);
+            bg.addColorStop(0, '#E6D6BC');
+            bg.addColorStop(0.66, '#A68E72');
+            bg.addColorStop(0.66, '#463C34');
+            bg.addColorStop(1, '#26201C');
+            g.fillStyle = bg;
+            g.fillRect(0, 0, 960, 1200);
+
+            // Warm directional light from upper left
+            const light = g.createRadialGradient(220, 260, 60, 320, 420, 720);
+            light.addColorStop(0, 'rgba(255, 248, 232, 0.55)');
+            light.addColorStop(1, 'rgba(255, 248, 232, 0)');
+            g.fillStyle = light;
+            g.fillRect(0, 0, 960, 1200);
+
+            // Cast shadow to the right
+            g.fillStyle = 'rgba(20, 15, 12, 0.55)';
+            g.beginPath();
+            g.ellipse(590, 910, 250, 56, 0.04, 0, Math.PI * 2);
+            g.fill();
+
+            // Terracotta Bottle (offset left)
+            const bottle = g.createLinearGradient(250, 320, 520, 920);
+            bottle.addColorStop(0, '#E89B72');
+            bottle.addColorStop(0.5, '#B55835');
+            bottle.addColorStop(1, '#4A1D10');
+            g.fillStyle = bottle;
+            g.beginPath();
+            g.moveTo(355, 280);
+            g.lineTo(415, 280);
+            g.bezierCurveTo(425, 420, 510, 470, 505, 700);
+            g.bezierCurveTo(500, 860, 440, 920, 385, 920);
+            g.bezierCurveTo(320, 920, 265, 860, 260, 700);
+            g.bezierCurveTo(255, 470, 345, 420, 355, 280);
+            g.closePath();
+            g.fill();
+
+            // Handle on right side of bottle
+            g.strokeStyle = '#7A331C';
+            g.lineWidth = 24;
+            g.beginPath();
+            g.moveTo(435, 440);
+            g.bezierCurveTo(575, 450, 585, 650, 495, 700);
+            g.stroke();
+
+            // Green Pear on right
+            const pear = g.createRadialGradient(640, 770, 15, 675, 835, 130);
+            pear.addColorStop(0, '#DDF09E');
+            pear.addColorStop(0.55, '#769442');
+            pear.addColorStop(1, '#2B3B16');
+            g.fillStyle = pear;
+            g.beginPath();
+            g.moveTo(680, 680);
+            g.bezierCurveTo(725, 720, 765, 795, 755, 865);
+            g.bezierCurveTo(745, 925, 690, 945, 650, 940);
+            g.bezierCurveTo(595, 935, 570, 880, 585, 820);
+            g.bezierCurveTo(600, 760, 645, 715, 680, 680);
+            g.closePath();
+            g.fill();
+
+            // Pear Stem
+            g.strokeStyle = '#3B2818';
+            g.lineWidth = 8;
+            g.beginPath();
+            g.moveTo(680, 685);
+            g.quadraticCurveTo(695, 630, 725, 615);
+            g.stroke();
+
+            const img = new Image();
+            img.onload = () => {
+                state.img = img;
+                state.imgName = 'still-life-reference';
+                render();
+                showToast('Sample study loaded');
+            };
+            img.src = c.toDataURL('image/png');
+        }
+
+        /* === Split Divider Drag === */
+        let draggingSplit = false;
+        function updateSplitFromEvent(e) {
+            const rect = canvas.getBoundingClientRect();
+            state.splitPos = clamp((e.clientX - rect.left) / rect.width, 0.04, 0.96);
+            render();
+        }
+        canvas.addEventListener('pointerdown', (e) => {
+            if (!state.img || state.compareMode !== 'split') return;
+            draggingSplit = true;
+            canvas.setPointerCapture(e.pointerId);
+            updateSplitFromEvent(e);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            if (draggingSplit) updateSplitFromEvent(e);
+        });
+        canvas.addEventListener('pointerup', () => { draggingSplit = false; });
+
+        /* === Event Listeners === */
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('click', (e) => {
+            if (e.target === loadSampleBtn) return;
+            fileInput.click();
+        });
+        dropzone.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        loadSampleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            loadSampleStudy();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        clearBtn.addEventListener('click', () => {
+            state.img = null;
+            render();
+            showToast('Cleared image');
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stageViewport.addEventListener(evt, (e) => {
+                e.preventDefault();
+                stageViewport.classList.add('is-dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stageViewport.addEventListener(evt, (e) => {
+                e.preventDefault();
+                stageViewport.classList.remove('is-dragover');
+            });
+        });
+        stageViewport.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) loadImageFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    loadImageFile(item.getAsFile());
+                    break;
+                }
+            }
+        });
+
+        flipHBtn.addEventListener('click', () => { state.flipH = !state.flipH; render(); });
+        flipVBtn.addEventListener('click', () => { state.flipV = !state.flipV; render(); });
+        upsideDownBtn.addEventListener('click', () => {
+            state.rotation = state.rotation === 180 ? 0 : 180;
+            render();
+        });
+        rotLeftBtn.addEventListener('click', () => {
+            state.rotation = (state.rotation + 270) % 360;
+            render();
+        });
+        rotRightBtn.addEventListener('click', () => {
+            state.rotation = (state.rotation + 90) % 360;
+            render();
+        });
+        resetBtn.addEventListener('click', () => {
+            state.flipH = false;
+            state.flipV = false;
+            state.rotation = 0;
+            state.grayscale = false;
+            state.blurPx = 0;
+            blurSlider.value = '0';
+            render();
+            showToast('Reset to original');
+        });
+
+        viewSingleBtn.addEventListener('click', () => { state.compareMode = 'single'; render(); });
+        viewSplitBtn.addEventListener('click', () => { state.compareMode = 'split'; render(); });
+        viewSideBtn.addEventListener('click', () => { state.compareMode = 'side'; render(); });
+
+        grayBtn.addEventListener('click', () => { state.grayscale = !state.grayscale; render(); });
+        bakeBtn.addEventListener('click', () => { state.bakeFilters = !state.bakeFilters; render(); });
+        blurSlider.addEventListener('input', () => {
+            state.blurPx = parseInt(blurSlider.value, 10);
+            render();
+        });
+
+        gridBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.grid = btn.dataset.grid;
+                render();
+            });
+        });
+
+        /* === Keyboard Shortcuts === */
+        window.addEventListener('keydown', (e) => {
+            if (!state.img || e.metaKey || e.ctrlKey || e.altKey) return;
+            const tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            const k = e.key.toLowerCase();
+            if (k === 'h') { state.flipH = !state.flipH; render(); }
+            else if (k === 'v') { state.flipV = !state.flipV; render(); }
+            else if (k === 'u') { state.rotation = state.rotation === 180 ? 0 : 180; render(); }
+            else if (k === 'r') { state.rotation = (state.rotation + 90) % 360; render(); }
+        });
+
+        /* === Exports === */
+        function downloadFormat(mime, ext, quality) {
+            if (!state.img) return;
+            const c = getTransformedCanvas(true, state.bakeFilters);
+            const a = document.createElement('a');
+            const safe = state.imgName.replace(/[^a-z0-9_-]+/gi, '-') || 'image';
+            a.href = c.toDataURL(mime, quality);
+            a.download = `${safe}-flipped.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast(`Saved ${ext.toUpperCase()} (${c.width}×${c.height}px)`);
+        }
+
+        downloadPngBtn.addEventListener('click', () => downloadFormat('image/png', 'png'));
+        downloadJpgBtn.addEventListener('click', () => downloadFormat('image/jpeg', 'jpg', 0.92));
+
+        copyBtn.addEventListener('click', () => {
+            if (!state.img) return;
+            const c = getTransformedCanvas(true, state.bakeFilters);
+            if (navigator.clipboard && window.ClipboardItem) {
+                c.toBlob((blob) => {
+                    if (!blob) return;
+                    navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+                        .then(() => showToast('Copied flipped image to clipboard!'))
+                        .catch(() => showToast('Clipboard copy blocked by browser'));
+                }, 'image/png');
+            } else {
+                showToast('Clipboard image copy not supported here');
+            }
+        });
+
+        window.addEventListener('resize', render);
+        render();
+    })();
+    </script>
+</body>
+</html>

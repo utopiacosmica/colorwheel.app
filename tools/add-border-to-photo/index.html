@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add White Border &amp; Gallery Mat to Photo – Free No-Crop Tool for Painters</title>
+    <meta name="description" content="Add a clean white border or museum gallery mat to your painting or photo for Instagram (4:5, 1:1, 9:16), Etsy, and prints without cropping. Includes bottom-weighted mats, inner bevel, soft shadow, auto-sampled mat color, and 4K export.">
+    <link rel="canonical" href="https://colorwheel.app/tools/add-border-to-photo/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/add-border-to-photo/">
+    <meta property="og:title" content="Add White Border &amp; Gallery Mat to Photo – Free No-Crop Tool">
+    <meta property="og:description" content="Fit paintings and photos into Instagram 4:5, 1:1, 9:16, or print ratios without cropping. Customize border width, museum mat color, bottom weight, and download up to 4K.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Add White Border &amp; Gallery Mat to Photo – Free Online">
+    <meta name="twitter:description" content="Frame paintings with crisp white borders or gallery mats for Instagram, Etsy, and prints without cropping. Zero uploads, up to 4K PNG/JPG.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Add White Border & Gallery Mat for Social and Print",
+          "url": "https://colorwheel.app/tools/add-border-to-photo/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online tool for painters, photographers, and designers to add white borders or museum-style gallery mats to artwork so it fits Instagram (4:5, 1:1, 9:16), Etsy, and print ratios without cropping."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Add Border & Gallery Mat",
+              "item": "https://colorwheel.app/tools/add-border-to-photo/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I post a painting on Instagram without cropping the edges?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload your painting photo, select the 4:5 Instagram Portrait (or 1:1 Square) aspect ratio, adjust the border width to taste, and download as a high-resolution PNG or JPG. The entire canvas stays intact inside the border."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Bottom Weight (museum mat weighting)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In traditional gallery framing, a mathematically centered image can appear slightly heavy at the bottom. Enabling Bottom Weight adds extra breathing room along the lower margin so your artwork sits at its optical center."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Auto Mat color work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clicking Auto Mat samples the dominant color temperature of your painting and blends it into a subtle, museum-grade off-white tint that harmonizes naturally with your artwork."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my artwork photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All border framing, color sampling, and PNG/JPG exports run 100% locally in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #6E6E73;
+            --color-line: rgba(29, 29, 31, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Full-Viewport Workspace (Fits Exactly Below 50px Top Bar) === */
+        .workspace {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-column {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .stage-viewport {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-viewport.is-dragover {
+            background-color: rgba(29, 29, 31, 0.06);
+        }
+
+        /* Dropzone */
+        .dropzone {
+            width: min(520px, 90%);
+            aspect-ratio: 4 / 3;
+            max-height: 100%;
+            background-color: #FFFFFF;
+            border: 2px solid var(--color-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .dropzone:hover {
+            background-color: #F7F7F7;
+        }
+
+        .dropzone[hidden] {
+            display: none;
+        }
+
+        .dropzone-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 6px 14px;
+            text-transform: uppercase;
+        }
+
+        .dropzone-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .dropzone-sub {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-muted);
+            max-width: 350px;
+            line-height: 1.45;
+        }
+
+        /* Live Framed Preview */
+        .preview-wrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .preview-wrap[hidden] {
+            display: none;
+        }
+
+        #preview-canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 10px 30px rgba(29, 29, 31, 0.12), 0 0 0 1px rgba(29, 29, 31, 0.12);
+            user-select: none;
+        }
+
+        /* Bottom Status Strip */
+        .stage-footer {
+            flex: 0 0 auto;
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--color-line);
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--color-muted);
+        }
+
+        .stage-footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px 16px;
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* === Right Control Sidebar === */
+        .sidebar {
+            width: 360px;
+            flex: 0 0 360px;
+            height: 100%;
+            overflow-y: auto;
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+        }
+
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .ctrl-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ctrl-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            user-select: none;
+        }
+
+        .ctrl-meta {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .ctrl-divider {
+            height: 1px;
+            background-color: var(--color-line);
+            margin: 1px 0;
+            flex-shrink: 0;
+        }
+
+        /* Shared ColorWheel.app Buttons (Generous Horizontal Padding) */
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 14px;
+            min-height: 34px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #2C2C2E;
+        }
+
+        .tool-button.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 11px 18px;
+            min-height: 40px;
+            letter-spacing: 0.03em;
+        }
+
+        .tool-button.is-primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .btn-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .btn-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        /* Swatches & Color Picker Row */
+        .swatch-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .swatch-btn {
+            all: unset;
+            box-sizing: border-box;
+            height: 32px;
+            cursor: pointer;
+            border: 1px solid rgba(29, 29, 31, 0.22);
+            transition: transform 0.1s;
+        }
+
+        .swatch-btn.is-active {
+            border: 2.5px solid var(--color-text);
+        }
+
+        .swatch-btn:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: 1px;
+        }
+
+        .color-input-row {
+            display: grid;
+            grid-template-columns: 36px 1fr auto;
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        .native-color {
+            width: 36px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid rgba(29, 29, 31, 0.2);
+            background: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .native-color::-webkit-color-swatch-wrapper {
+            padding: 2px;
+        }
+
+        .native-color::-webkit-color-swatch {
+            border: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            box-sizing: border-box;
+            display: block;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 34px;
+            font-weight: 500;
+            font-size: 12px;
+            text-align: center;
+            cursor: text;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        /* Sliders */
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 4px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .export-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* === Below-the-Fold SEO Section === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .stage-viewport {
+                min-height: 52vh;
+                padding: 16px;
+            }
+            .sidebar {
+                width: 100%;
+                flex: none;
+                height: auto;
+                overflow: visible;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+
+        <!-- Left Interactive Stage -->
+        <section class="stage-column" aria-label="Border and Mat Preview Stage">
+            <div id="stage-viewport" class="stage-viewport">
+                <input type="file" id="file-input" accept="image/*" hidden>
+
+                <!-- Empty State -->
+                <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload painting or photo">
+                    <div class="dropzone-badge">GALLERY MAT &amp; WHITE BORDER</div>
+                    <div class="dropzone-title">Drop painting or photo, or click to upload</div>
+                    <div class="dropzone-sub">
+                        Fit any artwork into Instagram 4:5, 1:1, 9:16, or print ratios without cropping. Customize border width, museum mat tint, bevel, and shadow.
+                    </div>
+                    <button id="load-sample-btn" class="tool-button is-active" type="button">LOAD SAMPLE PAINTING</button>
+                </div>
+
+                <!-- Live Framed Canvas -->
+                <div id="preview-wrap" class="preview-wrap" hidden>
+                    <canvas id="preview-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="stage-footer">
+                <div class="stage-footer-row">
+                    <span><strong>Drag &amp; drop</strong> or <strong>⌘V / Ctrl+V</strong> paste · Full artwork preserved with zero cropping</span>
+                    <span id="ratio-badge">4:5 · Instagram</span>
+                </div>
+                <div class="stage-footer-row">
+                    <span id="stage-summary">No image loaded · Output 1638 × 2048 px (2K)</span>
+                    <span>Mat Color: <strong id="footer-hex">#FFFFFF</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Controls Sidebar -->
+        <aside class="sidebar" aria-label="Border and Mat Controls">
+
+            <!-- Image Actions -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Artwork</span>
+                    <span id="img-meta" class="ctrl-meta">NONE</span>
+                </div>
+                <div class="btn-row-2">
+                    <button id="upload-btn" class="tool-button" type="button">UPLOAD PHOTO</button>
+                    <button id="clear-btn" class="tool-button" type="button" disabled>CLEAR</button>
+                </div>
+            </div>
+
+            <div class="ctrl-divider"></div>
+
+            <!-- Aspect Ratio & Output Resolution -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Aspect Ratio</span>
+                    <span id="out-dims-meta" class="ctrl-meta">1638 × 2048 px</span>
+                </div>
+
+                <div class="btn-row-3">
+                    <button class="tool-button ratio-btn is-active" data-ratio="4:5" type="button">4:5 IG</button>
+                    <button class="tool-button ratio-btn" data-ratio="1:1" type="button">1:1 SQ</button>
+                    <button class="tool-button ratio-btn" data-ratio="9:16" type="button">9:16</button>
+                    <button class="tool-button ratio-btn" data-ratio="4:3" type="button">4:3</button>
+                    <button class="tool-button ratio-btn" data-ratio="3:2" type="button">3:2</button>
+                    <button class="tool-button ratio-btn" data-ratio="original" type="button">ORIG</button>
+                </div>
+
+                <div class="btn-row-2">
+                    <button id="swap-ratio-btn" class="tool-button" type="button">SWAP ORIENTATION</button>
+                    <button id="res-cycle-btn" class="tool-button is-active" type="button">RES: 2K (2048px)</button>
+                </div>
+            </div>
+
+            <div class="ctrl-divider"></div>
+
+            <!-- Border & Museum Mat Styling -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Border &amp; Mat Style</span>
+                    <span id="border-meta" class="ctrl-meta">10%</span>
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-head">
+                        <span>Border Size</span>
+                        <span id="border-val">10%</span>
+                    </div>
+                    <input type="range" id="border-slider" class="slider" min="0" max="32" step="1" value="10" aria-label="Border Size">
+                </div>
+
+                <div class="btn-row-3">
+                    <button id="bottom-weight-btn" class="tool-button" type="button" title="Adds optical extra margin at bottom like a museum mat">BOT WEIGHT</button>
+                    <button id="bevel-btn" class="tool-button" type="button" title="Adds crisp museum mat inner line">BEVEL</button>
+                    <button id="shadow-btn" class="tool-button" type="button" title="Adds subtle depth shadow behind artwork">SHADOW</button>
+                </div>
+            </div>
+
+            <div class="ctrl-divider"></div>
+
+            <!-- Mat / Border Color -->
+            <div class="ctrl-group">
+                <div class="ctrl-header">
+                    <span class="ctrl-label">Mat Color</span>
+                    <span id="color-meta" class="ctrl-meta">#FFFFFF</span>
+                </div>
+
+                <div class="swatch-row">
+                    <button class="swatch-btn is-active" data-color="#FFFFFF" style="background:#FFFFFF;" title="Pure White (#FFFFFF)" aria-label="Pure White"></button>
+                    <button class="swatch-btn" data-color="#F7F4EE" style="background:#F7F4EE;" title="Warm Gallery (#F7F4EE)" aria-label="Warm Gallery"></button>
+                    <button class="swatch-btn" data-color="#EFEADF" style="background:#EFEADF;" title="Cream Linen (#EFEADF)" aria-label="Cream Linen"></button>
+                    <button class="swatch-btn" data-color="#F1F3F5" style="background:#F1F3F5;" title="Cool Mist (#F1F3F5)" aria-label="Cool Mist"></button>
+                    <button class="swatch-btn" data-color="#1D1D1F" style="background:#1D1D1F;" title="Gallery Charcoal (#1D1D1F)" aria-label="Gallery Charcoal"></button>
+                </div>
+
+                <div class="color-input-row">
+                    <input type="color" id="color-picker" class="native-color" value="#FFFFFF" aria-label="Custom Mat Color">
+                    <input type="text" id="hex-input" class="tool-text-field" value="#FFFFFF" aria-label="Mat HEX Color">
+                    <button id="auto-mat-btn" class="tool-button" type="button" title="Sample a harmonious light tint from your painting">AUTO MAT</button>
+                </div>
+            </div>
+
+            <!-- Export Stack -->
+            <div class="export-stack">
+                <button id="download-png-btn" class="tool-button is-primary" type="button" disabled>DOWNLOAD PNG</button>
+                <div class="btn-row-2">
+                    <button id="download-jpg-btn" class="tool-button" type="button" disabled>SAVE JPG</button>
+                    <button id="copy-btn" class="tool-button" type="button" disabled>COPY IMAGE</button>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Add White Border &amp; Gallery Mat to Photo – Free No-Crop Tool for Painters</h1>
+            <p>
+                Add a crisp <strong>white border</strong> or <strong>museum-style gallery mat</strong> around your paintings, drawings, or photographs so they fit <strong>Instagram (4:5, 1:1, 9:16)</strong>, <strong>Etsy listings</strong>, and <strong>fine-art prints</strong> without losing a single millimeter of your composition. Customize border thickness, optical bottom weighting, inner bevel keyline, and subtle shadow—then export up to <strong>4K PNG or JPG</strong> directly in your browser.
+            </p>
+
+            <h2>Best Border Aspect Ratios for Artists</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Aspect Ratio</th>
+                        <th>Recommended Platform</th>
+                        <th>Why It Works for Paintings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>4:5 Portrait</strong></td>
+                        <td>Instagram Feed &amp; Carousels</td>
+                        <td>Takes up maximum vertical screen space without cropping wide or tall canvases</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1:1 Square</strong></td>
+                        <td>Portfolio Grids &amp; Profile Thumbnails</td>
+                        <td>Keeps mixed landscape and portrait paintings visually cohesive in a grid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9:16 Vertical</strong></td>
+                        <td>Instagram Stories, Reels &amp; Pinterest</td>
+                        <td>Gives horizontal landscapes clean gallery breathing room above and below</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4:3 / 3:2</strong></td>
+                        <td>Etsy Shop Listings &amp; Print Proofs</td>
+                        <td>Matches standard print paper and marketplace listing thumbnails cleanly</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Gallery Framing Tips for Digital Presentation</h2>
+            <ul>
+                <li><strong>Use Warm Gallery (<code>#F7F4EE</code>) for traditional oil &amp; watercolor:</strong> Pure digital white (<code>#FFFFFF</code>) can look harsh next to warm earth pigments. Off-white or <strong>Auto Mat</strong> makes highlights glow naturally.</li>
+                <li><strong>Enable Bottom Weight for portrait prints:</strong> Real framers make the bottom mat margin slightly taller than the top so the artwork feels optically balanced rather than sinking.</li>
+                <li><strong>Keep Shadows subtle:</strong> Turning on <strong>Shadow</strong> plus <strong>Bevel</strong> simulates a 4-ply archival mat board—ideal for Etsy product previews and portfolio showcases.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Does adding a border crop or compress my painting?</h3>
+            <p>
+                Never. Your entire image is scaled cleanly inside the chosen aspect ratio with zero cropping. Selecting <strong>2K</strong> or <strong>4K</strong> exports crisp, high-resolution files suitable for both social media and print proofs.
+            </p>
+
+            <h3>How does Auto Mat choose a border color?</h3>
+            <p>
+                <strong>Auto Mat</strong> analyzes the average color temperature of your uploaded painting and mixes it with 90% gallery white, creating a soft, cohesive paper tone that matches your palette automatically.
+            </p>
+
+            <h3>Are my photos uploaded to a server?</h3>
+            <p>
+                No. All framing, color sampling, and image exports happen 100% locally in your web browser.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art &amp; Frame Mockup</a>
+                <a href="/tools/painting-photo-straightener/" class="link-button">Painting Straightener</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Crop Studio</a>
+                <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
+                <a href="/tools/flip-image-mirror/" class="link-button">Flip &amp; Mirror Image</a>
+                <a href="/tools/print-image-multiple-pages/" class="link-button">Print Across Multiple Pages</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const RATIOS = {
+            '4:5': { w: 4, h: 5, label: '4:5 · Instagram' },
+            '1:1': { w: 1, h: 1, label: '1:1 · Square' },
+            '9:16': { w: 9, h: 16, label: '9:16 · Story' },
+            '4:3': { w: 4, h: 3, label: '4:3 · Gallery' },
+            '3:2': { w: 3, h: 2, label: '3:2 · Print' },
+            'original': { w: 0, h: 0, label: 'Original Ratio' }
+        };
+
+        const RES_LEVELS = [
+            { max: 1080, label: 'RES: 1080p' },
+            { max: 2048, label: 'RES: 2K (2048px)' },
+            { max: 3840, label: 'RES: 4K (3840px)' }
+        ];
+
+        const state = {
+            img: null,
+            imgName: 'framed-artwork',
+            ratioKey: '4:5',
+            swapped: false,
+            resIdx: 1,            // 0=1080, 1=2048, 2=3840
+            borderPct: 10,        // 0..32
+            bottomWeight: false,
+            bevel: false,
+            shadow: false,
+            matColor: '#FFFFFF'
+        };
+
+        /* === DOM === */
+        const fileInput = document.getElementById('file-input');
+        const stageViewport = document.getElementById('stage-viewport');
+        const dropzone = document.getElementById('dropzone');
+        const previewWrap = document.getElementById('preview-wrap');
+        const canvas = document.getElementById('preview-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const imgMeta = document.getElementById('img-meta');
+        const outDimsMeta = document.getElementById('out-dims-meta');
+        const borderMeta = document.getElementById('border-meta');
+        const colorMeta = document.getElementById('color-meta');
+        const ratioBadge = document.getElementById('ratio-badge');
+        const stageSummary = document.getElementById('stage-summary');
+        const footerHex = document.getElementById('footer-hex');
+
+        const uploadBtn = document.getElementById('upload-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const loadSampleBtn = document.getElementById('load-sample-btn');
+        const ratioBtns = Array.from(document.querySelectorAll('.ratio-btn'));
+        const swapRatioBtn = document.getElementById('swap-ratio-btn');
+        const resCycleBtn = document.getElementById('res-cycle-btn');
+
+        const borderSlider = document.getElementById('border-slider');
+        const borderVal = document.getElementById('border-val');
+        const bottomWeightBtn = document.getElementById('bottom-weight-btn');
+        const bevelBtn = document.getElementById('bevel-btn');
+        const shadowBtn = document.getElementById('shadow-btn');
+
+        const swatchBtns = Array.from(document.querySelectorAll('.swatch-btn'));
+        const colorPicker = document.getElementById('color-picker');
+        const hexInput = document.getElementById('hex-input');
+        const autoMatBtn = document.getElementById('auto-mat-btn');
+
+        const downloadPngBtn = document.getElementById('download-png-btn');
+        const downloadJpgBtn = document.getElementById('download-jpg-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+        }
+
+        function normalizeHex(str) {
+            const clean = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+                return '#' + clean.split('').map(c => c + c).join('').toUpperCase();
+            }
+            if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+                return '#' + clean.toUpperCase();
+            }
+            return null;
+        }
+
+        function hexLuminance(hex) {
+            const h = hex.replace('#', '');
+            const r = parseInt(h.slice(0, 2), 16) / 255;
+            const g = parseInt(h.slice(2, 4), 16) / 255;
+            const b = parseInt(h.slice(4, 6), 16) / 255;
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+
+        /* === Compute Exact Output Dimensions === */
+        function getOutputDimensions() {
+            const maxSide = RES_LEVELS[state.resIdx].max;
+            let rw, rh;
+
+            if (state.ratioKey === 'original') {
+                if (state.img) {
+                    rw = state.img.naturalWidth;
+                    rh = state.img.naturalHeight;
+                } else {
+                    rw = 4; rh = 5;
+                }
+            } else {
+                const base = RATIOS[state.ratioKey];
+                rw = state.swapped ? base.h : base.w;
+                rh = state.swapped ? base.w : base.h;
+            }
+
+            const aspect = rw / rh;
+            let outW, outH;
+            if (aspect >= 1) {
+                outW = maxSide;
+                outH = Math.round(maxSide / aspect);
+            } else {
+                outH = maxSide;
+                outW = Math.round(maxSide * aspect);
+            }
+            return { outW, outH, aspect };
+        }
+
+        /* === Draw Framed Artwork onto Any Target Canvas === */
+        function drawFramed(targetCtx, outW, outH) {
+            // Fill Mat Background
+            targetCtx.fillStyle = state.matColor;
+            targetCtx.fillRect(0, 0, outW, outH);
+
+            if (!state.img) return;
+
+            const minSide = Math.min(outW, outH);
+            const pad = (state.borderPct / 100) * minSide;
+            const extraBottom = state.bottomWeight ? Math.max(pad * 0.28, minSide * 0.025) : 0;
+
+            const padL = pad;
+            const padR = pad;
+            const padT = pad;
+            const padB = pad + extraBottom;
+
+            const availW = Math.max(16, outW - padL - padR);
+            const availH = Math.max(16, outH - padT - padB);
+
+            const iw = state.img.naturalWidth;
+            const ih = state.img.naturalHeight;
+            const imgAspect = iw / ih;
+            const boxAspect = availW / availH;
+
+            let drawW, drawH;
+            if (imgAspect > boxAspect) {
+                drawW = availW;
+                drawH = availW / imgAspect;
+            } else {
+                drawH = availH;
+                drawW = availH * imgAspect;
+            }
+
+            const dx = Math.round(padL + (availW - drawW) / 2);
+            const dy = Math.round(padT + (availH - drawH) / 2);
+            drawW = Math.round(drawW);
+            drawH = Math.round(drawH);
+
+            // Optional Gallery Shadow
+            if (state.shadow && state.borderPct > 0) {
+                targetCtx.save();
+                const blur = Math.max(8, Math.round(minSide * 0.022));
+                const offY = Math.max(3, Math.round(minSide * 0.009));
+                targetCtx.shadowColor = 'rgba(18, 18, 22, 0.24)';
+                targetCtx.shadowBlur = blur;
+                targetCtx.shadowOffsetX = 0;
+                targetCtx.shadowOffsetY = offY;
+                targetCtx.fillStyle = state.matColor;
+                targetCtx.fillRect(dx, dy, drawW, drawH);
+                targetCtx.restore();
+            }
+
+            // Artwork
+            targetCtx.drawImage(state.img, dx, dy, drawW, drawH);
+
+            // Optional Museum Mat Bevel / Keyline
+            if (state.bevel) {
+                const isDark = hexLuminance(state.matColor) < 0.35;
+                const lineW = Math.max(1, Math.round(minSide * 0.0018));
+                targetCtx.save();
+                targetCtx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(29, 29, 31, 0.22)';
+                targetCtx.lineWidth = lineW;
+                targetCtx.strokeRect(dx - lineW / 2, dy - lineW / 2, drawW + lineW, drawH + lineW);
+                targetCtx.restore();
+            }
+        }
+
+        function render() {
+            const dims = getOutputDimensions();
+            updateUI(dims);
+
+            if (!state.img) {
+                dropzone.hidden = false;
+                previewWrap.hidden = true;
+                return;
+            }
+
+            dropzone.hidden = true;
+            previewWrap.hidden = false;
+
+            const availW = Math.max(220, stageViewport.clientWidth - 56);
+            const availH = Math.max(200, stageViewport.clientHeight - 48);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            let cssW = availW;
+            let cssH = cssW / dims.aspect;
+            if (cssH > availH) {
+                cssH = availH;
+                cssW = cssH * dims.aspect;
+            }
+            cssW = Math.round(cssW);
+            cssH = Math.round(cssH);
+
+            canvas.style.width = cssW + 'px';
+            canvas.style.height = cssH + 'px';
+            canvas.width = Math.round(cssW * dpr);
+            canvas.height = Math.round(cssH * dpr);
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawFramed(ctx, cssW, cssH);
+        }
+
+        function updateUI(dims) {
+            const hasImg = Boolean(state.img);
+            clearBtn.disabled = !hasImg;
+            downloadPngBtn.disabled = !hasImg;
+            downloadJpgBtn.disabled = !hasImg;
+            copyBtn.disabled = !hasImg;
+            autoMatBtn.disabled = !hasImg;
+            swapRatioBtn.disabled = (state.ratioKey === '1:1' || state.ratioKey === 'original');
+
+            outDimsMeta.textContent = `${dims.outW} × ${dims.outH} px`;
+            borderMeta.textContent = `${state.borderPct}%`;
+            borderVal.textContent = `${state.borderPct}%`;
+            colorMeta.textContent = state.matColor;
+            footerHex.textContent = state.matColor;
+            resCycleBtn.textContent = RES_LEVELS[state.resIdx].label;
+
+            bottomWeightBtn.classList.toggle('is-active', state.bottomWeight);
+            bevelBtn.classList.toggle('is-active', state.bevel);
+            shadowBtn.classList.toggle('is-active', state.shadow);
+
+            ratioBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.ratio === state.ratioKey);
+            });
+
+            swatchBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.color.toUpperCase() === state.matColor.toUpperCase());
+            });
+
+            if (document.activeElement !== hexInput) hexInput.value = state.matColor;
+            colorPicker.value = state.matColor;
+
+            let ratioStr = RATIOS[state.ratioKey].label;
+            if (state.swapped && state.ratioKey !== '1:1' && state.ratioKey !== 'original') {
+                const b = RATIOS[state.ratioKey];
+                ratioStr = `${b.h}:${b.w} · Swapped`;
+            }
+            ratioBadge.textContent = ratioStr;
+
+            if (hasImg) {
+                imgMeta.textContent = `${state.img.naturalWidth}×${state.img.naturalHeight}px`;
+                stageSummary.innerHTML = `Output <strong>${dims.outW} × ${dims.outH} px</strong> · Border ${state.borderPct}%${state.bottomWeight ? ' · Bottom Weighted' : ''}`;
+            } else {
+                imgMeta.textContent = 'NONE';
+                stageSummary.textContent = `No image loaded · Output ${dims.outW} × ${dims.outH} px`;
+            }
+        }
+
+        /* === Auto-Sample Harmonious Gallery Mat Color from Painting === */
+        function sampleAutoMatColor() {
+            if (!state.img) return;
+            const c = document.createElement('canvas');
+            c.width = 32;
+            c.height = 32;
+            const g = c.getContext('2d', { willReadFrequently: true });
+            g.drawImage(state.img, 0, 0, 32, 32);
+            const data = g.getImageData(0, 0, 32, 32).data;
+
+            let rSum = 0, gSum = 0, bSum = 0, count = 0;
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] > 20) {
+                    rSum += data[i];
+                    gSum += data[i + 1];
+                    bSum += data[i + 2];
+                    count++;
+                }
+            }
+            if (!count) return;
+            // Blend 11% painting average + 89% pure gallery white for a refined archival tint
+            const mix = 0.11;
+            const r = Math.round((rSum / count) * mix + 255 * (1 - mix));
+            const gr = Math.round((gSum / count) * mix + 255 * (1 - mix));
+            const b = Math.round((bSum / count) * mix + 255 * (1 - mix));
+            const hex = '#' + [r, gr, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+            state.matColor = hex;
+            render();
+            showToast(`Sampled mat tint ${hex}`);
+        }
+
+        /* === Image Loading & Sample Painting === */
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    state.img = img;
+                    state.imgName = (file.name || 'artwork').replace(/\.[^.]+$/, '');
+                    render();
+                    showToast('Artwork loaded');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadSamplePainting() {
+            const c = document.createElement('canvas');
+            c.width = 1400;
+            c.height = 1000;
+            const g = c.getContext('2d');
+
+            // Impressionist coastal landscape (wide 7:5 ratio so no-crop 4:5 mat looks great!)
+            const sky = g.createLinearGradient(0, 0, 0, 560);
+            sky.addColorStop(0, '#5B84A6');
+            sky.addColorStop(0.55, '#B6CBD9');
+            sky.addColorStop(1, '#F3DFC1');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, 1400, 560);
+
+            // Distant mountains
+            g.fillStyle = '#6A7B91';
+            g.beginPath();
+            g.moveTo(0, 560);
+            g.lineTo(220, 440);
+            g.lineTo(480, 505);
+            g.lineTo(790, 415);
+            g.lineTo(1120, 485);
+            g.lineTo(1400, 430);
+            g.lineTo(1400, 560);
+            g.closePath();
+            g.fill();
+
+            // Sea
+            const sea = g.createLinearGradient(0, 560, 0, 820);
+            sea.addColorStop(0, '#3D647E');
+            sea.addColorStop(1, '#244156');
+            g.fillStyle = sea;
+            g.fillRect(0, 560, 1400, 260);
+
+            // Sunlit water reflection
+            g.fillStyle = 'rgba(248, 224, 178, 0.42)';
+            for (let y = 580; y < 790; y += 18) {
+                const w = 160 + (y - 580) * 1.1;
+                g.fillRect(720 - w / 2 + Math.sin(y) * 24, y, w, 7);
+            }
+
+            // Warm foreground headland & meadow
+            g.fillStyle = '#4B5B38';
+            g.beginPath();
+            g.moveTo(0, 740);
+            g.quadraticCurveTo(460, 710, 960, 830);
+            g.lineTo(1400, 790);
+            g.lineTo(1400, 1000);
+            g.lineTo(0, 1000);
+            g.closePath();
+            g.fill();
+
+            // Ochre wildflowers / brushstrokes
+            g.fillStyle = '#D99E38';
+            [[180, 860, 32], [290, 900, 24], [430, 870, 28], [580, 920, 34], [890, 910, 26], [1160, 880, 30]].forEach(([x, y, r]) => {
+                g.beginPath();
+                g.ellipse(x, y, r, r * 0.45, -0.15, 0, Math.PI * 2);
+                g.fill();
+            });
+
+            const img = new Image();
+            img.onload = () => {
+                state.img = img;
+                state.imgName = 'coastal-landscape';
+                render();
+                showToast('Sample painting loaded');
+            };
+            img.src = c.toDataURL('image/png');
+        }
+
+        /* === Exports === */
+        function buildExportCanvas() {
+            const dims = getOutputDimensions();
+            const c = document.createElement('canvas');
+            c.width = dims.outW;
+            c.height = dims.outH;
+            const g = c.getContext('2d');
+            drawFramed(g, dims.outW, dims.outH);
+            return c;
+        }
+
+        function exportFile(mime, ext, quality) {
+            if (!state.img) return;
+            const c = buildExportCanvas();
+            const a = document.createElement('a');
+            const safe = state.imgName.replace(/[^a-z0-9_-]+/gi, '-') || 'artwork';
+            a.href = c.toDataURL(mime, quality);
+            a.download = `${safe}-border-${c.width}x${c.height}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast(`Saved ${ext.toUpperCase()} (${c.width}×${c.height}px)`);
+        }
+
+        /* === Event Listeners === */
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('click', (e) => {
+            if (e.target === loadSampleBtn) return;
+            fileInput.click();
+        });
+        dropzone.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        loadSampleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            loadSamplePainting();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        clearBtn.addEventListener('click', () => {
+            state.img = null;
+            render();
+            showToast('Cleared image');
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stageViewport.addEventListener(evt, (e) => {
+                e.preventDefault();
+                stageViewport.classList.add('is-dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stageViewport.addEventListener(evt, (e) => {
+                e.preventDefault();
+                stageViewport.classList.remove('is-dragover');
+            });
+        });
+        stageViewport.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) loadImageFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    loadImageFile(item.getAsFile());
+                    break;
+                }
+            }
+        });
+
+        ratioBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.ratioKey = btn.dataset.ratio;
+                state.swapped = false;
+                render();
+            });
+        });
+
+        swapRatioBtn.addEventListener('click', () => {
+            if (state.ratioKey === '1:1' || state.ratioKey === 'original') return;
+            state.swapped = !state.swapped;
+            render();
+        });
+
+        resCycleBtn.addEventListener('click', () => {
+            state.resIdx = (state.resIdx + 1) % RES_LEVELS.length;
+            render();
+        });
+
+        borderSlider.addEventListener('input', () => {
+            state.borderPct = parseInt(borderSlider.value, 10);
+            render();
+        });
+
+        bottomWeightBtn.addEventListener('click', () => { state.bottomWeight = !state.bottomWeight; render(); });
+        bevelBtn.addEventListener('click', () => { state.bevel = !state.bevel; render(); });
+        shadowBtn.addEventListener('click', () => { state.shadow = !state.shadow; render(); });
+
+        swatchBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.matColor = btn.dataset.color.toUpperCase();
+                render();
+            });
+        });
+
+        colorPicker.addEventListener('input', () => {
+            state.matColor = colorPicker.value.toUpperCase();
+            render();
+        });
+
+        hexInput.addEventListener('input', () => {
+            const parsed = normalizeHex(hexInput.value);
+            if (parsed) {
+                state.matColor = parsed;
+                render();
+            }
+        });
+        hexInput.addEventListener('blur', () => { hexInput.value = state.matColor; });
+
+        autoMatBtn.addEventListener('click', sampleAutoMatColor);
+
+        downloadPngBtn.addEventListener('click', () => exportFile('image/png', 'png'));
+        downloadJpgBtn.addEventListener('click', () => exportFile('image/jpeg', 'jpg', 0.92));
+
+        copyBtn.addEventListener('click', () => {
+            if (!state.img) return;
+            const c = buildExportCanvas();
+            if (navigator.clipboard && window.ClipboardItem) {
+                c.toBlob((blob) => {
+                    if (!blob) return;
+                    navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+                        .then(() => showToast('Copied framed image to clipboard!'))
+                        .catch(() => showToast('Clipboard copy blocked by browser'));
+                }, 'image/png');
+            } else {
+                showToast('Clipboard image copy not supported here');
+            }
+        });
+
+        window.addEventListener('resize', render);
+        render();
+    })();
+    </script>
+</body>
+</html>
