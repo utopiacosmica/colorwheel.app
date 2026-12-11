@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Painting Photo Straightener &amp; Perspective Corrector Online</title>
+    <meta name="description" content="Straighten crooked photos of paintings, drawings, and canvases in seconds. Drag 4 corner pins with a pixel magnifier to fix easel perspective distortion, lock exact canvas proportions, remove yellow indoor lighting casts with Auto White Balance, and export full-resolution PNG/JPG free with no watermark.">
+    <link rel="canonical" href="https://colorwheel.app/tools/painting-photo-straightener/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/painting-photo-straightener/">
+    <meta property="og:title" content="Free Painting Photo Straightener &amp; Perspective Corrector Online">
+    <meta property="og:description" content="Fix crooked canvas and drawing photos with true 4-point perspective correction, exact canvas ratio lock, edge trim, and studio white-balance color correction. Free &amp; 100% private.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Painting Photo Straightener &amp; Perspective Corrector">
+    <meta name="twitter:description" content="Turn angled phone photos of paintings on an easel into crisp, straight, color-accurate prints &amp; portfolio images.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Painting Photo Straightener & Perspective Corrector",
+          "url": "https://colorwheel.app/tools/painting-photo-straightener/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based perspective correction and color balancing tool for artists photographing paintings, sketches, and framed canvases. Features 4-corner homography unwarping, live pixel loupe magnifier, custom physical canvas ratio lock, inset edge trimming, and indoor lighting white-balance correction."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Painting Photo Straightener",
+              "item": "https://colorwheel.app/tools/painting-photo-straightener/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I straighten a crooked phone photo of a painting without Photoshop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload or paste your painting photo, drag the four corner pins onto the exact corners of your canvas using the built-in magnifier loupe, optionally enter your real canvas proportions (such as 16x20), and download the straightened full-resolution PNG or JPG."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why should I enter my actual canvas dimensions when fixing perspective?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When a painting is photographed at a tilt on an easel, one axis foreshortens slightly. Entering your canvas's true physical ratio (for example 16x20 in or 18x24 in) ensures the rectified output has zero geometric stretching."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I remove yellow indoor lamp cast from a photo of my artwork?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click Auto Balance to neutralize warm tungsten or cool fluorescent lighting casts automatically, then fine-tune the Warmth, Exposure, Contrast, and Saturation sliders until the photo matches your physical painting under natural light."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this perspective corrector upload my painting photos to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All projective homography math, bilinear pixel resampling, and color adjustments run 100% locally in your browser. Your artwork photos stay private on your device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #6E6E73;
+            --color-border: rgba(29, 29, 31, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Full-Viewport Workspace (Exact Vertical Fit Below 50px Top Bar) === */
+        .workspace {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        /* Left Interactive Stage */
+        .stage-column {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stage-canvas-wrap {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 18px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pane-box {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .pane-box[hidden] {
+            display: none;
+        }
+
+        .pane-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            user-select: none;
+        }
+
+        .canvas-shell {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage-canvas {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100dvh - 50px - 60px - 66px);
+            width: auto;
+            height: auto;
+            box-shadow: 0 16px 42px rgba(29, 29, 31, 0.14);
+            touch-action: none;
+            user-select: none;
+        }
+
+        #source-canvas {
+            cursor: crosshair;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 14px;
+            background: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 20;
+            border: 2px dashed rgba(255, 255, 255, 0.7);
+        }
+
+        .stage-column.is-dragover .drop-overlay {
+            opacity: 1;
+        }
+
+        .stage-footer {
+            flex-shrink: 0;
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--color-border);
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-height: 58px;
+            justify-content: center;
+        }
+
+        .stage-footer-hint {
+            font-size: 12.5px;
+            font-weight: 400;
+            color: var(--color-text);
+            line-height: 1.35;
+        }
+
+        .stage-footer-meta {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-muted);
+            line-height: 1.35;
+        }
+
+        .stage-footer-meta strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right Control Sidebar */
+        .controls-panel {
+            width: 396px;
+            flex-shrink: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+        }
+
+        .controls-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(29, 29, 31, 0.25) transparent;
+        }
+
+        .controls-export-bar {
+            flex-shrink: 0;
+            padding: 14px 18px 16px;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .group-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .group-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            user-select: none;
+        }
+
+        .group-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            user-select: none;
+            text-align: right;
+        }
+
+        /* Shared ColorWheel.app Buttons (Generous Horizontal Padding) */
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 16px;
+            min-height: 36px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 12.5px;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #F0F0F0;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .tool-button.is-active,
+        .tool-button.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #1D1D1F;
+        }
+
+        .btn-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .btn-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .btn-grid-2 .tool-button,
+        .btn-grid-3 .tool-button,
+        .btn-grid-4 .tool-button {
+            width: 100%;
+            padding: 9px 14px;
+        }
+
+        /* Number Inputs */
+        .tool-text-field {
+            all: unset;
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 36px;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 13px;
+            text-align: center;
+            cursor: text;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .dim-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dim-x {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-muted);
+            padding: 0 2px;
+            user-select: none;
+        }
+
+        /* ColorWheel.app Sliders (Flat 2px Track + Square Thumb) */
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .slider-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .slider-name {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--color-text);
+            user-select: none;
+        }
+
+        .slider-val {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--color-text);
+            user-select: none;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0 4px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--color-border);
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .custom-ratio-box[hidden] {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 22px;
+            border-radius: 0px;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 64px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container strong {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .seo-links .link-button {
+            font-size: 16px;
+            padding: 10px 18px;
+        }
+
+        @media (max-width: 960px) {
+            .workspace {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .stage-column {
+                height: auto;
+            }
+            .stage-canvas-wrap {
+                flex-direction: column;
+                min-height: 54dvh;
+                padding: 16px;
+            }
+            .stage-canvas {
+                max-height: 46dvh;
+            }
+            .controls-panel {
+                width: 100%;
+                height: auto;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+            }
+            .controls-scroll {
+                overflow-y: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Screen Workspace -->
+    <main class="workspace" aria-label="Painting Photo Straightener Studio">
+
+        <!-- Left Split / Single Preview Stage -->
+        <section id="stage-column" class="stage-column" aria-label="Perspective Correction Stage">
+            <div class="drop-overlay" aria-hidden="true">
+                <span>Drop Painting Photo Here</span>
+                <span style="font-size: 13px; font-weight: 400; opacity: 0.85;">JPG, PNG, or WEBP — processed locally at full resolution</span>
+            </div>
+
+            <div class="stage-canvas-wrap">
+                <div id="pane-source" class="pane-box">
+                    <span class="pane-caption">1. Drag 4 Canvas Corners (Zoom Loupe Active)</span>
+                    <div class="canvas-shell">
+                        <canvas id="source-canvas" class="stage-canvas" aria-label="Source painting photo with draggable perspective corners"></canvas>
+                    </div>
+                </div>
+
+                <div id="pane-result" class="pane-box">
+                    <span class="pane-caption">2. Straightened &amp; Color-Balanced Result</span>
+                    <div class="canvas-shell">
+                        <canvas id="result-canvas" class="stage-canvas" aria-label="Straightened painting output preview"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-footer">
+                <div class="stage-footer-hint">
+                    Drag &amp; drop or paste (⌘V / Ctrl+V) a photo of your painting · Drag the 4 corner pins onto the canvas corners · Use Inset Trim to shave off messy easel edges
+                </div>
+                <div id="stage-meta" class="stage-footer-meta">
+                    <strong>Split View</strong> · Auto Ratio (4:5) · Full Export: 1920 × 2400 px · Local Processing
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Control Sidebar -->
+        <aside class="controls-panel" aria-label="Straightener Controls">
+            <div class="controls-scroll">
+
+                <!-- 1. Photo Input & View Mode -->
+                <div class="control-group">
+                    <div class="group-header">
+                        <span class="group-label">Painting Photo</span>
+                        <span id="photo-name-label" class="group-value">Demo Easel Shot</span>
+                    </div>
+                    <input type="file" id="photo-file-input" accept="image/*" hidden>
+                    <div class="btn-grid-2">
+                        <button type="button" id="upload-photo-btn" class="tool-button is-primary">Upload Photo</button>
+                        <button type="button" id="rotate-btn" class="tool-button">Rotate 90°</button>
+                    </div>
+
+                    <div class="btn-grid-3" id="view-buttons">
+                        <button type="button" class="tool-button is-active" data-view="split">Split View</button>
+                        <button type="button" class="tool-button" data-view="pins">Edit Pins</button>
+                        <button type="button" class="tool-button" data-view="result">Result Only</button>
+                    </div>
+
+                    <div class="btn-grid-2">
+                        <button type="button" id="reset-pins-btn" class="tool-button">Reset Corners</button>
+                        <button type="button" id="toggle-grid-btn" class="tool-button is-active">Guide Grid: On</button>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 2. Output Canvas Proportions & Edge Trim -->
+                <div class="control-group">
+                    <div class="group-header">
+                        <span class="group-label">Canvas Proportions</span>
+                        <span id="ratio-label" class="group-value">Auto (0.80:1)</span>
+                    </div>
+                    <div class="btn-grid-4" id="ratio-buttons">
+                        <button type="button" class="tool-button is-active" data-ratio="auto">Auto</button>
+                        <button type="button" class="tool-button" data-ratio="4:5">4:5</button>
+                        <button type="button" class="tool-button" data-ratio="3:4">3:4</button>
+                        <button type="button" class="tool-button" data-ratio="2:3">2:3</button>
+                        <button type="button" class="tool-button" data-ratio="1:1">1:1</button>
+                        <button type="button" class="tool-button" data-ratio="5:4">5:4</button>
+                        <button type="button" class="tool-button" data-ratio="4:3">4:3</button>
+                        <button type="button" class="tool-button" data-ratio="custom">Custom</button>
+                    </div>
+
+                    <div id="custom-ratio-box" class="custom-ratio-box" hidden>
+                        <div class="dim-row">
+                            <input type="number" id="custom-w-input" class="tool-text-field" min="1" max="200" step="0.5" value="16" aria-label="Canvas Width">
+                            <span class="dim-x">×</span>
+                            <input type="number" id="custom-h-input" class="tool-text-field" min="1" max="200" step="0.5" value="20" aria-label="Canvas Height">
+                            <button type="button" id="swap-ratio-btn" class="tool-button" style="padding: 8px 12px;">Swap</button>
+                        </div>
+                    </div>
+
+                    <div class="slider-block">
+                        <div class="slider-top">
+                            <span class="slider-name">Edge Inset Trim</span>
+                            <span id="trim-val" class="slider-val">0.5%</span>
+                        </div>
+                        <input type="range" id="trim-slider" class="slider" min="0" max="5" step="0.25" value="0.5" aria-label="Edge Inset Trim">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 3. Studio Lighting & Color Correction -->
+                <div class="control-group">
+                    <div class="group-header">
+                        <span class="group-label">Lighting &amp; Color Fix</span>
+                        <span id="color-status-label" class="group-value">Neutral</span>
+                    </div>
+                    <div class="btn-grid-2">
+                        <button type="button" id="auto-wb-btn" class="tool-button is-primary">Auto White Balance</button>
+                        <button type="button" id="reset-color-btn" class="tool-button">Reset Color</button>
+                    </div>
+
+                    <div class="slider-block">
+                        <div class="slider-top">
+                            <span class="slider-name">Warmth / Cool Cast</span>
+                            <span id="warmth-val" class="slider-val">0</span>
+                        </div>
+                        <input type="range" id="warmth-slider" class="slider" min="-50" max="50" step="1" value="0" aria-label="Warmth Balance">
+                    </div>
+
+                    <div class="slider-block">
+                        <div class="slider-top">
+                            <span class="slider-name">Tint (Green / Magenta)</span>
+                            <span id="tint-val" class="slider-val">0</span>
+                        </div>
+                        <input type="range" id="tint-slider" class="slider" min="-35" max="35" step="1" value="0" aria-label="Tint Balance">
+                    </div>
+
+                    <div class="slider-block">
+                        <div class="slider-top">
+                            <span class="slider-name">Exposure</span>
+                            <span id="exposure-val" class="slider-val">0</span>
+                        </div>
+                        <input type="range" id="exposure-slider" class="slider" min="-45" max="45" step="1" value="0" aria-label="Exposure">
+                    </div>
+
+                    <div class="slider-block">
+                        <div class="slider-top">
+                            <span class="slider-name">Contrast</span>
+                            <span id="contrast-val" class="slider-val">0</span>
+                        </div>
+                        <input type="range" id="contrast-slider" class="slider" min="-40" max="50" step="1" value="0" aria-label="Contrast">
+                    </div>
+
+                    <div class="slider-block">
+                        <div class="slider-top">
+                            <span class="slider-name">Saturation</span>
+                            <span id="sat-val" class="slider-val">0</span>
+                        </div>
+                        <input type="range" id="sat-slider" class="slider" min="-50" max="50" step="1" value="0" aria-label="Saturation">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 4. Export Quality -->
+                <div class="control-group">
+                    <div class="group-header">
+                        <span class="group-label">Export Resolution</span>
+                        <span id="export-px-label" class="group-value">Full Source</span>
+                    </div>
+                    <div class="btn-grid-3" id="res-buttons">
+                        <button type="button" class="tool-button" data-res="1600">Web (1600px)</button>
+                        <button type="button" class="tool-button is-active" data-res="2400">2K (2400px)</button>
+                        <button type="button" class="tool-button" data-res="4096">Max (4K)</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sticky Export Action Bar -->
+            <div class="controls-export-bar">
+                <div class="btn-grid-2">
+                    <button type="button" id="export-png-btn" class="tool-button is-primary">Download PNG</button>
+                    <button type="button" id="export-jpg-btn" class="tool-button">Download JPG</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Painting Photo Straightener &amp; Perspective Corrector Online</h1>
+            <p>
+                Turn tilted phone shots of your paintings, watercolors, or sketchbook pages into <strong>dead-straight, gallery-ready artwork files</strong> in seconds—without Photoshop or subscriptions. Drag the four corner pins onto your canvas with the built-in <strong>pixel magnifier loupe</strong>, lock your exact physical canvas dimensions, strip away yellow indoor lamp casts using <strong>Auto White Balance</strong>, and export crisp, watermark-free PNG or JPG files locally in your browser.
+            </p>
+
+            <h2>How to Photograph &amp; Straighten Paintings for Prints &amp; Portfolios</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Common Photo Problem</th>
+                        <th>How This Tool Fixes It</th>
+                        <th>Best Practice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Keystone / Easel Tilt</strong></td>
+                        <td>True 4-point projective homography unwarps trapezoid angles cleanly</td>
+                        <td>Align all 4 pins to the inner corner of your canvas using the zoom loupe</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Slight Foreshortening</strong></td>
+                        <td>Enter your exact physical canvas size (e.g., 16×20) under Custom</td>
+                        <td>Always lock real canvas proportions before making fine-art prints</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Messy Canvas Edge / Easel Lip</strong></td>
+                        <td>Edge Inset Trim shaves 0.5%–2% cleanly off all four borders</td>
+                        <td>Use 0.5%–1% trim for razor-sharp edge-to-edge Instagram &amp; shop thumbnails</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yellow Indoor Lamp Cast</strong></td>
+                        <td>One-click Auto White Balance + Warmth &amp; Tint fine sliders</td>
+                        <td>Compare the straightened result against your physical canvas in daylight</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>How does 4-corner perspective correction differ from regular rotation?</h3>
+            <p>
+                Standard rotation only spins a flat image. When you photograph a painting leaning backward on an easel or slightly off-center, the top edge appears narrower than the bottom edge (keystone distortion). This tool computes a mathematical <strong>projective homography</strong> with bilinear resampling to map the crooked quadrilateral back into a true rectangle.
+            </p>
+
+            <h3>Why should I enter my real canvas size under Custom?</h3>
+            <p>
+                Camera tilt compresses height relative to width. Setting <strong>Canvas Proportions</strong> to your painting's actual measurements (such as <code>16 × 20</code> or <code>18 × 24</code>) restores exact gallery geometry with zero distortion.
+            </p>
+
+            <h3>Are my painting photos uploaded anywhere?</h3>
+            <p>
+                Never. Every pixel transformation, white-balance calculation, and 4K export runs completely on your own device in JavaScript and HTML5 Canvas.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art &amp; Frame Mockup</a>
+                <a href="/tools/gallery-wall-planner/" class="link-button">Gallery Wall Layout Planner</a>
+                <a href="/tools/certificate-of-authenticity-generator/" class="link-button">Certificate of Authenticity</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Crop &amp; Composition</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const state = {
+            view: 'split',          // split | pins | result
+            showGrid: true,
+            ratioMode: 'auto',      // auto | 4:5 | 3:4 | 2:3 | 1:1 | 5:4 | 4:3 | custom
+            customW: 16,
+            customH: 20,
+            trimPct: 0.5,           // 0..5 (%)
+            warmth: 0,              // -50..50
+            tint: 0,                // -35..35
+            exposure: 0,            // -45..45
+            contrast: 0,            // -40..50
+            saturation: 0,          // -50..50
+            maxExportPx: 2400,      // 1600 | 2400 | 4096
+            photoName: 'Demo Easel Shot',
+            // Normalized [0..1] quad corners: TL, TR, BR, BL
+            corners: [
+                { x: 0.21, y: 0.14 },
+                { x: 0.80, y: 0.18 },
+                { x: 0.85, y: 0.87 },
+                { x: 0.15, y: 0.82 }
+            ]
+        };
+
+        let sourceCanvasFull = null;    // Full-res source image raster (handles rotation cleanly)
+        let sourcePixelsFull = null;    // Cached ImageData of sourceCanvasFull
+        let sourcePreviewCanvas = null; // Downscaled fast source buffer (~900px) for live dragging
+        let sourcePixelsPreview = null;
+
+        let activePin = -1;             // 0..3 when dragging a corner pin
+        let hoverPin = -1;
+        let rafPending = false;
+
+        /* === DOM === */
+        const sourceCanvas = document.getElementById('source-canvas');
+        const sCtx = sourceCanvas.getContext('2d');
+        const resultCanvas = document.getElementById('result-canvas');
+        const rCtx = resultCanvas.getContext('2d');
+        const paneSource = document.getElementById('pane-source');
+        const paneResult = document.getElementById('pane-result');
+        const stageColumn = document.getElementById('stage-column');
+        const stageMeta = document.getElementById('stage-meta');
+
+        const photoNameLabel = document.getElementById('photo-name-label');
+        const ratioLabel = document.getElementById('ratio-label');
+        const customRatioBox = document.getElementById('custom-ratio-box');
+        const customWInput = document.getElementById('custom-w-input');
+        const customHInput = document.getElementById('custom-h-input');
+        const trimSlider = document.getElementById('trim-slider');
+        const trimVal = document.getElementById('trim-val');
+        const toggleGridBtn = document.getElementById('toggle-grid-btn');
+        const colorStatusLabel = document.getElementById('color-status-label');
+
+        const warmthSlider = document.getElementById('warmth-slider');
+        const warmthVal = document.getElementById('warmth-val');
+        const tintSlider = document.getElementById('tint-slider');
+        const tintVal = document.getElementById('tint-val');
+        const exposureSlider = document.getElementById('exposure-slider');
+        const exposureVal = document.getElementById('exposure-val');
+        const contrastSlider = document.getElementById('contrast-slider');
+        const contrastVal = document.getElementById('contrast-val');
+        const satSlider = document.getElementById('sat-slider');
+        const satVal = document.getElementById('sat-val');
+        const exportPxLabel = document.getElementById('export-px-label');
+        const photoFileInput = document.getElementById('photo-file-input');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1900);
+        }
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        /* === Exact Analytical Unit-Square-to-Quad Projective Homography === */
+        function computeSquareToQuad(p0, p1, p2, p3) {
+            const dx1 = p1.x - p2.x, dx2 = p3.x - p2.x, sx = p0.x - p1.x + p2.x - p3.x;
+            const dy1 = p1.y - p2.y, dy2 = p3.y - p2.y, sy = p0.y - p1.y + p2.y - p3.y;
+            const det = dx1 * dy2 - dx2 * dy1;
+            let g = 0, h = 0;
+            if (Math.abs(det) > 1e-9) {
+                g = (sx * dy2 - sy * dx2) / det;
+                h = (dx1 * sy - dy1 * sx) / det;
+            }
+            const a = p1.x - p0.x + g * p1.x;
+            const b = p3.x - p0.x + h * p3.x;
+            const c = p0.x;
+            const d = p1.y - p0.y + g * p1.y;
+            const e = p3.y - p0.y + h * p3.y;
+            const f = p0.y;
+            return { a, b, c, d, e, f, g, h };
+        }
+
+        function getTargetAspectRatio() {
+            if (state.ratioMode === 'auto' && sourceCanvasFull) {
+                const W = sourceCanvasFull.width, H = sourceCanvasFull.height;
+                const pts = state.corners.map(c => ({ x: c.x * W, y: c.y * H }));
+                const topW = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                const botW = Math.hypot(pts[2].x - pts[3].x, pts[2].y - pts[3].y);
+                const leftH = Math.hypot(pts[3].x - pts[0].x, pts[3].y - pts[0].y);
+                const rightH = Math.hypot(pts[2].x - pts[1].x, pts[2].y - pts[1].y);
+                const avgW = (topW + botW) * 0.5;
+                const avgH = Math.max(1, (leftH + rightH) * 0.5);
+                return clamp(avgW / avgH, 0.25, 4.0);
+            }
+            if (state.ratioMode === 'custom') {
+                return clamp((state.customW || 16) / (state.customH || 20), 0.2, 5.0);
+            }
+            const map = { '4:5': 4 / 5, '3:4': 3 / 4, '2:3': 2 / 3, '1:1': 1, '5:4': 5 / 4, '4:3': 4 / 3 };
+            return map[state.ratioMode] || 0.8;
+        }
+
+        function getOutputSize(maxLong) {
+            const ratio = getTargetAspectRatio();
+            if (ratio >= 1) {
+                return [maxLong, Math.max(64, Math.round(maxLong / ratio))];
+            }
+            return [Math.max(64, Math.round(maxLong * ratio)), maxLong];
+        }
+
+        function getFullExportSize() {
+            if (!sourceCanvasFull) return [1600, 2000];
+            const W = sourceCanvasFull.width, H = sourceCanvasFull.height;
+            const pts = state.corners.map(c => ({ x: c.x * W, y: c.y * H }));
+            const maxSpan = Math.max(
+                Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y),
+                Math.hypot(pts[2].x - pts[3].x, pts[2].y - pts[3].y),
+                Math.hypot(pts[3].x - pts[0].x, pts[3].y - pts[0].y),
+                Math.hypot(pts[2].x - pts[1].x, pts[2].y - pts[1].y)
+            );
+            const targetLong = Math.min(state.maxExportPx, Math.max(800, Math.round(maxSpan)));
+            return getOutputSize(targetLong);
+        }
+
+        /* === Bilinear Perspective Unwarp + Studio Color Pipeline === */
+        function warpImage(srcImgData, outW, outH) {
+            const sw = srcImgData.width;
+            const sh = srcImgData.height;
+            const src = srcImgData.data;
+
+            const p0 = { x: state.corners[0].x * (sw - 1), y: state.corners[0].y * (sh - 1) };
+            const p1 = { x: state.corners[1].x * (sw - 1), y: state.corners[1].y * (sh - 1) };
+            const p2 = { x: state.corners[2].x * (sw - 1), y: state.corners[2].y * (sh - 1) };
+            const p3 = { x: state.corners[3].x * (sw - 1), y: state.corners[3].y * (sh - 1) };
+            const H = computeSquareToQuad(p0, p1, p2, p3);
+
+            const outData = new ImageData(outW, outH);
+            const dst = outData.data;
+
+            // Trim inset inside [0, 1] unit square
+            const trim = clamp(state.trimPct / 100, 0, 0.12);
+            const span = 1 - trim * 2;
+            const invW = outW > 1 ? span / (outW - 1) : 0;
+            const invH = outH > 1 ? span / (outH - 1) : 0;
+
+            // Precompute color adjustment multipliers
+            const rGain = 1 + (state.warmth * 0.0045) + (state.tint * 0.0022);
+            const gGain = 1 - (state.tint * 0.0038);
+            const bGain = 1 - (state.warmth * 0.0048) + (state.tint * 0.0022);
+            const expMul = Math.pow(2, state.exposure / 35);
+            const conFactor = (259 * (state.contrast * 2.2 + 255)) / (255 * (259 - state.contrast * 2.2));
+            const satMul = 1 + state.saturation / 50;
+            const hasColorOps = state.warmth !== 0 || state.tint !== 0 || state.exposure !== 0 || state.contrast !== 0 || state.saturation !== 0;
+
+            const maxX = sw - 1.001;
+            const maxY = sh - 1.001;
+
+            let idx = 0;
+            for (let y = 0; y < outH; y++) {
+                const t = trim + y * invH;
+                const bt_c = H.b * t + H.c;
+                const et_f = H.e * t + H.f;
+                const ht_1 = H.h * t + 1;
+
+                for (let x = 0; x < outW; x++) {
+                    const s = trim + x * invW;
+                    const denom = H.g * s + ht_1;
+                    const u = clamp((H.a * s + bt_c) / denom, 0, maxX);
+                    const v = clamp((H.d * s + et_f) / denom, 0, maxY);
+
+                    const x0 = u | 0;
+                    const y0 = v | 0;
+                    const fx = u - x0;
+                    const fy = v - y0;
+                    const fx1 = 1 - fx;
+                    const fy1 = 1 - fy;
+
+                    const row0 = (y0 * sw + x0) * 4;
+                    const row1 = row0 + sw * 4;
+
+                    const w00 = fx1 * fy1;
+                    const w10 = fx * fy1;
+                    const w01 = fx1 * fy;
+                    const w11 = fx * fy;
+
+                    let r = src[row0] * w00 + src[row0 + 4] * w10 + src[row1] * w01 + src[row1 + 4] * w11;
+                    let g = src[row0 + 1] * w00 + src[row0 + 5] * w10 + src[row1 + 1] * w01 + src[row1 + 5] * w11;
+                    let b = src[row0 + 2] * w00 + src[row0 + 6] * w10 + src[row1 + 2] * w01 + src[row1 + 6] * w11;
+
+                    if (hasColorOps) {
+                        r = r * rGain * expMul;
+                        g = g * gGain * expMul;
+                        b = b * bGain * expMul;
+
+                        if (state.contrast !== 0) {
+                            r = conFactor * (r - 128) + 128;
+                            g = conFactor * (g - 128) + 128;
+                            b = conFactor * (b - 128) + 128;
+                        }
+                        if (state.saturation !== 0) {
+                            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                            r = lum + (r - lum) * satMul;
+                            g = lum + (g - lum) * satMul;
+                            b = lum + (b - lum) * satMul;
+                        }
+                    }
+
+                    dst[idx]     = r < 0 ? 0 : (r > 255 ? 255 : r);
+                    dst[idx + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+                    dst[idx + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+                    dst[idx + 3] = 255;
+                    idx += 4;
+                }
+            }
+            return outData;
+        }
+
+        /* === Realistic Demo Photo: Crooked Oil Painting on Warm Easel === */
+        function createDemoEaselPhoto() {
+            const W = 1000, H = 1200;
+            const c = document.createElement('canvas');
+            c.width = W; c.height = H;
+            const g = c.getContext('2d');
+
+            // Studio wall + warm indoor tungsten cast
+            const wallGrad = g.createLinearGradient(0, 0, W, H);
+            wallGrad.addColorStop(0, '#D4C8B4');
+            wallGrad.addColorStop(1, '#ABA08F');
+            g.fillStyle = wallGrad;
+            g.fillRect(0, 0, W, H);
+
+            // Wooden studio easel mast & tray behind painting
+            g.fillStyle = '#6E5038';
+            g.fillRect(W * 0.45, 0, W * 0.075, H);
+            g.fillStyle = '#573D2A';
+            g.fillRect(W * 0.08, H * 0.85, W * 0.84, H * 0.045);
+
+            // Generate crisp straight painting first, then project it crookedly onto the easel
+            const pW = 640, pH = 800;
+            const paint = document.createElement('canvas');
+            paint.width = pW; paint.height = pH;
+            const pg = paint.getContext('2d');
+
+            const sky = pg.createLinearGradient(0, 0, 0, pH);
+            sky.addColorStop(0, '#5A798E');
+            sky.addColorStop(0.32, '#8CA4B0');
+            sky.addColorStop(0.53, '#ECD7BA');
+            sky.addColorStop(0.64, '#446373');
+            sky.addColorStop(1, '#20303B');
+            pg.fillStyle = sky;
+            pg.fillRect(0, 0, pW, pH);
+
+            let seed = 91823;
+            const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+            function dab(x, y, w, h, a, col, op) {
+                pg.save(); pg.translate(x, y); pg.rotate(a); pg.globalAlpha = op;
+                pg.fillStyle = col; pg.fillRect(-w / 2, -h / 2, w, h); pg.restore();
+            }
+            const sCols = ['#708DA0', '#B3C2C3', '#F5E7D0', '#EBC498', '#FCF4E6'];
+            for (let i = 0; i < 220; i++) dab(rand() * pW, rand() * 440, 32 + rand() * 82, 12 + rand() * 26, (rand() - 0.5) * 0.24, sCols[Math.floor(rand() * sCols.length)], 0.35 + rand() * 0.35);
+            const hCols = ['#524646', '#725B52', '#8F6B54'];
+            for (let i = 0; i < 95; i++) dab(60 + rand() * 540, 445 + (rand() - 0.5) * 42, 28 + rand() * 64, 12 + rand() * 24, (rand() - 0.5) * 0.25, hCols[Math.floor(rand() * hCols.length)], 0.58);
+            const wCols = ['#273E4D', '#3B5767', '#517180', '#ECC390', '#FBF0D6'];
+            for (let i = 0; i < 240; i++) {
+                const col = rand() > 0.78 ? wCols[3 + Math.floor(rand() * 2)] : wCols[Math.floor(rand() * 3)];
+                dab(rand() * pW, 470 + rand() * 320, 30 + rand() * 84, 8 + rand() * 16, (rand() - 0.5) * 0.08, col, 0.4 + rand() * 0.42);
+            }
+
+            // White canvas margin + warm indoor photo cast
+            const quad = [
+                { x: W * 0.21, y: H * 0.14 },
+                { x: W * 0.80, y: H * 0.18 },
+                { x: W * 0.85, y: H * 0.87 },
+                { x: W * 0.15, y: H * 0.82 }
+            ];
+
+            // Drop shadow of tilted canvas on studio wall
+            g.save();
+            g.fillStyle = 'rgba(20, 16, 12, 0.32)';
+            g.filter = 'blur(16px)';
+            g.beginPath();
+            g.moveTo(quad[0].x + 18, quad[0].y + 22);
+            g.lineTo(quad[1].x + 18, quad[1].y + 22);
+            g.lineTo(quad[2].x + 18, quad[2].y + 22);
+            g.lineTo(quad[3].x + 18, quad[3].y + 22);
+            g.closePath();
+            g.fill();
+            g.restore();
+
+            // Project straight painting forward into crooked quad via inverse homography
+            const pData = pg.getImageData(0, 0, pW, pH);
+            const outImg = g.getImageData(0, 0, W, H);
+            const dst = outImg.data;
+            const src = pData.data;
+
+            // Compute quad-to-square by mapping quad -> unit square via simple Newton/inverse of 3x3
+            const Hmat = computeSquareToQuad(quad[0], quad[1], quad[2], quad[3]);
+            // Invert 3x3 matrix [[a,b,c],[d,e,f],[g,h,1]]
+            const inv = invert3x3(Hmat.a, Hmat.b, Hmat.c, Hmat.d, Hmat.e, Hmat.f, Hmat.g, Hmat.h, 1);
+
+            for (let y = 0; y < H; y++) {
+                for (let x = 0; x < W; x++) {
+                    const den = inv[6] * x + inv[7] * y + inv[8];
+                    const s = (inv[0] * x + inv[1] * y + inv[2]) / den;
+                    const t = (inv[3] * x + inv[4] * y + inv[5]) / den;
+                    if (s >= 0 && s <= 1 && t >= 0 && t <= 1) {
+                        const sx = Math.min(pW - 1, Math.floor(s * (pW - 1)));
+                        const sy = Math.min(pH - 1, Math.floor(t * (pH - 1)));
+                        const si = (sy * pW + sx) * 4;
+                        const di = (y * W + x) * 4;
+                        // Slight warm tungsten indoor cast so Auto White Balance demonstrates clearly
+                        dst[di]     = Math.min(255, src[si] * 1.07);
+                        dst[di + 1] = Math.min(255, src[si + 1] * 1.02);
+                        dst[di + 2] = Math.min(255, src[si + 2] * 0.90);
+                        dst[di + 3] = 255;
+                    }
+                }
+            }
+            g.putImageData(outImg, 0, 0);
+            return c;
+        }
+
+        function invert3x3(a, b, c, d, e, f, g, h, i) {
+            const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
+            const D = -(b * i - c * h), E = a * i - c * g, F = -(a * h - b * g);
+            const G = b * f - c * e, H = -(a * f - c * d), I = a * e - b * d;
+            const det = a * A + b * B + c * C || 1;
+            return [A / det, D / det, G / det, B / det, E / det, H / det, C / det, F / det, I / det];
+        }
+
+        function setSourceFromCanvas(fullCanvas) {
+            sourceCanvasFull = fullCanvas;
+            sourcePixelsFull = fullCanvas.getContext('2d').getImageData(0, 0, fullCanvas.width, fullCanvas.height);
+
+            // Fast preview buffer (max 900px) for butter-smooth real-time dragging
+            const maxPrev = 900;
+            const scale = Math.min(1, maxPrev / Math.max(fullCanvas.width, fullCanvas.height));
+            const pw = Math.max(64, Math.round(fullCanvas.width * scale));
+            const ph = Math.max(64, Math.round(fullCanvas.height * scale));
+            sourcePreviewCanvas = document.createElement('canvas');
+            sourcePreviewCanvas.width = pw;
+            sourcePreviewCanvas.height = ph;
+            const pg = sourcePreviewCanvas.getContext('2d');
+            pg.drawImage(fullCanvas, 0, 0, pw, ph);
+            sourcePixelsPreview = pg.getImageData(0, 0, pw, ph);
+
+            sourceCanvas.width = pw;
+            sourceCanvas.height = ph;
+        }
+
+        /* === Draw Source Canvas + 4 Perspective Pins + Live Zoom Loupe === */
+        function drawSourceOverlay() {
+            if (!sourcePreviewCanvas) return;
+            const W = sourceCanvas.width, H = sourceCanvas.height;
+            sCtx.clearRect(0, 0, W, H);
+            sCtx.drawImage(sourcePreviewCanvas, 0, 0);
+
+            const pts = state.corners.map(c => ({ x: c.x * W, y: c.y * H }));
+
+            // Dim outside area softly so canvas stands out
+            sCtx.save();
+            sCtx.fillStyle = 'rgba(20, 20, 22, 0.34)';
+            sCtx.beginPath();
+            sCtx.rect(0, 0, W, H);
+            sCtx.moveTo(pts[0].x, pts[0].y);
+            sCtx.lineTo(pts[3].x, pts[3].y);
+            sCtx.lineTo(pts[2].x, pts[2].y);
+            sCtx.lineTo(pts[1].x, pts[1].y);
+            sCtx.closePath();
+            sCtx.fill('evenodd');
+            sCtx.restore();
+
+            // Projective 3x3 internal guide grid inside quad
+            if (state.showGrid) {
+                const hom = computeSquareToQuad(pts[0], pts[1], pts[2], pts[3]);
+                const map = (s, t) => {
+                    const den = hom.g * s + hom.h * t + 1;
+                    return { x: (hom.a * s + hom.b * t + hom.c) / den, y: (hom.d * s + hom.e * t + hom.f) / den };
+                };
+                sCtx.save();
+                sCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                sCtx.lineWidth = Math.max(1, W / 700);
+                for (let k = 1; k <= 2; k++) {
+                    const f = k / 3;
+                    const a = map(f, 0), b = map(f, 1);
+                    sCtx.beginPath(); sCtx.moveTo(a.x, a.y); sCtx.lineTo(b.x, b.y); sCtx.stroke();
+                    const c = map(0, f), d = map(1, f);
+                    sCtx.beginPath(); sCtx.moveTo(c.x, c.y); sCtx.lineTo(d.x, d.y); sCtx.stroke();
+                }
+                sCtx.restore();
+            }
+
+            // Crisp quad border
+            sCtx.save();
+            sCtx.strokeStyle = '#FFFFFF';
+            sCtx.lineWidth = Math.max(2, W / 360);
+            sCtx.beginPath();
+            sCtx.moveTo(pts[0].x, pts[0].y);
+            sCtx.lineTo(pts[1].x, pts[1].y);
+            sCtx.lineTo(pts[2].x, pts[2].y);
+            sCtx.lineTo(pts[3].x, pts[3].y);
+            sCtx.closePath();
+            sCtx.stroke();
+            sCtx.strokeStyle = '#1D1D1F';
+            sCtx.lineWidth = Math.max(1, W / 720);
+            sCtx.setLineDash([6, 6]);
+            sCtx.stroke();
+            sCtx.restore();
+
+            // 4 Draggable Corner Pins
+            const labels = ['TL', 'TR', 'BR', 'BL'];
+            const r = Math.max(11, Math.round(W * 0.017));
+            pts.forEach((pt, idx) => {
+                const isAct = idx === activePin || idx === hoverPin;
+                sCtx.save();
+                sCtx.fillStyle = isAct ? '#1D1D1F' : '#FFFFFF';
+                sCtx.strokeStyle = isAct ? '#FFFFFF' : '#1D1D1F';
+                sCtx.lineWidth = Math.max(2.5, W / 320);
+                sCtx.fillRect(pt.x - r, pt.y - r, r * 2, r * 2);
+                sCtx.strokeRect(pt.x - r, pt.y - r, r * 2, r * 2);
+
+                sCtx.fillStyle = isAct ? '#FFFFFF' : '#1D1D1F';
+                sCtx.font = `600 ${Math.round(r * 0.92)}px Inter, sans-serif`;
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillText(labels[idx], pt.x, pt.y + 0.5);
+                sCtx.restore();
+            });
+
+            // Live 3× Pixel Magnifier Loupe while dragging a corner
+            if (activePin >= 0) {
+                const pt = pts[activePin];
+                const loupeR = Math.round(Math.min(W, H) * 0.13);
+                const lx = pt.x > W * 0.5 ? loupeR + 18 : W - loupeR - 18;
+                const ly = pt.y > H * 0.5 ? loupeR + 18 : H - loupeR - 18;
+
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.rect(lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2);
+                sCtx.clip();
+
+                const zoom = 3.2;
+                const srcSpan = (loupeR * 2) / zoom;
+                sCtx.fillStyle = '#1D1D1F';
+                sCtx.fillRect(lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2);
+                sCtx.drawImage(
+                    sourcePreviewCanvas,
+                    pt.x - srcSpan / 2, pt.y - srcSpan / 2, srcSpan, srcSpan,
+                    lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2
+                );
+
+                // Precision crosshair inside loupe
+                sCtx.strokeStyle = 'rgba(255,255,255,0.9)';
+                sCtx.lineWidth = 1.5;
+                sCtx.beginPath();
+                sCtx.moveTo(lx - loupeR, ly); sCtx.lineTo(lx + loupeR, ly);
+                sCtx.moveTo(lx, ly - loupeR); sCtx.lineTo(lx, ly + loupeR);
+                sCtx.stroke();
+                sCtx.restore();
+
+                sCtx.strokeStyle = '#1D1D1F';
+                sCtx.lineWidth = 3;
+                sCtx.strokeRect(lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2);
+            }
+        }
+
+        function drawStraightenedPreview() {
+            if (!sourcePixelsPreview) return;
+            const prevLong = activePin >= 0 ? 520 : 760;
+            const [outW, outH] = getOutputSize(prevLong);
+            if (resultCanvas.width !== outW || resultCanvas.height !== outH) {
+                resultCanvas.width = outW;
+                resultCanvas.height = outH;
+            }
+            const warped = warpImage(sourcePixelsPreview, outW, outH);
+            rCtx.putImageData(warped, 0, 0);
+        }
+
+        function scheduleRender() {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                drawSourceOverlay();
+                if (state.view !== 'pins') drawStraightenedPreview();
+                updateLabelsOnly();
+            });
+        }
+
+        function updateLabelsOnly() {
+            const ratio = getTargetAspectRatio();
+            const [expW, expH] = getFullExportSize();
+            ratioLabel.textContent = state.ratioMode === 'auto'
+                ? `Auto (${ratio.toFixed(2)}:1)`
+                : (state.ratioMode === 'custom' ? `${state.customW} × ${state.customH}` : state.ratioMode);
+            exportPxLabel.textContent = `${expW} × ${expH} px`;
+
+            const viewNames = { split: 'Split View', pins: 'Edit Pins', result: 'Result Only' };
+            stageMeta.innerHTML = `<strong>${viewNames[state.view]}</strong> · ${ratioLabel.textContent} · Full Export: ${expW} × ${expH} px · Trim ${state.trimPct}%`;
+        }
+
+        function updateUI() {
+            paneSource.hidden = state.view === 'result';
+            paneResult.hidden = state.view === 'pins';
+            customRatioBox.hidden = state.ratioMode !== 'custom';
+
+            photoNameLabel.textContent = state.photoName;
+            trimSlider.value = state.trimPct;
+            trimVal.textContent = state.trimPct + '%';
+
+            warmthSlider.value = state.warmth;
+            warmthVal.textContent = (state.warmth > 0 ? '+' : '') + state.warmth;
+            tintSlider.value = state.tint;
+            tintVal.textContent = (state.tint > 0 ? '+' : '') + state.tint;
+            exposureSlider.value = state.exposure;
+            exposureVal.textContent = (state.exposure > 0 ? '+' : '') + state.exposure;
+            contrastSlider.value = state.contrast;
+            contrastVal.textContent = (state.contrast > 0 ? '+' : '') + state.contrast;
+            satSlider.value = state.saturation;
+            satVal.textContent = (state.saturation > 0 ? '+' : '') + state.saturation;
+
+            const adjusted = state.warmth !== 0 || state.tint !== 0 || state.exposure !== 0 || state.contrast !== 0 || state.saturation !== 0;
+            colorStatusLabel.textContent = adjusted ? 'Adjusted' : 'Neutral';
+
+            toggleGridBtn.textContent = state.showGrid ? 'Guide Grid: On' : 'Guide Grid: Off';
+            toggleGridBtn.classList.toggle('is-active', state.showGrid);
+
+            document.querySelectorAll('#view-buttons .tool-button').forEach(b => {
+                b.classList.toggle('is-active', b.dataset.view === state.view);
+            });
+            document.querySelectorAll('#ratio-buttons .tool-button').forEach(b => {
+                b.classList.toggle('is-active', b.dataset.ratio === state.ratioMode);
+            });
+            document.querySelectorAll('#res-buttons .tool-button').forEach(b => {
+                b.classList.toggle('is-active', Number(b.dataset.res) === state.maxExportPx);
+            });
+
+            scheduleRender();
+        }
+
+        /* === Auto White Balance (Gray-World Highlight Estimator on Unwarped Art) === */
+        function runAutoWhiteBalance() {
+            if (!sourcePixelsPreview) return;
+            const prevW = state.warmth, prevT = state.tint, prevE = state.exposure, prevC = state.contrast, prevS = state.saturation;
+            state.warmth = state.tint = state.exposure = state.contrast = state.saturation = 0;
+
+            const sample = warpImage(sourcePixelsPreview, 180, 180);
+            const d = sample.data;
+            let sumR = 0, sumG = 0, sumB = 0, count = 0;
+
+            // Sample bright & mid-bright pixels (robust gray-world / highlight balance)
+            for (let i = 0; i < d.length; i += 4) {
+                const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                if (lum > 70 && lum < 245) {
+                    sumR += d[i]; sumG += d[i + 1]; sumB += d[i + 2];
+                    count++;
+                }
+            }
+            if (count < 20) {
+                state.warmth = prevW; state.tint = prevT; state.exposure = prevE; state.contrast = prevC; state.saturation = prevS;
+                return;
+            }
+            const avgR = sumR / count, avgG = sumG / count, avgB = sumB / count;
+            const gray = (avgR + avgG + avgB) / 3;
+
+            // Dampen by 0.65 so painterly warm/cool palettes keep their intentional mood while lamp cast disappears
+            const rShift = (gray / Math.max(1, avgR) - 1) * 0.65;
+            const gShift = (gray / Math.max(1, avgG) - 1) * 0.65;
+            const bShift = (gray / Math.max(1, avgB) - 1) * 0.65;
+
+            state.warmth = Math.round(clamp((rShift - bShift) / 0.0093, -45, 45));
+            state.tint = Math.round(clamp(-gShift / 0.0038, -25, 25));
+            state.exposure = Math.round(clamp((138 - gray) * 0.14, -12, 16));
+            state.contrast = 6;
+            state.saturation = 4;
+
+            updateUI();
+            showToast('Balanced studio lighting cast');
+        }
+
+        /* === Export Full-Resolution Straightened Image === */
+        function exportFull(mime, ext) {
+            if (!sourcePixelsFull) return;
+            const [expW, expH] = getFullExportSize();
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = expW;
+            outCanvas.height = expH;
+            const warped = warpImage(sourcePixelsFull, expW, expH);
+            outCanvas.getContext('2d').putImageData(warped, 0, 0);
+
+            const slug = (state.photoName || 'painting').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'painting';
+            const link = document.createElement('a');
+            link.download = `${slug}-straightened-${expW}x${expH}.${ext}`;
+            link.href = outCanvas.toDataURL(mime, mime === 'image/jpeg' ? 0.94 : undefined);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(`Exported ${expW} × ${expH} ${ext.toUpperCase()}`);
+        }
+
+        /* === Load Photo & Rotate 90° === */
+        function loadPhotoFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxCap = 4096;
+                    const scale = Math.min(1, maxCap / Math.max(img.naturalWidth, img.naturalHeight));
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.naturalWidth * scale);
+                    c.height = Math.round(img.naturalHeight * scale);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    setSourceFromCanvas(c);
+
+                    // Place initial corners neatly inset 8% so all 4 pins are easy to grab immediately
+                    state.corners = [
+                        { x: 0.08, y: 0.08 },
+                        { x: 0.92, y: 0.08 },
+                        { x: 0.92, y: 0.92 },
+                        { x: 0.08, y: 0.92 }
+                    ];
+                    const clean = (file.name || 'Painting').replace(/\.[^.]+$/, '');
+                    state.photoName = clean.length > 20 ? clean.slice(0, 18) + '…' : clean;
+                    updateUI();
+                    showToast('Photo loaded — drag pins onto canvas corners');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function rotateSource90() {
+            if (!sourceCanvasFull) return;
+            const c = document.createElement('canvas');
+            c.width = sourceCanvasFull.height;
+            c.height = sourceCanvasFull.width;
+            const g = c.getContext('2d');
+            g.translate(c.width / 2, c.height / 2);
+            g.rotate(Math.PI / 2);
+            g.drawImage(sourceCanvasFull, -sourceCanvasFull.width / 2, -sourceCanvasFull.height / 2);
+            setSourceFromCanvas(c);
+
+            // Rotate corner coordinates 90° clockwise and cycle indices so TL stays TL
+            const rotated = state.corners.map(p => ({ x: 1 - p.y, y: p.x }));
+            state.corners = [rotated[3], rotated[0], rotated[1], rotated[2]];
+            updateUI();
+            showToast('Rotated 90° clockwise');
+        }
+
+        /* === Pointer Dragging for 4 Perspective Corner Pins === */
+        function getSourceNormPt(e) {
+            const rect = sourceCanvas.getBoundingClientRect();
+            return {
+                x: clamp((e.clientX - rect.left) / rect.width, 0, 1),
+                y: clamp((e.clientY - rect.top) / rect.height, 0, 1),
+                px: (e.clientX - rect.left) * (sourceCanvas.width / rect.width),
+                py: (e.clientY - rect.top) * (sourceCanvas.height / rect.height)
+            };
+        }
+
+        function findNearestPin(px, py) {
+            const W = sourceCanvas.width, H = sourceCanvas.height;
+            const hitR = Math.max(26, W * 0.045);
+            let best = -1, bestDist = hitR;
+            state.corners.forEach((c, idx) => {
+                const dist = Math.hypot(c.x * W - px, c.y * H - py);
+                if (dist < bestDist) { bestDist = dist; best = idx; }
+            });
+            return best;
+        }
+
+        sourceCanvas.addEventListener('pointerdown', (e) => {
+            const pt = getSourceNormPt(e);
+            const pin = findNearestPin(pt.px, pt.py);
+            if (pin >= 0) {
+                activePin = pin;
+                sourceCanvas.setPointerCapture(e.pointerId);
+                sourceCanvas.style.cursor = 'none';
+                scheduleRender();
+            }
+        });
+
+        sourceCanvas.addEventListener('pointermove', (e) => {
+            const pt = getSourceNormPt(e);
+            if (activePin >= 0) {
+                state.corners[activePin] = { x: pt.x, y: pt.y };
+                scheduleRender();
+                return;
+            }
+            const pin = findNearestPin(pt.px, pt.py);
+            if (pin !== hoverPin) {
+                hoverPin = pin;
+                sourceCanvas.style.cursor = pin >= 0 ? 'grab' : 'crosshair';
+                drawSourceOverlay();
+            }
+        });
+
+        function releasePin() {
+            if (activePin < 0) return;
+            activePin = -1;
+            sourceCanvas.style.cursor = 'grab';
+            scheduleRender();
+        }
+        sourceCanvas.addEventListener('pointerup', releasePin);
+        sourceCanvas.addEventListener('pointercancel', releasePin);
+
+        /* === Event Listeners === */
+        document.getElementById('upload-photo-btn').addEventListener('click', () => photoFileInput.click());
+        photoFileInput.addEventListener('change', (e) => { if (e.target.files[0]) loadPhotoFile(e.target.files[0]); e.target.value = ''; });
+        document.getElementById('rotate-btn').addEventListener('click', rotateSource90);
+
+        document.getElementById('view-buttons').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-view]');
+            if (!btn) return;
+            state.view = btn.dataset.view;
+            updateUI();
+        });
+
+        document.getElementById('reset-pins-btn').addEventListener('click', () => {
+            state.corners = [
+                { x: 0.08, y: 0.08 }, { x: 0.92, y: 0.08 },
+                { x: 0.92, y: 0.92 }, { x: 0.08, y: 0.92 }
+            ];
+            updateUI();
+            showToast('Reset corner pins');
+        });
+
+        toggleGridBtn.addEventListener('click', () => { state.showGrid = !state.showGrid; updateUI(); });
+
+        document.getElementById('ratio-buttons').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-ratio]');
+            if (!btn) return;
+            state.ratioMode = btn.dataset.ratio;
+            updateUI();
+        });
+
+        customWInput.addEventListener('input', () => {
+            const v = parseFloat(customWInput.value);
+            if (!isNaN(v) && v > 0) { state.customW = v; updateUI(); }
+        });
+        customHInput.addEventListener('input', () => {
+            const v = parseFloat(customHInput.value);
+            if (!isNaN(v) && v > 0) { state.customH = v; updateUI(); }
+        });
+        document.getElementById('swap-ratio-btn').addEventListener('click', () => {
+            const t = state.customW; state.customW = state.customH; state.customH = t;
+            customWInput.value = state.customW; customHInput.value = state.customH;
+            updateUI();
+        });
+
+        trimSlider.addEventListener('input', () => { state.trimPct = parseFloat(trimSlider.value); updateUI(); });
+        warmthSlider.addEventListener('input', () => { state.warmth = parseInt(warmthSlider.value, 10); updateUI(); });
+        tintSlider.addEventListener('input', () => { state.tint = parseInt(tintSlider.value, 10); updateUI(); });
+        exposureSlider.addEventListener('input', () => { state.exposure = parseInt(exposureSlider.value, 10); updateUI(); });
+        contrastSlider.addEventListener('input', () => { state.contrast = parseInt(contrastSlider.value, 10); updateUI(); });
+        satSlider.addEventListener('input', () => { state.saturation = parseInt(satSlider.value, 10); updateUI(); });
+
+        document.getElementById('auto-wb-btn').addEventListener('click', runAutoWhiteBalance);
+        document.getElementById('reset-color-btn').addEventListener('click', () => {
+            state.warmth = state.tint = state.exposure = state.contrast = state.saturation = 0;
+            updateUI();
+            showToast('Color sliders reset');
+        });
+
+        document.getElementById('res-buttons').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-res]');
+            if (!btn) return;
+            state.maxExportPx = Number(btn.dataset.res);
+            updateUI();
+        });
+
+        document.getElementById('export-png-btn').addEventListener('click', () => exportFull('image/png', 'png'));
+        document.getElementById('export-jpg-btn').addEventListener('click', () => exportFull('image/jpeg', 'jpg'));
+
+        /* === Drag & Drop + Paste === */
+        let dragCount = 0;
+        stageColumn.addEventListener('dragenter', (e) => { e.preventDefault(); dragCount++; stageColumn.classList.add('is-dragover'); });
+        stageColumn.addEventListener('dragover', (e) => { e.preventDefault(); });
+        stageColumn.addEventListener('dragleave', () => { dragCount = Math.max(0, dragCount - 1); if (dragCount === 0) stageColumn.classList.remove('is-dragover'); });
+        stageColumn.addEventListener('drop', (e) => {
+            e.preventDefault(); dragCount = 0; stageColumn.classList.remove('is-dragover');
+            if (e.dataTransfer && e.dataTransfer.files[0]) loadPhotoFile(e.dataTransfer.files[0]);
+        });
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { const f = item.getAsFile(); if (f) { loadPhotoFile(f); break; } }
+            }
+        });
+
+        /* === Init Built-In Demo === */
+        setSourceFromCanvas(createDemoEaselPhoto());
+        updateUI();
+    })();
+    </script>
+</body>
+</html>
