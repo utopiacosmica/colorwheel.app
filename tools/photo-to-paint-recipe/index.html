@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Photo to Paint Recipe Matcher – Oil, Acrylic &amp; Watercolor Mixing Guide</title>
+    <meta name="description" content="Click any spot on a reference photo to get exact physical oil, acrylic, gouache, or watercolor paint mixing recipes. Choose Zorn, Split Primary, Classic Oil, or custom artist tubes, simulate your limited palette gamut across the entire photo, and export a printable Studio Mixing Sheet.">
+    <link rel="canonical" href="https://colorwheel.app/tools/photo-to-paint-recipe/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/photo-to-paint-recipe/">
+    <meta property="og:title" content="Free Photo to Paint Recipe &amp; Limited Palette Simulator">
+    <meta property="og:description" content="Drop numbered pins on any reference photo to get exact subtractive tube mixing ratios (using Kubelka–Munk pigment math) and preview your whole reference through a limited paint box.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Photo to Paint Recipe Matcher for Painters">
+    <meta name="twitter:description" content="Get real paint mixing formulas from any photo using Zorn, Split Primary, or custom artist tubes, plus printable studio reference sheets.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Photo to Paint Recipe Matcher & Gamut Simulator",
+          "url": "https://colorwheel.app/tools/photo-to-paint-recipe/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based paint recipe matcher for oil, acrylic, gouache, and watercolor artists. Upload a reference photo, select physical artist paint tubes (Zorn, Split Primary, Classic Oil, Portrait, Landscape, or custom combinations), drop numbered pins to compute subtractive Kubelka-Munk mixing ratios, simulate the full photo inside your palette's physical gamut, and export printable PNG/JPG mixing sheets."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Photo to Paint Recipe",
+              "item": "https://colorwheel.app/tools/photo-to-paint-recipe/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I find which oil or acrylic paint colors to mix for a photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload, drag and drop, or paste your reference photo, select the paint tubes you actually own (such as Zorn 4, Split 6, or Classic Oil), and click anywhere on the image. Each numbered pin immediately calculates the closest subtractive Kubelka–Munk pigment ratio alongside Target vs. Mixed swatches and Munsell value."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does GAMUT mode show?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "GAMUT mode re-renders your entire reference photo using only the physical color gamut your currently enabled paint tubes can mix. It lets you test whether a limited palette—like the 4-tube Zorn palette—can faithfully capture your subject before you start painting."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why limit each paint mix to 2 or 3 tubes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mixing more than three pigments on a real palette quickly dulls chroma and turns mixtures muddy. Limiting the solver to 2 or 3 tubes keeps your studio mixtures clean, predictable, and easy to remix mid-painting."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my uploaded reference photos sent to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All pixel sampling, subtractive Kubelka–Munk optimization, gamut simulation, and printable mixing sheet exports run 100% locally inside your browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Tool UI */
+        .tool-button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 10px 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.01em;
+            width: 100%;
+            transition: background-color 0.15s, color 0.15s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        .tool-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .tool-button.primary-btn:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.half-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 9px 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 11px 0 4px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        .slider-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        .caption-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .inline-action {
+            all: unset;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            white-space: nowrap;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* === Full-Viewport Studio Layout (Canvas Left, Scrollable Controls Right) === */
+        .tool-workspace {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            background-color: var(--color-bg);
+            padding: 18px 18px 28px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 16px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            border-left: 1px solid rgba(29, 29, 31, 0.14);
+        }
+
+        .control-group {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .control-group + .control-group {
+            padding-top: 16px;
+            border-top: 1px solid rgba(29, 29, 31, 0.1);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        /* Pinned Recipe Cards */
+        .pins-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pin-card {
+            background-color: white;
+            padding: 10px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+            transition: box-shadow 0.12s;
+        }
+
+        .pin-card.is-selected {
+            box-shadow: inset 0 0 0 2px var(--color-text);
+        }
+
+        .pin-card-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pin-num-badge {
+            width: 22px;
+            height: 22px;
+            background-color: var(--color-text);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pin-swatches {
+            display: flex;
+            width: 48px;
+            height: 22px;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.22);
+        }
+
+        .pin-swatches span {
+            flex: 1 1 0;
+            height: 100%;
+        }
+
+        .pin-meta {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .pin-title-line {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pin-sub-line {
+            font-size: 10.5px;
+            color: #52525B;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pin-del-btn {
+            all: unset;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #71717A;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pin-del-btn:hover {
+            background-color: #f4f4f5;
+            color: var(--color-text);
+        }
+
+        .recipe-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(29, 29, 31, 0.08);
+        }
+
+        .recipe-item {
+            display: grid;
+            grid-template-columns: 12px 1fr 34px;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+        }
+
+        .recipe-dot {
+            width: 12px;
+            height: 12px;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.25);
+        }
+
+        .recipe-name {
+            font-weight: 500;
+            color: var(--color-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recipe-pct {
+            font-weight: 600;
+            text-align: right;
+            color: var(--color-text);
+        }
+
+        .empty-pins {
+            background-color: white;
+            padding: 12px;
+            font-size: 12px;
+            color: #52525B;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+        }
+
+        /* Toggleable Paint Box Tubes Grid */
+        .tube-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .tube-toggle {
+            all: unset;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: white;
+            color: #71717A;
+            padding: 6px 7px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.12);
+            opacity: 0.58;
+            transition: opacity 0.12s, background-color 0.12s, color 0.12s;
+            min-width: 0;
+        }
+
+        .tube-toggle:hover {
+            opacity: 0.9;
+        }
+
+        .tube-toggle.is-on {
+            background-color: var(--color-text);
+            color: white;
+            box-shadow: none;
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        .tube-square {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .tube-label {
+            flex: 1 1 auto;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: left;
+        }
+
+        /* Canvas Stage */
+        .canvas-stage {
+            background-color: #18181B;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 46px 22px 22px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .stage-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #A1A1AA;
+            background-color: #1F1F23;
+            border-bottom: 1px solid #2C2C31;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        #stage-meta {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stage-hint {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        #recipe-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+            cursor: crosshair;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 16px;
+            background-color: rgba(29, 29, 31, 0.88);
+            border: 2px dashed white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 20;
+        }
+
+        .canvas-stage.is-dragging .drop-overlay {
+            opacity: 1;
+        }
+
+        /* === Below-the-Fold Color Theory SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .tool-workspace {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+            .controls-panel {
+                height: auto;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.14);
+                overflow-y: visible;
+                padding: 18px 16px 28px;
+            }
+            .canvas-stage {
+                min-height: 48dvh;
+                padding: 46px 12px 14px;
+            }
+            .stage-hint {
+                display: none;
+            }
+        }
+
+        @media print {
+            body {
+                padding-top: 0;
+                background: white;
+            }
+            .top-nav,
+            .controls-panel,
+            .stage-bar,
+            .seo-section,
+            .toast {
+                display: none !important;
+            }
+            .tool-workspace,
+            .canvas-stage {
+                display: block;
+                height: auto;
+                padding: 0;
+                background: white;
+            }
+            #recipe-canvas {
+                max-width: 100%;
+                max-height: 98vh;
+                margin: 0 auto;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Single-Viewport Tool Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left Interactive Reference Photo & Pin Stage -->
+        <section id="stage" class="canvas-stage" aria-label="Reference Photo Paint Recipe Canvas">
+            <div class="stage-bar">
+                <span id="stage-meta">SAMPLE STILL LIFE · CLASSIC OIL (7 TUBES) · 3 PINS</span>
+                <span class="stage-hint">CLICK TO DROP PIN</span>
+            </div>
+            <canvas id="recipe-canvas"></canvas>
+            <div class="drop-overlay">Drop Reference Photo</div>
+        </section>
+
+        <!-- Right Scrollable Control Panel -->
+        <aside class="controls-panel" aria-label="Paint Recipe Controls">
+            <input type="file" id="file-input" accept="image/*" hidden>
+
+            <!-- Upload -->
+            <div class="control-group">
+                <div class="btn-row">
+                    <button id="upload-btn" class="tool-button primary-btn" type="button">UPLOAD PHOTO</button>
+                    <button id="reset-btn" class="tool-button half-btn" type="button" style="flex: 0 0 74px;">RESET</button>
+                </div>
+            </div>
+
+            <!-- View Mode (Including Real-Time Physical Gamut Simulation) -->
+            <div class="control-group">
+                <span class="slider-caption">Reference View</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-view="photo" type="button">PHOTO</button>
+                    <button class="tool-button half-btn" data-view="gamut" type="button" title="Simulate the whole photo painted only with your active tubes">GAMUT</button>
+                    <button class="tool-button half-btn" data-view="values" type="button" title="View luminance values in grayscale">VALUES</button>
+                </div>
+            </div>
+
+            <!-- Pinned Paint Recipes -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span id="pins-caption" class="slider-caption">Mix Pins (3 / 8)</span>
+                    <div style="display:flex; gap:10px;">
+                        <button id="auto-pins-btn" class="inline-action" type="button">Auto 5</button>
+                        <button id="clear-pins-btn" class="inline-action" type="button">Clear</button>
+                    </div>
+                </div>
+                <div id="pins-list" class="pins-list" aria-label="Pinned paint mixing recipes"></div>
+            </div>
+
+            <!-- Paint Box Presets -->
+            <div class="control-group">
+                <span class="slider-caption">Paint Box Preset</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn is-active" data-box="classic" type="button">CLASSIC OIL</button>
+                    <button class="tool-button half-btn" data-box="zorn" type="button">ZORN 4</button>
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-box="split" type="button">SPLIT 6</button>
+                    <button class="tool-button half-btn" data-box="portrait" type="button">PORTRAIT 6</button>
+                </div>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-box="landscape" type="button">LANDSCAPE 6</button>
+                    <button class="tool-button half-btn" data-box="watercolor" type="button">WATERCOLOR</button>
+                </div>
+            </div>
+
+            <!-- Max Tubes per Mix & Sample Radius -->
+            <div class="control-group">
+                <span class="slider-caption">Max Pigments Per Mix</span>
+                <div class="btn-row">
+                    <button class="tool-button half-btn" data-max="2" type="button">2</button>
+                    <button class="tool-button half-btn is-active" data-max="3" type="button">3</button>
+                    <button class="tool-button half-btn" data-max="4" type="button">4</button>
+                </div>
+                <div class="slider-col" style="margin-top:6px;">
+                    <span id="radius-label" class="slider-caption">Brush Sample Area 7px</span>
+                    <input type="range" class="slider" id="radius-slider" min="1" max="21" step="2" value="7" aria-label="Average Sample Brush Radius">
+                </div>
+            </div>
+
+            <!-- Active Artist Tubes (Toggle Individual Tubes On/Off) -->
+            <div class="control-group">
+                <div class="caption-row">
+                    <span id="tubes-caption" class="slider-caption">Your Paint Box (7 Active)</span>
+                </div>
+                <div id="tube-grid" class="tube-grid" aria-label="Toggle active artist paint tubes"></div>
+            </div>
+
+            <!-- Export Studio Mixing Sheet -->
+            <div class="control-group">
+                <span class="slider-caption">Download Mixing Sheet</span>
+                <div class="btn-row">
+                    <button id="download-png-btn" class="tool-button primary-btn half-btn" type="button">PNG</button>
+                    <button id="download-jpg-btn" class="tool-button half-btn" type="button">JPG</button>
+                    <button id="print-btn" class="tool-button half-btn" type="button">PRINT</button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold Color Theory SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Photo to Paint Recipe Matcher &amp; Limited Palette Simulator</h1>
+            <p>
+                Stop guessing which tubes to squeeze when studying a reference photo. Upload any portrait, still life, or plein air scene, toggle the exact <strong>oil, acrylic, gouache, or watercolor tubes</strong> sitting in your paint box, and click anywhere on the image to drop numbered <strong>Mix Pins</strong>. Using <strong>Kubelka–Munk subtractive pigment optimization</strong>, the tool calculates clean 2-to-4 tube mixing percentages, checks match accuracy against your real palette gamut, and exports a printable <strong>Studio Mixing Sheet</strong>—100% private in your browser.
+            </p>
+
+            <h2>Popular Artist Paint Boxes Included</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Paint Box</th>
+                        <th>Included Pigments</th>
+                        <th>Best Painting Subject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Zorn 4</strong></td>
+                        <td>Titanium White, Yellow Ochre, Cadmium Red, Ivory Black</td>
+                        <td>Luminous skin tones, chiaroscuro portraits, and warm tonal still lifes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Classic Oil (7)</strong></td>
+                        <td>Titanium White, Cad Yellow, Yellow Ochre, Cad Red, Burnt Sienna, Ultramarine, Ivory Black</td>
+                        <td>All-around traditional atelier painting with natural earths and deep shadows</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Split 6 + White</strong></td>
+                        <td>Titanium White + Warm &amp; Cool Red, Yellow, and Blue</td>
+                        <td>Maximum clean chroma across vivid florals, bright sunlight, and crisp secondaries</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Landscape (6)</strong></td>
+                        <td>Titanium White, Cerulean, Ultramarine, Viridian, Cad Yellow, Burnt Sienna</td>
+                        <td>Skies, atmospheric distance, sunlit foliage, and natural warm rock/soil shadows</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Test Your Palette Before Painting with GAMUT Mode</h2>
+            <p>
+                Wondering if a 4-color <strong>Zorn Palette</strong> can handle a sunlit landscape, or if you need to pack <strong>Phthalo Blue</strong> for a plein air session? Click <strong>GAMUT</strong> under <em>Reference View</em> to see your entire photograph re-rendered exclusively inside the physical color gamut your active tubes can mix. Any color that shifts tells you instantly where your limited palette needs an adjustment—or creates a cohesive, harmonious master-style color reduction.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why does Brush Sample Area average pixels instead of sampling 1 pixel?</h3>
+            <p>
+                Real photographs contain camera sensor noise and JPEG artifacts that can skew a single-pixel eyedropper. Averaging a small <code>7×7 px</code> brush area gives you the true visual local color your eye perceives.
+            </p>
+
+            <h3>Can I print the reference photo together with all my numbered paint recipes?</h3>
+            <p>
+                Yes. Click <strong>PNG</strong>, <strong>JPG</strong>, or <strong>PRINT</strong> under <em>Download Mixing Sheet</em> to generate a high-resolution studio sheet displaying your pinned photo above a neatly formatted card grid of every numbered tube formula, HEX code, and value rating.
+            </p>
+
+            <h3>Are my uploaded photos sent to a server?</h3>
+            <p>
+                Never. All image analysis, Kubelka–Munk solving, and gamut simulation run 100% locally on your device via HTML5 Canvas.
+            </p>
+
+            <h2>Explore More Free Painting &amp; Color Theory Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/color-mixing-chart/" class="link-button">Paint Mixing Chart Generator</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/image-color-analyzer/" class="link-button">Photo Color Wheel Analyzer</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const canvas = document.getElementById('recipe-canvas');
+        const ctx = canvas.getContext('2d');
+        const stage = document.getElementById('stage');
+        const stageMeta = document.getElementById('stage-meta');
+        const fileInput = document.getElementById('file-input');
+        const toast = document.getElementById('toast');
+
+        const viewBtns = Array.from(document.querySelectorAll('[data-view]'));
+        const boxBtns = Array.from(document.querySelectorAll('[data-box]'));
+        const maxBtns = Array.from(document.querySelectorAll('[data-max]'));
+        const radiusSlider = document.getElementById('radius-slider');
+        const radiusLabel = document.getElementById('radius-label');
+        const pinsCaption = document.getElementById('pins-caption');
+        const pinsList = document.getElementById('pins-list');
+        const tubesCaption = document.getElementById('tubes-caption');
+        const tubeGrid = document.getElementById('tube-grid');
+
+        /* === Curated Physical Artist Pigment Library === */
+        const ALL_TUBES = [
+            { id: 'tw',  name: 'Titanium White', hex: '#F7F5EE', rgb: [247, 245, 238] },
+            { id: 'ly',  name: 'Lemon Yellow',   hex: '#F6E830', rgb: [246, 232, 48] },
+            { id: 'cy',  name: 'Cad Yellow',     hex: '#F4BE1A', rgb: [244, 190, 26] },
+            { id: 'yo',  name: 'Yellow Ochre',   hex: '#C9932C', rgb: [201, 147, 44] },
+            { id: 'cr',  name: 'Cad Red',        hex: '#D93829', rgb: [217, 56, 41] },
+            { id: 'qm',  name: 'Quin Magenta',   hex: '#B81D63', rgb: [184, 29, 99] },
+            { id: 'ac',  name: 'Alizarin',       hex: '#8C1D2C', rgb: [140, 29, 44] },
+            { id: 'bs',  name: 'Burnt Sienna',   hex: '#8E3E22', rgb: [142, 62, 34] },
+            { id: 'bu',  name: 'Burnt Umber',    hex: '#4A3022', rgb: [74, 48, 34] },
+            { id: 'vg',  name: 'Viridian',       hex: '#197D64', rgb: [25, 125, 100] },
+            { id: 'cb',  name: 'Cerulean',       hex: '#2287C9', rgb: [34, 135, 201] },
+            { id: 'pb',  name: 'Phthalo Blue',   hex: '#005AA7', rgb: [0, 90, 167] },
+            { id: 'ub',  name: 'Ultramarine',    hex: '#1E3A94', rgb: [30, 58, 148] },
+            { id: 'ib',  name: 'Ivory Black',    hex: '#1C2026', rgb: [28, 32, 38] }
+        ];
+
+        const BOX_PRESETS = {
+            classic:    { name: 'CLASSIC OIL', tubes: ['tw', 'cy', 'yo', 'cr', 'bs', 'ub', 'ib'] },
+            zorn:       { name: 'ZORN 4',      tubes: ['tw', 'yo', 'cr', 'ib'] },
+            split:      { name: 'SPLIT 6',     tubes: ['tw', 'ly', 'cy', 'cr', 'qm', 'pb', 'ub'] },
+            portrait:   { name: 'PORTRAIT 6',  tubes: ['tw', 'yo', 'cr', 'ac', 'bs', 'ub', 'bu'] },
+            landscape:  { name: 'LANDSCAPE 6', tubes: ['tw', 'cy', 'bs', 'vg', 'cb', 'ub'] },
+            watercolor: { name: 'WATERCOLOR',  tubes: ['tw', 'ly', 'yo', 'qm', 'bs', 'pb', 'ub'] }
+        };
+
+        /* === Color Math: Kubelka–Munk Subtractive Mixing + OKLab Perceptual Error === */
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function srgbToLinear(c) {
+            c /= 255;
+            return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function linearToSrgb(c) {
+            c = clamp(c, 0, 1);
+            return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255);
+        }
+
+        function rgbToKs(rgb) {
+            return rgb.map(v => {
+                const r = 0.03 + 0.94 * srgbToLinear(v);
+                return ((1 - r) * (1 - r)) / (2 * r);
+            });
+        }
+
+        function ksToRgb(k0, k1, k2) {
+            const toS = (val) => {
+                const r = 1 + val - Math.sqrt(val * val + 2 * val);
+                return linearToSrgb((r - 0.03) / 0.94);
+            };
+            return [toS(k0), toS(k1), toS(k2)];
+        }
+
+        function rgbToOklab(rgb) {
+            const lr = srgbToLinear(rgb[0]), lg = srgbToLinear(rgb[1]), lb = srgbToLinear(rgb[2]);
+            const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+            return [
+                0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+            ];
+        }
+
+        function oklabDistSq(a, b) {
+            const dL = a[0] - b[0], da = a[1] - b[1], db = a[2] - b[2];
+            return dL * dL * 1.3 + da * da + db * db;
+        }
+
+        function munsellValue(rgb) {
+            const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+            return (lum * 10).toFixed(1);
+        }
+
+        ALL_TUBES.forEach(t => {
+            t.ks = rgbToKs(t.rgb);
+            t.lab = rgbToOklab(t.rgb);
+        });
+
+        function evalMixDist(tubes, weights, targetLab) {
+            let k0 = 0, k1 = 0, k2 = 0;
+            for (let i = 0; i < tubes.length; i++) {
+                const w = weights[i];
+                const ks = tubes[i].ks;
+                k0 += ks[0] * w; k1 += ks[1] * w; k2 += ks[2] * w;
+            }
+            const rgb = ksToRgb(k0, k1, k2);
+            return oklabDistSq(rgbToOklab(rgb), targetLab);
+        }
+
+        /* === Fast Sparse Subtractive Recipe Solver (1 to 4 Tubes) === */
+        function solvePaintRecipe(targetRgb, activeTubes, maxTubes) {
+            const targetLab = rgbToOklab(targetRgb);
+            const n = activeTubes.length;
+            let best = { indices: [0], weights: [1], err: Infinity };
+
+            for (let i = 0; i < n; i++) {
+                const err = oklabDistSq(activeTubes[i].lab, targetLab);
+                if (err < best.err) best = { indices: [i], weights: [1], err };
+            }
+
+            if (maxTubes >= 2 && n >= 2) {
+                for (let i = 0; i < n; i++) {
+                    for (let j = i + 1; j < n; j++) {
+                        const pair = [activeTubes[i], activeTubes[j]];
+                        let bestT = 0.5, bestE = Infinity;
+                        for (let s = 1; s <= 9; s++) {
+                            const t = s * 0.1;
+                            const e = evalMixDist(pair, [t, 1 - t], targetLab);
+                            if (e < bestE) { bestE = e; bestT = t; }
+                        }
+                        let step = 0.05;
+                        for (let r = 0; r < 5; r++) {
+                            const t1 = clamp(bestT - step, 0.02, 0.98);
+                            const t2 = clamp(bestT + step, 0.02, 0.98);
+                            const e1 = evalMixDist(pair, [t1, 1 - t1], targetLab);
+                            const e2 = evalMixDist(pair, [t2, 1 - t2], targetLab);
+                            if (e1 < bestE) { bestE = e1; bestT = t1; }
+                            else if (e2 < bestE) { bestE = e2; bestT = t2; }
+                            step *= 0.5;
+                        }
+                        if (bestE + 0.00018 < best.err) {
+                            best = { indices: [i, j], weights: [bestT, 1 - bestT], err: bestE };
+                        }
+                    }
+                }
+            }
+
+            function refineSimplex(tubeArr, initW, iters) {
+                const m = tubeArr.length;
+                let w = initW.slice();
+                let bestE = evalMixDist(tubeArr, w, targetLab);
+                let step = 0.14;
+                for (let it = 0; it < iters; it++) {
+                    let improved = false;
+                    for (let a = 0; a < m; a++) {
+                        for (let b = 0; b < m; b++) {
+                            if (a === b || w[b] <= 0.01) continue;
+                            const delta = Math.min(step, w[b] - 0.005);
+                            if (delta <= 0.002) continue;
+                            const cand = w.slice();
+                            cand[a] += delta;
+                            cand[b] -= delta;
+                            const e = evalMixDist(tubeArr, cand, targetLab);
+                            if (e < bestE) {
+                                bestE = e;
+                                w = cand;
+                                improved = true;
+                            }
+                        }
+                    }
+                    if (!improved) step *= 0.55;
+                    if (step < 0.006) break;
+                }
+                return { weights: w, err: bestE };
+            }
+
+            const topTriples = [];
+            if (maxTubes >= 3 && n >= 3) {
+                const tripleSeeds = [];
+                const bary = [
+                    [0.6, 0.2, 0.2], [0.2, 0.6, 0.2], [0.2, 0.2, 0.6],
+                    [0.45, 0.45, 0.1], [0.45, 0.1, 0.45], [0.1, 0.45, 0.45],
+                    [0.34, 0.33, 0.33]
+                ];
+                for (let i = 0; i < n; i++) {
+                    for (let j = i + 1; j < n; j++) {
+                        for (let k = j + 1; k < n; k++) {
+                            const tri = [activeTubes[i], activeTubes[j], activeTubes[k]];
+                            let bW = bary[6], bE = Infinity;
+                            for (let b = 0; b < bary.length; b++) {
+                                const e = evalMixDist(tri, bary[b], targetLab);
+                                if (e < bE) { bE = e; bW = bary[b]; }
+                            }
+                            tripleSeeds.push({ indices: [i, j, k], weights: bW, err: bE });
+                        }
+                    }
+                }
+                tripleSeeds.sort((a, b) => a.err - b.err);
+                const refineCount = Math.min(10, tripleSeeds.length);
+                for (let s = 0; s < refineCount; s++) {
+                    const seed = tripleSeeds[s];
+                    const tri = seed.indices.map(idx => activeTubes[idx]);
+                    const res = refineSimplex(tri, seed.weights, 14);
+                    topTriples.push({ indices: seed.indices, weights: res.weights, err: res.err });
+                    if (res.err + 0.00025 < best.err) {
+                        best = { indices: seed.indices, weights: res.weights, err: res.err };
+                    }
+                }
+            }
+
+            if (maxTubes >= 4 && n >= 4 && topTriples.length > 0) {
+                topTriples.sort((a, b) => a.err - b.err);
+                const baseCount = Math.min(3, topTriples.length);
+                for (let t = 0; t < baseCount; t++) {
+                    const base = topTriples[t];
+                    for (let m = 0; m < n; m++) {
+                        if (base.indices.includes(m)) continue;
+                        const inds = base.indices.concat(m);
+                        const quad = inds.map(idx => activeTubes[idx]);
+                        const initW = base.weights.map(w => w * 0.85).concat(0.15);
+                        const res = refineSimplex(quad, initW, 14);
+                        if (res.err + 0.00022 < best.err) {
+                            best = { indices: inds, weights: res.weights, err: res.err };
+                        }
+                    }
+                }
+            }
+
+            let entries = best.indices
+                .map((idx, k) => ({ tube: activeTubes[idx], weight: best.weights[k] }))
+                .filter(e => e.weight >= 0.03)
+                .sort((a, b) => b.weight - a.weight);
+
+            if (!entries.length) entries = [{ tube: activeTubes[best.indices[0]], weight: 1 }];
+            const sumW = entries.reduce((acc, e) => acc + e.weight, 0);
+            let pctSum = 0;
+            entries.forEach((e, idx) => {
+                if (idx === entries.length - 1) e.pct = Math.max(1, 100 - pctSum);
+                else {
+                    e.pct = Math.max(1, Math.round((e.weight / sumW) * 100));
+                    pctSum += e.pct;
+                }
+            });
+
+            let k0 = 0, k1 = 0, k2 = 0;
+            entries.forEach(e => {
+                const w = e.pct / 100;
+                k0 += e.tube.ks[0] * w;
+                k1 += e.tube.ks[1] * w;
+                k2 += e.tube.ks[2] * w;
+            });
+            const mixedRgb = ksToRgb(k0, k1, k2);
+            const dist = Math.sqrt(oklabDistSq(rgbToOklab(mixedRgb), targetLab));
+            const matchPct = Math.round(clamp((1 - dist * 2.15) * 100, 0, 100));
+
+            return {
+                entries,
+                mixedRgb,
+                mixedHex: rgbToHex(mixedRgb),
+                matchPct,
+                value: munsellValue(targetRgb)
+            };
+        }
+
+        /* === Fast 7×7×7 3D LUT for Whole-Photo Physical Gamut Simulation === */
+        let cachedLutKey = '';
+        let cachedLut = null;
+
+        function getGamutLut(activeTubes) {
+            const key = activeTubes.map(t => t.id).join(',');
+            if (cachedLut && cachedLutKey === key) return cachedLut;
+
+            const N = 7;
+            const lut = new Uint8Array(N * N * N * 3);
+            const m = activeTubes.length;
+
+            for (let ri = 0; ri < N; ri++) {
+                const r = Math.round((ri / (N - 1)) * 255);
+                for (let gi = 0; gi < N; gi++) {
+                    const g = Math.round((gi / (N - 1)) * 255);
+                    for (let bi = 0; bi < N; bi++) {
+                        const b = Math.round((bi / (N - 1)) * 255);
+                        const targetLab = rgbToOklab([r, g, b]);
+
+                        let bestTube = 0, bestE = Infinity;
+                        for (let i = 0; i < m; i++) {
+                            const e = oklabDistSq(activeTubes[i].lab, targetLab);
+                            if (e < bestE) { bestE = e; bestTube = i; }
+                        }
+                        let k0 = activeTubes[bestTube].ks[0];
+                        let k1 = activeTubes[bestTube].ks[1];
+                        let k2 = activeTubes[bestTube].ks[2];
+
+                        let alpha = 0.45;
+                        for (let step = 0; step < 14; step++) {
+                            let bestNext = -1, nextE = bestE;
+                            for (let i = 0; i < m; i++) {
+                                const tk = activeTubes[i].ks;
+                                const nk0 = k0 * (1 - alpha) + tk[0] * alpha;
+                                const nk1 = k1 * (1 - alpha) + tk[1] * alpha;
+                                const nk2 = k2 * (1 - alpha) + tk[2] * alpha;
+                                const e = oklabDistSq(rgbToOklab(ksToRgb(nk0, nk1, nk2)), targetLab);
+                                if (e < nextE) { nextE = e; bestNext = i; }
+                            }
+                            if (bestNext >= 0) {
+                                const tk = activeTubes[bestNext].ks;
+                                k0 = k0 * (1 - alpha) + tk[0] * alpha;
+                                k1 = k1 * (1 - alpha) + tk[1] * alpha;
+                                k2 = k2 * (1 - alpha) + tk[2] * alpha;
+                                bestE = nextE;
+                            }
+                            alpha *= 0.72;
+                        }
+
+                        const outRgb = ksToRgb(k0, k1, k2);
+                        const idx = ((ri * N + gi) * N + bi) * 3;
+                        lut[idx] = outRgb[0];
+                        lut[idx + 1] = outRgb[1];
+                        lut[idx + 2] = outRgb[2];
+                    }
+                }
+            }
+            cachedLut = lut;
+            cachedLutKey = key;
+            return lut;
+        }
+
+        function applyGamutLut(srcImgData, lut) {
+            const N = 7;
+            const scale = (N - 1) / 255;
+            const out = new ImageData(srcImgData.width, srcImgData.height);
+            const s = srcImgData.data, o = out.data;
+
+            for (let i = 0; i < s.length; i += 4) {
+                const rf = s[i] * scale, gf = s[i + 1] * scale, bf = s[i + 2] * scale;
+                const r0 = Math.min(N - 2, Math.floor(rf)), dr = rf - r0;
+                const g0 = Math.min(N - 2, Math.floor(gf)), dg = gf - g0;
+                const b0 = Math.min(N - 2, Math.floor(bf)), db = bf - b0;
+
+                const idx = (r, g, b) => ((r * N + g) * N + b) * 3;
+                const i000 = idx(r0, g0, b0), i100 = idx(r0 + 1, g0, b0);
+                const i010 = idx(r0, g0 + 1, b0), i110 = idx(r0 + 1, g0 + 1, b0);
+                const i001 = idx(r0, g0, b0 + 1), i101 = idx(r0 + 1, g0, b0 + 1);
+                const i011 = idx(r0, g0 + 1, b0 + 1), i111 = idx(r0 + 1, g0 + 1, b0 + 1);
+
+                for (let c = 0; c < 3; c++) {
+                    const c00 = lut[i000 + c] * (1 - dr) + lut[i100 + c] * dr;
+                    const c10 = lut[i010 + c] * (1 - dr) + lut[i110 + c] * dr;
+                    const c01 = lut[i001 + c] * (1 - dr) + lut[i101 + c] * dr;
+                    const c11 = lut[i011 + c] * (1 - dr) + lut[i111 + c] * dr;
+                    const c0 = c00 * (1 - dg) + c10 * dg;
+                    const c1 = c01 * (1 - dg) + c11 * dg;
+                    o[i + c] = Math.round(c0 * (1 - db) + c1 * db);
+                }
+                o[i + 3] = s[i + 3];
+            }
+            return out;
+        }
+
+        /* === Built-In Painterly Still Life Sample === */
+        function createSampleCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 1100;
+            c.height = 820;
+            const g = c.getContext('2d');
+
+            const wall = g.createLinearGradient(0, 0, 1100, 580);
+            wall.addColorStop(0, '#2B4257');
+            wall.addColorStop(0.55, '#527082');
+            wall.addColorStop(1, '#1F2C38');
+            g.fillStyle = wall;
+            g.fillRect(0, 0, 1100, 580);
+
+            const table = g.createLinearGradient(0, 560, 0, 820);
+            table.addColorStop(0, '#966F4E');
+            table.addColorStop(1, '#3D291C');
+            g.fillStyle = table;
+            g.fillRect(0, 560, 1100, 260);
+
+            g.fillStyle = 'rgba(18, 16, 22, 0.45)';
+            g.beginPath();
+            g.ellipse(610, 650, 260, 44, 0.02, 0, Math.PI * 2);
+            g.fill();
+
+            const jug = g.createRadialGradient(420, 390, 25, 480, 450, 240);
+            jug.addColorStop(0, '#F6C78A');
+            jug.addColorStop(0.42, '#C86432');
+            jug.addColorStop(0.84, '#6E2B19');
+            jug.addColorStop(1, '#38150D');
+            g.fillStyle = jug;
+            g.beginPath();
+            g.moveTo(420, 195);
+            g.lineTo(540, 195);
+            g.bezierCurveTo(532, 275, 645, 375, 632, 515);
+            g.bezierCurveTo(622, 620, 558, 665, 480, 668);
+            g.bezierCurveTo(402, 665, 338, 620, 328, 515);
+            g.bezierCurveTo(315, 375, 428, 275, 420, 195);
+            g.closePath();
+            g.fill();
+
+            g.fillStyle = '#2B110B';
+            g.beginPath();
+            g.ellipse(480, 195, 60, 15, 0, 0, Math.PI * 2);
+            g.fill();
+
+            const leaves = [
+                [425, 145, 28, 86, -0.45, '#5E8A4E'],
+                [535, 138, 26, 82, 0.52, '#34613B'],
+                [482, 115, 24, 78, 0.06, '#7DA85E'],
+                [575, 178, 22, 68, 0.95, '#2A4E36']
+            ];
+            leaves.forEach(([x, y, rx, ry, rot, col]) => {
+                g.fillStyle = col;
+                g.beginPath();
+                g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+                g.fill();
+            });
+
+            const apple = g.createRadialGradient(695, 575, 14, 730, 610, 105);
+            apple.addColorStop(0, '#FFA38F');
+            apple.addColorStop(0.38, '#C82D2B');
+            apple.addColorStop(0.84, '#63121C');
+            apple.addColorStop(1, '#330A11');
+            g.fillStyle = apple;
+            g.beginPath();
+            g.arc(730, 610, 88, 0, Math.PI * 2);
+            g.fill();
+
+            const lemon = g.createRadialGradient(265, 605, 12, 295, 635, 92);
+            lemon.addColorStop(0, '#FFF8BE');
+            lemon.addColorStop(0.48, '#EBC22E');
+            lemon.addColorStop(0.9, '#8C6818');
+            lemon.addColorStop(1, '#4F390C');
+            g.fillStyle = lemon;
+            g.beginPath();
+            g.ellipse(295, 635, 84, 62, -0.14, 0, Math.PI * 2);
+            g.fill();
+
+            return c;
+        }
+
+        /* === State === */
+        let fullSource = null;
+        let sourceName = 'sample-still-life';
+        let previewCanvasBuf = document.createElement('canvas');
+        let previewBufCtx = previewCanvasBuf.getContext('2d', { willReadFrequently: true });
+        let previewOrigData = null;
+
+        const state = {
+            box: 'classic',
+            activeTubeIds: new Set(BOX_PRESETS.classic.tubes),
+            view: 'photo',
+            maxTubes: 3,
+            sampleRadius: 7,
+            pins: [
+                { x: 0.43, y: 0.48 },
+                { x: 0.67, y: 0.72 },
+                { x: 0.27, y: 0.76 }
+            ],
+            selectedPinIdx: 0
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1700);
+        }
+
+        function getActiveTubes() {
+            return ALL_TUBES.filter(t => state.activeTubeIds.has(t.id));
+        }
+
+        function sampleAverageRgb(normX, normY) {
+            if (!previewOrigData) return [128, 128, 128];
+            const w = previewOrigData.width, h = previewOrigData.height;
+            const cx = clamp(Math.round(normX * (w - 1)), 0, w - 1);
+            const cy = clamp(Math.round(normY * (h - 1)), 0, h - 1);
+            const rad = Math.floor(state.sampleRadius / 2);
+            const d = previewOrigData.data;
+
+            let sr = 0, sg = 0, sb = 0, cnt = 0;
+            for (let y = Math.max(0, cy - rad); y <= Math.min(h - 1, cy + rad); y++) {
+                for (let x = Math.max(0, cx - rad); x <= Math.min(w - 1, cx + rad); x++) {
+                    const idx = (y * w + x) * 4;
+                    sr += d[idx]; sg += d[idx + 1]; sb += d[idx + 2];
+                    cnt++;
+                }
+            }
+            return cnt ? [Math.round(sr / cnt), Math.round(sg / cnt), Math.round(sb / cnt)] : [128, 128, 128];
+        }
+
+        function solveAllPins() {
+            const activeTubes = getActiveTubes();
+            state.pins.forEach(pin => {
+                pin.targetRgb = sampleAverageRgb(pin.x, pin.y);
+                pin.targetHex = rgbToHex(pin.targetRgb);
+                pin.recipe = solvePaintRecipe(pin.targetRgb, activeTubes, state.maxTubes);
+            });
+        }
+
+        /* === Draw Reference Image + Numbered Studio Pins === */
+        function drawBaseToCanvas(targetCanvas, targetCtx, imgData, pins, showSelection) {
+            targetCanvas.width = imgData.width;
+            targetCanvas.height = imgData.height;
+
+            if (state.view === 'gamut') {
+                const lut = getGamutLut(getActiveTubes());
+                const sim = applyGamutLut(imgData, lut);
+                targetCtx.putImageData(sim, 0, 0);
+            } else if (state.view === 'values') {
+                const gray = new ImageData(imgData.width, imgData.height);
+                const s = imgData.data, o = gray.data;
+                for (let i = 0; i < s.length; i += 4) {
+                    const y = Math.round(0.2126 * s[i] + 0.7152 * s[i + 1] + 0.0722 * s[i + 2]);
+                    o[i] = y; o[i + 1] = y; o[i + 2] = y; o[i + 3] = s[i + 3];
+                }
+                targetCtx.putImageData(gray, 0, 0);
+            } else {
+                targetCtx.putImageData(imgData, 0, 0);
+            }
+
+            const scale = Math.max(0.85, imgData.width / 880);
+            const r = Math.round(14 * scale);
+
+            pins.forEach((pin, idx) => {
+                const px = pin.x * imgData.width;
+                const py = pin.y * imgData.height;
+                const isSel = showSelection && idx === state.selectedPinIdx;
+
+                targetCtx.save();
+                targetCtx.shadowColor = 'rgba(0,0,0,0.45)';
+                targetCtx.shadowBlur = 6 * scale;
+                targetCtx.fillStyle = isSel ? '#1D1D1F' : '#FFFFFF';
+                targetCtx.beginPath();
+                targetCtx.arc(px, py, r, 0, Math.PI * 2);
+                targetCtx.fill();
+
+                targetCtx.shadowBlur = 0;
+                targetCtx.strokeStyle = isSel ? '#FFFFFF' : '#1D1D1F';
+                targetCtx.lineWidth = Math.max(2, 2.5 * scale);
+                targetCtx.stroke();
+
+                targetCtx.fillStyle = isSel ? '#FFFFFF' : '#1D1D1F';
+                targetCtx.font = `700 ${Math.round(13 * scale)}px Inter, sans-serif`;
+                targetCtx.textAlign = 'center';
+                targetCtx.textBaseline = 'middle';
+                targetCtx.fillText(String(idx + 1), px, py + 0.5);
+                targetCtx.restore();
+            });
+        }
+
+        /* === Export Printable Studio Mixing Sheet === */
+        function buildMixingSheetCanvas() {
+            const W = 1400;
+            const pad = 36;
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const photoW = W - pad * 2;
+            const photoH = Math.min(820, Math.round(photoW * (natH / natW)));
+            const actualPhotoW = Math.round(photoH * (natW / natH));
+            const photoX = Math.round((W - actualPhotoW) / 2);
+
+            const cols = state.pins.length <= 2 ? Math.max(1, state.pins.length) : (state.pins.length <= 4 ? 2 : 3);
+            const rows = state.pins.length ? Math.ceil(state.pins.length / cols) : 0;
+            const cardH = 142;
+            const gap = 14;
+            const headerH = 62;
+            const cardsAreaH = rows ? (rows * cardH + (rows - 1) * gap + 24) : 0;
+            const totalH = pad + headerH + photoH + 24 + cardsAreaH + pad;
+
+            const out = document.createElement('canvas');
+            out.width = W;
+            out.height = totalH;
+            const oCtx = out.getContext('2d');
+
+            oCtx.fillStyle = '#FFFFFF';
+            oCtx.fillRect(0, 0, W, totalH);
+
+            const activeTubes = getActiveTubes();
+            const boxTitle = BOX_PRESETS[state.box] ? BOX_PRESETS[state.box].name : 'CUSTOM PAINT BOX';
+            oCtx.fillStyle = '#1D1D1F';
+            oCtx.font = '600 22px Inter, sans-serif';
+            oCtx.textAlign = 'left';
+            oCtx.textBaseline = 'middle';
+            oCtx.fillText(`${sourceName.toUpperCase()} · PAINT MIXING SHEET`, pad, pad + 16);
+
+            oCtx.fillStyle = '#52525B';
+            oCtx.font = '500 13px Inter, sans-serif';
+            oCtx.fillText(
+                `${boxTitle} (${activeTubes.map(t => t.name).join(', ')})`,
+                pad,
+                pad + 42,
+                W - pad * 2
+            );
+
+            const pCan = document.createElement('canvas');
+            pCan.width = actualPhotoW;
+            pCan.height = photoH;
+            const pCtx = pCan.getContext('2d', { willReadFrequently: true });
+            pCtx.drawImage(fullSource, 0, 0, actualPhotoW, photoH);
+            const pData = pCtx.getImageData(0, 0, actualPhotoW, photoH);
+            drawBaseToCanvas(pCan, pCtx, pData, state.pins, false);
+            oCtx.drawImage(pCan, photoX, pad + headerH);
+            oCtx.strokeStyle = 'rgba(29,29,31,0.16)';
+            oCtx.lineWidth = 1;
+            oCtx.strokeRect(photoX + 0.5, pad + headerH + 0.5, actualPhotoW - 1, photoH - 1);
+
+            if (state.pins.length > 0) {
+                const startY = pad + headerH + photoH + 24;
+                const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
+
+                state.pins.forEach((pin, idx) => {
+                    const col = idx % cols;
+                    const row = Math.floor(idx / cols);
+                    const cx = pad + col * (cardW + gap);
+                    const cy = startY + row * (cardH + gap);
+                    const rec = pin.recipe;
+
+                    oCtx.fillStyle = '#FAFAFA';
+                    oCtx.fillRect(cx, cy, cardW, cardH);
+                    oCtx.strokeStyle = '#D4D4D8';
+                    oCtx.lineWidth = 1;
+                    oCtx.strokeRect(cx + 0.5, cy + 0.5, cardW - 1, cardH - 1);
+
+                    oCtx.fillStyle = '#1D1D1F';
+                    oCtx.fillRect(cx + 12, cy + 12, 26, 26);
+                    oCtx.fillStyle = '#FFFFFF';
+                    oCtx.font = '700 13px Inter, sans-serif';
+                    oCtx.textAlign = 'center';
+                    oCtx.textBaseline = 'middle';
+                    oCtx.fillText(String(idx + 1), cx + 25, cy + 25.5);
+
+                    oCtx.fillStyle = pin.targetHex;
+                    oCtx.fillRect(cx + 46, cy + 12, 32, 26);
+                    oCtx.fillStyle = rec.mixedHex;
+                    oCtx.fillRect(cx + 78, cy + 12, 32, 26);
+                    oCtx.strokeStyle = 'rgba(29,29,31,0.22)';
+                    oCtx.strokeRect(cx + 46.5, cy + 12.5, 63, 25);
+
+                    oCtx.fillStyle = '#1D1D1F';
+                    oCtx.font = '600 13px Inter, sans-serif';
+                    oCtx.textAlign = 'left';
+                    oCtx.fillText(`${rec.mixedHex} · ${rec.matchPct}% Match`, cx + 120, cy + 20);
+                    oCtx.fillStyle = '#52525B';
+                    oCtx.font = '500 11.5px Inter, sans-serif';
+                    oCtx.fillText(`V ${rec.value} · Target ${pin.targetHex}`, cx + 120, cy + 35);
+
+                    rec.entries.forEach((e, rIdx) => {
+                        const ry = cy + 56 + rIdx * 20;
+                        oCtx.fillStyle = e.tube.hex;
+                        oCtx.fillRect(cx + 14, ry - 6, 12, 12);
+                        oCtx.strokeStyle = 'rgba(29,29,31,0.25)';
+                        oCtx.strokeRect(cx + 14.5, ry - 5.5, 11, 11);
+
+                        oCtx.fillStyle = '#1D1D1F';
+                        oCtx.font = '500 12.5px Inter, sans-serif';
+                        oCtx.textAlign = 'left';
+                        oCtx.fillText(e.tube.name, cx + 34, ry + 0.5);
+
+                        oCtx.font = '600 12.5px Inter, sans-serif';
+                        oCtx.textAlign = 'right';
+                        oCtx.fillText(`${e.pct}%`, cx + cardW - 14, ry + 0.5);
+                    });
+                });
+            }
+
+            return out;
+        }
+
+        function renderSidebarPins() {
+            pinsCaption.textContent = `Mix Pins (${state.pins.length} / 8)`;
+            if (!state.pins.length) {
+                pinsList.innerHTML = '<div class="empty-pins">Click anywhere on the photo to drop a paint recipe pin.</div>';
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            state.pins.forEach((pin, idx) => {
+                const rec = pin.recipe;
+                const card = document.createElement('div');
+                card.className = 'pin-card' + (idx === state.selectedPinIdx ? ' is-selected' : '');
+                card.addEventListener('click', () => {
+                    state.selectedPinIdx = idx;
+                    renderAll();
+                });
+
+                const head = document.createElement('div');
+                head.className = 'pin-card-head';
+
+                const badge = document.createElement('span');
+                badge.className = 'pin-num-badge';
+                badge.textContent = String(idx + 1);
+
+                const sw = document.createElement('span');
+                sw.className = 'pin-swatches';
+                sw.title = `Left: Photo Target (${pin.targetHex}) · Right: Tube Mix (${rec.mixedHex})`;
+                const s1 = document.createElement('span'); s1.style.backgroundColor = pin.targetHex;
+                const s2 = document.createElement('span'); s2.style.backgroundColor = rec.mixedHex;
+                sw.append(s1, s2);
+
+                const meta = document.createElement('div');
+                meta.className = 'pin-meta';
+                const tLine = document.createElement('span');
+                tLine.className = 'pin-title-line';
+                tLine.textContent = `${rec.mixedHex} · ${rec.matchPct}%`;
+                const sLine = document.createElement('span');
+                sLine.className = 'pin-sub-line';
+                sLine.textContent = `V ${rec.value} · Src ${pin.targetHex}`;
+                meta.append(tLine, sLine);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'pin-del-btn';
+                delBtn.textContent = '×';
+                delBtn.title = 'Remove pin';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.pins.splice(idx, 1);
+                    state.selectedPinIdx = Math.min(state.selectedPinIdx, state.pins.length - 1);
+                    renderAll();
+                });
+
+                head.append(badge, sw, meta, delBtn);
+
+                const bars = document.createElement('div');
+                bars.className = 'recipe-bars';
+                rec.entries.forEach(entry => {
+                    const row = document.createElement('div');
+                    row.className = 'recipe-item';
+
+                    const dot = document.createElement('span');
+                    dot.className = 'recipe-dot';
+                    dot.style.backgroundColor = entry.tube.hex;
+
+                    const name = document.createElement('span');
+                    name.className = 'recipe-name';
+                    name.textContent = entry.tube.name;
+
+                    const pct = document.createElement('span');
+                    pct.className = 'recipe-pct';
+                    pct.textContent = `${entry.pct}%`;
+
+                    row.append(dot, name, pct);
+                    bars.appendChild(row);
+                });
+
+                card.append(head, bars);
+                frag.appendChild(card);
+            });
+            pinsList.replaceChildren(frag);
+        }
+
+        function renderTubeGrid() {
+            const activeCount = state.activeTubeIds.size;
+            tubesCaption.textContent = `Your Paint Box (${activeCount} Active)`;
+            const frag = document.createDocumentFragment();
+
+            ALL_TUBES.forEach(tube => {
+                const isOn = state.activeTubeIds.has(tube.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tube-toggle' + (isOn ? ' is-on' : '');
+                btn.title = `${isOn ? 'Disable' : 'Enable'} ${tube.name}`;
+
+                const sq = document.createElement('span');
+                sq.className = 'tube-square';
+                sq.style.backgroundColor = tube.hex;
+
+                const lbl = document.createElement('span');
+                lbl.className = 'tube-label';
+                lbl.textContent = tube.name;
+
+                btn.append(sq, lbl);
+                btn.addEventListener('click', () => {
+                    if (isOn && state.activeTubeIds.size <= 2) {
+                        showToast('Keep at least 2 tubes active');
+                        return;
+                    }
+                    if (isOn) state.activeTubeIds.delete(tube.id);
+                    else state.activeTubeIds.add(tube.id);
+                    state.box = 'custom';
+                    renderAll();
+                });
+                frag.appendChild(btn);
+            });
+            tubeGrid.replaceChildren(frag);
+        }
+
+        function setupPreview() {
+            const natW = fullSource.naturalWidth || fullSource.width;
+            const natH = fullSource.naturalHeight || fullSource.height;
+            const maxDim = 960;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            previewCanvasBuf.width = Math.round(natW * scale);
+            previewCanvasBuf.height = Math.round(natH * scale);
+            previewBufCtx.drawImage(fullSource, 0, 0, previewCanvasBuf.width, previewCanvasBuf.height);
+            previewOrigData = previewBufCtx.getImageData(0, 0, previewCanvasBuf.width, previewCanvasBuf.height);
+            renderAll();
+        }
+
+        function renderAll() {
+            if (!previewOrigData) return;
+            solveAllPins();
+            drawBaseToCanvas(canvas, ctx, previewOrigData, state.pins, true);
+            renderSidebarPins();
+            renderTubeGrid();
+
+            viewBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.view === state.view));
+            boxBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.box === state.box));
+            maxBtns.forEach(btn => btn.classList.toggle('is-active', parseInt(btn.dataset.max, 10) === state.maxTubes));
+
+            radiusLabel.textContent = `Brush Sample Area ${state.sampleRadius}px`;
+            const boxLabel = BOX_PRESETS[state.box] ? BOX_PRESETS[state.box].name : 'CUSTOM BOX';
+            stageMeta.textContent = `${sourceName.toUpperCase()} · ${boxLabel} (${state.activeTubeIds.size} TUBES) · ${state.pins.length} PINS`;
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    fullSource = img;
+                    sourceName = (file.name || 'reference').replace(/\.[^.]+$/, '');
+                    state.pins = [
+                        { x: 0.32, y: 0.38 },
+                        { x: 0.55, y: 0.52 },
+                        { x: 0.70, y: 0.68 }
+                    ];
+                    state.selectedPinIdx = 0;
+                    setupPreview();
+                    showToast(`Loaded ${img.naturalWidth} × ${img.naturalHeight} — click anywhere to pin!`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* === Click Canvas to Drop or Select Pin === */
+        canvas.addEventListener('click', (e) => {
+            if (!previewOrigData) return;
+            const rect = canvas.getBoundingClientRect();
+            const nx = clamp((e.clientX - rect.left) / rect.width, 0.01, 0.99);
+            const ny = clamp((e.clientY - rect.top) / rect.height, 0.01, 0.99);
+
+            for (let i = 0; i < state.pins.length; i++) {
+                const dx = (state.pins[i].x - nx) * rect.width;
+                const dy = (state.pins[i].y - ny) * rect.height;
+                if (Math.hypot(dx, dy) < 18) {
+                    state.selectedPinIdx = i;
+                    renderAll();
+                    return;
+                }
+            }
+
+            if (state.pins.length >= 8) {
+                const idx = state.selectedPinIdx >= 0 ? state.selectedPinIdx : 7;
+                state.pins[idx] = { x: nx, y: ny };
+                state.selectedPinIdx = idx;
+                renderAll();
+                showToast(`Moved Pin #${idx + 1}`);
+            } else {
+                state.pins.push({ x: nx, y: ny });
+                state.selectedPinIdx = state.pins.length - 1;
+                renderAll();
+                showToast(`Pinned #${state.pins.length} recipe`);
+            }
+        });
+
+        /* === Control Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            state.box = 'classic';
+            state.activeTubeIds = new Set(BOX_PRESETS.classic.tubes);
+            state.view = 'photo';
+            state.maxTubes = 3;
+            state.sampleRadius = 7;
+            radiusSlider.value = 7;
+            state.pins = [
+                { x: 0.43, y: 0.48 },
+                { x: 0.67, y: 0.72 },
+                { x: 0.27, y: 0.76 }
+            ];
+            state.selectedPinIdx = 0;
+            renderAll();
+            showToast('Reset to defaults');
+        });
+
+        viewBtns.forEach(btn => btn.addEventListener('click', () => {
+            state.view = btn.dataset.view;
+            renderAll();
+        }));
+
+        boxBtns.forEach(btn => btn.addEventListener('click', () => {
+            const key = btn.dataset.box;
+            state.box = key;
+            state.activeTubeIds = new Set(BOX_PRESETS[key].tubes);
+            renderAll();
+            showToast(`Switched to ${BOX_PRESETS[key].name}`);
+        }));
+
+        maxBtns.forEach(btn => btn.addEventListener('click', () => {
+            state.maxTubes = parseInt(btn.dataset.max, 10);
+            renderAll();
+        }));
+
+        radiusSlider.addEventListener('input', () => {
+            state.sampleRadius = parseInt(radiusSlider.value, 10);
+            renderAll();
+        });
+
+        document.getElementById('auto-pins-btn').addEventListener('click', () => {
+            const candidates = [];
+            for (let gy = 0; gy < 5; gy++) {
+                for (let gx = 0; gx < 5; gx++) {
+                    const x = 0.14 + gx * 0.18;
+                    const y = 0.14 + gy * 0.18;
+                    const rgb = sampleAverageRgb(x, y);
+                    candidates.push({ x, y, lab: rgbToOklab(rgb) });
+                }
+            }
+            const picked = [candidates[12]];
+            while (picked.length < 5) {
+                let bestC = null, bestMinD = -1;
+                for (const c of candidates) {
+                    let minD = Infinity;
+                    for (const p of picked) {
+                        const d = oklabDistSq(c.lab, p.lab);
+                        if (d < minD) minD = d;
+                    }
+                    if (minD > bestMinD) { bestMinD = minD; bestC = c; }
+                }
+                if (!bestC) break;
+                picked.push(bestC);
+            }
+            state.pins = picked.map(p => ({ x: p.x, y: p.y }));
+            state.selectedPinIdx = 0;
+            renderAll();
+            showToast('Auto-pinned 5 distinct color zones');
+        });
+
+        document.getElementById('clear-pins-btn').addEventListener('click', () => {
+            state.pins = [];
+            state.selectedPinIdx = -1;
+            renderAll();
+            showToast('Cleared all pins');
+        });
+
+        function exportSheet(format) {
+            if (!fullSource) return;
+            const sheet = buildMixingSheetCanvas();
+            const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+            const a = document.createElement('a');
+            a.download = `${sourceName}-paint-recipes.${format}`;
+            a.href = sheet.toDataURL(mime, 0.94);
+            a.click();
+            showToast(`Exported ${sheet.width}×${sheet.height} Mixing Sheet`);
+        }
+
+        document.getElementById('download-png-btn').addEventListener('click', () => exportSheet('png'));
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportSheet('jpg'));
+        document.getElementById('print-btn').addEventListener('click', () => {
+            const sheet = buildMixingSheetCanvas();
+            canvas.width = sheet.width;
+            canvas.height = sheet.height;
+            ctx.drawImage(sheet, 0, 0);
+            window.print();
+            renderAll();
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            stage.addEventListener(evt, (e) => { e.preventDefault(); stage.classList.remove('is-dragging'); });
+        });
+        stage.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) { loadFile(item.getAsFile()); break; }
+            }
+        });
+
+        fullSource = createSampleCanvas();
+        setupPreview();
+    })();
+    </script>
+</body>
+</html>

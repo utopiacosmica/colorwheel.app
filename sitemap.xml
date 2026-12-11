@@ -252,8 +252,16 @@
     <loc>https://colorwheel.app/tools/posterize-image/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
-   <url>
+  <url>
     <loc>https://colorwheel.app/tools/ascii-art-generator/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://colorwheel.app/tools/color-mixing-chart/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://colorwheel.app/tools/photo-to-paint-recipe/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
