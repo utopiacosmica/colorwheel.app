@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Canvas Size Photo Cropper &amp; Composition Overlay – Golden Ratio &amp; Dynamic Symmetry</title>
+    <meta name="description" content="Crop reference photos to exact stretched canvas sizes (8×10, 9×12, 11×14, 16×20, 18×24, 24×36, A4, or custom). Test Golden Spiral, Dynamic Symmetry, Armature of the Rectangle, Rule of Thirds, Squint Blur, and Value B&amp;W before you paint.">
+    <link rel="canonical" href="https://colorwheel.app/tools/canvas-composition-cropper/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/canvas-composition-cropper/">
+    <meta property="og:title" content="Free Canvas Crop &amp; Composition Studio for Painters">
+    <meta property="og:description" content="Crop any reference photo to real canvas dimensions with Golden Spiral, Dynamic Symmetry, Rule of Thirds, Squint Blur, Mirror Flip, and B&amp;W Value Check.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Canvas Crop &amp; Composition Overlay Studio">
+    <meta name="twitter:description" content="Crop photos to 8×10, 11×14, 16×20, or custom canvas sizes with Golden Ratio, Dynamic Symmetry, and Painter's Squint Check.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Canvas Crop & Composition Studio",
+          "url": "https://colorwheel.app/tools/canvas-composition-cropper/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free online reference photo cropper and composition studio for painters. Crop images to standard stretched canvas sizes (8x10, 9x12, 11x14, 16x20, 18x24, 24x36, A4, or custom) with Golden Spiral, Dynamic Symmetry, Armature of the Rectangle, Rabatment, Rule of Thirds, Squint Blur, and Value B&W studio checks."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Canvas Crop & Composition Studio", "item": "https://colorwheel.app/tools/canvas-composition-cropper/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do phone photos need to be cropped before painting on a stretched canvas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Smartphones typically shoot at 4:3 or 16:9, while standard stretched canvases like 8x10 and 16x20 are 4:5 (1.25:1). Cropping your reference to exact canvas dimensions prevents distortion or running out of room at the edges."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Dynamic Symmetry in painting composition?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dynamic Symmetry uses a canvas's main diagonals and perpendicular reciprocals from opposite corners to locate focal intersections and lead the viewer's eye cleanly across the painting."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the Squint Blur check help painters?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Squint Blur softens small textures so you can evaluate large value shapes and silhouettes—especially when paired with Value B&W, Mirror H, or 180° Flip."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #6E6E73;
+            --color-divider: rgba(29, 29, 31, 0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: white; text-decoration: none; }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Fits exact viewport below 50px fixed top bar */
+        .tool-workspace {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-column { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+
+        .stage-canvas-wrap {
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .stage-canvas-wrap.is-dragging { cursor: grabbing; }
+
+        .stage-canvas-wrap.is-drag-over::after {
+            content: 'Drop reference photo to crop & analyze';
+            position: absolute;
+            inset: 16px;
+            border: 2px dashed var(--color-text);
+            background: rgba(250, 236, 246, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-text);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        #crop-canvas { display: block; width: 100%; height: 100%; }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            background: white;
+            border-top: 1px solid var(--color-divider);
+            padding: 10px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--color-muted);
+            user-select: none;
+        }
+
+        .stage-footer strong { color: var(--color-text); font-weight: 600; }
+        .stage-footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+        /* Right Sidebar */
+        .controls-sidebar {
+            flex: 0 0 376px;
+            width: 376px;
+            height: 100%;
+            overflow-y: auto;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-divider);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .control-group {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--color-divider);
+        }
+
+        .control-group:last-child { border-bottom: none; padding-bottom: 4px; }
+
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .group-title {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #4A4A4F;
+            user-select: none;
+        }
+
+        .group-value {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        /* Clean Non-Overlapping Button Grids & Flex Rows */
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .btn-row > .tool-button {
+            width: auto;
+            flex: 1 1 auto;
+        }
+
+        .btn-row > .tool-button.fixed-sm {
+            flex: 0 0 88px;
+        }
+
+        .btn-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+        .btn-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+        .btn-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+
+        .tool-button {
+            appearance: none;
+            -webkit-appearance: none;
+            border: none;
+            margin: 0;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 8px 8px;
+            min-height: 34px;
+            width: 100%;
+            min-width: 0;
+            flex: 0 0 auto;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12.5px;
+            line-height: 1.2;
+            text-align: center;
+            user-select: none;
+            white-space: normal;
+            overflow-wrap: break-word;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .tool-button:hover { background-color: #EDEDEE; }
+        .tool-button.is-active { background-color: var(--color-text); color: #FFFFFF; }
+        .tool-button.is-primary { background-color: var(--color-text); color: #FFFFFF; min-height: 38px; font-size: 13px; }
+        .tool-button.is-primary:hover { background-color: #323236; }
+        .tool-button:focus-visible { outline: 2px solid var(--color-text); outline-offset: -2px; }
+
+        .custom-size-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .tool-text-field {
+            appearance: none;
+            -webkit-appearance: none;
+            border: none;
+            margin: 0;
+            font-family: inherit;
+            display: block;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 6px 8px;
+            min-height: 34px;
+            font-weight: 500;
+            font-size: 13px;
+            width: 100%;
+            min-width: 0;
+            flex: 1 1 0;
+            text-align: center;
+            cursor: text;
+            font-variant-numeric: tabular-nums;
+            outline: none;
+        }
+
+        .tool-text-field:focus { box-shadow: inset 0 0 0 2px var(--color-text); }
+
+        .size-x {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-muted);
+            user-select: none;
+            padding: 0 2px;
+        }
+
+        .custom-size-row > .tool-button {
+            width: auto;
+            flex: 0 0 88px;
+        }
+
+        .slider-row {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            user-select: none;
+        }
+
+        .slider-label { font-weight: 500; color: var(--color-text); }
+        .slider-val { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 6px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+        }
+
+        /* Below-the-Fold SEO Section */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #fff; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 36px 0 12px; color: #fff; }
+        .seo-container h3 { font-size: 16px; font-weight: 500; margin: 22px 0 6px; color: #fff; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #d4d4d8; margin-bottom: 14px; }
+        .seo-container code { background: #27272a; padding: 2px 6px; color: #fff; font-size: 13px; }
+        .seo-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .seo-table th, .seo-table td { border: 1px solid #3f3f46; padding: 10px 12px; text-align: left; }
+        .seo-table th { background-color: #27272a; color: #fff; font-weight: 500; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 920px) {
+            .tool-workspace { flex-direction: column; height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .stage-column { height: 56dvh; min-height: 350px; }
+            .controls-sidebar { width: 100%; flex: none; height: auto; overflow: visible; border-left: none; border-top: 1px solid var(--color-divider); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <main class="tool-workspace" aria-label="Canvas Crop and Composition Studio">
+        <div class="stage-column">
+            <div id="stage-wrap" class="stage-canvas-wrap">
+                <canvas id="crop-canvas"></canvas>
+            </div>
+            <div class="stage-footer">
+                <div class="stage-footer-row">
+                    <span><strong>Drag photo</strong> to recompose · <strong>Scroll</strong> to zoom · <strong>Drop</strong> or <strong>⌘V / Ctrl+V</strong> any reference photo</span>
+                </div>
+                <div class="stage-footer-row">
+                    <span id="status-canvas"><strong>20×16 Canvas (Landscape)</strong> · Ratio 1.25:1 · Dynamic Symmetry</span>
+                    <span id="status-source">Sample Study · Drag or upload your photo</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="controls-sidebar" aria-label="Canvas Crop & Composition Controls">
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Reference Photo</span>
+                    <span id="photo-dim-readout" class="group-value">Demo Study</span>
+                </div>
+                <input type="file" id="photo-input" accept="image/*" hidden>
+                <div class="btn-row">
+                    <button type="button" id="upload-btn" class="tool-button is-primary">Upload Photo</button>
+                    <button type="button" id="reset-crop-btn" class="tool-button fixed-sm">Reset</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Canvas Size</span>
+                    <span id="canvas-ratio-readout" class="group-value">20 × 16 (1.25:1)</span>
+                </div>
+                <div class="btn-grid-4">
+                    <button type="button" class="tool-button" data-size="10,8">8×10</button>
+                    <button type="button" class="tool-button" data-size="12,9">9×12</button>
+                    <button type="button" class="tool-button" data-size="14,11">11×14</button>
+                    <button type="button" class="tool-button is-active" data-size="20,16">16×20</button>
+                </div>
+                <div class="btn-grid-4">
+                    <button type="button" class="tool-button" data-size="24,18">18×24</button>
+                    <button type="button" class="tool-button" data-size="36,24">24×36</button>
+                    <button type="button" class="tool-button" data-size="12,12">1:1</button>
+                    <button type="button" class="tool-button" data-size="29.7,21">A4 / A3</button>
+                </div>
+                <div class="custom-size-row">
+                    <input type="number" id="custom-w" class="tool-text-field" min="1" max="500" step="0.5" value="20" aria-label="Canvas Width">
+                    <span class="size-x">×</span>
+                    <input type="number" id="custom-h" class="tool-text-field" min="1" max="500" step="0.5" value="16" aria-label="Canvas Height">
+                    <button type="button" id="swap-orient-btn" class="tool-button" title="Swap Landscape / Portrait">Swap ⇄</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Composition Overlay</span>
+                    <span id="guide-readout" class="group-value">Dynamic Symmetry</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button" data-guide="thirds">Rule of Thirds</button>
+                    <button type="button" class="tool-button" data-guide="phi">Golden Ratio</button>
+                    <button type="button" class="tool-button" data-guide="spiral">Golden Spiral</button>
+                    <button type="button" class="tool-button is-active" data-guide="dynamic">Dynamic Symmetry</button>
+                    <button type="button" class="tool-button" data-guide="armature">14-Line Armature</button>
+                    <button type="button" class="tool-button" data-guide="rabatment">Rabatment</button>
+                    <button type="button" class="tool-button" data-guide="triangle">Golden Triangle</button>
+                    <button type="button" class="tool-button" data-guide="none">None (Clean)</button>
+                </div>
+                <div class="btn-grid-4">
+                    <button type="button" id="guide-flip-h" class="tool-button">Flip H</button>
+                    <button type="button" id="guide-flip-v" class="tool-button">Flip V</button>
+                    <button type="button" class="tool-button is-active" data-gcolor="#FFFFFF">White</button>
+                    <button type="button" class="tool-button" data-gcolor="#F59E0B">Gold</button>
+                </div>
+                <div class="btn-grid-3">
+                    <button type="button" class="tool-button" data-gcolor="#1D1D1F">Dark</button>
+                    <button type="button" class="tool-button" data-gcolor="#06B6D4">Cyan</button>
+                    <button type="button" class="tool-button" data-gcolor="#EF4444">Red</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Crop &amp; Horizon</span>
+                    <span id="zoom-readout" class="group-value">100% · 0°</span>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-header"><span class="slider-label">Zoom</span><span id="zoom-val" class="slider-val">100%</span></div>
+                    <input type="range" id="zoom-slider" class="slider" min="100" max="350" step="1" value="100">
+                </div>
+                <div class="slider-row">
+                    <div class="slider-header"><span class="slider-label">Straighten / Tilt</span><span id="rotate-val" class="slider-val">0.0°</span></div>
+                    <input type="range" id="rotate-slider" class="slider" min="-30" max="30" step="0.5" value="0">
+                </div>
+                <div class="slider-row">
+                    <div class="slider-header"><span class="slider-label">Guide Opacity</span><span id="gopacity-val" class="slider-val">85%</span></div>
+                    <input type="range" id="gopacity-slider" class="slider" min="15" max="100" step="5" value="85">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Painter's Studio Checks</span>
+                    <span id="checks-readout" class="group-value">Color</span>
+                </div>
+                <div class="btn-grid-3">
+                    <button type="button" id="check-bw" class="tool-button">Value B&amp;W</button>
+                    <button type="button" id="check-mirror" class="tool-button">Mirror H</button>
+                    <button type="button" id="check-upside" class="tool-button">180° Flip</button>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-header"><span class="slider-label">Squint Blur (Big Shapes)</span><span id="squint-val" class="slider-val">0 px</span></div>
+                    <input type="range" id="squint-slider" class="slider" min="0" max="20" step="1" value="0">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Export Cropped Reference</span>
+                    <span class="group-value">Exact Ratio</span>
+                </div>
+                <button type="button" id="export-clean-btn" class="tool-button is-primary">Download Clean Crop</button>
+                <div class="btn-grid-2">
+                    <button type="button" id="export-guides-btn" class="tool-button">With Guides PNG</button>
+                    <button type="button" id="copy-specs-btn" class="tool-button">Copy Specs</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Canvas Size Photo Cropper &amp; Painting Composition Overlay Studio</h1>
+            <p>
+                Prepare reference photos for your easel in seconds. Crop any image to exact physical <strong>stretched canvas dimensions</strong>—<code>8×10"</code>, <code>9×12"</code>, <code>11×14"</code>, <code>16×20"</code>, <code>18×24"</code>, <code>24×36"</code>, <code>A4/A3</code>, or any custom width and height—while testing classical composition overlays including the <strong>Golden Spiral</strong>, <strong>Dynamic Symmetry</strong>, <strong>14-Line Armature of the Rectangle</strong>, <strong>Rabatment</strong>, and <strong>Rule of Thirds</strong>.
+            </p>
+            <p>
+                Use the built-in <strong>Painter's Studio Checks</strong>—<strong>Squint Blur</strong>, <strong>Value B&amp;W</strong>, <strong>Mirror Horizontal</strong>, and <strong>180° Upside-Down Flip</strong>—to check big light-and-dark shapes and spot awkward edge tangents before mixing paint.
+            </p>
+
+            <h2>Standard Stretched Canvas Aspect Ratios vs. Camera Photos</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr><th>Canvas Size</th><th>Aspect Ratio</th><th>Decimal Ratio</th><th>Best Pairing</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>8×10" / 16×20"</strong></td><td><code>4:5</code></td><td><code>1.25 : 1</code></td><td>Classical portrait, still life, Baroque diagonal</td></tr>
+                    <tr><td><strong>11×14"</strong></td><td><code>11:14</code></td><td><code>1.27 : 1</code></td><td>Portraits, interiors, medium studio pieces</td></tr>
+                    <tr><td><strong>9×12" / 18×24"</strong></td><td><code>3:4</code></td><td><code>1.33 : 1</code></td><td>Matches standard 4:3 smartphone sensors</td></tr>
+                    <tr><td><strong>A4 / A3 Watercolor Pads</strong></td><td><code>1:√2</code></td><td><code>1.414 : 1</code></td><td>Root-2 Dynamic Symmetry rectangle</td></tr>
+                    <tr><td><strong>16×24" / 24×36"</strong></td><td><code>2:3</code></td><td><code>1.50 : 1</code></td><td>Matches 35mm / DSLR wide landscapes</td></tr>
+                </tbody>
+            </table>
+
+            <h2>How to Use Master Composition Overlays</h2>
+            <ul>
+                <li><strong>Dynamic Symmetry:</strong> Plots both main diagonals and perpendicular reciprocals from all four corners. Place your focal subject near a reciprocal intersection and echo the diagonal angles in shadows, roads, or clouds.</li>
+                <li><strong>Golden Spiral:</strong> Leads the viewer's eye cleanly into a focal eye. Click <strong>Flip H</strong> or <strong>Flip V</strong> to aim the spiral into any quadrant.</li>
+                <li><strong>14-Line Armature of the Rectangle:</strong> Combines main diagonals, half-diagonals, and centerlines used by Renaissance and academic painters to unify proportions.</li>
+                <li><strong>Rabatment:</strong> Folds the canvas's short side inward from both edges to form two overlapping squares—ideal for quiet, natural horizon and figure placement.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why should I crop a phone photo to my exact canvas size before drawing?</h3>
+            <p>Phone photos are usually <code>4:3</code> or <code>16:9</code>, while popular canvases like <code>8×10"</code> and <code>16×20"</code> are <code>4:5</code>. Cropping beforehand ensures every landmark sits at the exact same proportion from the edges on your canvas.</p>
+
+            <h3>Are my uploaded reference photos kept private?</h3>
+            <p>Yes. All cropping, composition overlays, squint blurring, and PNG exports run 100% inside your browser. Your photos are never uploaded to any server.</p>
+
+            <h2>Explore More Free Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/perspective-grid-generator/" class="link-button">Perspective Grid Generator</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/posterize-image/" class="link-button">Image Posterizer</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const PHI = (1 + Math.sqrt(5)) / 2;
+        const GUIDE_NAMES = {
+            thirds: 'Rule of Thirds', phi: 'Golden Ratio', spiral: 'Golden Spiral',
+            dynamic: 'Dynamic Symmetry', armature: '14-Line Armature',
+            rabatment: 'Rabatment', triangle: 'Golden Triangle', none: 'None'
+        };
+
+        const state = {
+            canvasW: 20, canvasH: 16, guide: 'dynamic',
+            guideFlipH: false, guideFlipV: false, guideColor: '#FFFFFF', guideOpacity: 0.85,
+            zoom: 1.0, rotateDeg: 0, panX: 0, panY: 0,
+            checkBw: false, checkMirror: false, checkUpside: false, squintBlur: 0,
+            img: null
+        };
+
+        const canvas = document.getElementById('crop-canvas');
+        const ctx = canvas.getContext('2d');
+        const stageWrap = document.getElementById('stage-wrap');
+        const toast = document.getElementById('toast');
+
+        let stageW = 800, stageH = 600, dpr = window.devicePixelRatio || 1;
+        let isDragging = false, dragStart = null, toastTimer = null;
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+        }
+
+        function createDemoStudy() {
+            const c = document.createElement('canvas');
+            c.width = 1600; c.height = 1200;
+            const g = c.getContext('2d');
+
+            const sky = g.createLinearGradient(0, 0, 0, 740);
+            sky.addColorStop(0, '#274363'); sky.addColorStop(0.45, '#5F7F96');
+            sky.addColorStop(0.76, '#D7A97C'); sky.addColorStop(1, '#F5D6A7');
+            g.fillStyle = sky; g.fillRect(0, 0, 1600, 1200);
+
+            const cloud = (x, y, rx, ry, a) => {
+                const rg = g.createRadialGradient(x, y, rx * 0.1, x, y, rx);
+                rg.addColorStop(0, `rgba(255,241,214,${a})`); rg.addColorStop(1, 'rgba(255,241,214,0)');
+                g.save(); g.translate(x, y); g.scale(1, ry / rx); g.fillStyle = rg;
+                g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fill(); g.restore();
+            };
+            cloud(1040, 400, 360, 105, 0.55); cloud(540, 310, 280, 75, 0.35);
+
+            g.fillStyle = '#5E6E82';
+            g.beginPath();
+            g.moveTo(0, 660); g.lineTo(250, 505); g.lineTo(500, 585); g.lineTo(800, 465);
+            g.lineTo(1070, 555); g.lineTo(1320, 435); g.lineTo(1600, 540); g.lineTo(1600, 760); g.lineTo(0, 760);
+            g.closePath(); g.fill();
+
+            g.fillStyle = '#3B4D5C';
+            g.beginPath();
+            g.moveTo(0, 720); g.lineTo(340, 545); g.lineTo(640, 685); g.lineTo(950, 575);
+            g.lineTo(1260, 695); g.lineTo(1600, 610); g.lineTo(1600, 840); g.lineTo(0, 840);
+            g.closePath(); g.fill();
+
+            const lake = g.createLinearGradient(0, 720, 0, 1120);
+            lake.addColorStop(0, '#D9B68E'); lake.addColorStop(0.35, '#8A9AA6'); lake.addColorStop(1, '#2D3C49');
+            g.fillStyle = lake; g.fillRect(0, 720, 1600, 480);
+
+            g.fillStyle = '#2A332A';
+            g.beginPath();
+            g.moveTo(0, 810); g.quadraticCurveTo(380, 795, 670, 915);
+            g.quadraticCurveTo(920, 1020, 1180, 1200); g.lineTo(0, 1200); g.closePath(); g.fill();
+
+            g.fillStyle = '#1E251F';
+            g.beginPath();
+            g.moveTo(980, 1200); g.quadraticCurveTo(1260, 960, 1600, 880); g.lineTo(1600, 1200); g.closePath(); g.fill();
+
+            g.fillStyle = '#9C7C47';
+            g.beginPath();
+            g.moveTo(140, 860); g.quadraticCurveTo(390, 845, 580, 945);
+            g.quadraticCurveTo(360, 975, 140, 930); g.closePath(); g.fill();
+
+            const cypress = (x, by, h, w) => {
+                g.fillStyle = '#161D19';
+                g.beginPath();
+                g.moveTo(x, by - h); g.quadraticCurveTo(x + w, by - h * 0.4, x + w * 0.65, by);
+                g.lineTo(x - w * 0.65, by); g.quadraticCurveTo(x - w, by - h * 0.4, x, by - h); g.fill();
+            };
+            cypress(445, 895, 250, 34); cypress(505, 910, 185, 26); cypress(395, 885, 145, 22);
+
+            g.fillStyle = '#F2DEC2'; g.fillRect(545, 818, 92, 68);
+            g.fillStyle = '#B89B7B'; g.fillRect(637, 818, 44, 68);
+            g.fillStyle = '#8F4632';
+            g.beginPath(); g.moveTo(535, 822); g.lineTo(596, 778); g.lineTo(688, 822); g.closePath(); g.fill();
+            g.fillStyle = '#2B2420'; g.fillRect(566, 842, 16, 22); g.fillRect(602, 842, 16, 22);
+
+            g.fillStyle = 'rgba(245,214,167,0.35)';
+            for (let i = 0; i < 8; i++) g.fillRect(730 + Math.sin(i * 1.4) * 45, 760 + i * 24, 180 - i * 14, 5);
+            return c;
+        }
+
+        function getCropRect() {
+            const pad = Math.min(stageW, stageH) < 460 ? 22 : 40;
+            const aw = Math.max(100, stageW - pad * 2), ah = Math.max(100, stageH - pad * 2);
+            const ratio = Math.max(0.1, state.canvasW / state.canvasH);
+            const w = aw / ah > ratio ? ah * ratio : aw;
+            const h = aw / ah > ratio ? ah : aw / ratio;
+            return { x: (stageW - w) * 0.5, y: (stageH - h) * 0.5, w, h, ratio };
+        }
+
+        function getMetrics(crop) {
+            const imgW = state.img.naturalWidth || state.img.width;
+            const imgH = state.img.naturalHeight || state.img.height;
+            const rad = Math.abs(state.rotateDeg) * Math.PI / 180;
+            const reqW = crop.w * Math.cos(rad) + crop.h * Math.sin(rad);
+            const reqH = crop.w * Math.sin(rad) + crop.h * Math.cos(rad);
+            const scale = Math.max(reqW / imgW, reqH / imgH) * state.zoom;
+            return { imgW, imgH, scale };
+        }
+
+        function clampPan(crop) {
+            const { imgW, imgH, scale } = getMetrics(crop);
+            const rad = Math.abs(state.rotateDeg) * Math.PI / 180;
+            const hx = (crop.w * Math.cos(rad) + crop.h * Math.sin(rad)) * 0.5 / scale;
+            const hy = (crop.w * Math.sin(rad) + crop.h * Math.cos(rad)) * 0.5 / scale;
+            state.panX = clamp(state.panX, -Math.max(0, imgW * 0.5 - hx), Math.max(0, imgW * 0.5 - hx));
+            state.panY = clamp(state.panY, -Math.max(0, imgH * 0.5 - hy), Math.max(0, imgH * 0.5 - hy));
+        }
+
+        function drawPhoto(tCtx, cx, cy, scale, blurScale) {
+            const imgW = state.img.naturalWidth || state.img.width;
+            const imgH = state.img.naturalHeight || state.img.height;
+            tCtx.save();
+            const flt = [];
+            if (state.checkBw) flt.push('grayscale(100%)');
+            if (state.squintBlur > 0) flt.push(`blur(${(state.squintBlur * blurScale).toFixed(2)}px)`);
+            if (flt.length) tCtx.filter = flt.join(' ');
+            tCtx.translate(cx, cy);
+            if (state.checkMirror) tCtx.scale(-1, 1);
+            if (state.checkUpside) tCtx.rotate(Math.PI);
+            tCtx.rotate(state.rotateDeg * Math.PI / 180);
+            tCtx.scale(scale, scale);
+            tCtx.drawImage(state.img, -imgW * 0.5 + state.panX, -imgH * 0.5 + state.panY, imgW, imgH);
+            tCtx.restore();
+        }
+
+        function drawOverlay(tCtx, x, y, w, h, sc) {
+            if (state.guide === 'none') return;
+            tCtx.save();
+            tCtx.beginPath(); tCtx.rect(x, y, w, h); tCtx.clip();
+
+            const col = state.guideColor, op = state.guideOpacity, lw = 1.45 * sc;
+            const halo = col === '#1D1D1F' ? 'rgba(255,255,255,0.45)' : 'rgba(29,29,31,0.45)';
+            const pt = (u, v) => ({ px: x + (state.guideFlipH ? 1 - u : u) * w, py: y + (state.guideFlipV ? 1 - v : v) * h });
+
+            const line = (u1, v1, u2, v2, wm = 1, am = 1) => {
+                const a = pt(u1, v1), b = pt(u2, v2);
+                tCtx.save();
+                tCtx.beginPath(); tCtx.moveTo(a.px, a.py); tCtx.lineTo(b.px, b.py);
+                tCtx.strokeStyle = halo; tCtx.lineWidth = lw * wm + 1.4 * sc; tCtx.globalAlpha = op * am * 0.7; tCtx.stroke();
+                tCtx.strokeStyle = col; tCtx.lineWidth = lw * wm; tCtx.globalAlpha = op * am; tCtx.stroke();
+                tCtx.restore();
+            };
+
+            const dot = (u, v) => {
+                const p = pt(u, v);
+                tCtx.save();
+                tCtx.beginPath(); tCtx.arc(p.px, p.py, 4.2 * sc, 0, Math.PI * 2); tCtx.fillStyle = halo; tCtx.globalAlpha = op; tCtx.fill();
+                tCtx.beginPath(); tCtx.arc(p.px, p.py, 2.7 * sc, 0, Math.PI * 2); tCtx.fillStyle = col; tCtx.fill();
+                tCtx.restore();
+            };
+
+            if (state.guide === 'thirds') {
+                [1/3, 2/3].forEach(v => { line(v, 0, v, 1); line(0, v, 1, v); });
+                dot(1/3, 1/3); dot(2/3, 1/3); dot(1/3, 2/3); dot(2/3, 2/3);
+            } else if (state.guide === 'phi') {
+                const a = 1 / (PHI * PHI), b = 1 / PHI;
+                [a, b].forEach(v => { line(v, 0, v, 1); line(0, v, 1, v); });
+                dot(a, a); dot(b, a); dot(a, b); dot(b, b);
+            } else if (state.guide === 'spiral') {
+                let rx = 0, ry = 0, rw = PHI, rh = 1;
+                const pts = [], segs = 24;
+                for (let step = 0; step < 8; step++) {
+                    const dir = step % 4;
+                    let cx, cy, r, a1, a2;
+                    if (dir === 0) { r = rh; line((rx + r) / PHI, ry, (rx + r) / PHI, ry + rh, 0.75, 0.55); cx = rx + r; cy = ry + r; a1 = Math.PI; a2 = Math.PI * 1.5; rx += r; rw -= r; }
+                    else if (dir === 1) { r = rw; line(rx / PHI, ry + r, (rx + rw) / PHI, ry + r, 0.75, 0.55); cx = rx; cy = ry + r; a1 = Math.PI * 1.5; a2 = Math.PI * 2; ry += r; rh -= r; }
+                    else if (dir === 2) { r = rh; line((rx + rw - r) / PHI, ry, (rx + rw - r) / PHI, ry + rh, 0.75, 0.55); cx = rx + rw - r; cy = ry; a1 = 0; a2 = Math.PI * 0.5; rw -= r; }
+                    else { r = rw; line(rx / PHI, ry + rh - r, (rx + rw) / PHI, ry + rh - r, 0.75, 0.55); cx = rx + r; cy = ry + rh - r; a1 = Math.PI * 0.5; a2 = Math.PI; rh -= r; }
+                    for (let i = (step > 0 ? 1 : 0); i <= segs; i++) {
+                        const ang = a1 + (a2 - a1) * (i / segs);
+                        pts.push(pt((cx + Math.cos(ang) * r) / PHI, cy + Math.sin(ang) * r));
+                    }
+                }
+                tCtx.save();
+                tCtx.beginPath();
+                pts.forEach((p, i) => i === 0 ? tCtx.moveTo(p.px, p.py) : tCtx.lineTo(p.px, p.py));
+                tCtx.strokeStyle = halo; tCtx.lineWidth = lw * 1.35 + 1.5 * sc; tCtx.globalAlpha = op * 0.75; tCtx.stroke();
+                tCtx.strokeStyle = col; tCtx.lineWidth = lw * 1.35; tCtx.globalAlpha = op; tCtx.stroke();
+                tCtx.restore();
+                dot((rx + rw * 0.5) / PHI, ry + rh * 0.5);
+            } else if (state.guide === 'dynamic') {
+                line(0, 1, 1, 0, 1.1, 1); line(0, 0, 1, 1, 1.1, 1);
+                if (w >= h) {
+                    const u = (h * h) / (w * w);
+                    line(0, 0, u, 1, 0.95, 0.95); line(1, 0, 1 - u, 1, 0.95, 0.95);
+                    line(0, 1, u, 0, 0.95, 0.95); line(1, 1, 1 - u, 0, 0.95, 0.95);
+                } else {
+                    const v = (w * w) / (h * h);
+                    line(0, 0, 1, v, 0.95, 0.95); line(0, 1, 1, 1 - v, 0.95, 0.95);
+                    line(1, 0, 0, v, 0.95, 0.95); line(1, 1, 0, 1 - v, 0.95, 0.95);
+                }
+                const t = (h * h) / (w * w + h * h);
+                line(t, 0, t, 1, 0.65, 0.45); line(1 - t, 0, 1 - t, 1, 0.65, 0.45);
+                line(0, t, 1, t, 0.65, 0.45); line(0, 1 - t, 1, 1 - t, 0.65, 0.45);
+                dot(t, t); dot(1 - t, t); dot(t, 1 - t); dot(1 - t, 1 - t);
+            } else if (state.guide === 'armature') {
+                line(0, 0, 1, 1, 1.1, 1); line(0, 1, 1, 0, 1.1, 1);
+                line(0.5, 0, 0.5, 1, 0.75, 0.65); line(0, 0.5, 1, 0.5, 0.75, 0.65);
+                [[0,0,0.5,1],[1,0,0.5,1],[0,1,0.5,0],[1,1,0.5,0],[0,0,1,0.5],[0,1,1,0.5],[1,0,0,0.5],[1,1,0,0.5]]
+                    .forEach(([a,b,c,d]) => line(a, b, c, d, 0.85, 0.8));
+                dot(1/3, 1/3); dot(2/3, 1/3); dot(1/3, 2/3); dot(2/3, 2/3);
+            } else if (state.guide === 'rabatment') {
+                if (w > h * 1.02) {
+                    const u = h / w;
+                    line(u, 0, u, 1, 1.2, 1); line(1 - u, 0, 1 - u, 1, 1.2, 1);
+                    line(0, 0, u, 1, 0.75, 0.55); line(0, 1, u, 0, 0.75, 0.55);
+                    line(1 - u, 0, 1, 1, 0.75, 0.55); line(1 - u, 1, 1, 0, 0.75, 0.55);
+                } else if (h > w * 1.02) {
+                    const v = w / h;
+                    line(0, v, 1, v, 1.2, 1); line(0, 1 - v, 1, 1 - v, 1.2, 1);
+                    line(0, 0, 1, v, 0.75, 0.55); line(1, 0, 0, v, 0.75, 0.55);
+                    line(0, 1 - v, 1, 1, 0.75, 0.55); line(1, 1 - v, 0, 1, 0.75, 0.55);
+                } else {
+                    line(0.5, 0, 1, 0.5, 1.1, 0.9); line(1, 0.5, 0.5, 1, 1.1, 0.9);
+                    line(0.5, 1, 0, 0.5, 1.1, 0.9); line(0, 0.5, 0.5, 0, 1.1, 0.9);
+                    line(0, 0, 1, 1, 0.85, 0.65); line(0, 1, 1, 0, 0.85, 0.65);
+                }
+            } else if (state.guide === 'triangle') {
+                line(0, 1, 1, 0, 1.15, 1);
+                const t = (h * h) / (w * w + h * h);
+                line(0, 0, t, 1 - t, 1.05, 0.95); line(1, 1, 1 - t, t, 1.05, 0.95);
+                dot(t, 1 - t); dot(1 - t, t);
+            }
+            tCtx.restore();
+        }
+
+        function render() {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.fillStyle = '#FAECF6';
+            ctx.fillRect(0, 0, stageW, stageH);
+
+            const crop = getCropRect();
+            clampPan(crop);
+            const { scale } = getMetrics(crop);
+            const cx = crop.x + crop.w * 0.5, cy = crop.y + crop.h * 0.5;
+
+            ctx.save();
+            drawPhoto(ctx, cx, cy, scale, 1);
+            ctx.fillStyle = 'rgba(250, 236, 246, 0.78)';
+            ctx.fillRect(0, 0, stageW, stageH);
+            ctx.restore();
+
+            ctx.save();
+            ctx.beginPath(); ctx.rect(crop.x, crop.y, crop.w, crop.h); ctx.clip();
+            drawPhoto(ctx, cx, cy, scale, 1);
+            ctx.restore();
+
+            drawOverlay(ctx, crop.x, crop.y, crop.w, crop.h, 1);
+
+            ctx.strokeStyle = '#1D1D1F';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(crop.x, crop.y, crop.w, crop.h);
+            const tk = 14; ctx.lineWidth = 3;
+            [[crop.x, crop.y, 1, 1], [crop.x + crop.w, crop.y, -1, 1], [crop.x, crop.y + crop.h, 1, -1], [crop.x + crop.w, crop.y + crop.h, -1, -1]]
+                .forEach(([bx, by, dx, dy]) => { ctx.beginPath(); ctx.moveTo(bx + dx * tk, by); ctx.lineTo(bx, by); ctx.lineTo(bx, by + dy * tk); ctx.stroke(); });
+
+            updateReadouts();
+        }
+
+        function updateReadouts() {
+            const ratio = state.canvasW / state.canvasH;
+            const orient = ratio > 1.01 ? 'Landscape' : (ratio < 0.99 ? 'Portrait' : 'Square');
+            const ws = Number(state.canvasW.toFixed(1)), hs = Number(state.canvasH.toFixed(1));
+            document.getElementById('canvas-ratio-readout').textContent = `${ws} × ${hs} (${ratio.toFixed(2)}:1)`;
+            document.getElementById('guide-readout').textContent = GUIDE_NAMES[state.guide];
+            document.getElementById('zoom-readout').textContent = `${Math.round(state.zoom * 100)}% · ${state.rotateDeg}°`;
+            document.getElementById('zoom-val').textContent = `${Math.round(state.zoom * 100)}%`;
+            document.getElementById('rotate-val').textContent = `${state.rotateDeg.toFixed(1)}°`;
+            document.getElementById('gopacity-val').textContent = `${Math.round(state.guideOpacity * 100)}%`;
+            document.getElementById('squint-val').textContent = `${state.squintBlur} px`;
+
+            const chk = [];
+            if (state.checkBw) chk.push('B&W');
+            if (state.checkMirror) chk.push('Mirror');
+            if (state.checkUpside) chk.push('180°');
+            if (state.squintBlur > 0) chk.push(`Squint ${state.squintBlur}`);
+            document.getElementById('checks-readout').textContent = chk.length ? chk.join(' · ') : 'Color';
+            document.getElementById('status-canvas').innerHTML = `<strong>${ws}×${hs} Canvas (${orient})</strong> · Ratio ${ratio.toFixed(2)}:1 · ${GUIDE_NAMES[state.guide]}`;
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            dragStart = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+            canvas.setPointerCapture(e.pointerId);
+            stageWrap.classList.add('is-dragging');
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const { scale } = getMetrics(getCropRect());
+            let dx = (e.clientX - dragStart.x) / scale, dy = (e.clientY - dragStart.y) / scale;
+            if (state.checkMirror) dx = -dx;
+            if (state.checkUpside) { dx = -dx; dy = -dy; }
+            const rad = -state.rotateDeg * Math.PI / 180;
+            state.panX = dragStart.panX + dx * Math.cos(rad) - dy * Math.sin(rad);
+            state.panY = dragStart.panY + dx * Math.sin(rad) + dy * Math.cos(rad);
+            render();
+        });
+
+        const endDrag = () => { isDragging = false; stageWrap.classList.remove('is-dragging'); };
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+
+        stageWrap.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            state.zoom = clamp(state.zoom + (e.deltaY > 0 ? -0.06 : 0.06), 1.0, 3.5);
+            document.getElementById('zoom-slider').value = Math.round(state.zoom * 100);
+            render();
+        }, { passive: false });
+
+        function loadPhoto(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const rd = new FileReader();
+            rd.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    state.img = img; state.zoom = 1.0; state.rotateDeg = 0; state.panX = 0; state.panY = 0;
+                    document.getElementById('zoom-slider').value = 100;
+                    document.getElementById('rotate-slider').value = 0;
+                    document.getElementById('photo-dim-readout').textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+                    document.getElementById('status-source').textContent = `Photo: ${img.naturalWidth} × ${img.naturalHeight} px`;
+                    render(); showToast('Reference photo loaded');
+                };
+                img.src = ev.target.result;
+            };
+            rd.readAsDataURL(file);
+        }
+
+        document.getElementById('upload-btn').addEventListener('click', () => document.getElementById('photo-input').click());
+        document.getElementById('photo-input').addEventListener('change', (e) => { if (e.target.files[0]) loadPhoto(e.target.files[0]); e.target.value = ''; });
+        stageWrap.addEventListener('dragover', (e) => { e.preventDefault(); stageWrap.classList.add('is-drag-over'); });
+        stageWrap.addEventListener('dragleave', () => stageWrap.classList.remove('is-drag-over'));
+        stageWrap.addEventListener('drop', (e) => { e.preventDefault(); stageWrap.classList.remove('is-drag-over'); if (e.dataTransfer.files[0]) loadPhoto(e.dataTransfer.files[0]); });
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const it of items) if (it.type.startsWith('image/')) { loadPhoto(it.getAsFile()); break; }
+        });
+
+        const customW = document.getElementById('custom-w'), customH = document.getElementById('custom-h');
+        document.querySelectorAll('[data-size]').forEach(btn => btn.addEventListener('click', () => {
+            let [w, h] = btn.dataset.size.split(',').map(Number);
+            if (state.canvasH > state.canvasW && w !== h) [w, h] = [Math.min(w, h), Math.max(w, h)];
+            state.canvasW = w; state.canvasH = h;
+            customW.value = w; customH.value = h;
+            document.querySelectorAll('[data-size]').forEach(b => b.classList.toggle('is-active', b === btn));
+            render();
+        }));
+
+        const onCustom = () => {
+            const w = parseFloat(customW.value), h = parseFloat(customH.value);
+            if (w > 0 && h > 0) {
+                state.canvasW = w; state.canvasH = h;
+                document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('is-active'));
+                render();
+            }
+        };
+        customW.addEventListener('input', onCustom);
+        customH.addEventListener('input', onCustom);
+
+        document.getElementById('swap-orient-btn').addEventListener('click', () => {
+            [state.canvasW, state.canvasH] = [state.canvasH, state.canvasW];
+            customW.value = state.canvasW; customH.value = state.canvasH;
+            render();
+        });
+
+        document.getElementById('reset-crop-btn').addEventListener('click', () => {
+            Object.assign(state, { zoom: 1.0, rotateDeg: 0, panX: 0, panY: 0, checkBw: false, checkMirror: false, checkUpside: false, squintBlur: 0 });
+            document.getElementById('zoom-slider').value = 100;
+            document.getElementById('rotate-slider').value = 0;
+            document.getElementById('squint-slider').value = 0;
+            ['check-bw', 'check-mirror', 'check-upside'].forEach(id => document.getElementById(id).classList.remove('is-active'));
+            render(); showToast('Crop & checks reset');
+        });
+
+        document.querySelectorAll('[data-guide]').forEach(btn => btn.addEventListener('click', () => {
+            state.guide = btn.dataset.guide;
+            document.querySelectorAll('[data-guide]').forEach(b => b.classList.toggle('is-active', b === btn));
+            render();
+        }));
+        document.querySelectorAll('[data-gcolor]').forEach(btn => btn.addEventListener('click', () => {
+            state.guideColor = btn.dataset.gcolor;
+            document.querySelectorAll('[data-gcolor]').forEach(b => b.classList.toggle('is-active', b === btn));
+            render();
+        }));
+
+        [['guide-flip-h', 'guideFlipH'], ['guide-flip-v', 'guideFlipV'], ['check-bw', 'checkBw'], ['check-mirror', 'checkMirror'], ['check-upside', 'checkUpside']]
+            .forEach(([id, key]) => {
+                document.getElementById(id).addEventListener('click', function () { state[key] = !state[key]; this.classList.toggle('is-active', state[key]); render(); });
+            });
+
+        const bindSlider = (id, fn) => document.getElementById(id).addEventListener('input', (e) => { fn(parseFloat(e.target.value)); render(); });
+        bindSlider('zoom-slider', v => state.zoom = v / 100);
+        bindSlider('rotate-slider', v => state.rotateDeg = v);
+        bindSlider('gopacity-slider', v => state.guideOpacity = v / 100);
+        bindSlider('squint-slider', v => state.squintBlur = Math.round(v));
+
+        function exportCrop(withGuides) {
+            const crop = getCropRect();
+            const { scale } = getMetrics(crop);
+            const naturalCropW = crop.w / scale;
+            const naturalCropH = crop.h / scale;
+            const maxOut = 2400;
+            const mult = Math.min(maxOut / Math.max(naturalCropW, naturalCropH), 1.5);
+            const outW = Math.max(400, Math.round(naturalCropW * mult));
+            const outH = Math.max(400, Math.round(naturalCropH * mult));
+
+            const out = document.createElement('canvas');
+            out.width = outW; out.height = outH;
+            const octx = out.getContext('2d');
+            const outScale = (outW / crop.w) * scale;
+            const strokeScale = outW / crop.w;
+
+            drawPhoto(octx, outW * 0.5, outH * 0.5, outScale, strokeScale);
+            if (withGuides) drawOverlay(octx, 0, 0, outW, outH, strokeScale);
+
+            const ws = Number(state.canvasW.toFixed(1)), hs = Number(state.canvasH.toFixed(1));
+            out.toBlob((blob) => {
+                const url = URL.createObjectURL(blob), a = document.createElement('a');
+                a.href = url; a.download = `canvas-${ws}x${hs}${withGuides ? '-' + state.guide : ''}.png`;
+                a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(withGuides ? `Downloaded ${ws}×${hs} with guides` : `Downloaded ${ws}×${hs} clean crop`);
+            }, 'image/png');
+        }
+
+        document.getElementById('export-clean-btn').addEventListener('click', () => exportCrop(false));
+        document.getElementById('export-guides-btn').addEventListener('click', () => exportCrop(true));
+        document.getElementById('copy-specs-btn').addEventListener('click', () => {
+            const ws = Number(state.canvasW.toFixed(1)), hs = Number(state.canvasH.toFixed(1));
+            const txt = `Canvas: ${ws}×${hs} (${(ws / hs).toFixed(2)}:1) | Guide: ${GUIDE_NAMES[state.guide]} | Zoom: ${Math.round(state.zoom * 100)}% | Tilt: ${state.rotateDeg}°`;
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('Copied crop specs'));
+            else showToast(txt);
+        });
+
+        state.img = createDemoStudy();
+
+        function resize() {
+            const rect = stageWrap.getBoundingClientRect();
+            stageW = Math.max(200, rect.width); stageH = Math.max(200, rect.height);
+            dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(stageW * dpr); canvas.height = Math.round(stageH * dpr);
+            render();
+        }
+        new ResizeObserver(resize).observe(stageWrap);
+        resize();
+    })();
+    </script>
+</body>
+</html>
