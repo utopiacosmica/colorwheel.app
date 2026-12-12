@@ -2733,12 +2733,17 @@
         }
 
         /* === Speed Adjustment, Trim Left/Back, Split, Delete & Reorder === */
-        function adjustMaxTimeframeAfterEdit(forceRefitIfFitted = true) {
+        function adjustMaxTimeframeAfterEdit(forceRefitIfFitted = true, preserveZoom = false) {
             const newDur = getProjectDuration();
             if (newDur > 0 && state.playhead > newDur) {
                 state.playhead = newDur;
             } else if (newDur === 0) {
                 state.playhead = 0;
+            }
+
+            if (preserveZoom) {
+                state.isFittedH = false;
+                return;
             }
 
             const newFitZoom = getFitHorizontalZoom();
@@ -2801,7 +2806,7 @@
             }
             stopPlayback();
             clip.duration = Math.max(0.2, state.playhead - clip.start);
-            adjustMaxTimeframeAfterEdit(true);
+            adjustMaxTimeframeAfterEdit(false, true);
             syncVideosToTime(state.playhead, false);
             renderInspector();
             renderTimeline();
@@ -2884,8 +2889,9 @@
             else if (major === 30 || major === 60 || major === 300 || major === 600 || major === 1800 || major === 3600) subDivs = 6;
 
             const minor = major / subDivs;
+            const totalSpan = Math.max(span, (timelineContent.clientWidth || viewW) / pps);
             const startSec = Math.max(0, Math.floor(((scrollL - 100) / pps) / major) * major);
-            const endSec = Math.min(span, (scrollL + viewW + 100) / pps);
+            const endSec = Math.min(totalSpan, (scrollL + viewW + 100) / pps);
             const showTenths = major < 1;
 
             timelineRuler.innerHTML = '';
@@ -2894,7 +2900,7 @@
 
             for (let k = 0; k <= totalMinorSteps; k++) {
                 const t = startSec + k * minor;
-                if (t > span + 0.001) break;
+                if (t > totalSpan + 0.001) break;
                 const isMajor = (k % subDivs) === 0;
                 const tick = document.createElement('div');
                 tick.className = 'ruler-tick' + (isMajor ? '' : ' minor');
@@ -2944,12 +2950,8 @@
         }
 
         function renderTimeline() {
-            const fitZ = getFitHorizontalZoom();
-            if (state.timelineZoom < fitZ * 0.99) {
-                state.timelineZoom = fitZ;
-                state.isFittedH = true;
-            }
-            const pps = state.timelineZoom;
+            const pps = Math.max(0.02, state.timelineZoom);
+            state.timelineZoom = pps;
             const span = getTimelineRenderSpan();
             const totalW = Math.max(timelineViewport.clientWidth, Math.ceil(span * pps));
             timelineContent.style.width = totalW + 'px';
@@ -3117,7 +3119,11 @@
                             window.removeEventListener('pointercancel', onUp);
                             hideScrubBadge();
                             hideSnapGuide();
-                            adjustMaxTimeframeAfterEdit(mode !== 'move' || state.isFittedH);
+                            if (mode === 'trim-right') {
+                                adjustMaxTimeframeAfterEdit(false, true);
+                            } else {
+                                adjustMaxTimeframeAfterEdit(mode !== 'move' || state.isFittedH);
+                            }
                             renderInspector();
                             renderTimeline();
                             renderPreview();
@@ -3158,7 +3164,8 @@
         function zoomHorizontal(factor) {
             const fitZ = getFitHorizontalZoom();
             const oldZ = state.timelineZoom;
-            const newZ = clamp(oldZ * factor, fitZ, 300);
+            const minZ = Math.max(0.02, Math.min(fitZ, oldZ));
+            const newZ = clamp(oldZ * factor, minZ, 300);
 
             const viewW = timelineViewport.clientWidth || 600;
             const phX = state.playhead * oldZ;
