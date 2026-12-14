@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Free Photo Color Transfer &amp; Mood Matcher – Online Color Grading Tool</title>
+    <meta name="description" content="Transfer the color palette and mood from any reference painting, film still, or photo onto your image in perceptual CIE Lab space. Preserve luminance, compare with a live before/after wipe, and export at full resolution—100% free and private in your browser." />
+    <link rel="canonical" href="https://colorwheel.app/tools/image-color-transfer/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://colorwheel.app/tools/image-color-transfer/" />
+    <meta property="og:title" content="Free Photo Color Transfer &amp; Mood Matcher – Online Color Grading Tool" />
+    <meta property="og:description" content="Match colors between two photos or copy the color grading of any painting or movie still in perceptual CIE Lab space. Instant split preview and full-resolution export." />
+    <meta property="og:site_name" content="Color Wheel" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Color Transfer &amp; Mood Matcher" />
+    <meta name="twitter:description" content="Copy color grading and mood from any reference photo or painting onto your image in CIE Lab space. Free, private, full-resolution export." />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Photo Color Transfer & Mood Matcher",
+          "url": "https://colorwheel.app/tools/image-color-transfer/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free client-side photo color transfer tool using Reinhard perceptual CIE Lab statistics to copy the color grading, atmosphere, and palette from a reference image onto a target photo with luminance preservation and full-resolution export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Photo Color Transfer & Mood Matcher",
+              "item": "https://colorwheel.app/tools/image-color-transfer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does CIE Lab photo color transfer work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The tool converts both your target photo and reference image into perceptual CIE Lab color space, which separates lightness (L*) from chromatic color channels (a* and b*). It then aligns the mean and standard deviation of the target's channels to match the reference, transferring mood and color harmony naturally."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does Luminance Transfer do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lowering Luminance Transfer to 0% locks your target photo's original lighting, shadows, and value structure while transferring only hue and color temperature from the reference image. Raising it blends the reference's brightness and tonal contrast as well."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All pixel analysis, CIE Lab color transfer, and full-resolution PNG/JPG exports run 100% locally in your browser using HTML5 Canvas. Your images never leave your device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can painters use this tool for color studies?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Painters can upload their own photo reference as the target and an Old Master painting or film still as the reference to test alternative color keys, warm/cool light setups, and limited palettes before painting."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Color Wheel" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #5C5C62;
+            --color-border: rgba(29, 29, 31, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation (50px) */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Full-Viewport Tool Workspace (Fits Exactly Below 50px Top Bar) === */
+        .tool-workspace {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        /* Left Canvas Stage */
+        .canvas-stage {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 18px 20px 14px;
+            gap: 12px;
+        }
+
+        .preview-frame {
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .preview-frame.is-dragover {
+            outline: 2px solid var(--color-text);
+            outline-offset: -4px;
+        }
+
+        .canvas-stack {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            max-height: 100%;
+            line-height: 0;
+        }
+
+        #preview-canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* Draggable Before/After Split Handle */
+        .split-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .split-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.55);
+            transform: translateX(-1px);
+            pointer-events: auto;
+            cursor: ew-resize;
+        }
+
+        .split-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 34px;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -1px;
+            border: 2px solid #FFFFFF;
+            cursor: ew-resize;
+            touch-action: none;
+        }
+
+        .split-badge {
+            position: absolute;
+            top: 12px;
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(29, 29, 31, 0.85);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 7px 12px;
+            pointer-events: none;
+        }
+
+        .split-badge.left {
+            left: 12px;
+        }
+
+        .split-badge.right {
+            right: 12px;
+        }
+
+        /* Stage Bottom Info & Palette Bar */
+        .stage-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .stage-hints {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 12.5px;
+            color: var(--color-text);
+        }
+
+        .stage-meta {
+            font-size: 12px;
+            color: var(--color-muted);
+        }
+
+        .palette-strip-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .palette-strip-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .palette-swatches {
+            display: flex;
+            gap: 4px;
+        }
+
+        .palette-chip {
+            all: unset;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            border: 1px solid rgba(29, 29, 31, 0.2);
+            transition: transform 0.12s ease;
+        }
+
+        .palette-chip:hover {
+            transform: translateY(-2px);
+        }
+
+        /* === Right Control Sidebar === */
+        .control-panel {
+            width: 376px;
+            flex-shrink: 0;
+            border-left: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            overflow-y: auto;
+            padding: 16px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-text);
+        }
+
+        .section-value {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-muted);
+        }
+
+        /* Image Input Cards (Target & Reference) */
+        .image-slots {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .image-slot {
+            display: flex;
+            flex-direction: column;
+            background-color: #FFFFFF;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+        }
+
+        .image-slot:hover,
+        .image-slot.is-dragover {
+            border-color: var(--color-text);
+        }
+
+        .slot-thumb-box {
+            width: 100%;
+            height: 78px;
+            background-color: #F3E4EF;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slot-thumb-box canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slot-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--color-text);
+            background-color: #FFFFFF;
+        }
+
+        .slot-badge {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        /* ColorWheel.app Flat Buttons (Generous Horizontal Padding) */
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 10px 16px;
+            min-height: 36px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .tool-button:hover {
+            background-color: #EBEBEB;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 11px 18px;
+        }
+
+        .tool-button.is-primary:hover {
+            background-color: #333336;
+        }
+
+        .tool-button.is-flex {
+            flex: 1 1 auto;
+        }
+
+        /* Preset Chips */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .preset-btn {
+            all: unset;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 14px;
+            min-height: 36px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .preset-btn:hover {
+            background-color: #EBEBEB;
+        }
+
+        .preset-btn.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .preset-dot {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        /* ColorWheel.app Flat Sliders */
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .slider-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider-val {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 2px;
+            background: var(--color-text);
+            outline: none;
+            margin: 10px 0 4px;
+            display: block;
+            border-radius: 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0;
+            border: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            font-size: 13.5px;
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 920px) {
+            .tool-workspace {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+
+            .canvas-stage {
+                height: 56vh;
+                min-height: 320px;
+                padding: 14px 14px 10px;
+            }
+
+            .control-panel {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow-y: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Full-Viewport Workspace -->
+    <main class="tool-workspace">
+
+        <!-- Left: Live Preview Canvas + Split Wipe -->
+        <section class="canvas-stage" aria-label="Color Transfer Preview">
+            <div id="preview-frame" class="preview-frame">
+                <div id="canvas-stack" class="canvas-stack">
+                    <canvas id="preview-canvas" aria-label="Color graded image preview"></canvas>
+                    <div id="split-overlay" class="split-overlay">
+                        <span id="badge-left" class="split-badge left">Original</span>
+                        <span id="badge-right" class="split-badge right">Graded</span>
+                        <div id="split-line" class="split-line" style="left: 50%;">
+                            <div id="split-handle" class="split-handle" role="slider" tabindex="0" aria-label="Before and after split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">&#9664;&#9654;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-footer">
+                <div class="stage-hints">
+                    <span>Drop a target photo onto the canvas, or drop a reference on the right &middot; Drag the divider to compare</span>
+                    <span id="stage-meta" class="stage-meta">1200 &times; 800 px &middot; Soft Lab Mode &middot; 100% Client-Side</span>
+                </div>
+                <div class="palette-strip-wrap">
+                    <span class="palette-strip-label">Reference Palette</span>
+                    <div id="ref-palette" class="palette-swatches" aria-label="Reference palette swatches"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Controls Sidebar -->
+        <aside class="control-panel" aria-label="Color Transfer Controls">
+
+            <!-- 1. Source Images -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <span class="section-title">Source Images</span>
+                    <span class="section-value">Click or Drop</span>
+                </div>
+
+                <div class="image-slots">
+                    <div id="target-slot" class="image-slot" role="button" tabindex="0" aria-label="Upload Target Photo">
+                        <div class="slot-thumb-box">
+                            <canvas id="target-thumb" width="240" height="150"></canvas>
+                        </div>
+                        <div class="slot-label-row">
+                            <span>Target</span>
+                            <span class="slot-badge">Upload</span>
+                        </div>
+                    </div>
+
+                    <div id="ref-slot" class="image-slot" role="button" tabindex="0" aria-label="Upload Reference Image">
+                        <div class="slot-thumb-box">
+                            <canvas id="ref-thumb" width="240" height="150"></canvas>
+                        </div>
+                        <div class="slot-label-row">
+                            <span>Reference</span>
+                            <span class="slot-badge">Upload</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-grid-2">
+                    <button id="swap-images-btn" class="tool-button" type="button">SWAP IMAGES</button>
+                    <button id="reset-settings-btn" class="tool-button" type="button">RESET</button>
+                </div>
+
+                <input type="file" id="target-file-input" accept="image/*" hidden />
+                <input type="file" id="ref-file-input" accept="image/*" hidden />
+            </div>
+
+            <!-- 2. Instant Reference Mood Presets -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <span class="section-title">Reference Moods</span>
+                    <span id="active-mood-label" class="section-value">Golden Hour</span>
+                </div>
+                <div class="preset-grid" id="mood-presets">
+                    <button class="preset-btn is-active" type="button" data-mood="golden">
+                        <span class="preset-dot" style="background: linear-gradient(135deg, #D97724, #3B2330);"></span>
+                        <span>Golden Hour</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-mood="teal-orange">
+                        <span class="preset-dot" style="background: linear-gradient(135deg, #0E5A6D, #E07A3F);"></span>
+                        <span>Teal &amp; Orange</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-mood="nocturne">
+                        <span class="preset-dot" style="background: linear-gradient(135deg, #102542, #4C7B9D);"></span>
+                        <span>Nocturne Blue</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-mood="vermeer">
+                        <span class="preset-dot" style="background: linear-gradient(135deg, #C99738, #1C3A5E);"></span>
+                        <span>Old Master</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-mood="nordic">
+                        <span class="preset-dot" style="background: linear-gradient(135deg, #8DA399, #D7E0DC);"></span>
+                        <span>Nordic Mist</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-mood="velvia">
+                        <span class="preset-dot" style="background: linear-gradient(135deg, #B52B65, #2F7D5B);"></span>
+                        <span>Vivid Film</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Transfer Mode & View -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <span class="section-title">Transfer Algorithm</span>
+                    <span id="mode-label" class="section-value">Soft Lab</span>
+                </div>
+                <div class="btn-grid-3" id="mode-buttons">
+                    <button class="tool-button is-active" type="button" data-mode="soft">SOFT LAB</button>
+                    <button class="tool-button" type="button" data-mode="exact">EXACT LAB</button>
+                    <button class="tool-button" type="button" data-mode="chroma">CHROMA</button>
+                </div>
+
+                <div class="section-header" style="margin-top: 4px;">
+                    <span class="section-title">Preview View</span>
+                </div>
+                <div class="btn-grid-3" id="view-buttons">
+                    <button class="tool-button is-active" type="button" data-view="split">SPLIT WIPE</button>
+                    <button class="tool-button" type="button" data-view="result">RESULT</button>
+                    <button class="tool-button" type="button" data-view="original">ORIGINAL</button>
+                </div>
+            </div>
+
+            <!-- 4. Grading Sliders -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <span class="section-title">Fine-Tune Grade</span>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label-row">
+                        <label for="strength-slider">Transfer Strength</label>
+                        <span id="strength-val" class="slider-val">85%</span>
+                    </div>
+                    <input type="range" id="strength-slider" class="slider" min="0" max="100" step="1" value="85" />
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label-row">
+                        <label for="luma-slider">Luminance Transfer</label>
+                        <span id="luma-val" class="slider-val">40%</span>
+                    </div>
+                    <input type="range" id="luma-slider" class="slider" min="0" max="100" step="1" value="40" />
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label-row">
+                        <label for="chroma-slider">Color Vibrance</label>
+                        <span id="chroma-val" class="slider-val">100%</span>
+                    </div>
+                    <input type="range" id="chroma-slider" class="slider" min="0" max="160" step="1" value="100" />
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label-row">
+                        <label for="temp-slider">Warmth Shift</label>
+                        <span id="temp-val" class="slider-val">0</span>
+                    </div>
+                    <input type="range" id="temp-slider" class="slider" min="-30" max="30" step="1" value="0" />
+                </div>
+            </div>
+
+            <!-- 5. Export -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <span class="section-title">Full-Resolution Export</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button id="download-png-btn" class="tool-button is-primary" type="button">EXPORT PNG</button>
+                    <button id="download-jpg-btn" class="tool-button" type="button">EXPORT JPG</button>
+                </div>
+                <button id="download-split-btn" class="tool-button" type="button" style="width: 100%;">EXPORT BEFORE / AFTER</button>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Photo Color Transfer &amp; Mood Matcher – Copy Color Grading in CIE Lab</h1>
+            <p>
+                Match the color palette, atmosphere, and tonal mood of any reference image—whether a classic oil painting, cinema still, or golden-hour photograph—onto your own photo in seconds. This tool runs a perceptual <strong>Reinhard CIE Lab color transfer</strong> algorithm directly in your browser, giving you real-time control over transfer strength, luminance preservation, vibrance, and warmth with zero server uploads.
+            </p>
+
+            <h2>How Perceptual CIE Lab Color Transfer Works</h2>
+            <p>
+                Unlike basic RGB filters that muddy highlights and distort skin tones, <strong>CIE Lab color space</strong> separates brightness (<code>L*</code>) from the two chromatic axes: green–red (<code>a*</code>) and blue–yellow (<code>b*</code>). By computing the statistical mean and spread of each channel in both your target and reference images, the tool remaps your photo's color distribution to harmonize with the reference while preserving fine edges and texture.
+            </p>
+
+            <h2>Choosing the Right Transfer Mode</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>How It Behaves</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Soft Lab</strong></td>
+                        <td>Clamps extreme contrast ratios between target and reference</td>
+                        <td>Natural photography, portraits, and matching mismatched lighting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exact Lab</strong></td>
+                        <td>Full Reinhard mean &amp; standard deviation matching across <code>L*a*b*</code></td>
+                        <td>Dramatic stylized color grading, film looks, and bold painterly palettes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chroma Only</strong></td>
+                        <td>Transfers only <code>a*</code> and <code>b*</code> hue/saturation while locking original values</td>
+                        <td>Keeping your exact shadow/highlight structure intact while shifting color key</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Tips for Painters, Designers &amp; Photographers</h2>
+            <ul>
+                <li><strong>Test Painting Color Keys:</strong> Upload your reference photo as the Target and an Old Master painting as the Reference to preview how a warm ochre, nocturne blue, or limited palette transforms your composition.</li>
+                <li><strong>Preserve Natural Lighting:</strong> If your reference image is much darker or brighter than your target photo, lower <strong>Luminance Transfer</strong> to <code>0%–25%</code> so your photo keeps its original exposure.</li>
+                <li><strong>Copy the Extracted Swatches:</strong> Click any color chip in the <strong>Reference Palette</strong> bar under the canvas to copy its HEX code straight to your clipboard.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I match the color of two photos online?</h3>
+            <p>
+                Click the <strong>Target</strong> thumbnail (or drag a photo onto the main canvas) to load the image you want to edit, then click <strong>Reference</strong> to upload the photo whose colors you want to copy. Drag the split wipe divider to compare before and after, then click <strong>Export PNG</strong> or <strong>Export JPG</strong> to download at full resolution.
+            </p>
+
+            <h3>Does this tool reduce my image resolution?</h3>
+            <p>
+                No. While the interactive preview renders quickly for smooth real-time sliders, clicking <strong>Export PNG</strong> or <strong>Export JPG</strong> processes and saves your Target image at its full native pixel dimensions.
+            </p>
+
+            <h3>Are my uploaded photos private?</h3>
+            <p>
+                Yes. Everything runs 100% locally in your web browser using JavaScript and HTML5 Canvas. No images are ever sent to or stored on an external server.
+            </p>
+
+            <h2>Explore More Free Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/tools/image-color-replacer/" class="link-button">Image Color Replacer</a>
+                <a href="/tools/duotone-generator/" class="link-button">Duotone Generator</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan Value Study</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/tools/color-harmony-calculator/" class="link-button">Color Harmony Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const MAX_PREVIEW_DIM = 1100;
+        const STATS_DIM = 220;
+
+        /* === State === */
+        const state = {
+            targetSource: null,     // HTMLCanvasElement or HTMLImageElement (full res)
+            refSource: null,        // HTMLCanvasElement or HTMLImageElement
+            targetPreviewData: null,// ImageData at preview resolution
+            gradedPreviewData: null,// ImageData at preview resolution
+            previewWidth: 0,
+            previewHeight: 0,
+            targetStats: null,
+            refStats: null,
+            mode: 'soft',           // 'soft' | 'exact' | 'chroma'
+            view: 'split',          // 'split' | 'result' | 'original'
+            splitPos: 0.5,          // 0..1
+            strength: 0.85,
+            lumaTransfer: 0.40,
+            chromaScale: 1.00,
+            warmthShift: 0,
+            activeMood: 'golden'
+        };
+
+        /* === DOM Elements === */
+        const previewFrame = document.getElementById('preview-frame');
+        const previewCanvas = document.getElementById('preview-canvas');
+        const previewCtx = previewCanvas.getContext('2d', { willReadFrequently: true });
+        const splitOverlay = document.getElementById('split-overlay');
+        const splitLine = document.getElementById('split-line');
+        const splitHandle = document.getElementById('split-handle');
+        const badgeLeft = document.getElementById('badge-left');
+        const badgeRight = document.getElementById('badge-right');
+        const stageMeta = document.getElementById('stage-meta');
+        const refPaletteEl = document.getElementById('ref-palette');
+
+        const targetSlot = document.getElementById('target-slot');
+        const refSlot = document.getElementById('ref-slot');
+        const targetThumb = document.getElementById('target-thumb');
+        const refThumb = document.getElementById('ref-thumb');
+        const targetFileInput = document.getElementById('target-file-input');
+        const refFileInput = document.getElementById('ref-file-input');
+
+        const strengthSlider = document.getElementById('strength-slider');
+        const lumaSlider = document.getElementById('luma-slider');
+        const chromaSlider = document.getElementById('chroma-slider');
+        const tempSlider = document.getElementById('temp-slider');
+        const strengthVal = document.getElementById('strength-val');
+        const lumaVal = document.getElementById('luma-val');
+        const chromaVal = document.getElementById('chroma-val');
+        const tempVal = document.getElementById('temp-val');
+        const modeLabel = document.getElementById('mode-label');
+        const activeMoodLabel = document.getElementById('active-mood-label');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+        }
+
+        function clamp(v, min, max) {
+            return v < min ? min : (v > max ? max : v);
+        }
+
+        /* === Fast sRGB <-> CIE Lab Lookup Tables & Math === */
+        const SRGB_TO_LIN = new Float32Array(256);
+        for (let i = 0; i < 256; i++) {
+            const c = i / 255;
+            SRGB_TO_LIN[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function linToSrgbByte(c) {
+            if (c <= 0) return 0;
+            if (c >= 1) return 255;
+            const s = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+            return Math.round(clamp(s, 0, 1) * 255);
+        }
+
+        function labF(t) {
+            return t > 0.008856451679 ? Math.cbrt(t) : (7.787037037 * t + 0.1379310345);
+        }
+
+        function labFInv(t) {
+            const t3 = t * t * t;
+            return t3 > 0.008856451679 ? t3 : (t - 0.1379310345) / 7.787037037;
+        }
+
+        function rgbToLab(r, g, b, out) {
+            const lr = SRGB_TO_LIN[r];
+            const lg = SRGB_TO_LIN[g];
+            const lb = SRGB_TO_LIN[b];
+            // D65 reference white: Xn = 0.95047, Yn = 1.0, Zn = 1.08883
+            const x = (0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb) / 0.95047;
+            const y = (0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb);
+            const z = (0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb) / 1.08883;
+
+            const fx = labF(x);
+            const fy = labF(y);
+            const fz = labF(z);
+
+            out[0] = 116 * fy - 16;
+            out[1] = 500 * (fx - fy);
+            out[2] = 200 * (fy - fz);
+        }
+
+        function labToRgb(L, a, b, out) {
+            const fy = (L + 16) / 116;
+            const fx = fy + a / 500;
+            const fz = fy - b / 200;
+
+            const x = 0.95047 * labFInv(fx);
+            const y = labFInv(fy);
+            const z = 1.08883 * labFInv(fz);
+
+            const lr =  3.2404542 * x - 1.5371385 * y - 0.4985314 * z;
+            const lg = -0.9692660 * x + 1.8760108 * y + 0.0415560 * z;
+            const lb =  0.0556434 * x - 0.2040259 * y + 1.0572252 * z;
+
+            out[0] = linToSrgbByte(lr);
+            out[1] = linToSrgbByte(lg);
+            out[2] = linToSrgbByte(lb);
+        }
+
+        /* === Compute Lab Mean & StdDev + Extract 5-Color Reference Palette === */
+        function getSourceDims(src) {
+            return {
+                w: src.naturalWidth || src.width,
+                h: src.naturalHeight || src.height
+            };
+        }
+
+        function computeLabStats(src) {
+            const { w, h } = getSourceDims(src);
+            const scale = Math.min(1, STATS_DIM / Math.max(w, h));
+            const sw = Math.max(1, Math.round(w * scale));
+            const sh = Math.max(1, Math.round(h * scale));
+
+            const c = document.createElement('canvas');
+            c.width = sw;
+            c.height = sh;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(src, 0, 0, sw, sh);
+            const data = ctx.getImageData(0, 0, sw, sh).data;
+
+            const n = sw * sh;
+            const labBuf = new Float32Array(n * 3);
+            const tmp = [0, 0, 0];
+            let sumL = 0, sumA = 0, sumB = 0;
+
+            for (let i = 0, p = 0; i < data.length; i += 4, p += 3) {
+                rgbToLab(data[i], data[i + 1], data[i + 2], tmp);
+                labBuf[p] = tmp[0];
+                labBuf[p + 1] = tmp[1];
+                labBuf[p + 2] = tmp[2];
+                sumL += tmp[0];
+                sumA += tmp[1];
+                sumB += tmp[2];
+            }
+
+            const meanL = sumL / n;
+            const meanA = sumA / n;
+            const meanB = sumB / n;
+
+            let varL = 0, varA = 0, varB = 0;
+            for (let p = 0; p < labBuf.length; p += 3) {
+                const dL = labBuf[p] - meanL;
+                const dA = labBuf[p + 1] - meanA;
+                const dB = labBuf[p + 2] - meanB;
+                varL += dL * dL;
+                varA += dA * dA;
+                varB += dB * dB;
+            }
+
+            return {
+                meanL,
+                meanA,
+                meanB,
+                stdL: Math.max(Math.sqrt(varL / n), 1.0),
+                stdA: Math.max(Math.sqrt(varA / n), 1.0),
+                stdB: Math.max(Math.sqrt(varB / n), 1.0),
+                palette: extractSimplePalette(data, 5)
+            };
+        }
+
+        function extractSimplePalette(data, count) {
+            // Fast 5-bin luminance-sorted representative color sampling
+            const buckets = Array.from({ length: count }, () => ({ r: 0, g: 0, b: 0, c: 0 }));
+            for (let i = 0; i < data.length; i += 16) {
+                const r = data[i], g = data[i + 1], b = data[i + 2];
+                const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                const idx = Math.min(count - 1, Math.floor(lum * count));
+                buckets[idx].r += r;
+                buckets[idx].g += g;
+                buckets[idx].b += b;
+                buckets[idx].c += 1;
+            }
+            return buckets
+                .filter(b => b.c > 0)
+                .map(b => {
+                    const r = Math.round(b.r / b.c);
+                    const g = Math.round(b.g / b.c);
+                    const bl = Math.round(b.b / b.c);
+                    return '#' + [r, g, bl].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+                });
+        }
+
+        /* === Apply Color Transfer to an ImageData Buffer === */
+        function applyColorTransfer(srcImageData, tStats, rStats) {
+            const src = srcImageData.data;
+            const out = new ImageData(srcImageData.width, srcImageData.height);
+            const dst = out.data;
+
+            let ratioL = rStats.stdL / tStats.stdL;
+            let ratioA = rStats.stdA / tStats.stdA;
+            let ratioB = rStats.stdB / tStats.stdB;
+
+            if (state.mode === 'soft') {
+                ratioL = clamp(ratioL, 0.55, 1.55);
+                ratioA = clamp(ratioA, 0.45, 1.85);
+                ratioB = clamp(ratioB, 0.45, 1.85);
+            }
+
+            const effLuma = state.mode === 'chroma' ? 0 : state.lumaTransfer;
+            const strength = state.strength;
+            const chromaScale = state.chromaScale;
+            const warmth = state.warmthShift;
+
+            const lab = [0, 0, 0];
+            const rgb = [0, 0, 0];
+
+            for (let i = 0; i < src.length; i += 4) {
+                const r0 = src[i];
+                const g0 = src[i + 1];
+                const b0 = src[i + 2];
+                const a0 = src[i + 3];
+
+                rgbToLab(r0, g0, b0, lab);
+
+                const mappedL = (lab[0] - tStats.meanL) * ratioL + rStats.meanL;
+                const mappedA = (lab[1] - tStats.meanA) * ratioA + rStats.meanA;
+                const mappedB = (lab[2] - tStats.meanB) * ratioB + rStats.meanB;
+
+                const newL = clamp(lab[0] + (mappedL - lab[0]) * effLuma, 0, 100);
+                const newA = (mappedA + warmth * 0.22) * chromaScale;
+                const newB = (mappedB + warmth * 0.85) * chromaScale;
+
+                labToRgb(newL, newA, newB, rgb);
+
+                dst[i]     = Math.round(r0 + (rgb[0] - r0) * strength);
+                dst[i + 1] = Math.round(g0 + (rgb[1] - g0) * strength);
+                dst[i + 2] = Math.round(b0 + (rgb[2] - b0) * strength);
+                dst[i + 3] = a0;
+            }
+
+            return out;
+        }
+
+        /* === Procedural Demo Target & Built-in Reference Moods === */
+        function createDemoTargetCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 1200;
+            c.height = 800;
+            const ctx = c.getContext('2d');
+
+            // Sky gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, 500);
+            sky.addColorStop(0, '#5B8FB9');
+            sky.addColorStop(0.55, '#B6D0E2');
+            sky.addColorStop(1, '#F2E8CF');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, 1200, 800);
+
+            // Sun glow
+            const sun = ctx.createRadialGradient(840, 270, 15, 840, 270, 240);
+            sun.addColorStop(0, 'rgba(255, 252, 235, 0.95)');
+            sun.addColorStop(0.3, 'rgba(255, 232, 185, 0.45)');
+            sun.addColorStop(1, 'rgba(255, 232, 185, 0)');
+            ctx.fillStyle = sun;
+            ctx.fillRect(0, 0, 1200, 800);
+
+            // Distant mountains
+            ctx.fillStyle = '#738FA7';
+            ctx.beginPath();
+            ctx.moveTo(0, 480);
+            ctx.lineTo(180, 320);
+            ctx.lineTo(390, 410);
+            ctx.lineTo(620, 285);
+            ctx.lineTo(860, 420);
+            ctx.lineTo(1060, 340);
+            ctx.lineTo(1200, 430);
+            ctx.lineTo(1200, 540);
+            ctx.lineTo(0, 540);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mid hills
+            ctx.fillStyle = '#4A6B5D';
+            ctx.beginPath();
+            ctx.moveTo(0, 520);
+            ctx.quadraticCurveTo(260, 420, 520, 495);
+            ctx.quadraticCurveTo(820, 575, 1200, 465);
+            ctx.lineTo(1200, 580);
+            ctx.lineTo(0, 580);
+            ctx.closePath();
+            ctx.fill();
+
+            // Lake reflection
+            const water = ctx.createLinearGradient(0, 540, 0, 800);
+            water.addColorStop(0, '#8BAEC2');
+            water.addColorStop(0.5, '#587B8C');
+            water.addColorStop(1, '#2D4350');
+            ctx.fillStyle = water;
+            ctx.fillRect(0, 540, 1200, 260);
+
+            // Sun reflection ripples
+            for (let i = 0; i < 24; i++) {
+                const y = 555 + i * 9;
+                const w = 160 - i * 4.5 + Math.sin(i * 1.7) * 28;
+                ctx.fillStyle = `rgba(255, 240, 200, ${0.38 - i * 0.012})`;
+                ctx.fillRect(840 - w / 2, y, w, 4);
+            }
+
+            // Foreground ridge + trees
+            ctx.fillStyle = '#2A3F38';
+            ctx.beginPath();
+            ctx.moveTo(0, 620);
+            ctx.quadraticCurveTo(220, 560, 430, 650);
+            ctx.lineTo(430, 800);
+            ctx.lineTo(0, 800);
+            ctx.closePath();
+            ctx.fill();
+
+            const trees = [
+                [85, 610, 110], [160, 590, 130], [235, 615, 95], [310, 640, 80]
+            ];
+            ctx.fillStyle = '#1D2D27';
+            trees.forEach(([x, y, h]) => {
+                ctx.beginPath();
+                ctx.moveTo(x, y - h);
+                ctx.lineTo(x - h * 0.28, y);
+                ctx.lineTo(x + h * 0.28, y);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            return c;
+        }
+
+        const MOOD_PRESETS = {
+            golden: {
+                name: 'Golden Hour',
+                colors: ['#2C1A29', '#7A332E', '#C96828', '#F2A949', '#FCE2A6']
+            },
+            'teal-orange': {
+                name: 'Teal & Orange',
+                colors: ['#0B2530', '#114B5F', '#2B7A8C', '#D97236', '#F4C08A']
+            },
+            nocturne: {
+                name: 'Nocturne Blue',
+                colors: ['#0B1526', '#162C4E', '#2A4E78', '#5E84A8', '#B7CFE0']
+            },
+            vermeer: {
+                name: 'Old Master',
+                colors: ['#1E1916', '#333C4A', '#6E5A3B', '#C49A45', '#E8D8B5']
+            },
+            nordic: {
+                name: 'Nordic Mist',
+                colors: ['#3C4946', '#677B75', '#95A8A1', '#C4D0CB', '#E6ECE9']
+            },
+            velvia: {
+                name: 'Vivid Film',
+                colors: ['#1E132A', '#6D2256', '#2B6E57', '#C84B58', '#F2C166']
+            }
+        };
+
+        function createMoodCanvas(moodKey) {
+            const preset = MOOD_PRESETS[moodKey] || MOOD_PRESETS.golden;
+            const c = document.createElement('canvas');
+            c.width = 240;
+            c.height = 150;
+            const ctx = c.getContext('2d');
+
+            const g = ctx.createLinearGradient(0, 0, 240, 150);
+            preset.colors.forEach((col, idx) => {
+                g.addColorStop(idx / (preset.colors.length - 1), col);
+            });
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 240, 150);
+
+            // Add organic tonal blobs for richer Lab variance
+            const spots = [
+                [55, 45, 70, preset.colors[4]],
+                [185, 105, 85, preset.colors[1]],
+                [140, 35, 60, preset.colors[3]],
+                [40, 120, 65, preset.colors[0]]
+            ];
+            spots.forEach(([x, y, r, col]) => {
+                const rg = ctx.createRadialGradient(x, y, 4, x, y, r);
+                rg.addColorStop(0, col);
+                rg.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.globalAlpha = 0.65;
+                ctx.fillStyle = rg;
+                ctx.fillRect(0, 0, 240, 150);
+            });
+            ctx.globalAlpha = 1;
+            return c;
+        }
+
+        /* === Rendering Pipeline === */
+        function drawThumb(canvasEl, src) {
+            const ctx = canvasEl.getContext('2d');
+            const { w, h } = getSourceDims(src);
+            const cw = canvasEl.width;
+            const ch = canvasEl.height;
+            const scale = Math.max(cw / w, ch / h);
+            const dw = w * scale;
+            const dh = h * scale;
+            ctx.clearRect(0, 0, cw, ch);
+            ctx.drawImage(src, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        }
+
+        function renderRefPalette(colors) {
+            refPaletteEl.innerHTML = '';
+            colors.forEach(hex => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'palette-chip';
+                btn.style.backgroundColor = hex;
+                btn.title = `Copy ${hex}`;
+                btn.setAttribute('aria-label', `Copy color ${hex}`);
+                btn.addEventListener('click', () => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(hex).then(() => showToast(`Copied ${hex}`));
+                    } else {
+                        showToast(hex);
+                    }
+                });
+                refPaletteEl.appendChild(btn);
+            });
+        }
+
+        function prepareTargetPreview() {
+            const { w, h } = getSourceDims(state.targetSource);
+            const scale = Math.min(1, MAX_PREVIEW_DIM / Math.max(w, h));
+            state.previewWidth = Math.max(1, Math.round(w * scale));
+            state.previewHeight = Math.max(1, Math.round(h * scale));
+
+            previewCanvas.width = state.previewWidth;
+            previewCanvas.height = state.previewHeight;
+
+            const off = document.createElement('canvas');
+            off.width = state.previewWidth;
+            off.height = state.previewHeight;
+            const octx = off.getContext('2d', { willReadFrequently: true });
+            octx.drawImage(state.targetSource, 0, 0, state.previewWidth, state.previewHeight);
+            state.targetPreviewData = octx.getImageData(0, 0, state.previewWidth, state.previewHeight);
+            state.targetStats = computeLabStats(state.targetSource);
+            drawThumb(targetThumb, state.targetSource);
+        }
+
+        function prepareRef() {
+            state.refStats = computeLabStats(state.refSource);
+            drawThumb(refThumb, state.refSource);
+            renderRefPalette(state.refStats.palette);
+        }
+
+        function recomputeGrade() {
+            if (!state.targetPreviewData || !state.targetStats || !state.refStats) return;
+            state.gradedPreviewData = applyColorTransfer(state.targetPreviewData, state.targetStats, state.refStats);
+            renderPreviewComposite();
+            updateMetaText();
+        }
+
+        function renderPreviewComposite() {
+            if (!state.targetPreviewData || !state.gradedPreviewData) return;
+            const w = state.previewWidth;
+            const h = state.previewHeight;
+
+            if (state.view === 'original') {
+                previewCtx.putImageData(state.targetPreviewData, 0, 0);
+                splitOverlay.style.display = 'none';
+                return;
+            }
+
+            if (state.view === 'result') {
+                previewCtx.putImageData(state.gradedPreviewData, 0, 0);
+                splitOverlay.style.display = 'none';
+                return;
+            }
+
+            // Split Wipe mode
+            splitOverlay.style.display = 'block';
+            const splitX = Math.round(w * state.splitPos);
+            previewCtx.putImageData(state.gradedPreviewData, 0, 0);
+            if (splitX > 0) {
+                previewCtx.putImageData(state.targetPreviewData, 0, 0, 0, 0, splitX, h);
+            }
+
+            const pct = (state.splitPos * 100).toFixed(2) + '%';
+            splitLine.style.left = pct;
+            splitHandle.setAttribute('aria-valuenow', Math.round(state.splitPos * 100));
+            badgeLeft.style.opacity = state.splitPos > 0.14 ? '1' : '0';
+            badgeRight.style.opacity = state.splitPos < 0.86 ? '1' : '0';
+        }
+
+        function updateMetaText() {
+            const { w, h } = getSourceDims(state.targetSource);
+            const modeText = state.mode === 'soft' ? 'Soft Lab' : (state.mode === 'exact' ? 'Exact Lab' : 'Chroma Only');
+            stageMeta.textContent = `${w} × ${h} px · ${modeText} · 100% Client-Side`;
+        }
+
+        /* === Image Loading Helpers === */
+        function loadImageFile(file, role) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                if (role === 'target') {
+                    state.targetSource = img;
+                    prepareTargetPreview();
+                    recomputeGrade();
+                    showToast('Target photo loaded');
+                } else {
+                    state.refSource = img;
+                    state.activeMood = null;
+                    document.querySelectorAll('#mood-presets .preset-btn').forEach(b => b.classList.remove('is-active'));
+                    activeMoodLabel.textContent = 'Custom Image';
+                    prepareRef();
+                    recomputeGrade();
+                    showToast('Reference image loaded');
+                }
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file');
+            };
+            img.src = url;
+        }
+
+        /* === Full-Resolution Export === */
+        function exportFullRes(format, isSplitExport) {
+            if (!state.targetSource || !state.targetStats || !state.refStats) return;
+            const { w, h } = getSourceDims(state.targetSource);
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = w;
+            outCanvas.height = h;
+            const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+            outCtx.drawImage(state.targetSource, 0, 0, w, h);
+
+            const origData = outCtx.getImageData(0, 0, w, h);
+            const gradedData = applyColorTransfer(origData, state.targetStats, state.refStats);
+
+            if (isSplitExport) {
+                const splitX = Math.round(w * state.splitPos);
+                outCtx.putImageData(gradedData, 0, 0);
+                if (splitX > 0) {
+                    outCtx.putImageData(origData, 0, 0, 0, 0, splitX, h);
+                }
+                outCtx.fillStyle = '#FFFFFF';
+                outCtx.fillRect(splitX - 2, 0, 4, h);
+            } else {
+                outCtx.putImageData(gradedData, 0, 0);
+            }
+
+            const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+            const ext = format === 'jpg' ? 'jpg' : 'png';
+            const suffix = isSplitExport ? 'before-after' : 'color-transfer';
+            outCanvas.toBlob((blob) => {
+                if (!blob) return;
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `colorwheel-${suffix}-${w}x${h}.${ext}`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+                showToast(`Exported ${w}×${h} ${ext.toUpperCase()}`);
+            }, mime, 0.94);
+        }
+
+        /* === Split Divider Dragging === */
+        let isDraggingSplit = false;
+        function updateSplitFromClientX(clientX) {
+            const rect = previewCanvas.getBoundingClientRect();
+            if (rect.width <= 0) return;
+            state.splitPos = clamp((clientX - rect.left) / rect.width, 0.02, 0.98);
+            renderPreviewComposite();
+        }
+
+        splitLine.addEventListener('pointerdown', (e) => {
+            isDraggingSplit = true;
+            splitLine.setPointerCapture(e.pointerId);
+            updateSplitFromClientX(e.clientX);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDraggingSplit) return;
+            updateSplitFromClientX(e.clientX);
+        });
+
+        window.addEventListener('pointerup', () => {
+            isDraggingSplit = false;
+        });
+
+        splitHandle.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                state.splitPos = clamp(state.splitPos - 0.04, 0.02, 0.98);
+                renderPreviewComposite();
+            } else if (e.key === 'ArrowRight') {
+                state.splitPos = clamp(state.splitPos + 0.04, 0.02, 0.98);
+                renderPreviewComposite();
+            }
+        });
+
+        /* === Event Listeners === */
+        targetSlot.addEventListener('click', () => targetFileInput.click());
+        refSlot.addEventListener('click', () => refFileInput.click());
+        targetSlot.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); targetFileInput.click(); } });
+        refSlot.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); refFileInput.click(); } });
+
+        targetFileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadImageFile(e.target.files[0], 'target');
+            e.target.value = '';
+        });
+
+        refFileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) loadImageFile(e.target.files[0], 'ref');
+            e.target.value = '';
+        });
+
+        // Drag & Drop helper
+        function bindDropZone(el, role) {
+            el.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                el.classList.add('is-dragover');
+            });
+            el.addEventListener('dragleave', () => el.classList.remove('is-dragover'));
+            el.addEventListener('drop', (e) => {
+                e.preventDefault();
+                el.classList.remove('is-dragover');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    loadImageFile(e.dataTransfer.files[0], role);
+                }
+            });
+        }
+        bindDropZone(previewFrame, 'target');
+        bindDropZone(targetSlot, 'target');
+        bindDropZone(refSlot, 'ref');
+
+        // Paste target image from clipboard
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    loadImageFile(item.getAsFile(), 'target');
+                    break;
+                }
+            }
+        });
+
+        // Swap Target & Reference
+        document.getElementById('swap-images-btn').addEventListener('click', () => {
+            const tmp = state.targetSource;
+            state.targetSource = state.refSource;
+            state.refSource = tmp;
+            state.activeMood = null;
+            document.querySelectorAll('#mood-presets .preset-btn').forEach(b => b.classList.remove('is-active'));
+            activeMoodLabel.textContent = 'Swapped';
+            prepareTargetPreview();
+            prepareRef();
+            recomputeGrade();
+            showToast('Swapped target & reference');
+        });
+
+        // Reset sliders
+        document.getElementById('reset-settings-btn').addEventListener('click', () => {
+            state.strength = 0.85;
+            state.lumaTransfer = 0.40;
+            state.chromaScale = 1.00;
+            state.warmthShift = 0;
+            strengthSlider.value = 85;
+            lumaSlider.value = 40;
+            chromaSlider.value = 100;
+            tempSlider.value = 0;
+            strengthVal.textContent = '85%';
+            lumaVal.textContent = '40%';
+            chromaVal.textContent = '100%';
+            tempVal.textContent = '0';
+            recomputeGrade();
+            showToast('Settings reset');
+        });
+
+        // Mood Presets
+        document.querySelectorAll('#mood-presets .preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mood = btn.dataset.mood;
+                document.querySelectorAll('#mood-presets .preset-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+                state.activeMood = mood;
+                activeMoodLabel.textContent = MOOD_PRESETS[mood].name;
+                state.refSource = createMoodCanvas(mood);
+                prepareRef();
+                recomputeGrade();
+            });
+        });
+
+        // Mode Buttons
+        document.querySelectorAll('#mode-buttons .tool-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.mode = btn.dataset.mode;
+                document.querySelectorAll('#mode-buttons .tool-button').forEach(b => b.classList.toggle('is-active', b === btn));
+                modeLabel.textContent = state.mode === 'soft' ? 'Soft Lab' : (state.mode === 'exact' ? 'Exact Lab' : 'Chroma Only');
+                lumaSlider.disabled = state.mode === 'chroma';
+                lumaSlider.style.opacity = state.mode === 'chroma' ? '0.35' : '1';
+                recomputeGrade();
+            });
+        });
+
+        // View Buttons
+        document.querySelectorAll('#view-buttons .tool-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.view = btn.dataset.view;
+                document.querySelectorAll('#view-buttons .tool-button').forEach(b => b.classList.toggle('is-active', b === btn));
+                renderPreviewComposite();
+            });
+        });
+
+        // Sliders (throttled via requestAnimationFrame for smooth real-time dragging)
+        let rafPending = false;
+        function scheduleRecompute() {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                recomputeGrade();
+            });
+        }
+
+        strengthSlider.addEventListener('input', () => {
+            state.strength = parseInt(strengthSlider.value, 10) / 100;
+            strengthVal.textContent = `${strengthSlider.value}%`;
+            scheduleRecompute();
+        });
+
+        lumaSlider.addEventListener('input', () => {
+            state.lumaTransfer = parseInt(lumaSlider.value, 10) / 100;
+            lumaVal.textContent = `${lumaSlider.value}%`;
+            scheduleRecompute();
+        });
+
+        chromaSlider.addEventListener('input', () => {
+            state.chromaScale = parseInt(chromaSlider.value, 10) / 100;
+            chromaVal.textContent = `${chromaSlider.value}%`;
+            scheduleRecompute();
+        });
+
+        tempSlider.addEventListener('input', () => {
+            state.warmthShift = parseInt(tempSlider.value, 10);
+            tempVal.textContent = state.warmthShift > 0 ? `+${state.warmthShift}` : String(state.warmthShift);
+            scheduleRecompute();
+        });
+
+        // Export Buttons
+        document.getElementById('download-png-btn').addEventListener('click', () => exportFullRes('png', false));
+        document.getElementById('download-jpg-btn').addEventListener('click', () => exportFullRes('jpg', false));
+        document.getElementById('download-split-btn').addEventListener('click', () => exportFullRes('png', true));
+
+        /* === Init === */
+        state.targetSource = createDemoTargetCanvas();
+        state.refSource = createMoodCanvas('golden');
+        prepareTargetPreview();
+        prepareRef();
+        recomputeGrade();
+    })();
+    </script>
+</body>
+</html>
