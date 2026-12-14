@@ -948,8 +948,9 @@
         }
 
         .timeline-bottom-expander {
-            flex: 0 0 14px;
-            height: 14px;
+            flex: 0 0 auto;
+            padding: 8px 12px;
+            line-height: 1.2;
             background-color: var(--color-surface-subtle);
             border-top: 1px solid var(--color-border);
             border-bottom: 1px solid var(--color-border);
@@ -1208,17 +1209,79 @@
             top: 0;
             bottom: 0;
             pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .clip-trans-indicator.in { left: 0; }
+        .clip-trans-indicator.out { right: 0; }
+
+        .clip-trans-indicator svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Draggable Fade-In / Fade-Out Duration Handles on Clip Ramp */
+        .clip-fade-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 14px;
+            cursor: ew-resize;
+            z-index: 7;
+            touch-action: none;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 2px;
+        }
+
+        .clip-fade-handle.in {
+            transform: translateX(-50%);
+        }
+
+        .clip-fade-handle.out {
+            transform: translateX(50%);
+        }
+
+        .clip-fade-handle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.45);
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.12s;
+            pointer-events: none;
+        }
+
+        .clip-fade-handle::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            border: 1.5px solid #1D1D1F;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+            transition: transform 0.12s, background-color 0.12s;
+            pointer-events: none;
+            position: relative;
             z-index: 1;
         }
 
-        .clip-trans-indicator.in {
-            left: 0;
-            background: linear-gradient(90deg, rgba(255,255,255,0.4), transparent);
+        .clip-fade-handle:hover::before,
+        .clip-fade-handle.is-dragging::before {
+            opacity: 1;
         }
 
-        .clip-trans-indicator.out {
-            right: 0;
-            background: linear-gradient(270deg, rgba(255,255,255,0.4), transparent);
+        .clip-fade-handle:hover::after,
+        .clip-fade-handle.is-dragging::after {
+            transform: scale(1.25);
+            background-color: #FFFFFF;
         }
 
         /* On-Clip Interactive Fade In / Fade Out Buttons */
@@ -1245,8 +1308,8 @@
             touch-action: none;
         }
 
-        .clip-fade-btn.in { left: 14px; }
-        .clip-fade-btn.out { right: 14px; }
+        .clip-fade-btn.in { left: 4px; }
+        .clip-fade-btn.out { right: 4px; }
 
         .timeline-clip:hover .clip-fade-btn,
         .timeline-clip.is-selected .clip-fade-btn,
@@ -1264,39 +1327,6 @@
             color: var(--color-text);
             border-color: #FFFFFF;
         }
-
-        .clip-handle {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 12px;
-            cursor: ew-resize;
-            background: rgba(255, 255, 255, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            touch-action: none;
-            z-index: 5;
-            transition: background-color 0.12s;
-        }
-
-        .clip-handle:hover,
-        .timeline-clip.is-selected .clip-handle {
-            background: rgba(255, 255, 255, 0.28);
-        }
-
-        .clip-handle::after {
-            content: '';
-            width: 1.5px;
-            height: 11px;
-            background-color: rgba(255, 255, 255, 0.92);
-            box-shadow: 3px 0 0 rgba(255, 255, 255, 0.5);
-            margin-right: 3px;
-            pointer-events: none;
-        }
-
-        .clip-handle.left { left: 0; }
-        .clip-handle.right { right: 0; }
 
         /* Gentle Magnetic Snap Guide Line */
         .timeline-snap-guide {
@@ -1361,7 +1391,7 @@
             display: none;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             padding: 24px;
             overflow-y: auto;
         }
@@ -1377,12 +1407,21 @@
         .export-card {
             width: 100%;
             max-width: 560px;
+            margin: auto 0;
             background-color: var(--color-surface);
             border: 1px solid var(--color-border);
-            padding: 20px;
+            padding: 24px 20px 20px;
             display: flex;
             flex-direction: column;
             gap: 16px;
+            flex-shrink: 0;
+        }
+
+        #export-filename-input {
+            margin-top: 2px;
+            padding: 7px 10px;
+            text-align: left;
+            font-size: 13px;
         }
 
         .export-header-row {
@@ -2219,15 +2258,6 @@
                 </div>
 
                 <div class="transport-group">
-                    <button id="timeline-fade-in-btn" class="tool-button transport-btn" type="button" title="Toggle Fade In on selected clip" disabled>
-                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="3,19 20,5 20,19" fill="currentColor" opacity="0.24"/><path d="M3 19L20 5v14H3z"/></svg>
-                        FADE IN
-                    </button>
-                    <button id="timeline-fade-out-btn" class="tool-button transport-btn" type="button" title="Toggle Fade Out on selected clip" disabled>
-                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="4,5 21,19 4,19" fill="currentColor" opacity="0.24"/><path d="M4 5l17 14H4V5z"/></svg>
-                        FADE OUT
-                    </button>
-                    <span class="bar-divider" aria-hidden="true"></span>
                     <button id="timeline-split-btn" class="tool-button transport-btn" type="button" title="Split selected clip at playhead (S)" disabled>
                         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 8M8 16l12-8"/></svg>
                         SPLIT
@@ -2287,6 +2317,14 @@
 
                 <div class="panel-group">
                     <div class="group-head">
+                        <span>File Name</span>
+                        <strong id="export-filename-ext">.mp4</strong>
+                    </div>
+                    <input id="export-filename-input" class="tool-text-field" type="text" placeholder="video-editor-1920x1080-30fps" aria-label="Export File Name" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="panel-group">
+                    <div class="group-head">
                         <span>Format &amp; Estimated Size</span>
                         <strong id="export-selected-fmt-tag">MP4 (H.264)</strong>
                     </div>
@@ -2325,7 +2363,7 @@
                 </div>
 
                 <p class="export-note">
-                    100% local in-browser rendering using your exact canvas resolution, FPS, and color. Keep this tab active while exporting.
+                    100% local in-browser rendering using your exact canvas resolution, FPS, and color. Export automatically pauses if you switch tabs and resumes when you return.
                 </p>
             </div>
         </section>
@@ -2699,6 +2737,7 @@
             snapY: false,
             exportFormatId: loadedPrefs.ui.exportFormatId,
             exportQuality: loadedPrefs.ui.exportQuality,
+            exportFileName: '',
             isExporting: false,
             cancelExport: false
         };
@@ -2802,8 +2841,6 @@
         const timelineMagnetBtn = $('timeline-magnet-btn');
         const transportPlayBtn = $('transport-play-btn');
         const timecodeDisplay = $('timecode-display');
-        const timelineFadeInBtn = $('timeline-fade-in-btn');
-        const timelineFadeOutBtn = $('timeline-fade-out-btn');
         const timelineSplitBtn = $('timeline-split-btn');
         const timelineDelBtn = $('timeline-del-btn');
         const vidMuteBtn = $('vid-mute-btn');
@@ -3401,8 +3438,31 @@
         }
 
         function renderPreview() {
+            if (state.freezePreview) return;
             if (!previewCanvas.width || !previewCanvas.height) return;
             renderComposite(previewCtx, previewCanvas.width, previewCanvas.height, state.playhead, false);
+        }
+
+        function syncAndRenderPreview() {
+            const time = state.playhead;
+            const seeks = [];
+            state.clips.forEach(c => {
+                if (c.type !== 'video' || !c.videoEl) return;
+                const v = c.videoEl;
+                if (!v.paused) v.pause();
+                if (time >= c.start && time <= c.start + c.duration) {
+                    const clipSpeed = c.speed || 1;
+                    const target = clamp((c.trimStart || 0) + (time - c.start) * clipSpeed, 0, Math.max(0, c.mediaDuration - 0.03));
+                    if (Math.abs(v.currentTime - target) > 0.025 || v.readyState < 2) {
+                        seeks.push(seekVideoAsync(v, target));
+                    }
+                }
+            });
+            if (seeks.length) {
+                Promise.all(seeks).then(() => renderPreview());
+            } else {
+                renderPreview();
+            }
         }
 
         /* === Video Seeking & Playback === */
@@ -4074,12 +4134,6 @@
             const ok = canSplitClip(c);
             timelineSplitBtn.disabled = !ok;
             timelineDelBtn.disabled = !c;
-            timelineFadeInBtn.disabled = !c;
-            timelineFadeOutBtn.disabled = !c;
-            const hasFadeIn = Boolean(c && c.transIn && c.transIn !== 'none');
-            const hasFadeOut = Boolean(c && c.transOut && c.transOut !== 'none');
-            timelineFadeInBtn.classList.toggle('is-active', hasFadeIn);
-            timelineFadeOutBtn.classList.toggle('is-active', hasFadeOut);
             $('vid-cut-btn').disabled = !(c && c.type === 'video' && ok);
             $('aud-cut-btn').disabled = !(c && c.type === 'audio' && ok);
             $('txt-cut-btn').disabled = !(c && c.type === 'text' && ok);
@@ -4142,17 +4196,24 @@
                         requestAnimationFrame(() => drawClipWaveform(wc, clip));
                     }
 
+                    const makeFadeRampEl = (side, dur) => {
+                        const ind = document.createElement('div');
+                        ind.className = `clip-trans-indicator ${side}`;
+                        ind.style.width = Math.min(50, (dur / clip.duration) * 100) + '%';
+                        ind.innerHTML = side === 'in'
+                            ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="rgba(0,0,0,0.38)"/><line x1="0" y1="100" x2="100" y2="0" stroke="rgba(255,255,255,0.88)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
+                            : '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100" fill="rgba(0,0,0,0.38)"/><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.88)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+                        return ind;
+                    };
+
                     let inInd = null, outInd = null;
+                    let inHandle = null, outHandle = null;
                     if (clip.transIn && clip.transIn !== 'none' && clip.transInDur > 0) {
-                        inInd = document.createElement('div');
-                        inInd.className = 'clip-trans-indicator in';
-                        inInd.style.width = Math.min(50, (clip.transInDur / clip.duration) * 100) + '%';
+                        inInd = makeFadeRampEl('in', clip.transInDur);
                         el.appendChild(inInd);
                     }
                     if (clip.transOut && clip.transOut !== 'none' && clip.transOutDur > 0) {
-                        outInd = document.createElement('div');
-                        outInd.className = 'clip-trans-indicator out';
-                        outInd.style.width = Math.min(50, (clip.transOutDur / clip.duration) * 100) + '%';
+                        outInd = makeFadeRampEl('out', clip.transOutDur);
                         el.appendChild(outInd);
                     }
 
@@ -4165,20 +4226,33 @@
                     label.innerHTML = `<span class="clip-type-pill">${clip.type}</span>${speedBadge}<span>${title} (${formatTime(clip.duration)})</span>`;
                     el.appendChild(label);
 
-                    // Interactive On-Clip Fade In / Fade Out Buttons (click to toggle, drag to set duration)
-                    if (clipWidthPx >= 64) {
+                    // Interactive On-Clip Fade In / Fade Out Buttons + Draggable Duration Handles
+                    if (clipWidthPx >= 54) {
                         ['in', 'out'].forEach(side => {
                             const isIn = side === 'in';
                             const prop = isIn ? 'transIn' : 'transOut';
                             const durProp = isIn ? 'transInDur' : 'transOutDur';
-                            const active = Boolean(clip[prop] && clip[prop] !== 'none');
+                            const active = Boolean(clip[prop] && clip[prop] !== 'none' && clip[durProp] > 0);
+                            const maxFade = Math.min(10, Math.max(0.1, clip.duration * 0.5));
+
                             const fBtn = document.createElement('button');
                             fBtn.type = 'button';
                             fBtn.className = `clip-fade-btn ${side}` + (active ? ' is-active' : '');
-                            fBtn.textContent = isIn ? '◢ IN' : 'OUT ◣';
-                            fBtn.title = `${isIn ? 'Fade In' : 'Fade Out'} (click to toggle · drag to adjust duration)`;
+                            const fmtBtnLabel = (isOn, dur) => isOn
+                                ? (isIn ? `◢ ${dur.toFixed(1)}s` : `${dur.toFixed(1)}s ◣`)
+                                : (isIn ? '◢ IN' : 'OUT ◣');
+                            fBtn.textContent = fmtBtnLabel(active, clip[durProp] || 0);
+                            fBtn.title = `${isIn ? 'Fade In' : 'Fade Out'} (click to toggle · drag to adjust time)`;
 
-                            fBtn.addEventListener('pointerdown', (ev) => {
+                            const positionFadeHandle = (hEl, dur) => {
+                                if (!hEl) return;
+                                const px = clamp(dur * pps, 10, clipWidthPx * 0.5);
+                                if (isIn) hEl.style.left = px + 'px';
+                                else hEl.style.right = px + 'px';
+                                hEl.title = `${isIn ? 'Fade In' : 'Fade Out'}: ${dur.toFixed(1)}s — drag to adjust`;
+                            };
+
+                            const startFadeDrag = (ev, allowClickToggle, activeHandleEl = null) => {
                                 ev.preventDefault();
                                 ev.stopPropagation();
                                 stopPlayback();
@@ -4190,82 +4264,94 @@
                                 }
 
                                 const startX = ev.clientX;
-                                const origDur = active ? (clip[durProp] || defaultFadeDurForClip(clip)) : 0;
+                                const isCurActive = Boolean(clip[prop] && clip[prop] !== 'none' && clip[durProp] > 0);
+                                const origDur = isCurActive ? (clip[durProp] || defaultFadeDurForClip(clip)) : 0;
                                 let dragged = false;
+                                if (activeHandleEl) activeHandleEl.classList.add('is-dragging');
 
                                 const onFadeMove = (mv) => {
                                     const dx = mv.clientX - startX;
-                                    if (!dragged && Math.abs(dx) < 4) return;
-                                    dragged = true;
+                                    if (!dragged && Math.abs(dx) < (allowClickToggle ? 4 : 1)) return;
+                                    if (!dragged) {
+                                        dragged = true;
+                                        state.freezePreview = true;
+                                    }
                                     const deltaSec = (isIn ? dx : -dx) / pps;
-                                    const maxFade = Math.min(clip.type === 'audio' ? 6 : 3, Math.max(0.1, clip.duration * 0.5));
                                     const nextDur = clamp(origDur + deltaSec, 0, maxFade);
                                     if (nextDur <= 0.05) {
                                         clip[prop] = 'none';
                                         fBtn.classList.remove('is-active');
+                                        fBtn.textContent = fmtBtnLabel(false, 0);
                                         const indRef = isIn ? inInd : outInd;
                                         if (indRef) indRef.style.width = '0%';
+                                        const hRef = isIn ? inHandle : outHandle;
+                                        if (hRef) hRef.style.display = 'none';
                                         showScrubBadge(`${isIn ? 'Fade In' : 'Fade Out'}: OFF`);
                                     } else {
                                         clip[prop] = 'fade';
                                         clip[durProp] = +nextDur.toFixed(1);
                                         fBtn.classList.add('is-active');
+                                        fBtn.textContent = fmtBtnLabel(true, clip[durProp]);
                                         let indRef = isIn ? inInd : outInd;
                                         if (!indRef) {
-                                            indRef = document.createElement('div');
-                                            indRef.className = `clip-trans-indicator ${side}`;
+                                            indRef = makeFadeRampEl(side, clip[durProp]);
                                             el.insertBefore(indRef, label);
                                             if (isIn) inInd = indRef; else outInd = indRef;
                                         }
                                         indRef.style.width = Math.min(50, (clip[durProp] / clip.duration) * 100) + '%';
+                                        const hRef = isIn ? inHandle : outHandle;
+                                        if (hRef) {
+                                            hRef.style.display = '';
+                                            positionFadeHandle(hRef, clip[durProp]);
+                                        }
                                         showScrubBadge(`${isIn ? 'Fade In' : 'Fade Out'}: ${clip[durProp].toFixed(1)}s`);
                                     }
-                                    renderPreview();
                                 };
 
                                 const onFadeUp = () => {
                                     window.removeEventListener('pointermove', onFadeMove);
                                     window.removeEventListener('pointerup', onFadeUp);
                                     window.removeEventListener('pointercancel', onFadeUp);
+                                    if (activeHandleEl) activeHandleEl.classList.remove('is-dragging');
+                                    state.freezePreview = false;
                                     hideScrubBadge();
-                                    if (!dragged) {
+                                    if (!dragged && allowClickToggle) {
                                         toggleClipFade(clip, side);
                                     } else {
                                         saveClipPrefs(clip);
+                                        if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
                                         renderInspector();
                                         renderTimeline();
-                                        renderPreview();
+                                        syncAndRenderPreview();
                                     }
                                 };
 
                                 window.addEventListener('pointermove', onFadeMove);
                                 window.addEventListener('pointerup', onFadeUp);
                                 window.addEventListener('pointercancel', onFadeUp);
-                            });
+                            };
 
+                            fBtn.addEventListener('pointerdown', (ev) => startFadeDrag(ev, true, null));
                             el.appendChild(fBtn);
+
+                            if (active) {
+                                const fHandle = document.createElement('div');
+                                fHandle.className = `clip-fade-handle ${side}`;
+                                positionFadeHandle(fHandle, clip[durProp]);
+                                fHandle.addEventListener('pointerdown', (ev) => startFadeDrag(ev, false, fHandle));
+                                el.appendChild(fHandle);
+                                if (isIn) inHandle = fHandle; else outHandle = fHandle;
+                            }
                         });
                     }
-
-                    const leftH = document.createElement('div'); leftH.className = 'clip-handle left';
-                    const rightH = document.createElement('div'); rightH.className = 'clip-handle right';
-                    el.appendChild(leftH); el.appendChild(rightH);
 
                     el.addEventListener('pointerdown', (e) => {
                         e.preventDefault(); e.stopPropagation();
                         stopPlayback();
-                        const rect = el.getBoundingClientRect();
-                        const lx = e.clientX - rect.left;
-                        const ew = Math.min(14, Math.max(8, rect.width * 0.24));
-                        let mode = 'move';
-                        if (e.target === leftH || lx <= ew) mode = 'trim-left';
-                        else if (e.target === rightH || lx >= rect.width - ew) mode = 'trim-right';
-
                         setSelection(clip.type, clip.id);
 
-                        const startX = e.clientX, oStart = clip.start, oDur = clip.duration, oTrim = clip.trimStart || 0;
-                        const hasCap = clip.type === 'video' || clip.type === 'audio';
-                        const speed = clip.type === 'video' ? (clip.speed || 1) : 1;
+                        const startX = e.clientX, oStart = clip.start, oDur = clip.duration;
+                        let moved = false;
 
                         const snapTargets = [0, state.playhead];
                         state.clips.forEach(o => {
@@ -4274,102 +4360,58 @@
                         const snapThresh = MAGNET_SNAP_PX / pps;
 
                         const onMove = (ev) => {
+                            if (!moved && Math.abs(ev.clientX - startX) < 2) return;
+                            if (!moved) {
+                                moved = true;
+                                state.freezePreview = true;
+                            }
                             const dt = (ev.clientX - startX) / pps;
                             const useMagnet = state.magnetEnabled && !ev.altKey;
                             let snappedTarget = null;
 
-                            if (mode === 'move') {
-                                const rawStart = Math.max(0, oStart + dt);
-                                const rawEnd = rawStart + oDur;
-                                let finalStart = rawStart;
+                            const rawStart = Math.max(0, oStart + dt);
+                            const rawEnd = rawStart + oDur;
+                            let finalStart = rawStart;
 
-                                if (useMagnet) {
-                                    const hit = findNearestSnap(
-                                        [{ key: 'start', val: rawStart }, { key: 'end', val: rawEnd }],
-                                        snapTargets,
-                                        snapThresh
-                                    );
-                                    if (hit) {
-                                        finalStart = hit.key === 'start'
-                                            ? Math.max(0, hit.target)
-                                            : Math.max(0, hit.target - oDur);
-                                        snappedTarget = hit.target;
-                                    }
+                            if (useMagnet) {
+                                const hit = findNearestSnap(
+                                    [{ key: 'start', val: rawStart }, { key: 'end', val: rawEnd }],
+                                    snapTargets,
+                                    snapThresh
+                                );
+                                if (hit) {
+                                    finalStart = hit.key === 'start'
+                                        ? Math.max(0, hit.target)
+                                        : Math.max(0, hit.target - oDur);
+                                    snappedTarget = hit.target;
                                 }
-
-                                clip.start = finalStart;
-                                showScrubBadge(`${clip.type.toUpperCase()}: ${formatTime(clip.start)} – ${formatTime(clip.start + clip.duration)}${snappedTarget !== null ? ' · SNAP' : ''}`);
-                            } else if (mode === 'trim-left') {
-                                const minShift = hasCap ? Math.max(-oStart, -oTrim / speed) : -oStart;
-                                let shift = clamp(dt, minShift, oDur - 0.2);
-
-                                if (useMagnet) {
-                                    const hit = findNearestSnap(
-                                        [{ key: 'start', val: oStart + shift }],
-                                        snapTargets,
-                                        snapThresh
-                                    );
-                                    if (hit) {
-                                        const candShift = clamp(hit.target - oStart, minShift, oDur - 0.2);
-                                        if (Math.abs((oStart + candShift) - hit.target) < 0.0005) {
-                                            shift = candShift;
-                                            snappedTarget = hit.target;
-                                        }
-                                    }
-                                }
-
-                                clip.start = oStart + shift;
-                                clip.duration = oDur - shift;
-                                if (hasCap) clip.trimStart = oTrim + shift * speed;
-                                showScrubBadge(`Trim Start: ${formatTime(clip.start)} (Dur ${formatTime(clip.duration)})${snappedTarget !== null ? ' · SNAP' : ''}`);
-                            } else {
-                                const maxD = hasCap ? Math.max(0.2, (clip.mediaDuration - oTrim) / speed) : 3600;
-                                let nextDur = clamp(oDur + dt, 0.2, maxD);
-
-                                if (useMagnet) {
-                                    const hit = findNearestSnap(
-                                        [{ key: 'end', val: oStart + nextDur }],
-                                        snapTargets,
-                                        snapThresh
-                                    );
-                                    if (hit) {
-                                        const candDur = clamp(hit.target - oStart, 0.2, maxD);
-                                        if (Math.abs((oStart + candDur) - hit.target) < 0.0005) {
-                                            nextDur = candDur;
-                                            snappedTarget = hit.target;
-                                        }
-                                    }
-                                }
-
-                                clip.duration = nextDur;
-                                showScrubBadge(`Trim End: ${formatTime(clip.start + clip.duration)} (Dur ${formatTime(clip.duration)})${snappedTarget !== null ? ' · SNAP' : ''}`);
                             }
+
+                            clip.start = finalStart;
+                            showScrubBadge(`${clip.type.toUpperCase()}: ${formatTime(clip.start)} – ${formatTime(clip.start + clip.duration)}${snappedTarget !== null ? ' · SNAP' : ''}`);
 
                             if (snappedTarget !== null) showSnapGuide(snappedTarget * pps);
                             else hideSnapGuide();
 
                             el.style.left = (clip.start * pps) + 'px';
                             el.style.width = Math.max(24, clip.duration * pps) + 'px';
-                            syncVideosToTime(state.playhead, false);
                             updatePlayheadUI();
                             updateSplitDeleteButtons();
-                            renderPreview();
                         };
 
                         const onUp = () => {
                             window.removeEventListener('pointermove', onMove);
                             window.removeEventListener('pointerup', onUp);
                             window.removeEventListener('pointercancel', onUp);
+                            state.freezePreview = false;
                             hideScrubBadge();
                             hideSnapGuide();
-                            if (mode === 'trim-right') {
-                                adjustMaxTimeframeAfterEdit(false, true);
-                            } else {
-                                adjustMaxTimeframeAfterEdit(mode !== 'move' || state.isFittedH);
+                            if (moved) {
+                                adjustMaxTimeframeAfterEdit(state.isFittedH);
+                                renderInspector();
+                                renderTimeline();
+                                syncAndRenderPreview();
                             }
-                            renderInspector();
-                            renderTimeline();
-                            renderPreview();
                         };
                         window.addEventListener('pointermove', onMove);
                         window.addEventListener('pointerup', onUp);
@@ -4416,7 +4458,7 @@
         });
 
         /* === Timeline Vertical Resize & Downward Expansion === */
-        const RESIZER_BARS_H = 19; // 5px top resizer + 14px bottom expander
+        const getResizerBarsHeight = () => (timelineTopResizer.offsetHeight || 5) + (timelineBottomExpander.offsetHeight || 29);
 
         function applyWorkspaceHeights() {
             const isMobile = window.innerWidth <= 960;
@@ -4428,14 +4470,15 @@
                 layoutStageCanvas();
                 return;
             }
+            const resizerBarsH = getResizerBarsHeight();
             const vh = Math.max(460, window.innerHeight - 50);
             let stageH;
             if (!state.expandedDown) {
-                state.timelineHeight = clamp(state.timelineHeight, 150, Math.max(160, vh - 280 - RESIZER_BARS_H));
-                stageH = Math.max(280, vh - state.timelineHeight - RESIZER_BARS_H);
+                state.timelineHeight = clamp(state.timelineHeight, 150, Math.max(160, vh - 280 - resizerBarsH));
+                stageH = Math.max(280, vh - state.timelineHeight - resizerBarsH);
                 state.stageHeight = stageH;
             } else {
-                stageH = clamp(state.stageHeight || (vh - 214 - RESIZER_BARS_H), 280, Math.max(300, vh - 140));
+                stageH = clamp(state.stageHeight || (vh - 214 - resizerBarsH), 280, Math.max(300, vh - 140));
                 state.stageHeight = stageH;
                 state.timelineHeight = clamp(state.timelineHeight, 160, 2600);
             }
@@ -4454,11 +4497,12 @@
             const origStageH = editorMainEl.getBoundingClientRect().height;
             const origTimeH = state.timelineHeight;
             const vh = Math.max(460, window.innerHeight - 50);
+            const resizerBarsH = getResizerBarsHeight();
 
             const onMove = (ev) => {
                 const dy = ev.clientY - startY;
                 if (!state.expandedDown) {
-                    const maxTimeH = Math.max(160, vh - 280 - RESIZER_BARS_H);
+                    const maxTimeH = Math.max(160, vh - 280 - resizerBarsH);
                     state.timelineHeight = clamp(origTimeH - dy, 150, maxTimeH);
                 } else {
                     const nextStage = clamp(origStageH + dy, 280, Math.max(300, vh - 120));
@@ -4489,7 +4533,7 @@
             const lockedStageH = editorMainEl.getBoundingClientRect().height;
             state.stageHeight = lockedStageH;
             const vh = Math.max(460, window.innerHeight - 50);
-            const fitSingleH = Math.max(150, vh - lockedStageH - RESIZER_BARS_H);
+            const fitSingleH = Math.max(150, vh - lockedStageH - getResizerBarsHeight());
 
             const onMove = (ev) => {
                 const dy = ev.pageY - startPageY;
@@ -4535,7 +4579,7 @@
                 showToast('Collapsed timeline to single screen');
             } else {
                 const vh = Math.max(460, window.innerHeight - 50);
-                state.stageHeight = editorMainEl.getBoundingClientRect().height || (vh - 214 - RESIZER_BARS_H);
+                state.stageHeight = editorMainEl.getBoundingClientRect().height || (vh - 214 - getResizerBarsHeight());
                 const tracksNeed = 88 + Math.max(4, state.clips.length) * (state.trackHeight + 6);
                 state.timelineHeight = clamp(Math.max(state.timelineHeight + 240, tracksNeed), 360, 2600);
                 state.expandedDown = true;
@@ -4553,7 +4597,7 @@
         function zoomHorizontal(factor) {
             const fitZ = getFitHorizontalZoom();
             const oldZ = state.timelineZoom;
-            const minZ = Math.max(0.02, Math.min(fitZ, oldZ));
+            const minZ = Math.max(0.02, fitZ * 0.08);
             const newZ = clamp(oldZ * factor, minZ, 300);
 
             const viewW = timelineViewport.clientWidth || 600;
@@ -4568,6 +4612,14 @@
             timelineViewport.scrollLeft = Math.max(0, anchorSec * newZ - anchorOffset);
             renderRulerTicks();
         }
+
+        timelineViewport.addEventListener('wheel', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                e.preventDefault();
+                const factor = e.deltaY < 0 ? 1.18 : (1 / 1.18);
+                zoomHorizontal(factor);
+            }
+        }, { passive: false });
 
         function zoomVertical(deltaPx) {
             state.trackHeight = clamp(state.trackHeight + deltaPx, 18, 96);
@@ -4602,8 +4654,6 @@
         $('transport-step-fwd-btn').addEventListener('click', () => setPlayhead(state.playhead + 0.5));
         $('transport-end-btn').addEventListener('click', () => setPlayhead(getProjectDuration()));
         transportPlayBtn.addEventListener('click', () => state.isPlaying ? stopPlayback() : startPlayback(1));
-        timelineFadeInBtn.addEventListener('click', () => toggleClipFade(getSelectedClip(), 'in'));
-        timelineFadeOutBtn.addEventListener('click', () => toggleClipFade(getSelectedClip(), 'out'));
         timelineSplitBtn.addEventListener('click', splitSelectedClip);
         timelineDelBtn.addEventListener('click', deleteSelectedClip);
         timelineMagnetBtn.addEventListener('click', toggleMagnet);
@@ -5264,6 +5314,13 @@
             });
 
             $('export-selected-fmt-tag').textContent = active.title;
+            $('export-filename-ext').textContent = '.' + active.ext;
+            const defaultBase = `video-editor-${state.bg.width}x${state.bg.height}-${state.bg.fps}fps`;
+            const fnInput = $('export-filename-input');
+            fnInput.placeholder = defaultBase;
+            if (document.activeElement !== fnInput && fnInput.value !== state.exportFileName) {
+                fnInput.value = state.exportFileName;
+            }
             $('export-est-badge').textContent = `Est. ~${formatBytes(estimateFormatBytes(active))}`;
             $('export-bitrate-tag').textContent = active.kind === 'wav' ? '1411 kbps PCM'
                 : (active.kind === 'gif' ? `${Math.min(state.bg.fps, 12)} FPS · 256 colors` : `${(computeVideoBitrate(active) / 1e6).toFixed(1)} Mbps`);
@@ -5283,7 +5340,35 @@
             exportOverlay.classList.add('is-open');
         });
         $('export-back-btn').addEventListener('click', () => { if (state.isExporting) state.cancelExport = true; exportOverlay.classList.remove('is-open'); });
+        $('export-filename-input').addEventListener('input', (e) => { state.exportFileName = e.target.value; });
         document.querySelectorAll('.quality-btn').forEach(b => b.addEventListener('click', () => { state.exportQuality = b.dataset.quality; persistAllPrefs(); refreshExportUI(); }));
+
+        function buildExportFileName(fmt) {
+            const defaultBase = `video-editor-${state.bg.width}x${state.bg.height}-${state.bg.fps}fps`;
+            let base = String(state.exportFileName || '').trim();
+            base = base.replace(/[\\/:*?"<>|]+/g, '-').replace(/^\.+/, '').trim();
+            const extRe = new RegExp(`\\.${fmt.ext}$`, 'i');
+            base = base.replace(extRe, '').trim();
+            return `${base || defaultBase}.${fmt.ext}`;
+        }
+
+        function waitUntilTabVisible(onPaused) {
+            if (!document.hidden || state.cancelExport) return Promise.resolve();
+            if (onPaused) onPaused();
+            return new Promise(resolve => {
+                let done = false;
+                const finish = () => {
+                    if (done) return;
+                    done = true;
+                    document.removeEventListener('visibilitychange', onVis);
+                    clearInterval(poll);
+                    resolve();
+                };
+                const onVis = () => { if (!document.hidden || state.cancelExport) finish(); };
+                const poll = setInterval(() => { if (!document.hidden || state.cancelExport) finish(); }, 200);
+                document.addEventListener('visibilitychange', onVis);
+            });
+        }
 
         /* --- WAV Encoder --- */
         async function exportWavAudio(dur) {
@@ -5374,6 +5459,12 @@
 
             for (let f = 0; f < total; f++) {
                 if (state.cancelExport) return null;
+                if (document.hidden) {
+                    await waitUntilTabVisible(() => {
+                        $('export-progress-label').textContent = `Paused (tab inactive) · GIF frame ${f} / ${total} — return to resume`;
+                    });
+                    if (state.cancelExport) return null;
+                }
                 const t = Math.min(dur, f / fps);
                 const jobs = state.clips.filter(c => c.type === 'video' && c.videoEl && t >= c.start && t <= c.start + c.duration)
                     .map(c => seekVideoAsync(c.videoEl, (c.trimStart || 0) + (t - c.start) * (c.speed || 1)));
@@ -5403,6 +5494,7 @@
 
             stopPlayback();
             state.isExporting = true; state.cancelExport = false;
+            $('export-filename-input').disabled = true;
             $('export-download-btn').textContent = 'Cancel';
             $('export-progress-wrap').classList.add('is-visible');
             $('export-progress-fill').style.width = '0%';
@@ -5413,6 +5505,12 @@
                 if (fmt.kind === 'wav') blob = await exportWavAudio(dur);
                 else if (fmt.kind === 'gif') blob = await exportGif(dur);
                 else {
+                    if (document.hidden) {
+                        await waitUntilTabVisible(() => {
+                            $('export-progress-label').textContent = 'Paused (tab inactive) — return to start export';
+                        });
+                        if (state.cancelExport) throw new Error('__CANCELED__');
+                    }
                     const { width: w, height: h, fps } = state.bg;
                     const cvs = document.createElement('canvas'); cvs.width = w; cvs.height = h;
                     const ctx = cvs.getContext('2d');
@@ -5423,10 +5521,12 @@
                     if (initSeeks.length) await Promise.all(initSeeks);
 
                     const tracks = [...cvs.captureStream(fps).getVideoTracks()];
-                    if (state.clips.some(c => c.audioBuffer && !c.muted && (c.volume ?? 1) > 0)) {
-                        const dest = ensureAudioContext().createMediaStreamDestination();
-                        scheduleAllAudioFrom(0, dest);
-                        dest.stream.getAudioTracks().forEach(t => tracks.push(t));
+                    let audioDest = null;
+                    const hasExportAudio = state.clips.some(c => c.audioBuffer && !c.muted && (c.volume ?? 1) > 0);
+                    if (hasExportAudio) {
+                        audioDest = ensureAudioContext().createMediaStreamDestination();
+                        scheduleAllAudioFrom(0, audioDest);
+                        audioDest.stream.getAudioTracks().forEach(t => tracks.push(t));
                     }
 
                     const chunks = [];
@@ -5438,19 +5538,99 @@
                     rec.start(200);
                     syncVideosToTime(0, true);
 
-                    const t0 = performance.now(), totalMs = dur * 1000;
+                    const totalMs = dur * 1000;
                     await new Promise(res => {
+                        let elapsedMs = 0;
+                        let lastTick = performance.now();
+                        let rafId = 0;
+                        let isPausedHidden = false;
+                        let resuming = false;
+                        let finished = false;
+
+                        const finishLoop = () => {
+                            if (finished) return;
+                            finished = true;
+                            cancelAnimationFrame(rafId);
+                            clearInterval(cancelPoll);
+                            document.removeEventListener('visibilitychange', onVisChange);
+                            res();
+                        };
+
+                        const pauseForHiddenTab = () => {
+                            if (isPausedHidden || finished) return;
+                            isPausedHidden = true;
+                            cancelAnimationFrame(rafId);
+                            const now = performance.now();
+                            elapsedMs = Math.min(totalMs, elapsedMs + Math.min(Math.max(0, now - lastTick), 60));
+                            if (rec.state === 'recording') {
+                                try { rec.pause(); } catch (e) {}
+                            }
+                            stopAllAudio();
+                            state.clips.forEach(c => { if (c.type === 'video' && c.videoEl && !c.videoEl.paused) c.videoEl.pause(); });
+                            const sec = Math.min(dur, elapsedMs / 1000);
+                            const pct = clamp((elapsedMs / Math.max(1, totalMs)) * 100, 0, 100);
+                            $('export-progress-fill').style.width = pct.toFixed(1) + '%';
+                            $('export-progress-label').textContent = `Paused (tab inactive) · ${Math.round(pct)}% · ${formatTime(sec)} / ${formatTime(dur)} — return to resume`;
+                        };
+
+                        const resumeFromHiddenTab = async () => {
+                            if (!isPausedHidden || resuming || finished || document.hidden || state.cancelExport) return;
+                            resuming = true;
+                            const resumeSec = Math.min(dur, elapsedMs / 1000);
+                            $('export-progress-label').textContent = `Resuming at ${formatTime(resumeSec)}…`;
+                            const resumeSeeks = state.clips
+                                .filter(c => c.type === 'video' && c.videoEl && resumeSec >= c.start && resumeSec <= c.start + c.duration)
+                                .map(c => {
+                                    try { c.videoEl.playbackRate = c.speed || 1; } catch (e) {}
+                                    return seekVideoAsync(c.videoEl, (c.trimStart || 0) + (resumeSec - c.start) * (c.speed || 1));
+                                });
+                            if (resumeSeeks.length) await Promise.all(resumeSeeks);
+                            resuming = false;
+                            if (finished || state.cancelExport) { finishLoop(); return; }
+                            if (document.hidden) return;
+
+                            renderComposite(ctx, w, h, resumeSec, true);
+                            if (audioDest) scheduleAllAudioFrom(resumeSec, audioDest);
+                            syncVideosToTime(resumeSec, true);
+                            if (rec.state === 'paused') {
+                                try { rec.resume(); } catch (e) {}
+                            }
+                            isPausedHidden = false;
+                            lastTick = performance.now();
+                            rafId = requestAnimationFrame(step);
+                        };
+
+                        const onVisChange = () => {
+                            if (finished) return;
+                            if (document.hidden) pauseForHiddenTab();
+                            else resumeFromHiddenTab();
+                        };
+                        document.addEventListener('visibilitychange', onVisChange);
+
+                        const cancelPoll = setInterval(() => {
+                            if (state.cancelExport) finishLoop();
+                        }, 150);
+
                         const step = (now) => {
-                            const ms = now - t0, sec = Math.min(dur, ms / 1000);
+                            if (finished || state.cancelExport) { finishLoop(); return; }
+                            if (document.hidden) { pauseForHiddenTab(); return; }
+                            if (isPausedHidden) return;
+
+                            const dt = Math.min(Math.max(0, now - lastTick), 100);
+                            lastTick = now;
+                            elapsedMs += dt;
+                            const sec = Math.min(dur, elapsedMs / 1000);
                             syncVideosToTime(sec, true);
                             renderComposite(ctx, w, h, sec, true);
-                            const pct = clamp((ms / Math.max(1, totalMs)) * 100, 0, 100);
+                            const pct = clamp((elapsedMs / Math.max(1, totalMs)) * 100, 0, 100);
                             $('export-progress-fill').style.width = pct.toFixed(1) + '%';
                             $('export-progress-label').textContent = `Rendering ${Math.round(pct)}% · ${formatTime(sec)} / ${formatTime(dur)} (${w}×${h} @ ${fps}fps)`;
-                            if (state.cancelExport || ms >= totalMs) { res(); return; }
-                            requestAnimationFrame(step);
+                            if (state.cancelExport || elapsedMs >= totalMs) { finishLoop(); return; }
+                            rafId = requestAnimationFrame(step);
                         };
-                        requestAnimationFrame(step);
+
+                        if (document.hidden) pauseForHiddenTab();
+                        else rafId = requestAnimationFrame(step);
                     });
 
                     stopAllAudio();
@@ -5460,20 +5640,22 @@
                     tracks.forEach(t => t.stop());
                     if (!state.cancelExport) blob = new Blob(chunks, { type: mime });
                 }
-            } catch (e) { showToast('Export failed: ' + (e.message || 'Encoder error')); }
+            } catch (e) {
+                if (e && e.message !== '__CANCELED__') showToast('Export failed: ' + (e.message || 'Encoder error'));
+            }
 
             const canceled = state.cancelExport;
             state.isExporting = false; state.cancelExport = false;
+            $('export-filename-input').disabled = false;
             $('export-download-btn').textContent = 'Export & Download';
             $('export-progress-wrap').classList.remove('is-visible');
-            syncVideosToTime(state.playhead, false);
-            renderPreview();
+            syncAndRenderPreview();
 
             if (canceled || !blob) { if (canceled) showToast('Export canceled'); return; }
             const dl = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = dl;
-            a.download = `video-editor-${state.bg.width}x${state.bg.height}-${state.bg.fps}fps.${fmt.ext}`;
+            a.download = buildExportFileName(fmt);
             a.click();
             setTimeout(() => URL.revokeObjectURL(dl), 1500);
             showToast(`Exported ${fmt.ext.toUpperCase()} (${formatBytes(blob.size)})`);
