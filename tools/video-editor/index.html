@@ -390,7 +390,7 @@
             min-height: 280px;
             flex: 0 0 auto;
             display: grid;
-            grid-template-columns: 1fr 352px;
+            grid-template-columns: 1fr 378px;
             overflow: hidden;
         }
 
@@ -875,18 +875,22 @@
             min-width: 0;
             flex-direction: column;
             gap: 4px;
-            padding: 10px 10px;
-            font-size: 11px;
+            padding: 10px 12px !important;
+            font-size: 11.5px;
             line-height: 1.25;
             overflow: hidden;
         }
 
-        .preset-btn small {
-            font-size: 9px;
+        .preset-sub {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 9.5px;
             font-weight: 400;
-            opacity: 0.76;
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+            opacity: 0.74;
             font-variant-numeric: tabular-nums;
-            padding: 0 2px;
+            padding: 0 4px;
+            display: block;
         }
 
         .inline-input-pair {
@@ -1801,30 +1805,30 @@
                         <div class="panel-group">
                             <div class="group-head"><span>YouTube Shorts</span><strong>9:16</strong></div>
                             <div class="preset-grid">
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-shorts-1080" type="button">1080p<small>1080×1920</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-shorts-2k" type="button">2K<small>1440×2560</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-shorts-4k" type="button">4K<small>2160×3840</small></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-shorts-1080" type="button"><span>1080p</span><span class="preset-sub">1080×1920</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-shorts-2k" type="button"><span>2K</span><span class="preset-sub">1440×2560</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-shorts-4k" type="button"><span>4K</span><span class="preset-sub">2160×3840</span></button>
                             </div>
                         </div>
 
                         <div class="panel-group">
                             <div class="group-head"><span>YouTube Horizontal</span><strong>16:9</strong></div>
                             <div class="preset-grid">
-                                <button class="tool-button preset-btn bg-preset-btn is-active" data-preset="yt-horiz-1080" type="button">1080p<small>1920×1080</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-horiz-2k" type="button">2K<small>2560×1440</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-horiz-4k" type="button">4K<small>3840×2160</small></button>
+                                <button class="tool-button preset-btn bg-preset-btn is-active" data-preset="yt-horiz-1080" type="button"><span>1080p</span><span class="preset-sub">1920×1080</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-horiz-2k" type="button"><span>2K</span><span class="preset-sub">2560×1440</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="yt-horiz-4k" type="button"><span>4K</span><span class="preset-sub">3840×2160</span></button>
                             </div>
                         </div>
 
                         <div class="panel-group">
                             <div class="group-head"><span>Social Presets</span><strong>Popular</strong></div>
                             <div class="preset-grid cols-2">
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="tiktok-reels" type="button">TikTok / Reels<small>9:16 · 1080×1920</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="ig-portrait" type="button">Instagram Feed<small>4:5 · 1080×1350</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="ig-square" type="button">Instagram Square<small>1:1 · 1080×1080</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="x-fb-video" type="button">X / Facebook<small>16:9 · 1920×1080</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="pinterest-pin" type="button">Pinterest Pin<small>2:3 · 1000×1500</small></button>
-                                <button class="tool-button preset-btn bg-preset-btn" data-preset="cinema-21-9" type="button">Cinema Wide<small>21:9 · 2560×1080</small></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="tiktok-reels" type="button"><span>TikTok / Reels</span><span class="preset-sub">9:16 · 1080×1920</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="ig-portrait" type="button"><span>Instagram Feed</span><span class="preset-sub">4:5 · 1080×1350</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="ig-square" type="button"><span>Instagram Square</span><span class="preset-sub">1:1 · 1080×1080</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="x-fb-video" type="button"><span>X / Facebook</span><span class="preset-sub">16:9 · 1920×1080</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="pinterest-pin" type="button"><span>Pinterest Pin</span><span class="preset-sub">2:3 · 1000×1500</span></button>
+                                <button class="tool-button preset-btn bg-preset-btn" data-preset="cinema-21-9" type="button"><span>Cinema Wide</span><span class="preset-sub">21:9 · 2560×1080</span></button>
                             </div>
                         </div>
                     </div>
@@ -1953,21 +1957,13 @@
 
                     <div class="panel-card">
                         <div class="trans-two-col">
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade In</span><strong id="vid-trans-in-dur-val">OFF</strong></div>
-                                <select id="vid-trans-in-select" class="tool-select" aria-label="Video Fade In">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade In</option>
-                                </select>
-                                <input id="vid-trans-in-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.5" aria-label="Video Fade In Duration">
+                                <input id="vid-trans-in-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Video Fade In Duration">
                             </div>
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade Out</span><strong id="vid-trans-out-dur-val">OFF</strong></div>
-                                <select id="vid-trans-out-select" class="tool-select" aria-label="Video Fade Out">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade Out</option>
-                                </select>
-                                <input id="vid-trans-out-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.5" aria-label="Video Fade Out Duration">
+                                <input id="vid-trans-out-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Video Fade Out Duration">
                             </div>
                         </div>
                     </div>
@@ -1996,21 +1992,13 @@
                         </div>
 
                         <div class="trans-two-col">
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade In</span><strong id="aud-trans-in-val">OFF</strong></div>
-                                <select id="aud-trans-in-select" class="tool-select" aria-label="Audio Start Transition">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade In</option>
-                                </select>
-                                <input id="aud-trans-in-dur" class="slider" type="range" min="0.1" max="6" step="0.1" value="1" aria-label="Audio Fade In Duration">
+                                <input id="aud-trans-in-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Audio Fade In Duration">
                             </div>
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade Out</span><strong id="aud-trans-out-val">OFF</strong></div>
-                                <select id="aud-trans-out-select" class="tool-select" aria-label="Audio End Transition">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade Out</option>
-                                </select>
-                                <input id="aud-trans-out-dur" class="slider" type="range" min="0.1" max="6" step="0.1" value="1" aria-label="Audio Fade Out Duration">
+                                <input id="aud-trans-out-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Audio Fade Out Duration">
                             </div>
                         </div>
                     </div>
@@ -2087,27 +2075,13 @@
 
                     <div class="panel-card">
                         <div class="trans-two-col">
-                            <div class="panel-group">
-                                <div class="group-head"><span>In</span><strong id="txt-trans-in-dur-val">0.4s</strong></div>
-                                <select id="txt-trans-in-select" class="tool-select" aria-label="Text Start Transition">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade In</option>
-                                    <option value="slide-up">Slide Up</option>
-                                    <option value="slide-left">Slide Left</option>
-                                    <option value="zoom">Zoom In</option>
-                                </select>
-                                <input id="txt-trans-in-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.4" aria-label="Text Start Transition Duration">
+                            <div class="slider-row">
+                                <div class="group-head"><span>Fade In</span><strong id="txt-trans-in-dur-val">0.4s</strong></div>
+                                <input id="txt-trans-in-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0.4" aria-label="Text Fade In Duration">
                             </div>
-                            <div class="panel-group">
-                                <div class="group-head"><span>Out</span><strong id="txt-trans-out-dur-val">0.4s</strong></div>
-                                <select id="txt-trans-out-select" class="tool-select" aria-label="Text End Transition">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade Out</option>
-                                    <option value="slide-down">Slide Down</option>
-                                    <option value="slide-right">Slide Right</option>
-                                    <option value="zoom">Zoom Out</option>
-                                </select>
-                                <input id="txt-trans-out-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.4" aria-label="Text End Transition Duration">
+                            <div class="slider-row">
+                                <div class="group-head"><span>Fade Out</span><strong id="txt-trans-out-dur-val">0.4s</strong></div>
+                                <input id="txt-trans-out-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0.4" aria-label="Text Fade Out Duration">
                             </div>
                         </div>
                     </div>
@@ -2162,21 +2136,13 @@
 
                     <div class="panel-card">
                         <div class="trans-two-col">
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade In</span><strong id="img-trans-in-dur-val">OFF</strong></div>
-                                <select id="img-trans-in-select" class="tool-select" aria-label="Image Fade In">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade In</option>
-                                </select>
-                                <input id="img-trans-in-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.5" aria-label="Image Fade In Duration">
+                                <input id="img-trans-in-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Image Fade In Duration">
                             </div>
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade Out</span><strong id="img-trans-out-dur-val">OFF</strong></div>
-                                <select id="img-trans-out-select" class="tool-select" aria-label="Image Fade Out">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade Out</option>
-                                </select>
-                                <input id="img-trans-out-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.5" aria-label="Image Fade Out Duration">
+                                <input id="img-trans-out-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Image Fade Out Duration">
                             </div>
                         </div>
                     </div>
@@ -2262,21 +2228,13 @@
 
                     <div class="panel-card">
                         <div class="trans-two-col">
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade In</span><strong id="shp-trans-in-dur-val">OFF</strong></div>
-                                <select id="shp-trans-in-select" class="tool-select" aria-label="Shape Fade In">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade In</option>
-                                </select>
-                                <input id="shp-trans-in-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.4" aria-label="Shape Fade In Duration">
+                                <input id="shp-trans-in-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Shape Fade In Duration">
                             </div>
-                            <div class="panel-group">
+                            <div class="slider-row">
                                 <div class="group-head"><span>Fade Out</span><strong id="shp-trans-out-dur-val">OFF</strong></div>
-                                <select id="shp-trans-out-select" class="tool-select" aria-label="Shape Fade Out">
-                                    <option value="none">None</option>
-                                    <option value="fade">Fade Out</option>
-                                </select>
-                                <input id="shp-trans-out-dur" class="slider" type="range" min="0.1" max="3" step="0.1" value="0.4" aria-label="Shape Fade Out Duration">
+                                <input id="shp-trans-out-dur" class="slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Shape Fade Out Duration">
                             </div>
                         </div>
                     </div>
@@ -2301,7 +2259,7 @@
                     <div class="panel-card">
                         <div class="shortcut-list">
                             <div class="shortcut-row"><span>Play / Pause</span><span class="kbd">Space</span></div>
-                            <div class="shortcut-row"><span>8× playback (hold)</span><span class="kbd">Shift + Space</span></div>
+                            <div class="shortcut-row"><span>16× playback (hold)</span><span class="kbd">Hold Space</span></div>
                             <div class="shortcut-row"><span>Undo</span><span class="kbd">Cmd / Ctrl + Z</span></div>
                             <div class="shortcut-row"><span>Redo</span><span class="kbd">Cmd / Ctrl + Shift + Z</span></div>
                             <div class="shortcut-row"><span>Toggle settings panel</span><span class="kbd">G</span></div>
@@ -2344,7 +2302,7 @@
                     <button id="transport-step-back-btn" class="tool-button transport-btn" type="button" title="Step Back 0.5s">
                         <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="16,5 6,12 16,19"/></svg>
                     </button>
-                    <button id="transport-play-btn" class="tool-button transport-btn primary" type="button" title="Play / Pause (Space · Hold Shift+Space for 8×)">
+                    <button id="transport-play-btn" class="tool-button transport-btn primary" type="button" title="Play / Pause (Space · Hold Space for 16×)">
                         <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
                         PLAY
                     </button>
@@ -2364,7 +2322,7 @@
                     <div class="timeline-content" id="timeline-content">
                         <div class="timeline-ruler" id="timeline-ruler"></div>
                         <div class="timeline-tracks" id="timeline-tracks">
-                            <div class="timeline-empty-msg">Drop Video, Audio, or Image files here, or open Settings on the right to add layers.</div>
+                            <div class="timeline-empty-msg">Drop Video, Audio, or Image files here.</div>
                         </div>
                         <div class="timeline-drop-line" id="timeline-drop-line"></div>
                         <div class="timeline-snap-guide" id="timeline-snap-guide" style="left:0px;"></div>
@@ -2455,13 +2413,13 @@
 
         const PLAY_BTN_HTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>PLAY';
         const PAUSE_BTN_HTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>PAUSE';
-        const FAST_BTN_HTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="3,5 12,12 3,19"/><polygon points="12,5 21,12 12,19"/></svg>8×';
+        const FAST_BTN_HTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="3,5 12,12 3,19"/><polygon points="12,5 21,12 12,19"/></svg>16×';
         const MUTE_OFF_HTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>MUTE';
         const MUTE_ON_HTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>MUTED';
 
         // Gentle magnetic snap radius in screen pixels (soft snap without deadlocking)
         const MAGNET_SNAP_PX = 7;
-        const FAST_HOLD_RATE = 8;
+        const FAST_HOLD_RATE = 16;
 
         const CUSTOM_COLORS_STORAGE_KEY = 'cw_video_editor_custom_colors_v1';
         const TEXT_STYLE_STORAGE_KEY = 'cw_video_editor_text_style_v1';
@@ -2633,9 +2591,9 @@
                         muted: Boolean(p.video.muted),
                         opacity: Number.isFinite(p.video.opacity) ? clamp(p.video.opacity, 0.05, 1) : def.video.opacity,
                         transIn: p.video.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.video.transInDur) ? clamp(p.video.transInDur, 0.1, 3600) : def.video.transInDur,
+                        transInDur: Number.isFinite(p.video.transInDur) ? clamp(p.video.transInDur, 0, 10) : def.video.transInDur,
                         transOut: p.video.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.video.transOutDur) ? clamp(p.video.transOutDur, 0.1, 3600) : def.video.transOutDur
+                        transOutDur: Number.isFinite(p.video.transOutDur) ? clamp(p.video.transOutDur, 0, 10) : def.video.transOutDur
                     };
                 }
                 if (p.audio && typeof p.audio === 'object') {
@@ -2644,9 +2602,9 @@
                         volume: Number.isFinite(p.audio.volume) ? clamp(p.audio.volume, 0, 1.5) : def.audio.volume,
                         muted: Boolean(p.audio.muted),
                         transIn: p.audio.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.audio.transInDur) ? clamp(p.audio.transInDur, 0.1, 3600) : def.audio.transInDur,
+                        transInDur: Number.isFinite(p.audio.transInDur) ? clamp(p.audio.transInDur, 0, 10) : def.audio.transInDur,
                         transOut: p.audio.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.audio.transOutDur) ? clamp(p.audio.transOutDur, 0.1, 3600) : def.audio.transOutDur
+                        transOutDur: Number.isFinite(p.audio.transOutDur) ? clamp(p.audio.transOutDur, 0, 10) : def.audio.transOutDur
                     };
                 }
                 if (p.text && typeof p.text === 'object') {
@@ -2659,10 +2617,10 @@
                         bgColor: parseHex(p.text.bgColor) || def.text.bgColor,
                         bgTransparent: Boolean(p.text.bgTransparent),
                         bgRadius: Number.isFinite(p.text.bgRadius) ? clamp(p.text.bgRadius, 0, 4000) : def.text.bgRadius,
-                        transIn: typeof p.text.transIn === 'string' ? p.text.transIn : def.text.transIn,
-                        transInDur: Number.isFinite(p.text.transInDur) ? clamp(p.text.transInDur, 0.1, 3600) : def.text.transInDur,
-                        transOut: typeof p.text.transOut === 'string' ? p.text.transOut : def.text.transOut,
-                        transOutDur: Number.isFinite(p.text.transOutDur) ? clamp(p.text.transOutDur, 0.1, 3600) : def.text.transOutDur
+                        transIn: (p.text.transIn && p.text.transIn !== 'none') ? 'fade' : 'none',
+                        transInDur: Number.isFinite(p.text.transInDur) ? clamp(p.text.transInDur, 0, 10) : def.text.transInDur,
+                        transOut: (p.text.transOut && p.text.transOut !== 'none') ? 'fade' : 'none',
+                        transOutDur: Number.isFinite(p.text.transOutDur) ? clamp(p.text.transOutDur, 0, 10) : def.text.transOutDur
                     };
                 }
                 if (p.image && typeof p.image === 'object') {
@@ -2673,9 +2631,9 @@
                         opacity: Number.isFinite(p.image.opacity) ? clamp(p.image.opacity, 0.05, 1) : def.image.opacity,
                         radius: Number.isFinite(p.image.radius) ? clamp(p.image.radius, 0, 4000) : def.image.radius,
                         transIn: p.image.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.image.transInDur) ? clamp(p.image.transInDur, 0.1, 3600) : def.image.transInDur,
+                        transInDur: Number.isFinite(p.image.transInDur) ? clamp(p.image.transInDur, 0, 10) : def.image.transInDur,
                         transOut: p.image.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.image.transOutDur) ? clamp(p.image.transOutDur, 0.1, 3600) : def.image.transOutDur
+                        transOutDur: Number.isFinite(p.image.transOutDur) ? clamp(p.image.transOutDur, 0, 10) : def.image.transOutDur
                     };
                 }
                 if (p.shape && typeof p.shape === 'object') {
@@ -2692,9 +2650,9 @@
                         rotation: Number.isFinite(p.shape.rotation) ? clamp(p.shape.rotation, -180, 180) : def.shape.rotation,
                         opacity: Number.isFinite(p.shape.opacity) ? clamp(p.shape.opacity, 0.05, 1) : def.shape.opacity,
                         transIn: p.shape.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.shape.transInDur) ? clamp(p.shape.transInDur, 0.1, 3600) : def.shape.transInDur,
+                        transInDur: Number.isFinite(p.shape.transInDur) ? clamp(p.shape.transInDur, 0, 10) : def.shape.transInDur,
                         transOut: p.shape.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.shape.transOutDur) ? clamp(p.shape.transOutDur, 0.1, 3600) : def.shape.transOutDur
+                        transOutDur: Number.isFinite(p.shape.transOutDur) ? clamp(p.shape.transOutDur, 0, 10) : def.shape.transOutDur
                     };
                 }
                 if (p.ui && typeof p.ui === 'object') {
@@ -3310,8 +3268,8 @@
 
             const hasFadeIn = (clip.type === 'audio' || clip.type === 'video') && clip.transIn && clip.transIn !== 'none';
             const hasFadeOut = (clip.type === 'audio' || clip.type === 'video') && clip.transOut && clip.transOut !== 'none';
-            const fadeIn = hasFadeIn ? Math.min(clip.transInDur || 0.5, clip.duration) : 0;
-            const fadeOut = hasFadeOut ? Math.min(clip.transOutDur || 0.5, clip.duration) : 0;
+            const fadeIn = hasFadeIn ? Math.min(clip.transInDur || 0, 10, clip.duration) : 0;
+            const fadeOut = hasFadeOut ? Math.min(clip.transOutDur || 0, 10, clip.duration) : 0;
 
             gain.gain.setValueAtTime(Math.max(0.0001, vol), startWhen);
             if (fadeIn > 0 && offsetInClip < fadeIn) {
@@ -3372,36 +3330,24 @@
             renderPreview();
         }
 
-        function computeTransitionFx(clip, time, outW, outH) {
+        function computeTransitionFx(clip, time) {
             let alpha = (clip.opacity !== undefined && Number.isFinite(Number(clip.opacity))) ? Number(clip.opacity) : 1;
-            let dx = 0, dy = 0, scaleMult = 1;
             const localT = time - clip.start;
             const remT = (clip.start + clip.duration) - time;
-            const simpleFadeOnly = clip.type === 'video' || clip.type === 'image' || clip.type === 'shape';
 
             const rawIn = Number(clip.transInDur);
-            const inDur = Number.isFinite(rawIn) && rawIn > 0 ? Math.min(rawIn, clip.duration) : 0;
+            const inDur = Number.isFinite(rawIn) && rawIn > 0 ? Math.min(rawIn, 10, clip.duration) : 0;
             if (clip.transIn && clip.transIn !== 'none' && inDur > 0 && localT < inDur) {
-                const p = smoothstep(localT / inDur), inv = 1 - p;
-                if (simpleFadeOnly || clip.transIn === 'fade') alpha *= p;
-                else if (clip.transIn === 'slide-left') { dx += inv * outW * 0.35; alpha *= p; }
-                else if (clip.transIn === 'slide-right') { dx -= inv * outW * 0.35; alpha *= p; }
-                else if (clip.transIn === 'slide-up') { dy += inv * outH * 0.25; alpha *= p; }
-                else if (clip.transIn === 'zoom') { scaleMult *= (0.72 + 0.28 * p); alpha *= p; }
+                alpha *= smoothstep(localT / inDur);
             }
 
             const rawOut = Number(clip.transOutDur);
-            const outDur = Number.isFinite(rawOut) && rawOut > 0 ? Math.min(rawOut, clip.duration) : 0;
+            const outDur = Number.isFinite(rawOut) && rawOut > 0 ? Math.min(rawOut, 10, clip.duration) : 0;
             if (clip.transOut && clip.transOut !== 'none' && outDur > 0 && remT < outDur) {
-                const p = smoothstep(remT / outDur), inv = 1 - p;
-                if (simpleFadeOnly || clip.transOut === 'fade') alpha *= p;
-                else if (clip.transOut === 'slide-left') { dx -= inv * outW * 0.35; alpha *= p; }
-                else if (clip.transOut === 'slide-right') { dx += inv * outW * 0.35; alpha *= p; }
-                else if (clip.transOut === 'slide-down') { dy += inv * outH * 0.25; alpha *= p; }
-                else if (clip.transOut === 'zoom') { scaleMult *= (1 + 0.26 * inv); alpha *= p; }
+                alpha *= smoothstep(remT / outDur);
             }
 
-            return { alpha: clamp(Number.isFinite(alpha) ? alpha : 1, 0, 1), dx, dy, scaleMult };
+            return { alpha: clamp(Number.isFinite(alpha) ? alpha : 1, 0, 1), dx: 0, dy: 0, scaleMult: 1 };
         }
 
         function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -4561,7 +4507,7 @@
             if (!state.clips.length) {
                 const msg = document.createElement('div');
                 msg.className = 'timeline-empty-msg';
-                msg.textContent = 'Drop Video, Audio, or Image files here, or open Settings on the right to add layers.';
+                msg.textContent = 'Drop Video, Audio, or Image files here.';
                 timelineTracks.appendChild(msg);
             } else {
                 state.clips.forEach((clip, clipIdx) => {
@@ -4623,7 +4569,7 @@
                             const prop = isIn ? 'transIn' : 'transOut';
                             const durProp = isIn ? 'transInDur' : 'transOutDur';
                             const active = Boolean(clip[prop] && clip[prop] !== 'none' && clip[durProp] > 0);
-                            const maxFade = Math.max(0.1, clip.duration);
+                            const maxFade = Math.min(10, Math.max(0.1, clip.duration));
 
                             const fHandle = document.createElement('div');
                             fHandle.className = `clip-fade-handle ${side}` + (active ? ' is-active' : '');
@@ -5382,34 +5328,34 @@
                 updateVidMuteBtnUI(c);
                 $('vid-opacity-val').textContent = Math.round(c.opacity * 100) + '%';
                 $('vid-opacity-slider').value = c.opacity;
-                const vIn = (c.transIn && c.transIn !== 'none') ? 'fade' : 'none';
-                const vOut = (c.transOut && c.transOut !== 'none') ? 'fade' : 'none';
-                const maxFD = Math.max(1, +c.duration.toFixed(1));
-                $('vid-trans-in-select').value = vIn;
+                const maxFD = Math.min(10, Math.max(0.1, +c.duration.toFixed(1)));
+                const vInDur = (c.transIn && c.transIn !== 'none') ? Math.min(c.transInDur || 0, maxFD) : 0;
+                const vOutDur = (c.transOut && c.transOut !== 'none') ? Math.min(c.transOutDur || 0, maxFD) : 0;
                 $('vid-trans-in-dur').max = maxFD;
-                $('vid-trans-in-dur').value = c.transInDur;
-                $('vid-trans-in-dur-val').textContent = vIn === 'none' ? 'OFF' : c.transInDur.toFixed(1) + 's';
-                $('vid-trans-out-select').value = vOut;
+                $('vid-trans-in-dur').value = vInDur;
+                $('vid-trans-in-dur-val').textContent = vInDur <= 0.05 ? 'OFF' : vInDur.toFixed(1) + 's';
                 $('vid-trans-out-dur').max = maxFD;
-                $('vid-trans-out-dur').value = c.transOutDur;
-                $('vid-trans-out-dur-val').textContent = vOut === 'none' ? 'OFF' : c.transOutDur.toFixed(1) + 's';
+                $('vid-trans-out-dur').value = vOutDur;
+                $('vid-trans-out-dur-val').textContent = vOutDur <= 0.05 ? 'OFF' : vOutDur.toFixed(1) + 's';
             } else if (m === 'audio') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
-                const maxFD = Math.max(1, +c.duration.toFixed(1));
+                const maxFD = Math.min(10, Math.max(0.1, +c.duration.toFixed(1)));
+                const aInDur = (c.transIn && c.transIn !== 'none') ? Math.min(c.transInDur || 0, maxFD) : 0;
+                const aOutDur = (c.transOut && c.transOut !== 'none') ? Math.min(c.transOutDur || 0, maxFD) : 0;
                 $('aud-name-tag').textContent = c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name;
                 $('aud-vol-val').textContent = Math.round(c.volume * 100) + '%';
                 $('aud-vol-slider').value = c.volume;
-                $('aud-trans-in-select').value = c.transIn;
                 $('aud-trans-in-dur').max = maxFD;
-                $('aud-trans-in-dur').value = c.transInDur;
-                $('aud-trans-in-val').textContent = c.transIn === 'none' ? 'OFF' : c.transInDur.toFixed(1) + 's';
-                $('aud-trans-out-select').value = c.transOut;
+                $('aud-trans-in-dur').value = aInDur;
+                $('aud-trans-in-val').textContent = aInDur <= 0.05 ? 'OFF' : aInDur.toFixed(1) + 's';
                 $('aud-trans-out-dur').max = maxFD;
-                $('aud-trans-out-dur').value = c.transOutDur;
-                $('aud-trans-out-val').textContent = c.transOut === 'none' ? 'OFF' : c.transOutDur.toFixed(1) + 's';
+                $('aud-trans-out-dur').value = aOutDur;
+                $('aud-trans-out-val').textContent = aOutDur <= 0.05 ? 'OFF' : aOutDur.toFixed(1) + 's';
             } else if (m === 'text') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
-                const maxFD = Math.max(1, +c.duration.toFixed(1));
+                const maxFD = Math.min(10, Math.max(0.1, +c.duration.toFixed(1)));
+                const tInDur = (c.transIn && c.transIn !== 'none') ? Math.min(c.transInDur || 0, maxFD) : 0;
+                const tOutDur = (c.transOut && c.transOut !== 'none') ? Math.min(c.transOutDur || 0, maxFD) : 0;
                 $('txt-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 if (document.activeElement !== $('txt-content-input')) $('txt-content-input').value = c.text;
                 $('txt-size-val').textContent = c.fontSize + ' px';
@@ -5428,19 +5374,19 @@
                 $('txt-radius-slider').max = maxRad;
                 $('txt-radius-val').textContent = Math.min(c.bgRadius, maxRad) + ' px';
                 $('txt-radius-slider').value = Math.min(c.bgRadius, maxRad);
-                $('txt-trans-in-select').value = c.transIn;
                 $('txt-trans-in-dur').max = maxFD;
-                $('txt-trans-in-dur').value = c.transInDur;
-                $('txt-trans-in-dur-val').textContent = c.transIn === 'none' ? 'OFF' : c.transInDur.toFixed(1) + 's';
-                $('txt-trans-out-select').value = c.transOut;
+                $('txt-trans-in-dur').value = tInDur;
+                $('txt-trans-in-dur-val').textContent = tInDur <= 0.05 ? 'OFF' : tInDur.toFixed(1) + 's';
                 $('txt-trans-out-dur').max = maxFD;
-                $('txt-trans-out-dur').value = c.transOutDur;
-                $('txt-trans-out-dur-val').textContent = c.transOut === 'none' ? 'OFF' : c.transOutDur.toFixed(1) + 's';
+                $('txt-trans-out-dur').value = tOutDur;
+                $('txt-trans-out-dur-val').textContent = tOutDur <= 0.05 ? 'OFF' : tOutDur.toFixed(1) + 's';
                 document.querySelectorAll('.tcol-btn').forEach(b => b.classList.toggle('is-active', b.dataset.col.toUpperCase() === c.color.toUpperCase()));
                 document.querySelectorAll('.tbg-btn').forEach(b => b.classList.toggle('is-active', b.dataset.bg === 'transparent' ? c.bgTransparent : (!c.bgTransparent && b.dataset.bg.toUpperCase() === c.bgColor.toUpperCase())));
             } else if (m === 'image') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
-                const maxFD = Math.max(1, +c.duration.toFixed(1));
+                const maxFD = Math.min(10, Math.max(0.1, +c.duration.toFixed(1)));
+                const iInDur = (c.transIn && c.transIn !== 'none') ? Math.min(c.transInDur || 0, maxFD) : 0;
+                const iOutDur = (c.transOut && c.transOut !== 'none') ? Math.min(c.transOutDur || 0, maxFD) : 0;
                 $('img-name-tag').textContent = c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name;
                 $('img-rot-val').textContent = Math.round(c.rotation || 0) + '°';
                 $('img-rot-slider').value = c.rotation || 0;
@@ -5452,20 +5398,18 @@
                 $('img-radius-slider').value = Math.min(c.radius || 0, maxRad);
                 $('img-opacity-val').textContent = Math.round((c.opacity ?? 1) * 100) + '%';
                 $('img-opacity-slider').value = c.opacity ?? 1;
-                const iIn = (c.transIn && c.transIn !== 'none') ? 'fade' : 'none';
-                const iOut = (c.transOut && c.transOut !== 'none') ? 'fade' : 'none';
-                $('img-trans-in-select').value = iIn;
                 $('img-trans-in-dur').max = maxFD;
-                $('img-trans-in-dur').value = c.transInDur || 0.5;
-                $('img-trans-in-dur-val').textContent = iIn === 'none' ? 'OFF' : (c.transInDur || 0.5).toFixed(1) + 's';
-                $('img-trans-out-select').value = iOut;
+                $('img-trans-in-dur').value = iInDur;
+                $('img-trans-in-dur-val').textContent = iInDur <= 0.05 ? 'OFF' : iInDur.toFixed(1) + 's';
                 $('img-trans-out-dur').max = maxFD;
-                $('img-trans-out-dur').value = c.transOutDur || 0.5;
-                $('img-trans-out-dur-val').textContent = iOut === 'none' ? 'OFF' : (c.transOutDur || 0.5).toFixed(1) + 's';
+                $('img-trans-out-dur').value = iOutDur;
+                $('img-trans-out-dur-val').textContent = iOutDur <= 0.05 ? 'OFF' : iOutDur.toFixed(1) + 's';
             } else if (m === 'shape') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
                 const kind = c.shapeKind || 'rect';
-                const maxFD = Math.max(1, +c.duration.toFixed(1));
+                const maxFD = Math.min(10, Math.max(0.1, +c.duration.toFixed(1)));
+                const sInDur = (c.transIn && c.transIn !== 'none') ? Math.min(c.transInDur || 0, maxFD) : 0;
+                const sOutDur = (c.transOut && c.transOut !== 'none') ? Math.min(c.transOutDur || 0, maxFD) : 0;
                 $('shp-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 document.querySelectorAll('.shp-kind-btn').forEach(b => b.classList.toggle('is-active', b.dataset.kind === kind));
                 const wPx = Math.round((c.widthRatio || 0.36) * state.bg.width);
@@ -5491,16 +5435,12 @@
                 $('shp-stroke-width-slider').value = c.strokeWidth || 0;
                 $('shp-stroke-picker').value = parseHex(c.strokeColor) || '#1D1D1F';
                 if (document.activeElement !== $('shp-stroke-hex')) $('shp-stroke-hex').value = c.strokeColor || '#1D1D1F';
-                const sIn = (c.transIn && c.transIn !== 'none') ? 'fade' : 'none';
-                const sOut = (c.transOut && c.transOut !== 'none') ? 'fade' : 'none';
-                $('shp-trans-in-select').value = sIn;
                 $('shp-trans-in-dur').max = maxFD;
-                $('shp-trans-in-dur').value = c.transInDur || 0.4;
-                $('shp-trans-in-dur-val').textContent = sIn === 'none' ? 'OFF' : (c.transInDur || 0.4).toFixed(1) + 's';
-                $('shp-trans-out-select').value = sOut;
+                $('shp-trans-in-dur').value = sInDur;
+                $('shp-trans-in-dur-val').textContent = sInDur <= 0.05 ? 'OFF' : sInDur.toFixed(1) + 's';
                 $('shp-trans-out-dur').max = maxFD;
-                $('shp-trans-out-dur').value = c.transOutDur || 0.4;
-                $('shp-trans-out-dur-val').textContent = sOut === 'none' ? 'OFF' : (c.transOutDur || 0.4).toFixed(1) + 's';
+                $('shp-trans-out-dur').value = sOutDur;
+                $('shp-trans-out-dur-val').textContent = sOutDur <= 0.05 ? 'OFF' : sOutDur.toFixed(1) + 's';
             }
             renderCustomColorSwatches();
             updateSplitDeleteButtons();
@@ -5645,11 +5585,28 @@
             if (wasMuted !== c.muted) renderTimeline();
             if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
         });
+        function applyFadeSliderValue(clip, side, rawVal, refreshAudio = false) {
+            if (!clip) return;
+            const val = clamp(parseFloat(rawVal) || 0, 0, Math.min(10, clip.duration));
+            const prop = side === 'in' ? 'transIn' : 'transOut';
+            const durProp = side === 'in' ? 'transInDur' : 'transOutDur';
+            if (val <= 0.05) {
+                clip[prop] = 'none';
+                clip[durProp] = 0;
+            } else {
+                clip[prop] = 'fade';
+                clip[durProp] = +val.toFixed(1);
+            }
+            saveClipPrefs(clip);
+            if (refreshAudio && state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
+            renderInspector();
+            renderTimeline();
+            renderPreview();
+        }
+
         $('vid-opacity-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.opacity = parseFloat($('vid-opacity-slider').value); $('vid-opacity-val').textContent = Math.round(c.opacity * 100) + '%'; saveClipPrefs(c); renderPreview(); });
-        $('vid-trans-in-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transIn = e.target.value; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); renderPreview(); });
-        $('vid-trans-in-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transInDur = parseFloat($('vid-trans-in-dur').value); if (c.transIn === 'none') c.transIn = 'fade'; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); renderPreview(); });
-        $('vid-trans-out-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transOut = e.target.value; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); renderPreview(); });
-        $('vid-trans-out-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transOutDur = parseFloat($('vid-trans-out-dur').value); if (c.transOut === 'none') c.transOut = 'fade'; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); renderPreview(); });
+        $('vid-trans-in-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'in', e.target.value, true));
+        $('vid-trans-out-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'out', e.target.value, true));
         $('delete-video-btn').addEventListener('click', deleteSelectedClip);
 
         // Audio
@@ -5664,10 +5621,8 @@
             if (wasMuted !== c.muted) renderTimeline();
             if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
         });
-        $('aud-trans-in-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transIn = e.target.value; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); });
-        $('aud-trans-in-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transInDur = parseFloat($('aud-trans-in-dur').value); if (c.transIn === 'none') c.transIn = 'fade'; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); });
-        $('aud-trans-out-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transOut = e.target.value; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); });
-        $('aud-trans-out-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transOutDur = parseFloat($('aud-trans-out-dur').value); if (c.transOut === 'none') c.transOut = 'fade'; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); });
+        $('aud-trans-in-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'in', e.target.value, true));
+        $('aud-trans-out-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'out', e.target.value, true));
         $('delete-audio-btn').addEventListener('click', deleteSelectedClip);
 
         // Text
@@ -5760,10 +5715,8 @@
             $('txt-radius-val').textContent = c.bgRadius + ' px';
             renderPreview();
         });
-        $('txt-trans-in-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transIn = e.target.value; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('txt-trans-in-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transInDur = parseFloat($('txt-trans-in-dur').value); if (c.transIn === 'none') c.transIn = 'fade'; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('txt-trans-out-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transOut = e.target.value; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('txt-trans-out-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transOutDur = parseFloat($('txt-trans-out-dur').value); if (c.transOut === 'none') c.transOut = 'fade'; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
+        $('txt-trans-in-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'in', e.target.value, false));
+        $('txt-trans-out-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'out', e.target.value, false));
         $('delete-text-btn').addEventListener('click', deleteSelectedClip);
 
         // Image
@@ -5776,10 +5729,8 @@
         $('img-fill-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.zoom = computeVideoFitOrFillZoom(c, 'fill'); c.x = 0.5; c.y = 0.5; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('img-radius-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.radius = parseInt($('img-radius-slider').value, 10); $('img-radius-val').textContent = c.radius + ' px'; saveClipPrefs(c); renderPreview(); });
         $('img-opacity-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.opacity = parseFloat($('img-opacity-slider').value); $('img-opacity-val').textContent = Math.round(c.opacity * 100) + '%'; saveClipPrefs(c); renderPreview(); });
-        $('img-trans-in-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transIn = e.target.value; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('img-trans-in-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transInDur = parseFloat($('img-trans-in-dur').value); if (c.transIn === 'none') c.transIn = 'fade'; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('img-trans-out-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transOut = e.target.value; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('img-trans-out-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transOutDur = parseFloat($('img-trans-out-dur').value); if (c.transOut === 'none') c.transOut = 'fade'; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
+        $('img-trans-in-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'in', e.target.value, false));
+        $('img-trans-out-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'out', e.target.value, false));
         $('delete-image-btn').addEventListener('click', deleteSelectedClip);
 
         // Shape
@@ -5939,10 +5890,8 @@
         });
         $('shp-stroke-hex').addEventListener('blur', renderInspector);
 
-        $('shp-trans-in-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transIn = e.target.value; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('shp-trans-in-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transInDur = parseFloat($('shp-trans-in-dur').value); if (c.transIn === 'none') c.transIn = 'fade'; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('shp-trans-out-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transOut = e.target.value; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
-        $('shp-trans-out-dur').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.transOutDur = parseFloat($('shp-trans-out-dur').value); if (c.transOut === 'none') c.transOut = 'fade'; saveClipPrefs(c); renderInspector(); renderTimeline(); renderPreview(); });
+        $('shp-trans-in-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'in', e.target.value, false));
+        $('shp-trans-out-dur').addEventListener('input', (e) => applyFadeSliderValue(getSelectedClip(), 'out', e.target.value, false));
         $('delete-shape-btn').addEventListener('click', deleteSelectedClip);
 
         // Keep non-text controls from retaining focus so Space stays reserved for playback
@@ -6407,6 +6356,17 @@
         }
 
         /* === Keyboard Shortcuts & Resize === */
+        let spaceHoldTimer = null;
+        let spaceIsDown = false;
+        let spaceDidHold = false;
+
+        function clearSpaceHoldTimer() {
+            if (spaceHoldTimer) {
+                clearTimeout(spaceHoldTimer);
+                spaceHoldTimer = null;
+            }
+        }
+
         window.addEventListener('keydown', (e) => {
             const activeEl = document.activeElement;
             if (isTypingTarget(activeEl)) return;
@@ -6473,12 +6433,17 @@
                 if (activeEl && activeEl !== document.body && typeof activeEl.blur === 'function') {
                     activeEl.blur();
                 }
-                if (e.shiftKey) {
-                    if (!e.repeat && !state.isFastHold) {
-                        startPlayback(FAST_HOLD_RATE, true);
-                    }
-                } else if (!e.repeat) {
-                    state.isPlaying ? stopPlayback() : startPlayback(1);
+                if (!e.repeat && !spaceIsDown) {
+                    spaceIsDown = true;
+                    spaceDidHold = false;
+                    clearSpaceHoldTimer();
+                    spaceHoldTimer = setTimeout(() => {
+                        spaceHoldTimer = null;
+                        if (spaceIsDown && !state.isFastHold) {
+                            spaceDidHold = true;
+                            startPlayback(FAST_HOLD_RATE, true);
+                        }
+                    }, 210);
                 }
             } else if ((e.key === 'Delete' || e.key === 'Backspace') && getSelectedClip()) {
                 e.preventDefault(); deleteSelectedClip();
@@ -6504,15 +6469,25 @@
         window.addEventListener('keyup', (e) => {
             if (e.code === 'Space' && !isTypingTarget(document.activeElement)) {
                 e.preventDefault();
-            }
-            if (!state.isFastHold) return;
-            if (e.code === 'Space' || e.key === 'Shift') {
-                e.preventDefault();
-                stopPlayback();
+                clearSpaceHoldTimer();
+                if (spaceIsDown) {
+                    spaceIsDown = false;
+                    if (spaceDidHold || state.isFastHold) {
+                        spaceDidHold = false;
+                        stopPlayback();
+                    } else {
+                        state.isPlaying ? stopPlayback() : startPlayback(1);
+                    }
+                } else if (state.isFastHold) {
+                    stopPlayback();
+                }
             }
         }, true);
 
         window.addEventListener('blur', () => {
+            clearSpaceHoldTimer();
+            spaceIsDown = false;
+            spaceDidHold = false;
             if (state.isFastHold) stopPlayback();
         });
 
