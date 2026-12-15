@@ -394,6 +394,32 @@
             overflow: hidden;
         }
 
+        .editor-main.is-panel-closed {
+            grid-template-columns: 1fr;
+        }
+
+        .editor-main.is-panel-closed .right-inspector {
+            display: none;
+        }
+
+        /* Inline Canvas Text Editor */
+        .canvas-inline-text-editor {
+            position: absolute;
+            z-index: 18;
+            border: 1.5px dashed rgba(255, 255, 255, 0.92);
+            outline: none;
+            resize: none;
+            overflow: hidden;
+            text-align: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            line-height: 1.28;
+            white-space: pre;
+            box-sizing: border-box;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+            transform-origin: center center;
+        }
+
         /* Preview Stage */
         .stage-pane {
             min-width: 0;
@@ -447,7 +473,17 @@
             z-index: 12;
         }
 
-        /* Floating Top-Right Stage Icon Controls (Export & Keyboard Shortcuts) */
+        /* Floating Top-Left (Add Layer) & Top-Right (Export / Shortcuts / Settings) Stage Icon Controls */
+        .stage-left-actions {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 20;
+        }
+
         .stage-corner-actions {
             position: absolute;
             top: 12px;
@@ -558,7 +594,7 @@
         .right-inspector {
             border-left: 1px solid var(--color-border);
             background-color: var(--color-bg);
-            padding: 12px;
+            padding: 16px 14px 20px;
             display: flex;
             flex-direction: column;
             min-height: 0;
@@ -568,7 +604,7 @@
         .inspector-view {
             display: none;
             flex-direction: column;
-            gap: 10px;
+            gap: 16px;
             flex: 1 1 auto;
         }
 
@@ -577,10 +613,10 @@
         .panel-card {
             background-color: var(--color-surface);
             border: 1px solid var(--color-border);
-            padding: 10px;
+            padding: 15px 14px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 16px;
         }
 
         .panel-card .tool-button,
@@ -588,6 +624,38 @@
         .panel-card .tool-text-field,
         .panel-card .tool-textarea {
             background-color: var(--color-bg);
+        }
+
+        .panel-card .tool-button {
+            padding: 8px 10px;
+            min-height: 34px;
+        }
+
+        .panel-card .tool-select,
+        .panel-card .tool-text-field {
+            padding: 8px 10px;
+            min-height: 34px;
+            box-sizing: border-box;
+        }
+
+        .panel-card .color-swatch-input {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+        }
+
+        .right-inspector .slider {
+            margin: 10px 0 6px;
+        }
+
+        .right-inspector .slider::-webkit-slider-thumb {
+            width: 12px;
+            height: 18px;
+        }
+
+        .right-inspector .slider::-moz-range-thumb {
+            width: 12px;
+            height: 18px;
         }
 
         .panel-card .tool-button:hover { background-color: #E3E3E8; }
@@ -604,11 +672,11 @@
             all: unset;
             background-color: var(--color-surface);
             border: 1px solid var(--color-border);
-            padding: 10px 12px;
+            padding: 14px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
             transition: border-color 0.14s, background-color 0.14s;
             box-sizing: border-box;
         }
@@ -666,13 +734,13 @@
         .action-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
+            gap: 8px;
         }
 
         .action-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 6px;
+            gap: 8px;
         }
 
         .add-tile-btn {
@@ -703,7 +771,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            padding-bottom: 8px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--color-border);
         }
 
@@ -741,7 +809,7 @@
         .bg-meta-banner {
             background-color: var(--color-text);
             color: white;
-            padding: 7px 10px;
+            padding: 9px 12px;
             font-size: 11.5px;
             font-weight: 500;
             text-align: center;
@@ -752,7 +820,7 @@
         .panel-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 10px;
         }
 
         .group-head {
@@ -774,19 +842,20 @@
         .btn-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
+            gap: 7px;
         }
 
         .btn-grid .tool-button { flex: 1 1 auto; }
 
         .speed-grid {
             display: flex;
-            gap: 4px;
+            gap: 6px;
         }
 
         .speed-grid .tool-button {
             flex: 1 0 auto;
-            padding: 6px 7px;
+            padding: 8px 7px;
+            min-height: 34px;
             font-size: 10.5px;
             font-variant-numeric: tabular-nums;
         }
@@ -794,7 +863,7 @@
         .preset-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 5px;
+            gap: 7px;
         }
 
         .preset-grid.cols-2 {
@@ -805,8 +874,8 @@
             width: 100%;
             min-width: 0;
             flex-direction: column;
-            gap: 3px;
-            padding: 8px 10px;
+            gap: 4px;
+            padding: 10px 10px;
             font-size: 11px;
             line-height: 1.25;
             overflow: hidden;
@@ -822,16 +891,22 @@
 
         .inline-input-pair {
             display: flex;
-            gap: 5px;
+            gap: 8px;
             align-items: center;
         }
 
         .inline-input-pair .tool-text-field { flex: 1 1 auto; }
 
+        .custom-colors-row {
+            margin-top: 4px;
+            gap: 6px;
+        }
+
         .slider-row {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 6px;
+            padding: 2px 0;
         }
 
         .slider-label-line {
@@ -857,7 +932,8 @@
         }
 
         .inline-mini-btn {
-            padding: 3px 7px;
+            padding: 4px 8px;
+            min-height: 26px !important;
             font-size: 10px;
             font-weight: 600;
             letter-spacing: 0.05em;
@@ -872,22 +948,27 @@
         .trans-two-col {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
+            gap: 14px;
         }
 
         .inspector-bottom-action {
             margin-top: auto;
-            padding-top: 10px;
+            padding-top: 14px;
             border-top: 1px solid var(--color-border);
+        }
+
+        .inspector-bottom-action .tool-button.danger {
+            padding: 11px 14px;
+            min-height: 38px;
         }
 
         .shortcut-list {
             display: flex;
             flex-direction: column;
-            gap: 5px;
-            font-size: 10.5px;
+            gap: 9px;
+            font-size: 11px;
             color: var(--color-muted);
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
         .shortcut-row {
@@ -895,6 +976,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
+            padding: 2px 0;
         }
 
         .kbd {
@@ -938,7 +1020,7 @@
 
         .timeline-dock {
             height: var(--timeline-h, 214px);
-            min-height: 150px;
+            min-height: 40px;
             flex: 0 0 auto;
             background-color: var(--color-bg);
             display: flex;
@@ -948,41 +1030,55 @@
         }
 
         .timeline-bottom-expander {
-            flex: 0 0 auto;
-            padding: 8px 12px;
-            line-height: 1.2;
+            flex: 0 0 18px;
+            height: 18px;
             background-color: var(--color-surface-subtle);
             border-top: 1px solid var(--color-border);
             border-bottom: 1px solid var(--color-border);
             cursor: ns-resize;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 9px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--color-muted);
-            transition: background-color 0.12s, color 0.12s;
+            position: relative;
+            z-index: 12;
+            transition: background-color 0.12s;
+        }
+
+        .timeline-bottom-expander::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 2px;
+            background-color: rgba(29, 29, 31, 0.3);
         }
 
         .timeline-bottom-expander:hover,
         .timeline-bottom-expander.is-dragging {
-            background-color: #DFDFE6;
-            color: var(--color-text);
+            background-color: #DCDCE3;
         }
 
         .timeline-top-bar {
             flex: 0 0 40px;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            justify-content: space-between;
             gap: 10px;
             padding: 0 12px;
             border-bottom: 1px solid var(--color-border);
             background-color: var(--color-surface);
             overflow-x: auto;
+        }
+
+        .timeline-top-bar .timecode-display {
+            justify-self: start;
+        }
+
+        .transport-group.is-center {
+            justify-self: center;
+        }
+
+        .transport-group.is-right {
+            justify-self: end;
         }
 
         .transport-group {
@@ -1130,41 +1226,111 @@
             background-color: rgba(29, 29, 31, 0.04);
             border-top: 1px solid rgba(29, 29, 31, 0.04);
             border-bottom: 1px solid rgba(29, 29, 31, 0.04);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease;
+        }
+
+        .timeline-track-row.is-dragging-row {
+            z-index: 40;
         }
 
         .timeline-clip {
             position: absolute;
             top: 0;
             height: 100%;
-            min-width: 24px;
-            color: white;
+            min-width: 4px;
+            border-radius: 5px;
+            color: rgba(255, 255, 255, 0.96);
             font-size: 11px;
             font-weight: 500;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 16px;
+            padding: 0 14px;
             cursor: grab;
             overflow: hidden;
             white-space: nowrap;
             touch-action: none;
             user-select: none;
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-            transition: background-color 0.1s;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 1px 2px rgba(29, 29, 31, 0.10);
+            transition: background-color 0.14s ease, box-shadow 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+            will-change: transform, left, width;
+        }
+
+        .timeline-clip.is-dragging {
+            z-index: 25 !important;
+            cursor: grabbing !important;
+            box-shadow: 0 12px 26px rgba(29, 29, 31, 0.28), inset 0 0 0 1.5px #FFFFFF;
+            opacity: 0.96;
+            transition: box-shadow 0.15s ease, opacity 0.12s ease;
+        }
+
+        .timeline-clip.is-edge-hover {
+            cursor: ew-resize !important;
+        }
+
+        .timeline-drop-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--color-text);
+            pointer-events: none;
+            z-index: 30;
+            display: none;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .timeline-drop-line.is-visible { display: block; }
+
+        .timeline-dock.is-dragover .timeline-viewport::after {
+            content: 'DROP VIDEO, AUDIO, OR IMAGE ON TIMELINE';
+            position: sticky;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            margin-top: -100%;
+            background: rgba(29, 29, 31, 0.84);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            border: 1.5px dashed rgba(255, 255, 255, 0.8);
+            box-sizing: border-box;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .timeline-dock.is-dragover {
+            outline: 2px dashed var(--color-text);
+            outline-offset: -2px;
         }
 
         .timeline-clip:active { cursor: grabbing; }
-        .timeline-clip.type-video { background-color: #46464C; }
-        .timeline-clip.type-image { background-color: #4D5E6D; }
-        .timeline-clip.type-shape { background-color: #5A526E; }
-        .timeline-clip.type-text  { background-color: #6B6B73; }
-        .timeline-clip.type-audio { background-color: #323238; }
+        .timeline-clip.type-video { background: linear-gradient(180deg, #43546E 0%, #37465D 100%); }
+        .timeline-clip.type-audio { background: linear-gradient(180deg, #3D5E58 0%, #314D48 100%); }
+        .timeline-clip.type-image { background: linear-gradient(180deg, #6A5446 0%, #584539 100%); }
+        .timeline-clip.type-text  { background: linear-gradient(180deg, #5F4A6E 0%, #4E3C5B 100%); }
+        .timeline-clip.type-shape { background: linear-gradient(180deg, #6E4858 0%, #5B3B49 100%); }
+
+        .timeline-clip.type-video .clip-type-pill { background: rgba(147, 184, 245, 0.26); color: #E8F0FE; }
+        .timeline-clip.type-audio .clip-type-pill { background: rgba(134, 219, 201, 0.24); color: #E2F8F3; }
+        .timeline-clip.type-image .clip-type-pill { background: rgba(242, 196, 155, 0.25); color: #FDF1E6; }
+        .timeline-clip.type-text  .clip-type-pill { background: rgba(214, 178, 243, 0.26); color: #F6ECFE; }
+        .timeline-clip.type-shape .clip-type-pill { background: rgba(244, 172, 198, 0.25); color: #FDEBF2; }
 
         .timeline-clip.is-selected {
-            background-color: var(--color-text);
-            box-shadow: inset 0 0 0 1.5px white, 0 0 0 1.5px var(--color-text);
+            box-shadow: inset 0 0 0 1.5px #FFFFFF, 0 0 0 1.5px var(--color-text), 0 4px 12px rgba(29, 29, 31, 0.16);
             z-index: 4;
         }
+        .timeline-clip.type-video.is-selected { background: linear-gradient(180deg, #384963 0%, #2C3A50 100%); }
+        .timeline-clip.type-audio.is-selected { background: linear-gradient(180deg, #32524C 0%, #26403B 100%); }
+        .timeline-clip.type-image.is-selected { background: linear-gradient(180deg, #5C473A 0%, #4A382D 100%); }
+        .timeline-clip.type-text.is-selected  { background: linear-gradient(180deg, #523E60 0%, #41304D 100%); }
+        .timeline-clip.type-shape.is-selected { background: linear-gradient(180deg, #603C4C 0%, #4D2F3C 100%); }
 
         .clip-wave-canvas {
             position: absolute;
@@ -1192,7 +1358,8 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            padding: 1px 4px;
+            padding: 1.5px 5px;
+            border-radius: 3px;
             background: rgba(255, 255, 255, 0.18);
         }
 
@@ -1200,8 +1367,23 @@
             font-size: 9px;
             font-weight: 600;
             padding: 1px 4px;
+            border-radius: 3px;
             background: rgba(255, 255, 255, 0.28);
             font-variant-numeric: tabular-nums;
+        }
+
+        .clip-mute-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 8.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 1.5px 5px;
+            border-radius: 3px;
+            background: rgba(239, 68, 68, 0.34);
+            border: 1px solid rgba(255, 180, 180, 0.42);
+            color: #FFE8E8;
         }
 
         .clip-trans-indicator {
@@ -1222,110 +1404,57 @@
             display: block;
         }
 
-        /* Draggable Fade-In / Fade-Out Duration Handles on Clip Ramp */
+        /* Sleek Studio Fade-In / Fade-Out Curve Handle (dot-only hitbox so side trim is unobstructed) */
         .clip-fade-handle {
             position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 14px;
+            top: 3px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
             cursor: ew-resize;
             z-index: 7;
             touch-action: none;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
-            padding-top: 2px;
-        }
-
-        .clip-fade-handle.in {
-            transform: translateX(-50%);
-        }
-
-        .clip-fade-handle.out {
-            transform: translateX(50%);
-        }
-
-        .clip-fade-handle::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 1px;
-            background-color: rgba(255, 255, 255, 0.45);
-            transform: translateX(-50%);
             opacity: 0;
-            transition: opacity 0.12s;
-            pointer-events: none;
+            transition: opacity 0.16s ease;
         }
+
+        .timeline-clip:hover .clip-fade-handle,
+        .timeline-clip.is-selected .clip-fade-handle,
+        .clip-fade-handle.is-active,
+        .clip-fade-handle:hover,
+        .clip-fade-handle.is-dragging {
+            opacity: 1;
+        }
+
+        .clip-fade-handle.in { transform: translateX(-50%); }
+        .clip-fade-handle.out { transform: translateX(50%); }
 
         .clip-fade-handle::after {
             content: '';
-            width: 9px;
-            height: 9px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background-color: #FFFFFF;
-            border: 1.5px solid #1D1D1F;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-            transition: transform 0.12s, background-color 0.12s;
+            background-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.35), 0 1px 3px rgba(0, 0, 0, 0.28);
+            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, box-shadow 0.15s ease;
             pointer-events: none;
             position: relative;
             z-index: 1;
         }
 
-        .clip-fade-handle:hover::before,
-        .clip-fade-handle.is-dragging::before {
-            opacity: 1;
+        .clip-fade-handle.is-active::after {
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 1.5px rgba(29, 29, 31, 0.45), 0 0 0 3.5px rgba(255, 255, 255, 0.18);
         }
 
         .clip-fade-handle:hover::after,
         .clip-fade-handle.is-dragging::after {
-            transform: scale(1.25);
+            transform: scale(1.28);
             background-color: #FFFFFF;
-        }
-
-        /* On-Clip Interactive Fade In / Fade Out Buttons */
-        .clip-fade-btn {
-            all: unset;
-            position: absolute;
-            top: 3px;
-            height: 14px;
-            padding: 0 5px;
-            font-size: 8.5px;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            line-height: 14px;
-            color: rgba(255, 255, 255, 0.92);
-            background-color: rgba(29, 29, 31, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            cursor: pointer;
-            z-index: 6;
-            opacity: 0;
-            transition: opacity 0.12s, background-color 0.12s, color 0.12s;
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            touch-action: none;
-        }
-
-        .clip-fade-btn.in { left: 4px; }
-        .clip-fade-btn.out { right: 4px; }
-
-        .timeline-clip:hover .clip-fade-btn,
-        .timeline-clip.is-selected .clip-fade-btn,
-        .clip-fade-btn.is-active {
-            opacity: 1;
-        }
-
-        .clip-fade-btn:hover {
-            background-color: rgba(255, 255, 255, 0.92);
-            color: var(--color-text);
-        }
-
-        .clip-fade-btn.is-active {
-            background-color: #FFFFFF;
-            color: var(--color-text);
-            border-color: #FFFFFF;
+            box-shadow: 0 0 0 1.5px rgba(29, 29, 31, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.32), 0 2px 5px rgba(0, 0, 0, 0.35);
         }
 
         /* Gentle Magnetic Snap Guide Line */
@@ -1575,7 +1704,7 @@
 
     <main class="tool-viewport">
 
-        <div class="editor-main">
+        <div class="editor-main is-panel-closed">
 
             <!-- Video Background & Preview Stage -->
             <section class="stage-pane" id="stage-pane" aria-label="Video Preview Stage">
@@ -1584,7 +1713,26 @@
                     <div class="scrub-badge" id="scrub-badge">00:00.0</div>
                 </div>
 
-                <!-- Top-Right Export & Keyboard Shortcuts Icon Buttons -->
+                <!-- Top-Left Add Layer Icon Buttons -->
+                <div class="stage-left-actions">
+                    <button id="add-video-btn" class="tool-button stage-icon-btn" type="button" title="Add Video" aria-label="Add Video">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14"/><polygon points="21.5,7.5 16.5,11 16.5,13 21.5,16.5"/></svg>
+                    </button>
+                    <button id="add-audio-btn" class="tool-button stage-icon-btn" type="button" title="Add Audio" aria-label="Add Audio">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+                    </button>
+                    <button id="add-image-btn" class="tool-button stage-icon-btn" type="button" title="Add Image" aria-label="Add Image">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.2-5.2L7 19.5"/></svg>
+                    </button>
+                    <button id="add-text-btn" class="tool-button stage-icon-btn" type="button" title="Add Text" aria-label="Add Text">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M12 6v13M8.5 19h7"/></svg>
+                    </button>
+                    <button id="add-shape-btn" class="tool-button stage-icon-btn" type="button" title="Add Shape" aria-label="Add Shape">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/></svg>
+                    </button>
+                </div>
+
+                <!-- Top-Right Export, Keyboard Shortcuts & Settings Icon Buttons -->
                 <div class="stage-corner-actions">
                     <button id="open-export-btn" class="tool-button stage-icon-btn" type="button" title="Export Project" aria-label="Export Project">
                         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
@@ -1595,24 +1743,12 @@
                             <path d="M6 9.5h1.5M10 9.5h1.5M14 9.5h1.5M18 9.5h.5M6 12.5h1.5M10 12.5h1.5M14 12.5h4M7.5 15.5h9"/>
                         </svg>
                     </button>
-                </div>
-
-                <div class="shortcuts-popover" id="shortcuts-popover" role="dialog" aria-label="Keyboard Shortcuts">
-                    <div class="shortcuts-popover-head">
-                        <span>Keyboard Shortcuts</span>
-                        <button id="shortcuts-close-btn" class="shortcuts-close-btn" type="button" aria-label="Close Shortcuts">×</button>
-                    </div>
-                    <div class="shortcut-list">
-                        <div class="shortcut-row"><span>Play / Pause</span><span class="kbd">Space</span></div>
-                        <div class="shortcut-row"><span>8× playback (hold)</span><span class="kbd">Shift + Space</span></div>
-                        <div class="shortcut-row"><span>Fit timeline (H &amp; V)</span><span class="kbd">F</span></div>
-                        <div class="shortcut-row"><span>Mute / Unmute clip</span><span class="kbd">M</span></div>
-                        <div class="shortcut-row"><span>Cut clip from left</span><span class="kbd">A</span></div>
-                        <div class="shortcut-row"><span>Split selected clip</span><span class="kbd">S</span></div>
-                        <div class="shortcut-row"><span>Cut clip from back</span><span class="kbd">D</span></div>
-                        <div class="shortcut-row"><span>Free drag (bypass snap)</span><span class="kbd">Alt</span></div>
-                        <div class="shortcut-row"><span>Delete selected clip</span><span class="kbd">Del</span></div>
-                    </div>
+                    <button id="panel-toggle-btn" class="tool-button stage-icon-btn" type="button" title="Toggle Inspector Settings" aria-label="Toggle Inspector Settings" aria-expanded="false">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </button>
                 </div>
             </section>
 
@@ -1641,34 +1777,6 @@
                             </div>
                         </div>
                     </button>
-
-                    <div class="panel-group">
-                        <div class="section-label"><span>Add Layer</span></div>
-                        <div class="action-grid-3">
-                            <button id="add-video-btn" class="tool-button add-tile-btn" type="button">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14"/><polygon points="21.5,7.5 16.5,11 16.5,13 21.5,16.5"/></svg>
-                                VIDEO
-                            </button>
-                            <button id="add-audio-btn" class="tool-button add-tile-btn" type="button">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-                                AUDIO
-                            </button>
-                            <button id="add-image-btn" class="tool-button add-tile-btn" type="button">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.2-5.2L7 19.5"/></svg>
-                                IMAGE
-                            </button>
-                        </div>
-                        <div class="action-grid-2">
-                            <button id="add-text-btn" class="tool-button add-tile-btn" type="button">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M12 6v13M8.5 19h7"/></svg>
-                                TEXT
-                            </button>
-                            <button id="add-shape-btn" class="tool-button add-tile-btn" type="button">
-                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/></svg>
-                                SHAPE
-                            </button>
-                        </div>
-                    </div>
 
                     <input type="file" id="video-file-input" accept="video/*" multiple hidden>
                     <input type="file" id="audio-file-input" accept="audio/*" multiple hidden>
@@ -1790,19 +1898,6 @@
                     </div>
 
                     <div class="panel-card">
-                        <div class="group-head"><span>Clip Actions</span><strong id="vid-time-tag">0.0s – 5.0s</strong></div>
-                        <button id="vid-cut-btn" class="tool-button primary" type="button">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 8M8 16l12-8"/></svg>
-                            SPLIT AT PLAYHEAD
-                        </button>
-                        <div class="action-grid-3">
-                            <button id="vid-layer-up-btn" class="tool-button" type="button">↑ FRONT</button>
-                            <button id="vid-layer-down-btn" class="tool-button" type="button">↓ BACK</button>
-                            <button id="vid-center-btn" class="tool-button" type="button">CENTER</button>
-                        </div>
-                    </div>
-
-                    <div class="panel-card">
                         <div class="panel-group">
                             <div class="group-head"><span>Speed</span><strong id="vid-speed-val">1×</strong></div>
                             <div class="speed-grid">
@@ -1895,14 +1990,6 @@
                     </div>
 
                     <div class="panel-card">
-                        <div class="group-head"><span>Timing</span><strong id="aud-time-tag">0.0s – 10.0s</strong></div>
-                        <button id="aud-cut-btn" class="tool-button primary" type="button">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 8M8 16l12-8"/></svg>
-                            SPLIT AT PLAYHEAD
-                        </button>
-                    </div>
-
-                    <div class="panel-card">
                         <div class="slider-row">
                             <div class="slider-label-line"><span>Volume</span><span id="aud-vol-val">100%</span></div>
                             <input id="aud-vol-slider" class="slider" type="range" min="0" max="1.5" step="0.01" value="1" aria-label="Audio Volume">
@@ -1948,20 +2035,14 @@
                     <div class="panel-card">
                         <div class="group-head">
                             <span>Content</span>
-                            <button id="txt-center-btn" class="tool-button" style="padding:2px 7px;font-size:10px;" type="button">CENTER</button>
                         </div>
                         <textarea id="txt-content-input" class="tool-textarea" placeholder="Enter text..." aria-label="Text Content"></textarea>
-                        <div class="btn-grid">
-                            <button id="txt-cut-btn" class="tool-button primary" type="button">SPLIT</button>
-                            <button id="txt-layer-up-btn" class="tool-button" type="button" title="Bring Forward">↑</button>
-                            <button id="txt-layer-down-btn" class="tool-button" type="button" title="Send Backward">↓</button>
-                        </div>
                     </div>
 
                     <div class="panel-card">
                         <div class="slider-row">
                             <div class="slider-label-line"><span>Font Size</span><span id="txt-size-val">54 px</span></div>
-                            <input id="txt-size-slider" class="slider" type="range" min="18" max="140" step="1" value="54" aria-label="Text Size">
+                            <input id="txt-size-slider" class="slider" type="range" min="14" max="220" step="1" value="54" aria-label="Text Size">
                         </div>
                         <div class="slider-row">
                             <div class="slider-label-line"><span>Rotate</span><span id="txt-rot-val">0°</span></div>
@@ -2049,19 +2130,6 @@
                     </div>
 
                     <div class="panel-card">
-                        <div class="group-head"><span>Clip Actions</span><strong id="img-time-tag">0.0s – 4.0s</strong></div>
-                        <button id="img-cut-btn" class="tool-button primary" type="button">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 8M8 16l12-8"/></svg>
-                            SPLIT AT PLAYHEAD
-                        </button>
-                        <div class="action-grid-3">
-                            <button id="img-layer-up-btn" class="tool-button" type="button">↑ FRONT</button>
-                            <button id="img-layer-down-btn" class="tool-button" type="button">↓ BACK</button>
-                            <button id="img-center-btn" class="tool-button" type="button">CENTER</button>
-                        </div>
-                    </div>
-
-                    <div class="panel-card">
                         <div class="panel-group">
                             <div class="group-head"><span>Transform</span><strong id="img-rot-val">0°</strong></div>
                             <div class="action-grid-3">
@@ -2133,19 +2201,13 @@
                     <div class="panel-card">
                         <div class="group-head">
                             <span>Shape Type</span>
-                            <button id="shp-center-btn" class="tool-button" style="padding:2px 7px;font-size:10px;" type="button">CENTER</button>
+                            <button id="shp-square-btn" class="tool-button" style="padding:2px 7px;font-size:10px;" type="button" title="Make Width = Height (1:1)">1:1</button>
                         </div>
                         <div class="btn-grid">
                             <button class="tool-button shp-kind-btn is-active" data-kind="rect" type="button">RECT</button>
                             <button class="tool-button shp-kind-btn" data-kind="ellipse" type="button">CIRCLE</button>
                             <button class="tool-button shp-kind-btn" data-kind="triangle" type="button">TRIANGLE</button>
                             <button class="tool-button shp-kind-btn" data-kind="line" type="button">BAR</button>
-                        </div>
-                        <div class="btn-grid">
-                            <button id="shp-cut-btn" class="tool-button primary" type="button">SPLIT</button>
-                            <button id="shp-square-btn" class="tool-button" type="button" title="Make Width = Height (1:1)">1:1</button>
-                            <button id="shp-layer-up-btn" class="tool-button" type="button" title="Bring Forward">↑</button>
-                            <button id="shp-layer-down-btn" class="tool-button" type="button" title="Send Backward">↓</button>
                         </div>
                     </div>
 
@@ -2224,6 +2286,43 @@
                     </div>
                 </div>
 
+                <!-- 8. Keyboard Shortcuts Menu -->
+                <div class="inspector-view" id="view-shortcuts">
+                    <div class="inspector-title-bar">
+                        <div class="inspector-title-left">
+                            <button id="shortcuts-close-btn" class="tool-button inspector-back-btn" type="button" title="Back">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <h2 class="inspector-title">SHORTCUTS</h2>
+                        </div>
+                        <span class="inspector-tag">?</span>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="shortcut-list">
+                            <div class="shortcut-row"><span>Play / Pause</span><span class="kbd">Space</span></div>
+                            <div class="shortcut-row"><span>8× playback (hold)</span><span class="kbd">Shift + Space</span></div>
+                            <div class="shortcut-row"><span>Undo</span><span class="kbd">Cmd / Ctrl + Z</span></div>
+                            <div class="shortcut-row"><span>Redo</span><span class="kbd">Cmd / Ctrl + Shift + Z</span></div>
+                            <div class="shortcut-row"><span>Toggle settings panel</span><span class="kbd">G</span></div>
+                            <div class="shortcut-row"><span>Zoom timeline H</span><span class="kbd">Cmd / Ctrl + ← →</span></div>
+                            <div class="shortcut-row"><span>Zoom timeline V</span><span class="kbd">Cmd / Ctrl + ↑ ↓</span></div>
+                            <div class="shortcut-row"><span>Fit timeline (H &amp; V)</span><span class="kbd">F</span></div>
+                            <div class="shortcut-row"><span>Zoom to selected clip</span><span class="kbd">Shift + F</span></div>
+                            <div class="shortcut-row"><span>Change video speed</span><span class="kbd">Shift + Edge Drag</span></div>
+                            <div class="shortcut-row"><span>Mute / Unmute clip</span><span class="kbd">M</span></div>
+                            <div class="shortcut-row"><span>Cut clip from left</span><span class="kbd">A</span></div>
+                            <div class="shortcut-row"><span>Split selected clip</span><span class="kbd">S</span></div>
+                            <div class="shortcut-row"><span>Cut clip from back</span><span class="kbd">D</span></div>
+                            <div class="shortcut-row"><span>Free drag (bypass snap)</span><span class="kbd">Alt</span></div>
+                            <div class="shortcut-row"><span>Edit text on canvas</span><span class="kbd">Double-click</span></div>
+                            <div class="shortcut-row"><span>Rotate on canvas</span><span class="kbd">Drag outside corner</span></div>
+                            <div class="shortcut-row"><span>Reorder track layers</span><span class="kbd">Drag clip ↑ / ↓</span></div>
+                            <div class="shortcut-row"><span>Delete selected clip</span><span class="kbd">Del</span></div>
+                        </div>
+                    </div>
+                </div>
+
             </aside>
         </div>
 
@@ -2238,7 +2337,7 @@
                     00:00.0 <span>/ 00:00.0</span>
                 </div>
 
-                <div class="transport-group">
+                <div class="transport-group is-center">
                     <button id="transport-start-btn" class="tool-button transport-btn" type="button" title="Jump to Start">
                         <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="2.2" height="14"/><polygon points="19,5 9,12 19,19"/></svg>
                     </button>
@@ -2257,32 +2356,7 @@
                     </button>
                 </div>
 
-                <div class="transport-group">
-                    <button id="timeline-split-btn" class="tool-button transport-btn" type="button" title="Split selected clip at playhead (S)" disabled>
-                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 8M8 16l12-8"/></svg>
-                        SPLIT
-                    </button>
-                    <button id="timeline-del-btn" class="tool-button transport-btn" type="button" title="Delete selected clip (Del)" disabled>
-                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14"/></svg>
-                    </button>
-                    <span class="bar-divider" aria-hidden="true"></span>
-                    <button id="timeline-magnet-btn" class="tool-button magnet-btn is-active" type="button" aria-pressed="true" title="Gentle Magnetic Snap to Nearest Element · Hold Alt to bypass">
-                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                            <path d="M6 4v8a6 6 0 0 0 12 0V4"/>
-                            <path d="M6 8h3M15 8h3"/>
-                        </svg>
-                        SNAP
-                    </button>
-                    <span class="bar-divider" aria-hidden="true"></span>
-                    <button id="zoom-h-out-btn" class="tool-button zoom-h-btn" type="button" title="Zoom Out Horizontally">−</button>
-                    <button id="zoom-h-in-btn" class="tool-button zoom-h-btn" type="button" title="Zoom In Horizontally">+</button>
-                    <button id="zoom-h-fit-btn" class="tool-button zoom-h-btn fit" type="button" title="Fit Full Timeline Horizontally (F fits H &amp; V)">FIT H</button>
-                    <span class="bar-divider" aria-hidden="true"></span>
-                    <button id="zoom-v-out-btn" class="tool-button zoom-h-btn" type="button" title="Zoom Out Vertically (Shorter Tracks)">−</button>
-                    <button id="zoom-v-in-btn" class="tool-button zoom-h-btn" type="button" title="Zoom In Vertically (Taller Tracks)">+</button>
-                    <button id="zoom-v-fit-btn" class="tool-button zoom-h-btn fit" type="button" title="Fit All Tracks Vertically (F fits H &amp; V)">FIT V</button>
-                    <button id="timeline-expand-btn" class="tool-button zoom-h-btn fit" type="button" title="Expand timeline downward to show more tracks">EXPAND ↓</button>
-                </div>
+                <div class="transport-group is-right" aria-hidden="true"></div>
             </div>
 
             <div class="timeline-body">
@@ -2290,8 +2364,9 @@
                     <div class="timeline-content" id="timeline-content">
                         <div class="timeline-ruler" id="timeline-ruler"></div>
                         <div class="timeline-tracks" id="timeline-tracks">
-                            <div class="timeline-empty-msg">Add a Video, Audio, Image, Text, or Shape layer on the right to stack clips on the timeline.</div>
+                            <div class="timeline-empty-msg">Drop Video, Audio, or Image files here, or open Settings on the right to add layers.</div>
                         </div>
+                        <div class="timeline-drop-line" id="timeline-drop-line"></div>
                         <div class="timeline-snap-guide" id="timeline-snap-guide" style="left:0px;"></div>
                         <div class="timeline-playhead" id="timeline-playhead" style="left:0px;"></div>
                     </div>
@@ -2300,10 +2375,8 @@
 
         </section>
 
-        <!-- Bottom Drag Bar to Expand Timeline Downward -->
-        <div class="timeline-bottom-expander" id="timeline-bottom-expander" title="Drag downward to expand timeline height (double-click to reset)">
-            <span>↕ DRAG DOWN TO EXPAND TIMELINE</span>
-        </div>
+        <!-- Bottom Splitter to Resize Timeline Height -->
+        <div class="timeline-bottom-expander" id="timeline-bottom-expander" title="Drag to resize timeline height (double-click to reset)"></div>
 
         <!-- Export Overlay -->
         <section class="export-overlay" id="export-overlay" aria-label="Export Video">
@@ -2525,7 +2598,7 @@
                     transIn: 'none', transInDur: 0.4, transOut: 'none', transOutDur: 0.4
                 },
                 ui: {
-                    timelineHeight: 214, stageHeight: null, expandedDown: false,
+                    timelineHeight: 214, stageHeight: null, hasCustomStageH: false, expandedDown: false,
                     trackHeight: 34, magnetEnabled: true,
                     exportFormatId: 'mp4-h264', exportQuality: 'medium'
                 }
@@ -2560,9 +2633,9 @@
                         muted: Boolean(p.video.muted),
                         opacity: Number.isFinite(p.video.opacity) ? clamp(p.video.opacity, 0.05, 1) : def.video.opacity,
                         transIn: p.video.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.video.transInDur) ? clamp(p.video.transInDur, 0.1, 3) : def.video.transInDur,
+                        transInDur: Number.isFinite(p.video.transInDur) ? clamp(p.video.transInDur, 0.1, 3600) : def.video.transInDur,
                         transOut: p.video.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.video.transOutDur) ? clamp(p.video.transOutDur, 0.1, 3) : def.video.transOutDur
+                        transOutDur: Number.isFinite(p.video.transOutDur) ? clamp(p.video.transOutDur, 0.1, 3600) : def.video.transOutDur
                     };
                 }
                 if (p.audio && typeof p.audio === 'object') {
@@ -2571,25 +2644,25 @@
                         volume: Number.isFinite(p.audio.volume) ? clamp(p.audio.volume, 0, 1.5) : def.audio.volume,
                         muted: Boolean(p.audio.muted),
                         transIn: p.audio.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.audio.transInDur) ? clamp(p.audio.transInDur, 0.1, 6) : def.audio.transInDur,
+                        transInDur: Number.isFinite(p.audio.transInDur) ? clamp(p.audio.transInDur, 0.1, 3600) : def.audio.transInDur,
                         transOut: p.audio.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.audio.transOutDur) ? clamp(p.audio.transOutDur, 0.1, 6) : def.audio.transOutDur
+                        transOutDur: Number.isFinite(p.audio.transOutDur) ? clamp(p.audio.transOutDur, 0.1, 3600) : def.audio.transOutDur
                     };
                 }
                 if (p.text && typeof p.text === 'object') {
                     def.text = {
                         ...def.text,
-                        fontSize: Number.isFinite(p.text.fontSize) ? clamp(p.text.fontSize, 18, 140) : def.text.fontSize,
+                        fontSize: Number.isFinite(p.text.fontSize) ? clamp(p.text.fontSize, 14, 220) : def.text.fontSize,
                         rotation: Number.isFinite(p.text.rotation) ? clamp(p.text.rotation, -180, 180) : def.text.rotation,
                         zoom: Number.isFinite(p.text.zoom) ? clamp(p.text.zoom, 0.5, 3) : def.text.zoom,
                         color: parseHex(p.text.color) || def.text.color,
                         bgColor: parseHex(p.text.bgColor) || def.text.bgColor,
                         bgTransparent: Boolean(p.text.bgTransparent),
-                        bgRadius: Number.isFinite(p.text.bgRadius) ? clamp(p.text.bgRadius, 0, 40) : def.text.bgRadius,
+                        bgRadius: Number.isFinite(p.text.bgRadius) ? clamp(p.text.bgRadius, 0, 4000) : def.text.bgRadius,
                         transIn: typeof p.text.transIn === 'string' ? p.text.transIn : def.text.transIn,
-                        transInDur: Number.isFinite(p.text.transInDur) ? clamp(p.text.transInDur, 0.1, 3) : def.text.transInDur,
+                        transInDur: Number.isFinite(p.text.transInDur) ? clamp(p.text.transInDur, 0.1, 3600) : def.text.transInDur,
                         transOut: typeof p.text.transOut === 'string' ? p.text.transOut : def.text.transOut,
-                        transOutDur: Number.isFinite(p.text.transOutDur) ? clamp(p.text.transOutDur, 0.1, 3) : def.text.transOutDur
+                        transOutDur: Number.isFinite(p.text.transOutDur) ? clamp(p.text.transOutDur, 0.1, 3600) : def.text.transOutDur
                     };
                 }
                 if (p.image && typeof p.image === 'object') {
@@ -2598,11 +2671,11 @@
                         zoom: Number.isFinite(p.image.zoom) ? clamp(p.image.zoom, 0.1, 5) : def.image.zoom,
                         rotation: Number.isFinite(p.image.rotation) ? clamp(p.image.rotation, -180, 180) : def.image.rotation,
                         opacity: Number.isFinite(p.image.opacity) ? clamp(p.image.opacity, 0.05, 1) : def.image.opacity,
-                        radius: Number.isFinite(p.image.radius) ? clamp(p.image.radius, 0, 160) : def.image.radius,
+                        radius: Number.isFinite(p.image.radius) ? clamp(p.image.radius, 0, 4000) : def.image.radius,
                         transIn: p.image.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.image.transInDur) ? clamp(p.image.transInDur, 0.1, 3) : def.image.transInDur,
+                        transInDur: Number.isFinite(p.image.transInDur) ? clamp(p.image.transInDur, 0.1, 3600) : def.image.transInDur,
                         transOut: p.image.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.image.transOutDur) ? clamp(p.image.transOutDur, 0.1, 3) : def.image.transOutDur
+                        transOutDur: Number.isFinite(p.image.transOutDur) ? clamp(p.image.transOutDur, 0.1, 3600) : def.image.transOutDur
                     };
                 }
                 if (p.shape && typeof p.shape === 'object') {
@@ -2615,23 +2688,25 @@
                         fillTransparent: Boolean(p.shape.fillTransparent),
                         strokeColor: parseHex(p.shape.strokeColor) || def.shape.strokeColor,
                         strokeWidth: Number.isFinite(p.shape.strokeWidth) ? clamp(p.shape.strokeWidth, 0, 32) : def.shape.strokeWidth,
-                        radius: Number.isFinite(p.shape.radius) ? clamp(p.shape.radius, 0, 240) : def.shape.radius,
+                        radius: Number.isFinite(p.shape.radius) ? clamp(p.shape.radius, 0, 4000) : def.shape.radius,
                         rotation: Number.isFinite(p.shape.rotation) ? clamp(p.shape.rotation, -180, 180) : def.shape.rotation,
                         opacity: Number.isFinite(p.shape.opacity) ? clamp(p.shape.opacity, 0.05, 1) : def.shape.opacity,
                         transIn: p.shape.transIn === 'fade' ? 'fade' : 'none',
-                        transInDur: Number.isFinite(p.shape.transInDur) ? clamp(p.shape.transInDur, 0.1, 3) : def.shape.transInDur,
+                        transInDur: Number.isFinite(p.shape.transInDur) ? clamp(p.shape.transInDur, 0.1, 3600) : def.shape.transInDur,
                         transOut: p.shape.transOut === 'fade' ? 'fade' : 'none',
-                        transOutDur: Number.isFinite(p.shape.transOutDur) ? clamp(p.shape.transOutDur, 0.1, 3) : def.shape.transOutDur
+                        transOutDur: Number.isFinite(p.shape.transOutDur) ? clamp(p.shape.transOutDur, 0.1, 3600) : def.shape.transOutDur
                     };
                 }
                 if (p.ui && typeof p.ui === 'object') {
+                    const savedStageH = Number.isFinite(p.ui.stageHeight) ? clamp(p.ui.stageHeight, 180, 5000) : null;
                     def.ui = {
                         ...def.ui,
-                        timelineHeight: Number.isFinite(p.ui.timelineHeight) ? clamp(p.ui.timelineHeight, 150, 2400) : def.ui.timelineHeight,
-                        stageHeight: Number.isFinite(p.ui.stageHeight) ? clamp(p.ui.stageHeight, 260, 1400) : null,
+                        timelineHeight: Number.isFinite(p.ui.timelineHeight) ? clamp(p.ui.timelineHeight, 40, 3200) : def.ui.timelineHeight,
+                        stageHeight: savedStageH,
+                        hasCustomStageH: typeof p.ui.hasCustomStageH === 'boolean' ? (p.ui.hasCustomStageH && savedStageH !== null) : (savedStageH !== null),
                         expandedDown: Boolean(p.ui.expandedDown),
                         trackHeight: Number.isFinite(p.ui.trackHeight) ? clamp(p.ui.trackHeight, 18, 96) : def.ui.trackHeight,
-                        magnetEnabled: typeof p.ui.magnetEnabled === 'boolean' ? p.ui.magnetEnabled : def.ui.magnetEnabled,
+                        magnetEnabled: true,
                         exportFormatId: typeof p.ui.exportFormatId === 'string' ? p.ui.exportFormatId : def.ui.exportFormatId,
                         exportQuality: typeof p.ui.exportQuality === 'string' ? p.ui.exportQuality : def.ui.exportQuality
                     };
@@ -2730,9 +2805,10 @@
             trackHeight: loadedPrefs.ui.trackHeight,
             timelineHeight: loadedPrefs.ui.timelineHeight,
             stageHeight: loadedPrefs.ui.stageHeight,
+            hasCustomStageH: Boolean(loadedPrefs.ui.hasCustomStageH),
             expandedDown: loadedPrefs.ui.expandedDown,
             isFittedH: true,
-            magnetEnabled: loadedPrefs.ui.magnetEnabled,
+            magnetEnabled: true,
             snapX: false,
             snapY: false,
             exportFormatId: loadedPrefs.ui.exportFormatId,
@@ -2747,6 +2823,7 @@
             state.prefs.ui = {
                 timelineHeight: state.timelineHeight,
                 stageHeight: state.stageHeight,
+                hasCustomStageH: Boolean(state.hasCustomStageH),
                 expandedDown: state.expandedDown,
                 trackHeight: state.trackHeight,
                 magnetEnabled: state.magnetEnabled,
@@ -2808,7 +2885,7 @@
         const timelineDockEl = $('timeline-dock');
         const timelineTopResizer = $('timeline-top-resizer');
         const timelineBottomExpander = $('timeline-bottom-expander');
-        const timelineExpandBtn = $('timeline-expand-btn');
+        const rightInspectorEl = $('right-inspector');
         const stagePane = $('stage-pane');
         const stageFrameWrap = $('stage-frame-wrap');
         const previewCanvas = $('preview-canvas');
@@ -2819,8 +2896,130 @@
         const audioFileInput = $('audio-file-input');
         const imageFileInput = $('image-file-input');
         const shortcutsToggleBtn = $('shortcuts-toggle-btn');
-        const shortcutsPopover = $('shortcuts-popover');
         const shortcutsCloseBtn = $('shortcuts-close-btn');
+        const panelToggleBtn = $('panel-toggle-btn');
+        const timelineDropLine = $('timeline-drop-line');
+
+        let shortcutsActiveInPanel = false;
+
+        function setPanelOpen(open) {
+            editorMainEl.classList.toggle('is-panel-closed', !open);
+            if (!open) {
+                shortcutsActiveInPanel = false;
+                shortcutsToggleBtn.classList.remove('is-active');
+                shortcutsToggleBtn.setAttribute('aria-expanded', 'false');
+            }
+            panelToggleBtn.classList.toggle('is-active', open && !shortcutsActiveInPanel);
+            panelToggleBtn.setAttribute('aria-expanded', String(open && !shortcutsActiveInPanel));
+            requestAnimationFrame(() => {
+                layoutStageCanvas();
+                renderPreview();
+            });
+        }
+        function toggleSettingsPanel() {
+            const isOpen = !editorMainEl.classList.contains('is-panel-closed');
+            if (isOpen && shortcutsActiveInPanel) {
+                setShortcutsOpen(false, true);
+            } else {
+                setPanelOpen(!isOpen);
+            }
+        }
+        panelToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSettingsPanel();
+        });
+
+        /* === Undo / Redo History === */
+        const MAX_UNDO_STEPS = 50;
+        const undoStack = [];
+        const redoStack = [];
+
+        function captureUndoSnapshot() {
+            return {
+                bg: { ...state.bg },
+                clips: state.clips.map(c => ({ ...c })),
+                selection: { ...state.selection }
+            };
+        }
+
+        function pushUndoSnapshot(snap = null) {
+            undoStack.push(snap || captureUndoSnapshot());
+            if (undoStack.length > MAX_UNDO_STEPS) undoStack.shift();
+            redoStack.length = 0;
+        }
+
+        // Automatic 1-step-per-interaction Undo grouping for Right Inspector controls
+        let pendingInspDragSnap = null, inspDragMutated = false;
+        let pendingInspTextSnap = null, inspTextMutated = false;
+        let pendingInspSelectSnap = null;
+
+        rightInspectorEl.addEventListener('pointerdown', (e) => {
+            const inp = e.target.closest('input[type="range"], input[type="color"]');
+            if (inp) {
+                pendingInspDragSnap = captureUndoSnapshot();
+                inspDragMutated = false;
+                return;
+            }
+            const sel = e.target.closest('select');
+            if (sel) {
+                pendingInspSelectSnap = captureUndoSnapshot();
+            }
+        }, true);
+
+        rightInspectorEl.addEventListener('focusin', (e) => {
+            if (isTypingTarget(e.target)) {
+                pendingInspTextSnap = captureUndoSnapshot();
+                inspTextMutated = false;
+            } else if (e.target.tagName === 'SELECT') {
+                pendingInspSelectSnap = captureUndoSnapshot();
+            }
+        }, true);
+
+        rightInspectorEl.addEventListener('input', (e) => {
+            if (e.target.matches('input[type="range"], input[type="color"]')) {
+                if (pendingInspDragSnap && !inspDragMutated) {
+                    pushUndoSnapshot(pendingInspDragSnap);
+                    inspDragMutated = true;
+                }
+            } else if (isTypingTarget(e.target)) {
+                if (pendingInspTextSnap && !inspTextMutated) {
+                    pushUndoSnapshot(pendingInspTextSnap);
+                    inspTextMutated = true;
+                }
+            }
+        }, true);
+
+        rightInspectorEl.addEventListener('change', (e) => {
+            if (e.target.tagName === 'SELECT') {
+                if (pendingInspSelectSnap) {
+                    pushUndoSnapshot(pendingInspSelectSnap);
+                    pendingInspSelectSnap = null;
+                }
+            } else if (e.target.matches('input[type="range"], input[type="color"]')) {
+                pendingInspDragSnap = null;
+                inspDragMutated = false;
+            }
+        }, true);
+
+        rightInspectorEl.addEventListener('focusout', (e) => {
+            if (isTypingTarget(e.target)) {
+                pendingInspTextSnap = null;
+                inspTextMutated = false;
+            }
+        }, true);
+
+        rightInspectorEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.classList.contains('inspector-back-btn')
+                || btn.id === 'shortcuts-close-btn'
+                || btn.id === 'summary-bg-trigger'
+                || btn.id === 'vid-mute-btn'
+                || btn.id.startsWith('delete-')) {
+                return;
+            }
+            pushUndoSnapshot();
+        }, true);
 
         const views = {
             none: $('view-default'),
@@ -2829,7 +3028,8 @@
             audio: $('view-audio'),
             text: $('view-text'),
             image: $('view-image'),
-            shape: $('view-shape')
+            shape: $('view-shape'),
+            shortcuts: $('view-shortcuts')
         };
 
         const timelineViewport = $('timeline-viewport');
@@ -2838,11 +3038,8 @@
         const timelineTracks = $('timeline-tracks');
         const timelinePlayhead = $('timeline-playhead');
         const timelineSnapGuide = $('timeline-snap-guide');
-        const timelineMagnetBtn = $('timeline-magnet-btn');
         const transportPlayBtn = $('transport-play-btn');
         const timecodeDisplay = $('timecode-display');
-        const timelineSplitBtn = $('timeline-split-btn');
-        const timelineDelBtn = $('timeline-del-btn');
         const vidMuteBtn = $('vid-mute-btn');
         const exportOverlay = $('export-overlay');
         const toastEl = $('toast');
@@ -3030,15 +3227,6 @@
             else state.urlRefs.set(url, n);
         }
 
-        function toggleMagnet() {
-            state.magnetEnabled = !state.magnetEnabled;
-            timelineMagnetBtn.classList.toggle('is-active', state.magnetEnabled);
-            timelineMagnetBtn.setAttribute('aria-pressed', String(state.magnetEnabled));
-            if (!state.magnetEnabled) hideSnapGuide();
-            persistAllPrefs();
-            showToast(state.magnetEnabled ? 'Magnet snap ON' : 'Magnet snap OFF');
-        }
-
         function updateVidMuteBtnUI(clip) {
             const isMuted = Boolean(clip && (clip.muted || (clip.volume ?? 1) <= 0.001));
             vidMuteBtn.classList.toggle('is-active', isMuted);
@@ -3052,6 +3240,7 @@
                 showToast('Select a video or audio clip to mute');
                 return;
             }
+            pushUndoSnapshot();
             if (clip.muted || (clip.volume ?? 1) <= 0.001) {
                 clip.muted = false;
                 clip.volume = (clip.lastVolume && clip.lastVolume > 0.01) ? clip.lastVolume : 1;
@@ -3063,11 +3252,20 @@
             if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
             saveClipPrefs(clip);
             renderInspector();
+            renderTimeline();
             showToast(clip.muted ? `${clip.type === 'video' ? 'Video' : 'Audio'} muted` : `${clip.type === 'video' ? 'Video' : 'Audio'} unmuted`);
         }
 
         function setSelection(mode, id = null) {
             state.selection = { mode, id };
+            if (shortcutsActiveInPanel) {
+                shortcutsActiveInPanel = false;
+                shortcutsToggleBtn.classList.remove('is-active');
+                shortcutsToggleBtn.setAttribute('aria-expanded', 'false');
+                const panelOpen = !editorMainEl.classList.contains('is-panel-closed');
+                panelToggleBtn.classList.toggle('is-active', panelOpen);
+                panelToggleBtn.setAttribute('aria-expanded', String(panelOpen));
+            }
             Object.entries(views).forEach(([k, el]) => el.classList.toggle('is-active', k === mode));
             stageFrameWrap.classList.toggle('is-bg-selected', mode === 'background');
             renderInspector();
@@ -3112,8 +3310,8 @@
 
             const hasFadeIn = (clip.type === 'audio' || clip.type === 'video') && clip.transIn && clip.transIn !== 'none';
             const hasFadeOut = (clip.type === 'audio' || clip.type === 'video') && clip.transOut && clip.transOut !== 'none';
-            const fadeIn = hasFadeIn ? Math.min(clip.transInDur || 0.5, clip.duration / 2) : 0;
-            const fadeOut = hasFadeOut ? Math.min(clip.transOutDur || 0.5, clip.duration / 2) : 0;
+            const fadeIn = hasFadeIn ? Math.min(clip.transInDur || 0.5, clip.duration) : 0;
+            const fadeOut = hasFadeOut ? Math.min(clip.transOutDur || 0.5, clip.duration) : 0;
 
             gain.gain.setValueAtTime(Math.max(0.0001, vol), startWhen);
             if (fadeIn > 0 && offsetInClip < fadeIn) {
@@ -3175,13 +3373,14 @@
         }
 
         function computeTransitionFx(clip, time, outW, outH) {
-            let alpha = clip.opacity !== undefined ? clip.opacity : 1;
+            let alpha = (clip.opacity !== undefined && Number.isFinite(Number(clip.opacity))) ? Number(clip.opacity) : 1;
             let dx = 0, dy = 0, scaleMult = 1;
             const localT = time - clip.start;
             const remT = (clip.start + clip.duration) - time;
             const simpleFadeOnly = clip.type === 'video' || clip.type === 'image' || clip.type === 'shape';
 
-            const inDur = Math.min(clip.transInDur || 0, clip.duration * 0.5);
+            const rawIn = Number(clip.transInDur);
+            const inDur = Number.isFinite(rawIn) && rawIn > 0 ? Math.min(rawIn, clip.duration) : 0;
             if (clip.transIn && clip.transIn !== 'none' && inDur > 0 && localT < inDur) {
                 const p = smoothstep(localT / inDur), inv = 1 - p;
                 if (simpleFadeOnly || clip.transIn === 'fade') alpha *= p;
@@ -3191,7 +3390,8 @@
                 else if (clip.transIn === 'zoom') { scaleMult *= (0.72 + 0.28 * p); alpha *= p; }
             }
 
-            const outDur = Math.min(clip.transOutDur || 0, clip.duration * 0.5);
+            const rawOut = Number(clip.transOutDur);
+            const outDur = Number.isFinite(rawOut) && rawOut > 0 ? Math.min(rawOut, clip.duration) : 0;
             if (clip.transOut && clip.transOut !== 'none' && outDur > 0 && remT < outDur) {
                 const p = smoothstep(remT / outDur), inv = 1 - p;
                 if (simpleFadeOnly || clip.transOut === 'fade') alpha *= p;
@@ -3201,7 +3401,7 @@
                 else if (clip.transOut === 'zoom') { scaleMult *= (1 + 0.26 * inv); alpha *= p; }
             }
 
-            return { alpha: clamp(alpha, 0, 1), dx, dy, scaleMult };
+            return { alpha: clamp(Number.isFinite(alpha) ? alpha : 1, 0, 1), dx, dy, scaleMult };
         }
 
         function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -3219,6 +3419,42 @@
 
         let renderedHits = [];
         let renderedShapeHandles = [];
+
+        function drawSelectionHandles(ctx, clip, cx, cy, w, h, rad, scaleRef, outW, outH) {
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = Math.max(2, 2.2 * scaleRef);
+            ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
+            ctx.strokeRect(-w / 2, -h / 2, w, h);
+            ctx.setLineDash([]);
+
+            const hs = Math.max(8, 12 * scaleRef);
+            const pts = [
+                { dir: 'nw', lx: -w / 2, ly: -h / 2 },
+                { dir: 'n',  lx: 0,      ly: -h / 2 },
+                { dir: 'ne', lx: w / 2,  ly: -h / 2 },
+                { dir: 'e',  lx: w / 2,  ly: 0 },
+                { dir: 'se', lx: w / 2,  ly: h / 2 },
+                { dir: 's',  lx: 0,      ly: h / 2 },
+                { dir: 'sw', lx: -w / 2, ly: h / 2 },
+                { dir: 'w',  lx: -w / 2, ly: 0 }
+            ];
+            const cos = Math.cos(rad), sin = Math.sin(rad);
+            pts.forEach(pt => {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = Math.max(1.5, 2 * scaleRef);
+                ctx.fillRect(pt.lx - hs / 2, pt.ly - hs / 2, hs, hs);
+                ctx.strokeRect(pt.lx - hs / 2, pt.ly - hs / 2, hs, hs);
+                const gx = cx + pt.lx * cos - pt.ly * sin;
+                const gy = cy + pt.lx * sin + pt.ly * cos;
+                renderedShapeHandles.push({
+                    clipId: clip.id, dir: pt.dir,
+                    nx: gx / outW, ny: gy / outH,
+                    cx: cx / outW, cy: cy / outH, rad
+                });
+            });
+        }
 
         function traceShapePath(ctx, clip, w, h, scaleRef) {
             const kind = clip.shapeKind || 'rect';
@@ -3270,11 +3506,7 @@
                     ctx.drawImage(clip.videoEl, -w / 2, -h / 2, w, h);
 
                     if (!isExport && state.selection.id === clip.id) {
-                        ctx.globalAlpha = 1;
-                        ctx.strokeStyle = '#FFFFFF';
-                        ctx.lineWidth = Math.max(2, 2.5 * scaleRef);
-                        ctx.setLineDash([7 * scaleRef, 5 * scaleRef]);
-                        ctx.strokeRect(-w / 2, -h / 2, w, h);
+                        drawSelectionHandles(ctx, clip, cx, cy, w, h, rad, scaleRef, outW, outH);
                     }
                     ctx.restore();
 
@@ -3305,11 +3537,7 @@
                     }
 
                     if (!isExport && state.selection.id === clip.id) {
-                        ctx.globalAlpha = 1;
-                        ctx.strokeStyle = '#FFFFFF';
-                        ctx.lineWidth = Math.max(2, 2.5 * scaleRef);
-                        ctx.setLineDash([7 * scaleRef, 5 * scaleRef]);
-                        ctx.strokeRect(-w / 2, -h / 2, w, h);
+                        drawSelectionHandles(ctx, clip, cx, cy, w, h, rad, scaleRef, outW, outH);
                     }
                     ctx.restore();
 
@@ -3339,43 +3567,13 @@
                     }
 
                     if (!isExport && state.selection.id === clip.id) {
-                        ctx.globalAlpha = 1;
-                        ctx.strokeStyle = '#FFFFFF';
-                        ctx.lineWidth = Math.max(2, 2.2 * scaleRef);
-                        ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
-                        ctx.strokeRect(-w / 2, -h / 2, w, h);
-                        ctx.setLineDash([]);
-
-                        const hs = Math.max(8, 12 * scaleRef);
-                        const pts = [
-                            { dir: 'nw', lx: -w / 2, ly: -h / 2 },
-                            { dir: 'n',  lx: 0,      ly: -h / 2 },
-                            { dir: 'ne', lx: w / 2,  ly: -h / 2 },
-                            { dir: 'e',  lx: w / 2,  ly: 0 },
-                            { dir: 'se', lx: w / 2,  ly: h / 2 },
-                            { dir: 's',  lx: 0,      ly: h / 2 },
-                            { dir: 'sw', lx: -w / 2, ly: h / 2 },
-                            { dir: 'w',  lx: -w / 2, ly: 0 }
-                        ];
-                        const cos = Math.cos(rad), sin = Math.sin(rad);
-                        pts.forEach(pt => {
-                            ctx.fillStyle = '#FFFFFF';
-                            ctx.strokeStyle = '#1D1D1F';
-                            ctx.lineWidth = Math.max(1.5, 2 * scaleRef);
-                            ctx.fillRect(pt.lx - hs / 2, pt.ly - hs / 2, hs, hs);
-                            ctx.strokeRect(pt.lx - hs / 2, pt.ly - hs / 2, hs, hs);
-                            const gx = cx + pt.lx * cos - pt.ly * sin;
-                            const gy = cy + pt.lx * sin + pt.ly * cos;
-                            renderedShapeHandles.push({
-                                clipId: clip.id, dir: pt.dir,
-                                nx: gx / outW, ny: gy / outH, rad
-                            });
-                        });
+                        drawSelectionHandles(ctx, clip, cx, cy, w, h, rad, scaleRef, outW, outH);
                     }
                     ctx.restore();
 
                     if (!isExport) renderedHits.push({ id: clip.id, cx: cx / outW, cy: cy / outH, w: w / outW, h: h / outH, rad });
                 } else if (clip.type === 'text') {
+                    if (!isExport && state.editingTextId === clip.id) continue;
                     const lines = (clip.text || '').split('\n');
                     if (!lines.length || (lines.length === 1 && !lines[0].trim())) continue;
 
@@ -3398,6 +3596,7 @@
                     ctx.globalAlpha = fx.alpha;
                     ctx.translate(cx, cy);
                     if (rad) ctx.rotate(rad);
+                    ctx.save();
                     if (z !== 1) ctx.scale(z, z);
 
                     if (!clip.bgTransparent) {
@@ -3410,13 +3609,10 @@
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     lines.forEach((l, idx) => ctx.fillText(l, 0, -boxH / 2 + padY + (idx + 0.5) * lineH));
+                    ctx.restore();
 
                     if (!isExport && state.selection.id === clip.id) {
-                        ctx.globalAlpha = 1;
-                        ctx.strokeStyle = '#FFFFFF';
-                        ctx.lineWidth = Math.max(2, 2.5 * scaleRef);
-                        ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
-                        ctx.strokeRect(-boxW / 2 - 4, -boxH / 2 - 4, boxW + 8, boxH + 8);
+                        drawSelectionHandles(ctx, clip, cx, cy, boxW * z + 8, boxH * z + 8, rad, scaleRef, outW, outH);
                     }
                     ctx.restore();
 
@@ -3604,10 +3800,137 @@
             return null;
         }
 
+        const rotateCursorCache = new Map();
+        function getRotateCursorForCorner(rotHit, stageW, stageH) {
+            const hx = rotHit.nx * stageW, hy = rotHit.ny * stageH;
+            const cx = rotHit.cx * stageW, cy = rotHit.cy * stageH;
+            // Base SVG arc hugs top-left (-135°); rotate to align with hovered corner angle in screen space
+            const angleDeg = (Math.atan2(hy - cy, hx - cx) * 180) / Math.PI;
+            const rotDeg = Math.round((angleDeg + 135) / 15) * 15;
+            if (rotateCursorCache.has(rotDeg)) return rotateCursorCache.get(rotDeg);
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><g transform='rotate(${rotDeg} 13 13)' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 18.5 A 10.5 10.5 0 0 1 18.5 5.5' stroke='%23FFFFFF' stroke-width='3.8'/><path d='M5.5 13.8 L5.5 19 L10.7 19' stroke='%23FFFFFF' stroke-width='3.8'/><path d='M13.8 5.5 L19 5.5 L19 10.7' stroke='%23FFFFFF' stroke-width='3.8'/><path d='M5.5 18.5 A 10.5 10.5 0 0 1 18.5 5.5' stroke='%231D1D1F' stroke-width='1.8'/><path d='M5.5 13.8 L5.5 19 L10.7 19' stroke='%231D1D1F' stroke-width='1.8'/><path d='M13.8 5.5 L19 5.5 L19 10.7' stroke='%231D1D1F' stroke-width='1.8'/></g></svg>`;
+            const cur = `url("data:image/svg+xml,${svg}") 13 13, grab`;
+            rotateCursorCache.set(rotDeg, cur);
+            return cur;
+        }
+
+        function hitTestRotateCorner(nx, ny, stageW, stageH) {
+            const px = nx * stageW, py = ny * stageH;
+            for (const h of renderedShapeHandles) {
+                if (h.dir.length !== 2) continue; // only corners: nw, ne, se, sw
+                const hx = h.nx * stageW, hy = h.ny * stageH;
+                const d = Math.hypot(px - hx, py - hy);
+                if (d > 10 && d <= 28) {
+                    const cx = h.cx * stageW, cy = h.cy * stageH;
+                    const distFromCenter = Math.hypot(px - cx, py - cy);
+                    const handleDistFromCenter = Math.hypot(hx - cx, hy - cy);
+                    if (distFromCenter >= handleDistFromCenter - 4) return h;
+                }
+            }
+            return null;
+        }
+
         let dragLayer = null, dragStartX = 0, dragStartY = 0, dragOrigX = 0.5, dragOrigY = 0.5;
         let resizeShapeState = null;
+        let rotateLayerState = null;
+        let activeInlineEditor = null;
+        let preCanvasSnap = null;
+
+        function closeInlineTextEditor() {
+            if (!activeInlineEditor) return;
+            const { clip, ta, origText, snap } = activeInlineEditor;
+            activeInlineEditor = null;
+            state.editingTextId = null;
+            if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+            if (snap && clip && clip.text !== origText) {
+                pushUndoSnapshot(snap);
+            }
+            renderInspector();
+            renderTimeline();
+            renderPreview();
+        }
+
+        function openInlineTextEditor(clip) {
+            if (!clip || clip.type !== 'text') return;
+            closeInlineTextEditor();
+            stopPlayback();
+            setSelection('text', clip.id);
+            const inlineSnap = captureUndoSnapshot();
+            const inlineOrigText = clip.text || '';
+            state.editingTextId = clip.id;
+
+            const r = stageFrameWrap.getBoundingClientRect();
+            const stageH = Math.max(1, r.height);
+            const scaleRef = stageH / 1080;
+            const z = clip.zoom || 1;
+            const fontPx = Math.max(12, Math.round(clip.fontSize * scaleRef * z));
+            const padX = Math.round(fontPx * 0.48), padY = Math.round(fontPx * 0.30);
+
+            const ta = document.createElement('textarea');
+            ta.className = 'canvas-inline-text-editor';
+            ta.value = clip.text || '';
+            ta.style.left = (clip.x * 100) + '%';
+            ta.style.top = (clip.y * 100) + '%';
+            ta.style.transform = `translate(-50%, -50%) rotate(${clip.rotation || 0}deg)`;
+            ta.style.fontSize = fontPx + 'px';
+            ta.style.color = clip.color || '#FFFFFF';
+            ta.style.backgroundColor = clip.bgTransparent ? 'rgba(29, 29, 31, 0.25)' : (clip.bgColor || '#1D1D1F');
+            ta.style.borderRadius = Math.round((clip.bgRadius || 0) * scaleRef * z) + 'px';
+            ta.style.padding = `${padY}px ${padX}px`;
+
+            const sizeTextarea = () => {
+                const lines = (ta.value || ' ').split('\n');
+                const mCanvas = document.createElement('canvas');
+                const mCtx = mCanvas.getContext('2d');
+                mCtx.font = `600 ${fontPx}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+                let maxW = 60;
+                lines.forEach(l => { const mw = mCtx.measureText(l || ' ').width; if (mw > maxW) maxW = mw; });
+                ta.style.width = Math.ceil(maxW + padX * 2 + 16) + 'px';
+                ta.style.height = Math.ceil(lines.length * fontPx * 1.28 + padY * 2 + 4) + 'px';
+            };
+
+            ta.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+            ta.addEventListener('dblclick', (ev) => ev.stopPropagation());
+            ta.addEventListener('input', () => {
+                clip.text = ta.value;
+                sizeTextarea();
+                const inspInput = $('txt-content-input');
+                if (inspInput && document.activeElement !== inspInput) inspInput.value = clip.text;
+                renderTimeline();
+            });
+            ta.addEventListener('keydown', (ev) => {
+                ev.stopPropagation();
+                if (ev.key === 'Escape' || (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey))) {
+                    ev.preventDefault();
+                    closeInlineTextEditor();
+                }
+            });
+            ta.addEventListener('blur', closeInlineTextEditor);
+
+            stageFrameWrap.appendChild(ta);
+            activeInlineEditor = { clip, ta, origText: inlineOrigText, snap: inlineSnap };
+            sizeTextarea();
+            renderPreview();
+            ta.focus();
+            ta.select();
+        }
+
+        stageFrameWrap.addEventListener('dblclick', (e) => {
+            if (e.target.closest('.canvas-inline-text-editor')) return;
+            const r = stageFrameWrap.getBoundingClientRect();
+            const sw = Math.max(1, r.width), sh = Math.max(1, r.height);
+            const nx = (e.clientX - r.left) / sw, ny = (e.clientY - r.top) / sh;
+            const hit = hitTestCanvas(nx, ny);
+            if (hit && hit.type === 'text') {
+                e.preventDefault();
+                e.stopPropagation();
+                openInlineTextEditor(hit);
+            }
+        });
 
         stageFrameWrap.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.canvas-inline-text-editor')) return;
+            if (activeInlineEditor) closeInlineTextEditor();
             stopPlayback();
             const r = stageFrameWrap.getBoundingClientRect();
             const sw = Math.max(1, r.width), sh = Math.max(1, r.height);
@@ -3616,12 +3939,37 @@
             const handleHit = hitTestShapeHandle(nx, ny, sw, sh);
             if (handleHit) {
                 const clip = state.clips.find(c => c.id === handleHit.clipId);
-                if (clip && clip.type === 'shape') {
+                if (clip) {
+                    preCanvasSnap = captureUndoSnapshot();
+                    const cxPx = r.left + handleHit.cx * sw;
+                    const cyPx = r.top + handleHit.cy * sh;
+                    const origDist = Math.max(10, Math.hypot(e.clientX - cxPx, e.clientY - cyPx));
                     resizeShapeState = {
                         clip, dir: handleHit.dir, rad: handleHit.rad,
                         startX: e.clientX, startY: e.clientY,
-                        origW: clip.widthRatio || 0.36, origH: clip.heightRatio || 0.24
+                        cxPx, cyPx, origDist,
+                        origW: clip.widthRatio || 0.36, origH: clip.heightRatio || 0.24,
+                        origZoom: clip.zoom || 1,
+                        origFontSize: clip.fontSize || 54
                     };
+                    stageFrameWrap.setPointerCapture(e.pointerId);
+                    return;
+                }
+            }
+
+            const rotHit = hitTestRotateCorner(nx, ny, sw, sh);
+            if (rotHit) {
+                const clip = state.clips.find(c => c.id === rotHit.clipId);
+                if (clip) {
+                    preCanvasSnap = captureUndoSnapshot();
+                    const cxPx = r.left + rotHit.cx * sw;
+                    const cyPx = r.top + rotHit.cy * sh;
+                    rotateLayerState = {
+                        clip, cxPx, cyPx,
+                        startAngle: Math.atan2(e.clientY - cyPx, e.clientX - cxPx),
+                        origRot: clip.rotation || 0
+                    };
+                    stageFrameWrap.style.cursor = 'grabbing';
                     stageFrameWrap.setPointerCapture(e.pointerId);
                     return;
                 }
@@ -3630,6 +3978,7 @@
             const hit = hitTestCanvas(nx, ny);
             if (hit) {
                 setSelection(hit.type, hit.id);
+                preCanvasSnap = captureUndoSnapshot();
                 dragLayer = hit;
                 dragStartX = e.clientX; dragStartY = e.clientY;
                 dragOrigX = hit.x; dragOrigY = hit.y;
@@ -3643,25 +3992,56 @@
         stageFrameWrap.addEventListener('pointermove', (e) => {
             const r = stageFrameWrap.getBoundingClientRect();
             const w = Math.max(1, r.width), h = Math.max(1, r.height);
-            if (resizeShapeState) {
-                const { clip, dir, rad, startX, startY, origW, origH } = resizeShapeState;
-                const dxPx = e.clientX - startX, dyPx = e.clientY - startY;
-                const cos = Math.cos(-rad), sin = Math.sin(-rad);
-                const ldx = (dxPx * cos - dyPx * sin) / w;
-                const ldy = (dxPx * sin + dyPx * cos) / h;
-
-                let nextW = origW, nextH = origH;
-                if (dir.includes('e')) nextW = clamp(origW + ldx * 2, 0.02, 1.2);
-                if (dir.includes('w')) nextW = clamp(origW - ldx * 2, 0.02, 1.2);
-                if (dir.includes('s')) nextH = clamp(origH + ldy * 2, 0.005, 1.2);
-                if (dir.includes('n')) nextH = clamp(origH - ldy * 2, 0.005, 1.2);
-                if (e.shiftKey && dir.length === 2) {
-                    const pxW = nextW * state.bg.width;
-                    nextH = clamp(pxW / Math.max(1, state.bg.height), 0.005, 1.2);
+            if (rotateLayerState) {
+                const { clip, cxPx, cyPx, startAngle, origRot } = rotateLayerState;
+                const curAngle = Math.atan2(e.clientY - cyPx, e.clientX - cxPx);
+                let deg = origRot + ((curAngle - startAngle) * 180) / Math.PI;
+                deg = ((deg + 180) % 360 + 360) % 360 - 180;
+                if (e.shiftKey) {
+                    deg = Math.round(deg / 15) * 15;
+                } else {
+                    const snapAngles = [-180, -90, 0, 90, 180];
+                    for (const sa of snapAngles) {
+                        if (Math.abs(deg - sa) < 3) { deg = sa; break; }
+                    }
                 }
-                clip.widthRatio = +nextW.toFixed(3);
-                clip.heightRatio = +nextH.toFixed(3);
-                showScrubBadge(`Size: ${Math.round(clip.widthRatio * state.bg.width)} × ${Math.round(clip.heightRatio * state.bg.height)} px`);
+                clip.rotation = Math.round(deg);
+                showScrubBadge(`Rotate: ${clip.rotation}°`);
+                renderInspector();
+                renderPreview();
+                return;
+            }
+            if (resizeShapeState) {
+                const { clip, dir, rad, startX, startY, cxPx, cyPx, origDist, origW, origH, origZoom, origFontSize } = resizeShapeState;
+                if (clip.type === 'shape') {
+                    const dxPx = e.clientX - startX, dyPx = e.clientY - startY;
+                    const cos = Math.cos(-rad), sin = Math.sin(-rad);
+                    const ldx = (dxPx * cos - dyPx * sin) / w;
+                    const ldy = (dxPx * sin + dyPx * cos) / h;
+
+                    let nextW = origW, nextH = origH;
+                    if (dir.includes('e')) nextW = clamp(origW + ldx * 2, 0.02, 1.2);
+                    if (dir.includes('w')) nextW = clamp(origW - ldx * 2, 0.02, 1.2);
+                    if (dir.includes('s')) nextH = clamp(origH + ldy * 2, 0.005, 1.2);
+                    if (dir.includes('n')) nextH = clamp(origH - ldy * 2, 0.005, 1.2);
+                    if (e.shiftKey && dir.length === 2) {
+                        const pxW = nextW * state.bg.width;
+                        nextH = clamp(pxW / Math.max(1, state.bg.height), 0.005, 1.2);
+                    }
+                    clip.widthRatio = +nextW.toFixed(3);
+                    clip.heightRatio = +nextH.toFixed(3);
+                    showScrubBadge(`Size: ${Math.round(clip.widthRatio * state.bg.width)} × ${Math.round(clip.heightRatio * state.bg.height)} px`);
+                } else if (clip.type === 'text') {
+                    const curDist = Math.max(6, Math.hypot(e.clientX - cxPx, e.clientY - cyPx));
+                    const scale = curDist / origDist;
+                    clip.fontSize = Math.round(clamp(origFontSize * scale, 14, 220));
+                    showScrubBadge(`Font Size: ${clip.fontSize} px`);
+                } else {
+                    const curDist = Math.max(6, Math.hypot(e.clientX - cxPx, e.clientY - cyPx));
+                    const scale = curDist / origDist;
+                    clip.zoom = +clamp(origZoom * scale, 0.1, 5).toFixed(2);
+                    showScrubBadge(`Zoom: ${Math.round(clip.zoom * 100)}%`);
+                }
                 renderInspector();
                 renderPreview();
                 return;
@@ -3685,14 +4065,39 @@
                 stageFrameWrap.style.cursor = cmap[hh.dir] || 'nwse-resize';
                 stageFrameWrap.classList.remove('is-hovering-layer');
             } else {
-                stageFrameWrap.style.cursor = '';
-                stageFrameWrap.classList.toggle('is-hovering-layer', Boolean(hitTestCanvas(nx, ny)));
+                const rotCorner = hitTestRotateCorner(nx, ny, w, h);
+                if (rotCorner) {
+                    stageFrameWrap.style.cursor = getRotateCursorForCorner(rotCorner, w, h);
+                    stageFrameWrap.classList.remove('is-hovering-layer');
+                } else {
+                    stageFrameWrap.style.cursor = '';
+                    stageFrameWrap.classList.toggle('is-hovering-layer', Boolean(hitTestCanvas(nx, ny)));
+                }
             }
         });
 
         function endLayerDrag(e) {
+            if (rotateLayerState) {
+                if (preCanvasSnap && (rotateLayerState.clip.rotation || 0) !== rotateLayerState.origRot) {
+                    pushUndoSnapshot(preCanvasSnap);
+                }
+                preCanvasSnap = null;
+                saveClipPrefs(rotateLayerState.clip);
+                rotateLayerState = null;
+                stageFrameWrap.style.cursor = '';
+                hideScrubBadge();
+                try { stageFrameWrap.releasePointerCapture(e.pointerId); } catch (err) {}
+                renderPreview();
+                return;
+            }
             if (resizeShapeState) {
-                saveClipPrefs(resizeShapeState.clip);
+                const rc = resizeShapeState.clip;
+                const changed = (rc.type === 'shape' && (rc.widthRatio !== resizeShapeState.origW || rc.heightRatio !== resizeShapeState.origH))
+                    || (rc.type === 'text' && rc.fontSize !== resizeShapeState.origFontSize)
+                    || (rc.type !== 'shape' && rc.type !== 'text' && rc.zoom !== resizeShapeState.origZoom);
+                if (preCanvasSnap && changed) pushUndoSnapshot(preCanvasSnap);
+                preCanvasSnap = null;
+                saveClipPrefs(rc);
                 resizeShapeState = null;
                 hideScrubBadge();
                 try { stageFrameWrap.releasePointerCapture(e.pointerId); } catch (err) {}
@@ -3700,6 +4105,10 @@
                 return;
             }
             if (!dragLayer) return;
+            if (preCanvasSnap && (Math.abs(dragLayer.x - dragOrigX) > 0.0005 || Math.abs(dragLayer.y - dragOrigY) > 0.0005)) {
+                pushUndoSnapshot(preCanvasSnap);
+            }
+            preCanvasSnap = null;
             dragLayer = null; state.snapX = false; state.snapY = false;
             stageFrameWrap.classList.remove('is-dragging-layer');
             hideScrubBadge();
@@ -3709,31 +4118,11 @@
         stageFrameWrap.addEventListener('pointerup', endLayerDrag);
         stageFrameWrap.addEventListener('pointercancel', endLayerDrag);
         stageFrameWrap.addEventListener('pointerleave', () => {
-            if (!dragLayer && !resizeShapeState) {
+            if (!dragLayer && !resizeShapeState && !rotateLayerState) {
                 stageFrameWrap.style.cursor = '';
                 stageFrameWrap.classList.remove('is-hovering-layer');
             }
         });
-
-        stageFrameWrap.addEventListener('wheel', (e) => {
-            const c = getSelectedClip();
-            if (!c || c.type === 'audio') return;
-            e.preventDefault();
-            if (c.type === 'shape') {
-                const factor = e.deltaY < 0 ? 1.06 : 1 / 1.06;
-                c.widthRatio = +clamp((c.widthRatio || 0.36) * factor, 0.02, 1.2).toFixed(3);
-                c.heightRatio = +clamp((c.heightRatio || 0.24) * factor, 0.005, 1.2).toFixed(3);
-                saveClipPrefs(c);
-            } else {
-                const step = (c.zoom || 1) >= 2 ? 0.12 : 0.06;
-                const minZ = c.type === 'text' ? 0.5 : 0.1;
-                const maxZ = c.type === 'text' ? 3 : 5;
-                c.zoom = clamp(+((c.zoom || 1) + (e.deltaY < 0 ? step : -step)).toFixed(2), minZ, maxZ);
-                saveClipPrefs(c);
-            }
-            renderInspector();
-            renderPreview();
-        }, { passive: false });
 
         stagePane.addEventListener('click', (e) => { if (e.target === stagePane) setSelection('none'); });
 
@@ -3776,6 +4165,7 @@
             };
             try { vid.playbackRate = spd; } catch (e) {}
             vid.addEventListener('seeked', () => { if (!state.isPlaying) renderPreview(); });
+            pushUndoSnapshot();
             state.clips.unshift(clip);
             await seekVideoAsync(vid, 0.02);
 
@@ -3798,13 +4188,14 @@
                 const ap = state.prefs.audio;
                 const clip = {
                     id: uid(), type: 'audio', name: file.name, audioBuffer: decoded, peaks: extractAudioPeaks(decoded),
-                    mediaDuration: decoded.duration, start: state.clips.length ? state.playhead : 0,
+                    mediaDuration: decoded.duration, start: 0,
                     trimStart: 0, duration: decoded.duration,
                     volume: ap.muted ? 0 : (ap.volume ?? 1), lastVolume: ap.volume > 0.01 ? ap.volume : 1,
                     muted: Boolean(ap.muted),
                     transIn: ap.transIn === 'fade' ? 'fade' : 'none', transInDur: ap.transInDur || 1.0,
                     transOut: ap.transOut === 'fade' ? 'fade' : 'none', transOutDur: ap.transOutDur || 1.0
                 };
+                pushUndoSnapshot();
                 state.clips.push(clip);
 
                 state.timelineZoom = getFitHorizontalZoom();
@@ -3840,6 +4231,7 @@
                 transIn: ip.transIn === 'fade' ? 'fade' : 'none', transInDur: ip.transInDur || 0.5,
                 transOut: ip.transOut === 'fade' ? 'fade' : 'none', transOutDur: ip.transOutDur || 0.5
             };
+            pushUndoSnapshot();
             state.clips.unshift(clip);
             if (state.isFittedH || state.clips.length === 1) {
                 state.timelineZoom = getFitHorizontalZoom();
@@ -3865,6 +4257,7 @@
                 transIn: tp.transIn || 'fade', transInDur: tp.transInDur || 0.4,
                 transOut: tp.transOut || 'fade', transOutDur: tp.transOutDur || 0.4
             };
+            pushUndoSnapshot();
             state.clips.unshift(clip);
             if (state.isFittedH || state.clips.length === 1) {
                 state.timelineZoom = getFitHorizontalZoom();
@@ -3896,6 +4289,7 @@
                 transIn: sp.transIn === 'fade' ? 'fade' : 'none', transInDur: sp.transInDur || 0.4,
                 transOut: sp.transOut === 'fade' ? 'fade' : 'none', transOutDur: sp.transOutDur || 0.4
             };
+            pushUndoSnapshot();
             state.clips.unshift(clip);
             if (state.isFittedH || state.clips.length === 1) {
                 state.timelineZoom = getFitHorizontalZoom();
@@ -3920,7 +4314,7 @@
             }
 
             const newFitZoom = getFitHorizontalZoom();
-            if ((forceRefitIfFitted && state.isFittedH) || state.timelineZoom < newFitZoom) {
+            if (forceRefitIfFitted && state.isFittedH) {
                 state.timelineZoom = newFitZoom;
                 state.isFittedH = true;
                 timelineViewport.scrollLeft = 0;
@@ -3956,6 +4350,7 @@
                 return;
             }
             stopPlayback();
+            pushUndoSnapshot();
             const shift = state.playhead - clip.start;
             const speed = clip.type === 'video' ? (clip.speed || 1) : 1;
             clip.start = state.playhead;
@@ -3979,6 +4374,7 @@
                 return;
             }
             stopPlayback();
+            pushUndoSnapshot();
             clip.duration = Math.max(0.2, state.playhead - clip.start);
             adjustMaxTimeframeAfterEdit(false, true);
             syncVideosToTime(state.playhead, false);
@@ -3992,6 +4388,7 @@
             const clip = getSelectedClip();
             if (!canSplitClip(clip)) { showToast('Move playhead inside the selected clip to split'); return; }
             stopPlayback();
+            pushUndoSnapshot();
             const splitOff = state.playhead - clip.start;
             const rightDur = clip.duration - splitOff;
             const speed = clip.type === 'video' ? (clip.speed || 1) : 1;
@@ -4022,13 +4419,11 @@
             const clip = getSelectedClip();
             if (!clip) return;
             stopPlayback();
+            pushUndoSnapshot();
             const idx = state.clips.indexOf(clip);
             if (idx !== -1) state.clips.splice(idx, 1);
-            if (clip.type === 'video') {
-                if (clip.videoEl) { clip.videoEl.pause(); clip.videoEl.removeAttribute('src'); clip.videoEl.load(); }
-                releaseUrlRef(clip.url);
-            } else if (clip.type === 'image') {
-                releaseUrlRef(clip.url);
+            if (clip.type === 'video' && clip.videoEl && !clip.videoEl.paused) {
+                clip.videoEl.pause();
             }
             adjustMaxTimeframeAfterEdit(true);
             setSelection('none');
@@ -4109,6 +4504,7 @@
                 showToast('Select a clip on the timeline first');
                 return;
             }
+            pushUndoSnapshot();
             const isIn = side === 'in';
             const prop = isIn ? 'transIn' : 'transOut';
             const durProp = isIn ? 'transInDur' : 'transOutDur';
@@ -4129,17 +4525,7 @@
             showToast(`${isIn ? 'Fade In' : 'Fade Out'} ${clip[prop] === 'none' ? 'OFF' : `ON (${clip[durProp].toFixed(1)}s)`}`);
         }
 
-        function updateSplitDeleteButtons() {
-            const c = getSelectedClip();
-            const ok = canSplitClip(c);
-            timelineSplitBtn.disabled = !ok;
-            timelineDelBtn.disabled = !c;
-            $('vid-cut-btn').disabled = !(c && c.type === 'video' && ok);
-            $('aud-cut-btn').disabled = !(c && c.type === 'audio' && ok);
-            $('txt-cut-btn').disabled = !(c && c.type === 'text' && ok);
-            $('img-cut-btn').disabled = !(c && c.type === 'image' && ok);
-            $('shp-cut-btn').disabled = !(c && c.type === 'shape' && ok);
-        }
+        function updateSplitDeleteButtons() {}
 
         function drawClipWaveform(canvas, clip) {
             if (!clip.peaks || !clip.mediaDuration) return;
@@ -4175,15 +4561,16 @@
             if (!state.clips.length) {
                 const msg = document.createElement('div');
                 msg.className = 'timeline-empty-msg';
-                msg.textContent = 'Add a Video, Audio, Image, Text, or Shape layer on the right to stack clips on the timeline.';
+                msg.textContent = 'Drop Video, Audio, or Image files here, or open Settings on the right to add layers.';
                 timelineTracks.appendChild(msg);
             } else {
-                state.clips.forEach(clip => {
+                state.clips.forEach((clip, clipIdx) => {
                     const row = document.createElement('div');
                     row.className = 'timeline-track-row';
+                    row.dataset.clipIdx = String(clipIdx);
                     row.style.height = state.trackHeight + 'px';
 
-                    const clipWidthPx = Math.max(24, clip.duration * pps);
+                    const clipWidthPx = Math.max(4, clip.duration * pps);
                     const el = document.createElement('div');
                     el.className = `timeline-clip type-${clip.type}` + (state.selection.id === clip.id ? ' is-selected' : '');
                     el.style.left = (clip.start * pps) + 'px';
@@ -4199,15 +4586,14 @@
                     const makeFadeRampEl = (side, dur) => {
                         const ind = document.createElement('div');
                         ind.className = `clip-trans-indicator ${side}`;
-                        ind.style.width = Math.min(50, (dur / clip.duration) * 100) + '%';
+                        ind.style.width = Math.min(100, (dur / Math.max(0.05, clip.duration)) * 100) + '%';
                         ind.innerHTML = side === 'in'
-                            ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="rgba(0,0,0,0.38)"/><line x1="0" y1="100" x2="100" y2="0" stroke="rgba(255,255,255,0.88)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
-                            : '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100" fill="rgba(0,0,0,0.38)"/><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.88)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+                            ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L100,0 C56,0 44,100 0,100 Z" fill="rgba(16,18,24,0.34)"/><path d="M0,100 C44,100 56,0 100,0" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'
+                            : '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L100,0 L100,100 C56,100 44,0 0,0 Z" fill="rgba(16,18,24,0.34)"/><path d="M0,0 C44,0 56,100 100,100" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
                         return ind;
                     };
 
                     let inInd = null, outInd = null;
-                    let inHandle = null, outHandle = null;
                     if (clip.transIn && clip.transIn !== 'none' && clip.transInDur > 0) {
                         inInd = makeFadeRampEl('in', clip.transInDur);
                         el.appendChild(inInd);
@@ -4223,55 +4609,59 @@
                     const speedBadge = (clip.type === 'video' && Math.abs((clip.speed || 1) - 1) > 0.01)
                         ? `<span class="clip-speed-pill">${formatSpeed(clip.speed)}</span>`
                         : '';
-                    label.innerHTML = `<span class="clip-type-pill">${clip.type}</span>${speedBadge}<span>${title} (${formatTime(clip.duration)})</span>`;
+                    const isClipMuted = (clip.type === 'video' || clip.type === 'audio') && (clip.muted || (clip.volume ?? 1) <= 0.001);
+                    const muteBadge = isClipMuted
+                        ? `<span class="clip-mute-pill" title="Muted"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>MUTE</span>`
+                        : '';
+                    label.innerHTML = `<span class="clip-type-pill">${clip.type}</span>${speedBadge}${muteBadge}<span>${title} (${formatTime(clip.duration)})</span>`;
                     el.appendChild(label);
 
-                    // Interactive On-Clip Fade In / Fade Out Buttons + Draggable Duration Handles
-                    if (clipWidthPx >= 54) {
+                    // Dot-only Fade In / Fade Out Handles (leaves clip sides unobstructed for trimming)
+                    if (clipWidthPx >= 34) {
                         ['in', 'out'].forEach(side => {
                             const isIn = side === 'in';
                             const prop = isIn ? 'transIn' : 'transOut';
                             const durProp = isIn ? 'transInDur' : 'transOutDur';
                             const active = Boolean(clip[prop] && clip[prop] !== 'none' && clip[durProp] > 0);
-                            const maxFade = Math.min(10, Math.max(0.1, clip.duration * 0.5));
+                            const maxFade = Math.max(0.1, clip.duration);
 
-                            const fBtn = document.createElement('button');
-                            fBtn.type = 'button';
-                            fBtn.className = `clip-fade-btn ${side}` + (active ? ' is-active' : '');
-                            const fmtBtnLabel = (isOn, dur) => isOn
-                                ? (isIn ? `◢ ${dur.toFixed(1)}s` : `${dur.toFixed(1)}s ◣`)
-                                : (isIn ? '◢ IN' : 'OUT ◣');
-                            fBtn.textContent = fmtBtnLabel(active, clip[durProp] || 0);
-                            fBtn.title = `${isIn ? 'Fade In' : 'Fade Out'} (click to toggle · drag to adjust time)`;
+                            const fHandle = document.createElement('div');
+                            fHandle.className = `clip-fade-handle ${side}` + (active ? ' is-active' : '');
 
-                            const positionFadeHandle = (hEl, dur) => {
-                                if (!hEl) return;
-                                const px = clamp(dur * pps, 10, clipWidthPx * 0.5);
-                                if (isIn) hEl.style.left = px + 'px';
-                                else hEl.style.right = px + 'px';
-                                hEl.title = `${isIn ? 'Fade In' : 'Fade Out'}: ${dur.toFixed(1)}s — drag to adjust`;
+                            const positionFadeHandle = (isOn, dur) => {
+                                const px = isOn ? clamp(dur * pps, 12, Math.max(12, clipWidthPx - 12)) : 12;
+                                if (isIn) fHandle.style.left = px + 'px';
+                                else fHandle.style.right = px + 'px';
+                                fHandle.classList.toggle('is-active', isOn);
+                                fHandle.title = isOn
+                                    ? `${isIn ? 'Fade In' : 'Fade Out'}: ${dur.toFixed(1)}s (drag to adjust · click to toggle)`
+                                    : `${isIn ? 'Fade In' : 'Fade Out'} (drag inward or click)`;
                             };
+                            positionFadeHandle(active, clip[durProp] || 0);
 
-                            const startFadeDrag = (ev, allowClickToggle, activeHandleEl = null) => {
+                            fHandle.addEventListener('pointerdown', (ev) => {
                                 ev.preventDefault();
                                 ev.stopPropagation();
                                 stopPlayback();
                                 if (state.selection.id !== clip.id) {
                                     state.selection = { mode: clip.type, id: clip.id };
-                                    Object.entries(views).forEach(([k, vEl]) => vEl.classList.toggle('is-active', k === clip.type));
+                                    if (!shortcutsActiveInPanel) {
+                                        Object.entries(views).forEach(([k, vEl]) => vEl.classList.toggle('is-active', k === clip.type));
+                                    }
                                     stageFrameWrap.classList.remove('is-bg-selected');
                                     renderInspector();
                                 }
 
                                 const startX = ev.clientX;
+                                const preFadeSnap = captureUndoSnapshot();
                                 const isCurActive = Boolean(clip[prop] && clip[prop] !== 'none' && clip[durProp] > 0);
                                 const origDur = isCurActive ? (clip[durProp] || defaultFadeDurForClip(clip)) : 0;
                                 let dragged = false;
-                                if (activeHandleEl) activeHandleEl.classList.add('is-dragging');
+                                fHandle.classList.add('is-dragging');
 
                                 const onFadeMove = (mv) => {
                                     const dx = mv.clientX - startX;
-                                    if (!dragged && Math.abs(dx) < (allowClickToggle ? 4 : 1)) return;
+                                    if (!dragged && Math.abs(dx) < 3) return;
                                     if (!dragged) {
                                         dragged = true;
                                         state.freezePreview = true;
@@ -4280,30 +4670,21 @@
                                     const nextDur = clamp(origDur + deltaSec, 0, maxFade);
                                     if (nextDur <= 0.05) {
                                         clip[prop] = 'none';
-                                        fBtn.classList.remove('is-active');
-                                        fBtn.textContent = fmtBtnLabel(false, 0);
                                         const indRef = isIn ? inInd : outInd;
                                         if (indRef) indRef.style.width = '0%';
-                                        const hRef = isIn ? inHandle : outHandle;
-                                        if (hRef) hRef.style.display = 'none';
+                                        positionFadeHandle(false, 0);
                                         showScrubBadge(`${isIn ? 'Fade In' : 'Fade Out'}: OFF`);
                                     } else {
                                         clip[prop] = 'fade';
                                         clip[durProp] = +nextDur.toFixed(1);
-                                        fBtn.classList.add('is-active');
-                                        fBtn.textContent = fmtBtnLabel(true, clip[durProp]);
                                         let indRef = isIn ? inInd : outInd;
                                         if (!indRef) {
                                             indRef = makeFadeRampEl(side, clip[durProp]);
                                             el.insertBefore(indRef, label);
                                             if (isIn) inInd = indRef; else outInd = indRef;
                                         }
-                                        indRef.style.width = Math.min(50, (clip[durProp] / clip.duration) * 100) + '%';
-                                        const hRef = isIn ? inHandle : outHandle;
-                                        if (hRef) {
-                                            hRef.style.display = '';
-                                            positionFadeHandle(hRef, clip[durProp]);
-                                        }
+                                        indRef.style.width = Math.min(100, (clip[durProp] / Math.max(0.05, clip.duration)) * 100) + '%';
+                                        positionFadeHandle(true, clip[durProp]);
                                         showScrubBadge(`${isIn ? 'Fade In' : 'Fade Out'}: ${clip[durProp].toFixed(1)}s`);
                                     }
                                 };
@@ -4312,12 +4693,13 @@
                                     window.removeEventListener('pointermove', onFadeMove);
                                     window.removeEventListener('pointerup', onFadeUp);
                                     window.removeEventListener('pointercancel', onFadeUp);
-                                    if (activeHandleEl) activeHandleEl.classList.remove('is-dragging');
+                                    fHandle.classList.remove('is-dragging');
                                     state.freezePreview = false;
                                     hideScrubBadge();
-                                    if (!dragged && allowClickToggle) {
+                                    if (!dragged) {
                                         toggleClipFade(clip, side);
                                     } else {
+                                        pushUndoSnapshot(preFadeSnap);
                                         saveClipPrefs(clip);
                                         if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
                                         renderInspector();
@@ -4329,29 +4711,70 @@
                                 window.addEventListener('pointermove', onFadeMove);
                                 window.addEventListener('pointerup', onFadeUp);
                                 window.addEventListener('pointercancel', onFadeUp);
-                            };
+                            });
 
-                            fBtn.addEventListener('pointerdown', (ev) => startFadeDrag(ev, true, null));
-                            el.appendChild(fBtn);
-
-                            if (active) {
-                                const fHandle = document.createElement('div');
-                                fHandle.className = `clip-fade-handle ${side}`;
-                                positionFadeHandle(fHandle, clip[durProp]);
-                                fHandle.addEventListener('pointerdown', (ev) => startFadeDrag(ev, false, fHandle));
-                                el.appendChild(fHandle);
-                                if (isIn) inHandle = fHandle; else outHandle = fHandle;
-                            }
+                            el.appendChild(fHandle);
                         });
                     }
+
+                    // Edge hover cursor for invisible trim/stretch zones (no UI handle bars)
+                    el.addEventListener('pointermove', (ev) => {
+                        if (el.classList.contains('is-dragging')) return;
+                        if (ev.target.closest('.clip-fade-handle')) {
+                            el.classList.remove('is-edge-hover');
+                            return;
+                        }
+                        const rect = el.getBoundingClientRect();
+                        const lx = ev.clientX - rect.left;
+                        const ew = rect.width < 28 ? 4 : Math.min(8, rect.width * 0.16);
+                        el.classList.toggle('is-edge-hover', lx <= ew || lx >= rect.width - ew);
+                    });
+                    el.addEventListener('pointerleave', () => el.classList.remove('is-edge-hover'));
 
                     el.addEventListener('pointerdown', (e) => {
                         e.preventDefault(); e.stopPropagation();
                         stopPlayback();
-                        setSelection(clip.type, clip.id);
 
-                        const startX = e.clientX, oStart = clip.start, oDur = clip.duration;
+                        // Measure rect BEFORE updating selection (never rebuild timeline DOM inside pointerdown!)
+                        const rect = el.getBoundingClientRect();
+                        const lx = e.clientX - rect.left;
+                        const ew = rect.width < 28 ? 4 : Math.min(8, rect.width * 0.16);
+                        let mode = 'move';
+                        if (lx <= ew) mode = 'trim-left';
+                        else if (lx >= rect.width - ew) mode = 'trim-right';
+
+                        // Select clip in-place without destroying `el` / `allRows`
+                        state.selection = { mode: clip.type, id: clip.id };
+                        if (shortcutsActiveInPanel) {
+                            shortcutsActiveInPanel = false;
+                            shortcutsToggleBtn.classList.remove('is-active');
+                            shortcutsToggleBtn.setAttribute('aria-expanded', 'false');
+                            const panelOpen = !editorMainEl.classList.contains('is-panel-closed');
+                            panelToggleBtn.classList.toggle('is-active', panelOpen);
+                            panelToggleBtn.setAttribute('aria-expanded', String(panelOpen));
+                        }
+                        Object.entries(views).forEach(([k, vEl]) => vEl.classList.toggle('is-active', k === clip.type));
+                        stageFrameWrap.classList.remove('is-bg-selected');
+                        timelineTracks.querySelectorAll('.timeline-clip.is-selected').forEach(cEl => {
+                            if (cEl !== el) cEl.classList.remove('is-selected');
+                        });
+                        el.classList.add('is-selected');
+                        renderInspector();
+                        renderPreview();
+
+                        const startX = e.clientX, startY = e.clientY;
+                        const preDragSnap = captureUndoSnapshot();
+                        const oStart = clip.start, oDur = clip.duration, oTrim = clip.trimStart || 0;
+                        const oEnd = oStart + oDur;
+                        const hasCap = clip.type === 'video' || clip.type === 'audio';
+                        const speed = clip.type === 'video' ? (clip.speed || 1) : 1;
+                        const sourceSpan = clip.type === 'video' ? Math.min(clip.mediaDuration - oTrim, oDur * speed) : oDur;
+                        const origIdx = state.clips.findIndex(c => c.id === clip.id);
+                        const rowPitch = state.trackHeight + 5;
+                        const allRows = Array.from(timelineTracks.querySelectorAll('.timeline-track-row'));
+                        let targetIdx = origIdx;
                         let moved = false;
+                        let changedSpeed = false;
 
                         const snapTargets = [0, state.playhead];
                         state.clips.forEach(o => {
@@ -4360,41 +4783,178 @@
                         const snapThresh = MAGNET_SNAP_PX / pps;
 
                         const onMove = (ev) => {
-                            if (!moved && Math.abs(ev.clientX - startX) < 2) return;
+                            const dxPx = ev.clientX - startX;
+                            const dyPx = ev.clientY - startY;
+                            if (!moved && Math.hypot(dxPx, dyPx) < 3) return;
                             if (!moved) {
                                 moved = true;
+                                // If user started near an edge but dragged predominantly vertically, switch to track move!
+                                if (mode !== 'move' && !ev.shiftKey && Math.abs(dyPx) > Math.abs(dxPx) + 3 && state.clips.length > 1) {
+                                    mode = 'move';
+                                }
                                 state.freezePreview = true;
+                                if (mode === 'move') {
+                                    el.classList.add('is-dragging');
+                                    row.classList.add('is-dragging-row');
+                                }
                             }
-                            const dt = (ev.clientX - startX) / pps;
+                            const dt = dxPx / pps;
                             const useMagnet = state.magnetEnabled && !ev.altKey;
                             let snappedTarget = null;
 
-                            const rawStart = Math.max(0, oStart + dt);
-                            const rawEnd = rawStart + oDur;
-                            let finalStart = rawStart;
+                            if (mode === 'move') {
+                                const rawStart = Math.max(0, oStart + dt);
+                                const rawEnd = rawStart + oDur;
+                                let finalStart = rawStart;
 
-                            if (useMagnet) {
-                                const hit = findNearestSnap(
-                                    [{ key: 'start', val: rawStart }, { key: 'end', val: rawEnd }],
-                                    snapTargets,
-                                    snapThresh
-                                );
-                                if (hit) {
-                                    finalStart = hit.key === 'start'
-                                        ? Math.max(0, hit.target)
-                                        : Math.max(0, hit.target - oDur);
-                                    snappedTarget = hit.target;
+                                if (useMagnet) {
+                                    const hit = findNearestSnap(
+                                        [{ key: 'start', val: rawStart }, { key: 'end', val: rawEnd }],
+                                        snapTargets,
+                                        snapThresh
+                                    );
+                                    if (hit) {
+                                        finalStart = hit.key === 'start'
+                                            ? Math.max(0, hit.target)
+                                            : Math.max(0, hit.target - oDur);
+                                        snappedTarget = hit.target;
+                                    }
+                                }
+
+                                clip.start = finalStart;
+                                const neededW = Math.max(timelineViewport.clientWidth, Math.ceil((Math.max(span, clip.start + clip.duration) + 2) * pps));
+                                if (neededW > timelineContent.offsetWidth) {
+                                    timelineContent.style.width = neededW + 'px';
+                                }
+                                const visualDx = (clip.start - oStart) * pps;
+                                const nextTargetIdx = state.clips.length > 1
+                                    ? clamp(origIdx + Math.round(dyPx / rowPitch), 0, state.clips.length - 1)
+                                    : origIdx;
+                                targetIdx = nextTargetIdx;
+
+                                const minDy = -origIdx * rowPitch;
+                                const maxDy = (state.clips.length - 1 - origIdx) * rowPitch;
+                                const clampedDy = state.clips.length > 1 ? clamp(dyPx, minDy, maxDy) : 0;
+                                el.style.transform = `translate3d(${visualDx}px, ${clampedDy}px, 0) scale(1.012)`;
+
+                                // Smoothly animate sibling track rows out of the way
+                                if (state.clips.length > 1) {
+                                    allRows.forEach((rEl, idx) => {
+                                        if (idx === origIdx) return;
+                                        let shiftY = 0;
+                                        if (targetIdx > origIdx && idx > origIdx && idx <= targetIdx) shiftY = -rowPitch;
+                                        else if (targetIdx < origIdx && idx >= targetIdx && idx < origIdx) shiftY = rowPitch;
+                                        rEl.style.transform = shiftY ? `translateY(${shiftY}px)` : '';
+                                    });
+                                    if (targetIdx !== origIdx) {
+                                        const tracksTop = timelineTracks.offsetTop;
+                                        const lineY = tracksTop + 8 + targetIdx * rowPitch + (targetIdx > origIdx ? state.trackHeight + 2 : -3);
+                                        timelineDropLine.style.top = lineY + 'px';
+                                        timelineDropLine.classList.add('is-visible');
+                                    } else {
+                                        timelineDropLine.classList.remove('is-visible');
+                                    }
+                                }
+
+                                const layerNote = targetIdx !== origIdx ? ` · Track ${targetIdx + 1}` : '';
+                                showScrubBadge(`${clip.type.toUpperCase()}: ${formatTime(clip.start)} – ${formatTime(clip.start + clip.duration)}${layerNote}${snappedTarget !== null ? ' · SNAP' : ''}`);
+                            } else if (mode === 'trim-left') {
+                                if (clip.type === 'video' && ev.shiftKey) {
+                                    changedSpeed = true;
+                                    const minDur = Math.max(0.2, sourceSpan / 8);
+                                    const maxDur = Math.max(minDur, sourceSpan / 0.25);
+                                    const minStart = Math.max(0, oEnd - maxDur);
+                                    const maxStart = Math.max(0, oEnd - minDur);
+                                    let nextStart = clamp(oStart + dt, minStart, maxStart);
+                                    if (useMagnet) {
+                                        const hit = findNearestSnap([{ key: 'start', val: nextStart }], snapTargets, snapThresh);
+                                        if (hit && hit.target >= minStart && hit.target <= maxStart) {
+                                            nextStart = hit.target;
+                                            snappedTarget = hit.target;
+                                        }
+                                    }
+                                    const nextDur = Math.max(0.2, oEnd - nextStart);
+                                    clip.speed = +clamp(sourceSpan / nextDur, 0.25, 8).toFixed(2);
+                                    clip.duration = Math.max(0.2, sourceSpan / clip.speed);
+                                    clip.start = Math.max(0, oEnd - clip.duration);
+                                    clip.trimStart = oTrim;
+                                    el.style.left = (clip.start * pps) + 'px';
+                                    el.style.width = Math.max(4, clip.duration * pps) + 'px';
+                                    showScrubBadge(`Speed: ${formatSpeed(clip.speed)} (Dur ${formatTime(clip.duration)})${snappedTarget !== null ? ' · SNAP' : ''}`);
+                                } else {
+                                    const minShift = hasCap ? Math.max(-oStart, -oTrim / speed) : -oStart;
+                                    let shift = clamp(dt, minShift, oDur - 0.2);
+
+                                    if (useMagnet) {
+                                        const hit = findNearestSnap(
+                                            [{ key: 'start', val: oStart + shift }],
+                                            snapTargets,
+                                            snapThresh
+                                        );
+                                        if (hit) {
+                                            const candShift = clamp(hit.target - oStart, minShift, oDur - 0.2);
+                                            if (Math.abs((oStart + candShift) - hit.target) < 0.0005) {
+                                                shift = candShift;
+                                                snappedTarget = hit.target;
+                                            }
+                                        }
+                                    }
+
+                                    clip.start = oStart + shift;
+                                    clip.duration = oDur - shift;
+                                    if (hasCap) clip.trimStart = oTrim + shift * speed;
+                                    el.style.left = (clip.start * pps) + 'px';
+                                    el.style.width = Math.max(4, clip.duration * pps) + 'px';
+                                    showScrubBadge(`Trim Start: ${formatTime(clip.start)} (Dur ${formatTime(clip.duration)})${snappedTarget !== null ? ' · SNAP' : ''}`);
+                                }
+                            } else {
+                                if (clip.type === 'video' && ev.shiftKey) {
+                                    changedSpeed = true;
+                                    const minDur = Math.max(0.2, sourceSpan / 8);
+                                    const maxDur = Math.max(minDur, sourceSpan / 0.25);
+                                    let nextDur = clamp(oDur + dt, minDur, maxDur);
+                                    if (useMagnet) {
+                                        const hit = findNearestSnap([{ key: 'end', val: oStart + nextDur }], snapTargets, snapThresh);
+                                        if (hit) {
+                                            const candDur = clamp(hit.target - oStart, minDur, maxDur);
+                                            if (Math.abs((oStart + candDur) - hit.target) < 0.0005) {
+                                                nextDur = candDur;
+                                                snappedTarget = hit.target;
+                                            }
+                                        }
+                                    }
+                                    clip.speed = +clamp(sourceSpan / nextDur, 0.25, 8).toFixed(2);
+                                    clip.duration = Math.max(0.2, sourceSpan / clip.speed);
+                                    el.style.width = Math.max(4, clip.duration * pps) + 'px';
+                                    showScrubBadge(`Speed: ${formatSpeed(clip.speed)} (Dur ${formatTime(clip.duration)})${snappedTarget !== null ? ' · SNAP' : ''}`);
+                                } else {
+                                    const maxD = hasCap ? Math.max(0.2, (clip.mediaDuration - oTrim) / speed) : 3600;
+                                    let nextDur = clamp(oDur + dt, 0.2, maxD);
+
+                                    if (useMagnet) {
+                                        const hit = findNearestSnap(
+                                            [{ key: 'end', val: oStart + nextDur }],
+                                            snapTargets,
+                                            snapThresh
+                                        );
+                                        if (hit) {
+                                            const candDur = clamp(hit.target - oStart, 0.2, maxD);
+                                            if (Math.abs((oStart + candDur) - hit.target) < 0.0005) {
+                                                nextDur = candDur;
+                                                snappedTarget = hit.target;
+                                            }
+                                        }
+                                    }
+
+                                    clip.duration = nextDur;
+                                    el.style.width = Math.max(4, clip.duration * pps) + 'px';
+                                    showScrubBadge(`Trim End: ${formatTime(clip.start + clip.duration)} (Dur ${formatTime(clip.duration)})${snappedTarget !== null ? ' · SNAP' : ''}`);
                                 }
                             }
-
-                            clip.start = finalStart;
-                            showScrubBadge(`${clip.type.toUpperCase()}: ${formatTime(clip.start)} – ${formatTime(clip.start + clip.duration)}${snappedTarget !== null ? ' · SNAP' : ''}`);
 
                             if (snappedTarget !== null) showSnapGuide(snappedTarget * pps);
                             else hideSnapGuide();
 
-                            el.style.left = (clip.start * pps) + 'px';
-                            el.style.width = Math.max(24, clip.duration * pps) + 'px';
                             updatePlayheadUI();
                             updateSplitDeleteButtons();
                         };
@@ -4403,11 +4963,33 @@
                             window.removeEventListener('pointermove', onMove);
                             window.removeEventListener('pointerup', onUp);
                             window.removeEventListener('pointercancel', onUp);
+                            el.classList.remove('is-dragging');
+                            row.classList.remove('is-dragging-row');
+                            el.style.transform = '';
+                            allRows.forEach(rEl => { rEl.style.transform = ''; });
+                            timelineDropLine.classList.remove('is-visible');
                             state.freezePreview = false;
                             hideScrubBadge();
                             hideSnapGuide();
                             if (moved) {
-                                adjustMaxTimeframeAfterEdit(state.isFittedH);
+                                pushUndoSnapshot(preDragSnap);
+                                if (changedSpeed && clip.type === 'video') {
+                                    if (clip.videoEl) {
+                                        try { clip.videoEl.playbackRate = clip.speed; } catch (err) {}
+                                    }
+                                    saveClipPrefs(clip);
+                                }
+                                if (mode === 'move' && targetIdx !== origIdx && origIdx >= 0) {
+                                    const [item] = state.clips.splice(origIdx, 1);
+                                    state.clips.splice(targetIdx, 0, item);
+                                }
+                                if (mode === 'move') {
+                                    adjustMaxTimeframeAfterEdit(false, Math.abs(clip.start - oStart) > 0.01);
+                                } else if (mode === 'trim-right') {
+                                    adjustMaxTimeframeAfterEdit(false, true);
+                                } else {
+                                    adjustMaxTimeframeAfterEdit(state.isFittedH);
+                                }
                                 renderInspector();
                                 renderTimeline();
                                 syncAndRenderPreview();
@@ -4426,66 +5008,136 @@
             updateSplitDeleteButtons();
         }
 
+        // Drag & drop video, audio, or image files straight onto the timeline
+        function handleDroppedMediaFiles(fileList) {
+            const files = Array.from(fileList || []);
+            files.forEach(f => {
+                const name = (f.name || '').toLowerCase();
+                if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v|avi)$/.test(name)) {
+                    importVideoFile(f);
+                } else if (f.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|flac)$/.test(name)) {
+                    importAudioFile(f);
+                } else if (f.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg|bmp|avif)$/.test(name)) {
+                    importImageFile(f);
+                }
+            });
+        }
+
+        let timelineDragCounter = 0;
+        timelineDockEl.addEventListener('dragenter', (e) => {
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                e.preventDefault();
+                timelineDragCounter++;
+                timelineDockEl.classList.add('is-dragover');
+            }
+        });
+        timelineDockEl.addEventListener('dragover', (e) => {
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'copy';
+                timelineDockEl.classList.add('is-dragover');
+            }
+        });
+        timelineDockEl.addEventListener('dragleave', () => {
+            timelineDragCounter = Math.max(0, timelineDragCounter - 1);
+            if (timelineDragCounter === 0) timelineDockEl.classList.remove('is-dragover');
+        });
+        timelineDockEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            timelineDragCounter = 0;
+            timelineDockEl.classList.remove('is-dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                handleDroppedMediaFiles(e.dataTransfer.files);
+            }
+        });
+
         timelineViewport.addEventListener('scroll', renderRulerTicks);
 
-        // Deselect selected element when clicking on empty space on the timeline
+        const xToTime = (cx) => Math.max(0, cx - timelineContent.getBoundingClientRect().left) / state.timelineZoom;
+        function snapPlayheadTime(rawTime, bypassSnap = false) {
+            if (!state.magnetEnabled || bypassSnap) return { time: rawTime, snapped: null };
+            const targets = [0];
+            state.clips.forEach(c => targets.push(c.start, c.start + c.duration));
+            const thresh = MAGNET_SNAP_PX / Math.max(0.02, state.timelineZoom);
+            const hit = findNearestSnap([{ key: 'ph', val: rawTime }], targets, thresh);
+            if (hit) return { time: Math.max(0, hit.target), snapped: hit.target };
+            return { time: rawTime, snapped: null };
+        }
+
+        function startPlayheadScrub(e, captureTarget) {
+            const initSnap = snapPlayheadTime(xToTime(e.clientX), e.altKey);
+            setPlayhead(initSnap.time);
+            if (initSnap.snapped !== null) showSnapGuide(initSnap.snapped * state.timelineZoom);
+            else hideSnapGuide();
+            try { captureTarget.setPointerCapture(e.pointerId); } catch (err) {}
+            const onMove = (ev) => {
+                const res = snapPlayheadTime(xToTime(ev.clientX), ev.altKey);
+                setPlayhead(res.time);
+                if (res.snapped !== null) showSnapGuide(res.snapped * state.timelineZoom);
+                else hideSnapGuide();
+                showScrubBadge(formatTime(state.playhead) + (res.snapped !== null ? ' · SNAP' : ''));
+            };
+            const onUp = () => {
+                captureTarget.removeEventListener('pointermove', onMove);
+                captureTarget.removeEventListener('pointerup', onUp);
+                captureTarget.removeEventListener('pointercancel', onUp);
+                hideScrubBadge();
+                hideSnapGuide();
+            };
+            captureTarget.addEventListener('pointermove', onMove);
+            captureTarget.addEventListener('pointerup', onUp);
+            captureTarget.addEventListener('pointercancel', onUp);
+        }
+
+        // Click on empty space on the timeline: deselect any selected element and move playhead there
         timelineViewport.addEventListener('pointerdown', (e) => {
             if (e.button !== undefined && e.button !== 0) return;
             const vr = timelineViewport.getBoundingClientRect();
             if (e.clientX >= vr.left + timelineViewport.clientWidth || e.clientY >= vr.top + timelineViewport.clientHeight) return;
             if (e.target.closest('.timeline-clip') || e.target.closest('.timeline-ruler')) return;
+            e.preventDefault();
             if (state.selection.mode !== 'none') {
                 setSelection('none');
             }
+            startPlayheadScrub(e, timelineViewport);
         });
 
-        const xToTime = (cx) => Math.max(0, cx - timelineContent.getBoundingClientRect().left) / state.timelineZoom;
         timelineRuler.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            setPlayhead(xToTime(e.clientX));
-            timelineRuler.setPointerCapture(e.pointerId);
-            const onMove = (ev) => { setPlayhead(xToTime(ev.clientX)); showScrubBadge(formatTime(state.playhead)); };
-            const onUp = () => {
-                timelineRuler.removeEventListener('pointermove', onMove);
-                timelineRuler.removeEventListener('pointerup', onUp);
-                timelineRuler.removeEventListener('pointercancel', onUp);
-                hideScrubBadge();
-            };
-            timelineRuler.addEventListener('pointermove', onMove);
-            timelineRuler.addEventListener('pointerup', onUp);
-            timelineRuler.addEventListener('pointercancel', onUp);
+            startPlayheadScrub(e, timelineRuler);
         });
 
         /* === Timeline Vertical Resize & Downward Expansion === */
-        const getResizerBarsHeight = () => (timelineTopResizer.offsetHeight || 5) + (timelineBottomExpander.offsetHeight || 29);
+        const getResizerBarsHeight = () => (timelineTopResizer.offsetHeight || 5) + (timelineBottomExpander.offsetHeight || 18);
 
         function applyWorkspaceHeights() {
             const isMobile = window.innerWidth <= 960;
             if (isMobile) {
                 editorMainEl.style.removeProperty('--stage-h');
                 timelineDockEl.style.setProperty('--timeline-h', Math.max(180, state.timelineHeight) + 'px');
-                timelineExpandBtn.textContent = state.expandedDown ? 'COLLAPSE ↑' : 'EXPAND ↓';
-                timelineExpandBtn.classList.toggle('is-active', state.expandedDown);
                 layoutStageCanvas();
                 return;
             }
             const resizerBarsH = getResizerBarsHeight();
             const vh = Math.max(460, window.innerHeight - 50);
             let stageH;
-            if (!state.expandedDown) {
-                state.timelineHeight = clamp(state.timelineHeight, 150, Math.max(160, vh - 280 - resizerBarsH));
-                stageH = Math.max(280, vh - state.timelineHeight - resizerBarsH);
+            if (state.hasCustomStageH && Number.isFinite(state.stageHeight)) {
+                stageH = clamp(state.stageHeight, 180, 5000);
+                state.stageHeight = stageH;
+                state.timelineHeight = clamp(state.timelineHeight, 40, 3200);
+                state.expandedDown = (stageH + state.timelineHeight + resizerBarsH) > vh + 6;
+            } else if (!state.expandedDown) {
+                state.timelineHeight = clamp(state.timelineHeight, 40, Math.max(120, vh - 180 - resizerBarsH));
+                stageH = Math.max(180, vh - state.timelineHeight - resizerBarsH);
                 state.stageHeight = stageH;
             } else {
-                stageH = clamp(state.stageHeight || (vh - 214 - resizerBarsH), 280, Math.max(300, vh - 140));
+                stageH = clamp(state.stageHeight || (vh - 214 - resizerBarsH), 180, 5000);
                 state.stageHeight = stageH;
-                state.timelineHeight = clamp(state.timelineHeight, 160, 2600);
+                state.timelineHeight = clamp(state.timelineHeight, 40, 3200);
             }
             editorMainEl.style.setProperty('--stage-h', stageH + 'px');
             timelineDockEl.style.setProperty('--timeline-h', state.timelineHeight + 'px');
-            timelineExpandBtn.textContent = state.expandedDown ? 'COLLAPSE ↑' : 'EXPAND ↓';
-            timelineExpandBtn.classList.toggle('is-active', state.expandedDown);
             layoutStageCanvas();
         }
 
@@ -4493,22 +5145,30 @@
             if (window.innerWidth <= 960) return;
             e.preventDefault();
             timelineTopResizer.classList.add('is-dragging');
-            const startY = e.clientY;
+            const startPageY = e.pageY;
             const origStageH = editorMainEl.getBoundingClientRect().height;
             const origTimeH = state.timelineHeight;
+            const wasExpanded = state.expandedDown;
             const vh = Math.max(460, window.innerHeight - 50);
             const resizerBarsH = getResizerBarsHeight();
 
             const onMove = (ev) => {
-                const dy = ev.clientY - startY;
-                if (!state.expandedDown) {
-                    const maxTimeH = Math.max(160, vh - 280 - resizerBarsH);
-                    state.timelineHeight = clamp(origTimeH - dy, 150, maxTimeH);
+                const dy = ev.pageY - startPageY;
+                const desiredStage = clamp(origStageH + dy, 180, 5000);
+                const maxSingleStage = Math.max(180, vh - 40 - resizerBarsH);
+                state.hasCustomStageH = true;
+                state.stageHeight = desiredStage;
+
+                if (!wasExpanded && desiredStage <= maxSingleStage) {
+                    state.timelineHeight = clamp(vh - desiredStage - resizerBarsH, 40, Math.max(120, vh - 180 - resizerBarsH));
+                    state.expandedDown = false;
                 } else {
-                    const nextStage = clamp(origStageH + dy, 280, Math.max(300, vh - 120));
-                    const deltaStage = nextStage - origStageH;
-                    state.stageHeight = nextStage;
-                    state.timelineHeight = clamp(origTimeH - deltaStage, 160, 2600);
+                    // Preserve the user's timeline height independently when expanding top canvas down!
+                    state.timelineHeight = wasExpanded ? clamp(origTimeH, 40, 3200) : Math.max(150, origTimeH);
+                    state.expandedDown = (desiredStage + state.timelineHeight + resizerBarsH) > vh + 6;
+                    if (ev.clientY > window.innerHeight - 28 && dy > 0) {
+                        window.scrollBy(0, 18);
+                    }
                 }
                 applyWorkspaceHeights();
             };
@@ -4525,6 +5185,17 @@
             window.addEventListener('pointercancel', onUp);
         });
 
+        timelineTopResizer.addEventListener('dblclick', () => {
+            state.hasCustomStageH = false;
+            state.expandedDown = false;
+            state.timelineHeight = 214;
+            applyWorkspaceHeights();
+            persistAllPrefs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderTimeline();
+            showToast('Reset canvas & timeline heights');
+        });
+
         timelineBottomExpander.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             timelineBottomExpander.classList.add('is-dragging');
@@ -4532,12 +5203,13 @@
             const origTimeH = state.timelineHeight;
             const lockedStageH = editorMainEl.getBoundingClientRect().height;
             state.stageHeight = lockedStageH;
+            state.hasCustomStageH = true;
             const vh = Math.max(460, window.innerHeight - 50);
-            const fitSingleH = Math.max(150, vh - lockedStageH - getResizerBarsHeight());
+            const fitSingleH = Math.max(40, vh - lockedStageH - getResizerBarsHeight());
 
             const onMove = (ev) => {
                 const dy = ev.pageY - startPageY;
-                const nextH = clamp(origTimeH + dy, 150, 2600);
+                const nextH = clamp(origTimeH + dy, 40, 3200);
                 state.timelineHeight = nextH;
                 state.expandedDown = nextH > fitSingleH + 6;
                 applyWorkspaceHeights();
@@ -4559,6 +5231,7 @@
         });
 
         timelineBottomExpander.addEventListener('dblclick', () => {
+            state.hasCustomStageH = false;
             state.expandedDown = false;
             state.timelineHeight = 214;
             applyWorkspaceHeights();
@@ -4568,30 +5241,7 @@
             showToast('Reset timeline height');
         });
 
-        timelineExpandBtn.addEventListener('click', () => {
-            if (state.expandedDown) {
-                state.expandedDown = false;
-                state.timelineHeight = 214;
-                applyWorkspaceHeights();
-                persistAllPrefs();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                renderTimeline();
-                showToast('Collapsed timeline to single screen');
-            } else {
-                const vh = Math.max(460, window.innerHeight - 50);
-                state.stageHeight = editorMainEl.getBoundingClientRect().height || (vh - 214 - getResizerBarsHeight());
-                const tracksNeed = 88 + Math.max(4, state.clips.length) * (state.trackHeight + 6);
-                state.timelineHeight = clamp(Math.max(state.timelineHeight + 240, tracksNeed), 360, 2600);
-                state.expandedDown = true;
-                applyWorkspaceHeights();
-                persistAllPrefs();
-                renderTimeline();
-                setTimeout(() => {
-                    timelineBottomExpander.scrollIntoView({ behavior: 'smooth', block: 'end' });
-                }, 30);
-                showToast('Expanded timeline downward');
-            }
-        });
+        window.addEventListener('pagehide', persistAllPrefs);
 
         /* === Timeline Zoom & Fit Controls === */
         function zoomHorizontal(factor) {
@@ -4648,22 +5298,54 @@
             fitTimelineVertical();
         }
 
-        /* === Transport, Fade, Magnet & Zoom Button Wiring === */
+        function zoomToSelectedClipHorizontal() {
+            const c = getSelectedClip();
+            if (!c) {
+                fitTimelineHorizontal();
+                showToast('Fit timeline horizontally');
+                return;
+            }
+            const padPx = 28;
+            const availW = Math.max(80, (timelineViewport.clientWidth || 600) - padPx * 2);
+            const targetZ = clamp(availW / Math.max(0.15, c.duration), 0.02, 300);
+            state.timelineZoom = targetZ;
+            state.isFittedH = false;
+            renderTimeline();
+            timelineViewport.scrollLeft = Math.max(0, c.start * targetZ - padPx);
+            renderRulerTicks();
+            showToast(`Zoomed to ${c.type.toUpperCase()} (${formatTime(c.duration)})`);
+        }
+
+        function computeMaxCornerRadius(clip) {
+            const refOutH = 1080;
+            const refOutW = 1080 * ((state.bg.width || 1920) / Math.max(1, state.bg.height || 1080));
+            if (!clip) return 200;
+            if (clip.type === 'image') {
+                const sw = clip.mediaWidth || 800;
+                const sh = clip.mediaHeight || 800;
+                const bs = Math.min(refOutW / sw, refOutH / sh);
+                const refH = sh * bs * (clip.zoom || 1);
+                return Math.max(10, Math.ceil(refH / 2));
+            }
+            if (clip.type === 'shape') {
+                const refH = (clip.heightRatio || 0.24) * refOutH;
+                return Math.max(4, Math.ceil(refH / 2));
+            }
+            if (clip.type === 'text') {
+                const lines = Math.max(1, (clip.text || ' ').split('\n').length);
+                const fontPx = Math.max(12, clip.fontSize || 54);
+                const refH = lines * fontPx * 1.28 + fontPx * 0.60;
+                return Math.max(8, Math.ceil(refH / 2));
+            }
+            return 200;
+        }
+
+        /* === Transport Button Wiring === */
         $('transport-start-btn').addEventListener('click', () => setPlayhead(0));
         $('transport-step-back-btn').addEventListener('click', () => setPlayhead(Math.max(0, state.playhead - 0.5)));
         $('transport-step-fwd-btn').addEventListener('click', () => setPlayhead(state.playhead + 0.5));
         $('transport-end-btn').addEventListener('click', () => setPlayhead(getProjectDuration()));
         transportPlayBtn.addEventListener('click', () => state.isPlaying ? stopPlayback() : startPlayback(1));
-        timelineSplitBtn.addEventListener('click', splitSelectedClip);
-        timelineDelBtn.addEventListener('click', deleteSelectedClip);
-        timelineMagnetBtn.addEventListener('click', toggleMagnet);
-
-        $('zoom-h-in-btn').addEventListener('click', () => zoomHorizontal(1.4));
-        $('zoom-h-out-btn').addEventListener('click', () => zoomHorizontal(1 / 1.4));
-        $('zoom-h-fit-btn').addEventListener('click', fitTimelineHorizontal);
-        $('zoom-v-in-btn').addEventListener('click', () => zoomVertical(6));
-        $('zoom-v-out-btn').addEventListener('click', () => zoomVertical(-6));
-        $('zoom-v-fit-btn').addEventListener('click', fitTimelineVertical);
 
         /* === Inspector Rendering === */
         function renderInspector() {
@@ -4688,7 +5370,6 @@
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
                 const spd = c.speed || 1;
                 $('vid-name-tag').textContent = c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name;
-                $('vid-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 $('vid-speed-val').textContent = formatSpeed(spd);
                 $('vid-speed-slider').value = spd;
                 document.querySelectorAll('.vid-speed-btn').forEach(b => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.speed) - spd) < 0.01));
@@ -4703,26 +5384,32 @@
                 $('vid-opacity-slider').value = c.opacity;
                 const vIn = (c.transIn && c.transIn !== 'none') ? 'fade' : 'none';
                 const vOut = (c.transOut && c.transOut !== 'none') ? 'fade' : 'none';
+                const maxFD = Math.max(1, +c.duration.toFixed(1));
                 $('vid-trans-in-select').value = vIn;
+                $('vid-trans-in-dur').max = maxFD;
                 $('vid-trans-in-dur').value = c.transInDur;
                 $('vid-trans-in-dur-val').textContent = vIn === 'none' ? 'OFF' : c.transInDur.toFixed(1) + 's';
                 $('vid-trans-out-select').value = vOut;
+                $('vid-trans-out-dur').max = maxFD;
                 $('vid-trans-out-dur').value = c.transOutDur;
                 $('vid-trans-out-dur-val').textContent = vOut === 'none' ? 'OFF' : c.transOutDur.toFixed(1) + 's';
             } else if (m === 'audio') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
+                const maxFD = Math.max(1, +c.duration.toFixed(1));
                 $('aud-name-tag').textContent = c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name;
-                $('aud-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 $('aud-vol-val').textContent = Math.round(c.volume * 100) + '%';
                 $('aud-vol-slider').value = c.volume;
                 $('aud-trans-in-select').value = c.transIn;
+                $('aud-trans-in-dur').max = maxFD;
                 $('aud-trans-in-dur').value = c.transInDur;
                 $('aud-trans-in-val').textContent = c.transIn === 'none' ? 'OFF' : c.transInDur.toFixed(1) + 's';
                 $('aud-trans-out-select').value = c.transOut;
+                $('aud-trans-out-dur').max = maxFD;
                 $('aud-trans-out-dur').value = c.transOutDur;
                 $('aud-trans-out-val').textContent = c.transOut === 'none' ? 'OFF' : c.transOutDur.toFixed(1) + 's';
             } else if (m === 'text') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
+                const maxFD = Math.max(1, +c.duration.toFixed(1));
                 $('txt-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 if (document.activeElement !== $('txt-content-input')) $('txt-content-input').value = c.text;
                 $('txt-size-val').textContent = c.fontSize + ' px';
@@ -4737,39 +5424,48 @@
                 $('txt-bg-val').textContent = c.bgTransparent ? 'NONE' : c.bgColor;
                 $('txt-bg-picker').value = parseHex(c.bgColor) || '#1D1D1F';
                 if (document.activeElement !== $('txt-bg-hex')) $('txt-bg-hex').value = c.bgTransparent ? '' : c.bgColor;
-                $('txt-radius-val').textContent = c.bgRadius + ' px';
-                $('txt-radius-slider').value = c.bgRadius;
+                const maxRad = computeMaxCornerRadius(c);
+                $('txt-radius-slider').max = maxRad;
+                $('txt-radius-val').textContent = Math.min(c.bgRadius, maxRad) + ' px';
+                $('txt-radius-slider').value = Math.min(c.bgRadius, maxRad);
                 $('txt-trans-in-select').value = c.transIn;
+                $('txt-trans-in-dur').max = maxFD;
                 $('txt-trans-in-dur').value = c.transInDur;
                 $('txt-trans-in-dur-val').textContent = c.transIn === 'none' ? 'OFF' : c.transInDur.toFixed(1) + 's';
                 $('txt-trans-out-select').value = c.transOut;
+                $('txt-trans-out-dur').max = maxFD;
                 $('txt-trans-out-dur').value = c.transOutDur;
                 $('txt-trans-out-dur-val').textContent = c.transOut === 'none' ? 'OFF' : c.transOutDur.toFixed(1) + 's';
                 document.querySelectorAll('.tcol-btn').forEach(b => b.classList.toggle('is-active', b.dataset.col.toUpperCase() === c.color.toUpperCase()));
                 document.querySelectorAll('.tbg-btn').forEach(b => b.classList.toggle('is-active', b.dataset.bg === 'transparent' ? c.bgTransparent : (!c.bgTransparent && b.dataset.bg.toUpperCase() === c.bgColor.toUpperCase())));
             } else if (m === 'image') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
+                const maxFD = Math.max(1, +c.duration.toFixed(1));
                 $('img-name-tag').textContent = c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name;
-                $('img-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 $('img-rot-val').textContent = Math.round(c.rotation || 0) + '°';
                 $('img-rot-slider').value = c.rotation || 0;
                 $('img-zoom-val').textContent = Math.round((c.zoom || 1) * 100) + '%';
                 $('img-zoom-slider').value = (c.zoom || 1).toFixed(2);
-                $('img-radius-val').textContent = Math.round(c.radius || 0) + ' px';
-                $('img-radius-slider').value = c.radius || 0;
+                const maxRad = computeMaxCornerRadius(c);
+                $('img-radius-slider').max = maxRad;
+                $('img-radius-val').textContent = Math.round(Math.min(c.radius || 0, maxRad)) + ' px';
+                $('img-radius-slider').value = Math.min(c.radius || 0, maxRad);
                 $('img-opacity-val').textContent = Math.round((c.opacity ?? 1) * 100) + '%';
                 $('img-opacity-slider').value = c.opacity ?? 1;
                 const iIn = (c.transIn && c.transIn !== 'none') ? 'fade' : 'none';
                 const iOut = (c.transOut && c.transOut !== 'none') ? 'fade' : 'none';
                 $('img-trans-in-select').value = iIn;
+                $('img-trans-in-dur').max = maxFD;
                 $('img-trans-in-dur').value = c.transInDur || 0.5;
                 $('img-trans-in-dur-val').textContent = iIn === 'none' ? 'OFF' : (c.transInDur || 0.5).toFixed(1) + 's';
                 $('img-trans-out-select').value = iOut;
+                $('img-trans-out-dur').max = maxFD;
                 $('img-trans-out-dur').value = c.transOutDur || 0.5;
                 $('img-trans-out-dur-val').textContent = iOut === 'none' ? 'OFF' : (c.transOutDur || 0.5).toFixed(1) + 's';
             } else if (m === 'shape') {
                 const c = getSelectedClip(); if (!c) { setSelection('none'); return; }
                 const kind = c.shapeKind || 'rect';
+                const maxFD = Math.max(1, +c.duration.toFixed(1));
                 $('shp-time-tag').textContent = `${formatTime(c.start)} – ${formatTime(c.start + c.duration)}`;
                 document.querySelectorAll('.shp-kind-btn').forEach(b => b.classList.toggle('is-active', b.dataset.kind === kind));
                 const wPx = Math.round((c.widthRatio || 0.36) * state.bg.width);
@@ -4778,9 +5474,11 @@
                 $('shp-width-slider').value = c.widthRatio || 0.36;
                 $('shp-height-val').textContent = `${hPx} px (${Math.round((c.heightRatio || 0.24) * 100)}%)`;
                 $('shp-height-slider').value = c.heightRatio || 0.24;
+                const maxRad = computeMaxCornerRadius(c);
                 $('shp-radius-row').style.display = (kind === 'rect' || kind === 'line') ? '' : 'none';
-                $('shp-radius-val').textContent = Math.round(c.radius || 0) + ' px';
-                $('shp-radius-slider').value = c.radius || 0;
+                $('shp-radius-slider').max = maxRad;
+                $('shp-radius-val').textContent = Math.round(Math.min(c.radius || 0, maxRad)) + ' px';
+                $('shp-radius-slider').value = Math.min(c.radius || 0, maxRad);
                 $('shp-rot-val').textContent = Math.round(c.rotation || 0) + '°';
                 $('shp-rot-slider').value = c.rotation || 0;
                 $('shp-opacity-val').textContent = Math.round((c.opacity ?? 1) * 100) + '%';
@@ -4796,9 +5494,11 @@
                 const sIn = (c.transIn && c.transIn !== 'none') ? 'fade' : 'none';
                 const sOut = (c.transOut && c.transOut !== 'none') ? 'fade' : 'none';
                 $('shp-trans-in-select').value = sIn;
+                $('shp-trans-in-dur').max = maxFD;
                 $('shp-trans-in-dur').value = c.transInDur || 0.4;
                 $('shp-trans-in-dur-val').textContent = sIn === 'none' ? 'OFF' : (c.transInDur || 0.4).toFixed(1) + 's';
                 $('shp-trans-out-select').value = sOut;
+                $('shp-trans-out-dur').max = maxFD;
                 $('shp-trans-out-dur').value = c.transOutDur || 0.4;
                 $('shp-trans-out-dur-val').textContent = sOut === 'none' ? 'OFF' : (c.transOutDur || 0.4).toFixed(1) + 's';
             }
@@ -4818,24 +5518,28 @@
         audioFileInput.addEventListener('change', (e) => { Array.from(e.target.files || []).forEach(importAudioFile); audioFileInput.value = ''; });
         imageFileInput.addEventListener('change', (e) => { Array.from(e.target.files || []).forEach(importImageFile); imageFileInput.value = ''; });
 
-        // Top-right Keyboard Shortcuts Popover
-        function setShortcutsOpen(open) {
-            shortcutsPopover.classList.toggle('is-open', open);
+        // Keyboard Shortcuts in Right Side Panel
+        function isShortcutsOpen() {
+            return shortcutsActiveInPanel && !editorMainEl.classList.contains('is-panel-closed');
+        }
+        function setShortcutsOpen(open, keepPanelOpen = false) {
+            shortcutsActiveInPanel = open;
+            if (open) {
+                Object.entries(views).forEach(([k, el]) => el.classList.toggle('is-active', k === 'shortcuts'));
+                setPanelOpen(true);
+            } else {
+                Object.entries(views).forEach(([k, el]) => el.classList.toggle('is-active', k === state.selection.mode));
+                if (keepPanelOpen) setPanelOpen(true);
+                else setPanelOpen(false);
+            }
             shortcutsToggleBtn.classList.toggle('is-active', open);
             shortcutsToggleBtn.setAttribute('aria-expanded', String(open));
         }
         shortcutsToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            setShortcutsOpen(!shortcutsPopover.classList.contains('is-open'));
+            setShortcutsOpen(!isShortcutsOpen());
         });
-        shortcutsCloseBtn.addEventListener('click', () => setShortcutsOpen(false));
-        document.addEventListener('pointerdown', (e) => {
-            if (shortcutsPopover.classList.contains('is-open')
-                && !shortcutsPopover.contains(e.target)
-                && !shortcutsToggleBtn.contains(e.target)) {
-                setShortcutsOpen(false);
-            }
-        });
+        shortcutsCloseBtn.addEventListener('click', () => setShortcutsOpen(false, true));
 
         // Background
         function recalcBgDims() {
@@ -4921,10 +5625,6 @@
             renderTimeline();
         });
 
-        $('vid-cut-btn').addEventListener('click', splitSelectedClip);
-        $('vid-layer-up-btn').addEventListener('click', () => moveClipLayer(-1));
-        $('vid-layer-down-btn').addEventListener('click', () => moveClipLayer(1));
-        $('vid-center-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.x = 0.5; c.y = 0.5; renderInspector(); renderPreview(); });
         $('vid-rot-left-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.rotation = ((c.rotation - 90 + 180) % 360 + 360) % 360 - 180; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('vid-rot-right-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.rotation = ((c.rotation + 90 + 180) % 360 + 360) % 360 - 180; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('vid-rot-reset-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.rotation = 0; saveClipPrefs(c); renderInspector(); renderPreview(); });
@@ -4935,12 +5635,14 @@
         vidMuteBtn.addEventListener('click', toggleMuteSelectedClip);
         $('vid-vol-slider').addEventListener('input', () => {
             const c = getSelectedClip(); if (!c) return;
+            const wasMuted = Boolean(c.muted || (c.volume ?? 1) <= 0.001);
             c.volume = parseFloat($('vid-vol-slider').value);
             c.muted = c.volume <= 0.001;
             if (!c.muted) c.lastVolume = c.volume;
             $('vid-vol-val').textContent = Math.round(c.volume * 100) + '%';
             updateVidMuteBtnUI(c);
             saveClipPrefs(c);
+            if (wasMuted !== c.muted) renderTimeline();
             if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
         });
         $('vid-opacity-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.opacity = parseFloat($('vid-opacity-slider').value); $('vid-opacity-val').textContent = Math.round(c.opacity * 100) + '%'; saveClipPrefs(c); renderPreview(); });
@@ -4951,14 +5653,15 @@
         $('delete-video-btn').addEventListener('click', deleteSelectedClip);
 
         // Audio
-        $('aud-cut-btn').addEventListener('click', splitSelectedClip);
         $('aud-vol-slider').addEventListener('input', () => {
             const c = getSelectedClip(); if (!c) return;
+            const wasMuted = Boolean(c.muted || (c.volume ?? 1) <= 0.001);
             c.volume = parseFloat($('aud-vol-slider').value);
             c.muted = c.volume <= 0.001;
             if (!c.muted) c.lastVolume = c.volume;
             $('aud-vol-val').textContent = Math.round(c.volume * 100) + '%';
             saveClipPrefs(c);
+            if (wasMuted !== c.muted) renderTimeline();
             if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead);
         });
         $('aud-trans-in-select').addEventListener('change', (e) => { const c = getSelectedClip(); e.target.blur(); if (!c) return; c.transIn = e.target.value; saveClipPrefs(c); if (state.isPlaying && state.playbackRate === 1) scheduleAllAudioFrom(state.playhead); renderInspector(); renderTimeline(); });
@@ -4968,10 +5671,6 @@
         $('delete-audio-btn').addEventListener('click', deleteSelectedClip);
 
         // Text
-        $('txt-cut-btn').addEventListener('click', splitSelectedClip);
-        $('txt-layer-up-btn').addEventListener('click', () => moveClipLayer(-1));
-        $('txt-layer-down-btn').addEventListener('click', () => moveClipLayer(1));
-        $('txt-center-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.x = 0.5; c.y = 0.5; renderPreview(); });
         $('txt-content-input').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.text = $('txt-content-input').value; renderPreview(); renderTimeline(); });
         $('txt-size-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.fontSize = parseInt($('txt-size-slider').value, 10); $('txt-size-val').textContent = c.fontSize + ' px'; saveClipPrefs(c); renderPreview(); });
         $('txt-rot-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.rotation = parseFloat($('txt-rot-slider').value); $('txt-rot-val').textContent = Math.round(c.rotation) + '°'; saveClipPrefs(c); renderPreview(); });
@@ -5068,15 +5767,11 @@
         $('delete-text-btn').addEventListener('click', deleteSelectedClip);
 
         // Image
-        $('img-cut-btn').addEventListener('click', splitSelectedClip);
-        $('img-layer-up-btn').addEventListener('click', () => moveClipLayer(-1));
-        $('img-layer-down-btn').addEventListener('click', () => moveClipLayer(1));
-        $('img-center-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.x = 0.5; c.y = 0.5; renderInspector(); renderPreview(); });
         $('img-rot-left-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.rotation = (((c.rotation || 0) - 90 + 180) % 360 + 360) % 360 - 180; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('img-rot-right-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.rotation = (((c.rotation || 0) + 90 + 180) % 360 + 360) % 360 - 180; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('img-rot-reset-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.rotation = 0; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('img-rot-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.rotation = parseFloat($('img-rot-slider').value); $('img-rot-val').textContent = Math.round(c.rotation) + '°'; saveClipPrefs(c); renderPreview(); });
-        $('img-zoom-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.zoom = parseFloat($('img-zoom-slider').value); $('img-zoom-val').textContent = Math.round(c.zoom * 100) + '%'; saveClipPrefs(c); renderPreview(); });
+        $('img-zoom-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.zoom = parseFloat($('img-zoom-slider').value); $('img-zoom-val').textContent = Math.round(c.zoom * 100) + '%'; $('img-radius-slider').max = computeMaxCornerRadius(c); saveClipPrefs(c); renderPreview(); });
         $('img-fit-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.zoom = computeVideoFitOrFillZoom(c, 'fit'); c.x = 0.5; c.y = 0.5; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('img-fill-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.zoom = computeVideoFitOrFillZoom(c, 'fill'); c.x = 0.5; c.y = 0.5; saveClipPrefs(c); renderInspector(); renderPreview(); });
         $('img-radius-slider').addEventListener('input', () => { const c = getSelectedClip(); if (!c) return; c.radius = parseInt($('img-radius-slider').value, 10); $('img-radius-val').textContent = c.radius + ' px'; saveClipPrefs(c); renderPreview(); });
@@ -5110,7 +5805,6 @@
             renderTimeline();
             renderPreview();
         }));
-        $('shp-cut-btn').addEventListener('click', splitSelectedClip);
         $('shp-square-btn').addEventListener('click', () => {
             const c = getSelectedClip(); if (!c || c.type !== 'shape') return;
             const px = Math.round(((c.widthRatio || 0.3) * state.bg.width + (c.heightRatio || 0.3) * state.bg.height) / 2);
@@ -5120,9 +5814,6 @@
             renderInspector();
             renderPreview();
         });
-        $('shp-layer-up-btn').addEventListener('click', () => moveClipLayer(-1));
-        $('shp-layer-down-btn').addEventListener('click', () => moveClipLayer(1));
-        $('shp-center-btn').addEventListener('click', () => { const c = getSelectedClip(); if (!c) return; c.x = 0.5; c.y = 0.5; renderPreview(); });
         $('shp-width-slider').addEventListener('input', () => {
             const c = getSelectedClip(); if (!c || c.type !== 'shape') return;
             c.widthRatio = parseFloat($('shp-width-slider').value);
@@ -5134,6 +5825,7 @@
             const c = getSelectedClip(); if (!c || c.type !== 'shape') return;
             c.heightRatio = parseFloat($('shp-height-slider').value);
             $('shp-height-val').textContent = `${Math.round(c.heightRatio * state.bg.height)} px (${Math.round(c.heightRatio * 100)}%)`;
+            $('shp-radius-slider').max = computeMaxCornerRadius(c);
             saveClipPrefs(c);
             renderPreview();
         });
@@ -5661,24 +6353,119 @@
             showToast(`Exported ${fmt.ext.toUpperCase()} (${formatBytes(blob.size)})`);
         });
 
+        function applyHistorySnapshot(snap) {
+            stopPlayback();
+            if (activeInlineEditor) {
+                const { ta } = activeInlineEditor;
+                activeInlineEditor = null;
+                state.editingTextId = null;
+                if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+            }
+            const bgDimsChanged = state.bg.width !== snap.bg.width || state.bg.height !== snap.bg.height || state.bg.fps !== snap.bg.fps;
+            state.bg = { ...snap.bg };
+            state.clips = snap.clips.map(c => ({ ...c }));
+            state.clips.forEach(c => {
+                if (c.type === 'video' && c.videoEl) {
+                    try { c.videoEl.playbackRate = c.speed || 1; } catch (err) {}
+                }
+            });
+            const selStillExists = snap.selection.id && state.clips.some(c => c.id === snap.selection.id);
+            const nextMode = selStillExists ? snap.selection.mode : (snap.selection.mode === 'background' ? 'background' : 'none');
+            const nextId = selStillExists ? snap.selection.id : null;
+            state.selection = { mode: nextMode, id: nextId };
+            if (!shortcutsActiveInPanel) {
+                Object.entries(views).forEach(([k, el]) => el.classList.toggle('is-active', k === nextMode));
+            }
+            stageFrameWrap.classList.toggle('is-bg-selected', nextMode === 'background');
+            const dur = getProjectDuration();
+            if (dur > 0 && state.playhead > dur) state.playhead = dur;
+            else if (dur === 0) state.playhead = 0;
+            if (bgDimsChanged) layoutStageCanvas();
+            persistAllPrefs();
+            renderInspector();
+            renderTimeline();
+            syncAndRenderPreview();
+        }
+
+        function performUndo() {
+            if (!undoStack.length) {
+                showToast('Nothing to undo');
+                return;
+            }
+            redoStack.push(captureUndoSnapshot());
+            const snap = undoStack.pop();
+            applyHistorySnapshot(snap);
+            showToast('Undo');
+        }
+
+        function performRedo() {
+            if (!redoStack.length) return;
+            undoStack.push(captureUndoSnapshot());
+            const snap = redoStack.pop();
+            applyHistorySnapshot(snap);
+            showToast('Redo');
+        }
+
         /* === Keyboard Shortcuts & Resize === */
         window.addEventListener('keydown', (e) => {
             const activeEl = document.activeElement;
             if (isTypingTarget(activeEl)) return;
-            if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+            if ((e.metaKey || e.ctrlKey) && !e.altKey) {
+                if (exportOverlay.classList.contains('is-open')) return;
+                if (e.key === 'z' || e.key === 'Z') {
+                    e.preventDefault();
+                    if (e.shiftKey) performRedo();
+                    else performUndo();
+                    return;
+                }
+                if (e.ctrlKey && !e.metaKey && (e.key === 'y' || e.key === 'Y')) {
+                    e.preventDefault();
+                    performRedo();
+                    return;
+                }
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    zoomHorizontal(1.35);
+                    return;
+                }
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    zoomHorizontal(1 / 1.35);
+                    return;
+                }
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    zoomVertical(6);
+                    return;
+                }
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    zoomVertical(-6);
+                    return;
+                }
+                return;
+            }
+            if (e.altKey) return;
 
             if (e.key === 'Escape') {
-                if (shortcutsPopover.classList.contains('is-open')) setShortcutsOpen(false);
+                if (isShortcutsOpen()) setShortcutsOpen(false);
                 else if (exportOverlay.classList.contains('is-open') && !state.isExporting) exportOverlay.classList.remove('is-open');
                 else setSelection('none');
                 return;
             }
             if (e.key === '?') {
                 e.preventDefault();
-                setShortcutsOpen(!shortcutsPopover.classList.contains('is-open'));
+                setShortcutsOpen(!isShortcutsOpen());
                 return;
             }
             if (exportOverlay.classList.contains('is-open')) return;
+
+            if (e.key === 'g' || e.key === 'G') {
+                e.preventDefault();
+                toggleSettingsPanel();
+                return;
+            }
 
             if (e.code === 'Space') {
                 e.preventDefault();
@@ -5704,7 +6491,13 @@
             } else if (e.key === 'm' || e.key === 'M') {
                 e.preventDefault(); toggleMuteSelectedClip();
             } else if (e.key === 'f' || e.key === 'F') {
-                e.preventDefault(); fitTimelineBoth(); showToast('Fit timeline (H & V)');
+                e.preventDefault();
+                if (e.shiftKey) {
+                    zoomToSelectedClipHorizontal();
+                } else {
+                    fitTimelineBoth();
+                    showToast('Fit timeline (H & V)');
+                }
             }
         }, true);
 
@@ -5729,8 +6522,6 @@
             renderTimeline();
         });
 
-        timelineMagnetBtn.classList.toggle('is-active', state.magnetEnabled);
-        timelineMagnetBtn.setAttribute('aria-pressed', String(state.magnetEnabled));
         applyWorkspaceHeights();
         state.timelineZoom = getFitHorizontalZoom();
         renderInspector();
