@@ -17,12 +17,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Download Color Wheel App – Every Color Wheel. Yours Forever.</title>
-    <meta name="description" content="20+ pro color theory tools for painters, illustrators &amp; UI designers — Classic RYB, Real &amp; Reverse Pigment Mixing, Perceptual OKLCH, Photo &amp; Live Camera Color Picker, Value Breaker, Live AR Stencil, and WCAG Contrast. Pay once, zero ads, zero subscriptions." />
+    <meta name="description" content="20+ pro color theory tools for painters, illustrators &amp; UI designers — Classic RYB, Paint Recipes From Your Own Paint Box, Real Artist Pigment Mixing, Perceptual OKLCH, Photo &amp; Live Camera Color Picker, Value Breaker, Live AR Stencil, and WCAG Contrast. Pay once, zero ads, zero subscriptions." />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Color Wheel App – Every Color Wheel. Yours Forever." />
-    <meta property="og:description" content="20+ precision color tools for painters &amp; designers — RYB, Real Pigment Mixing, OKLCH, Photo Palettes, Value Breaker &amp; AR Stencil. Pay once, no ads." />
+    <meta property="og:description" content="20+ precision color tools for painters &amp; designers — RYB, Paint Recipes, Real Pigment Mixing, OKLCH, Photo Palettes, Value Breaker &amp; AR Stencil. Pay once, no ads." />
     <meta property="og:url" content="https://colorwheel.app/" />
     <meta property="og:image" content="https://colorwheel.app/web-app-manifest-512x512.png" />
     <meta name="twitter:card" content="summary" />
@@ -45,7 +45,7 @@
             "price": "3.99",
             "priceCurrency": "USD"
         },
-        "description": "20+ pro color theory tools for painters, illustrators, and designers — Classic RYB, Real Artist Pigment Mixing, Perceptual OKLCH, Photo & Camera Color Picker, Value Breaker, and Live AR Stencil."
+        "description": "20+ pro color theory tools for painters, illustrators, and designers — Classic RYB, Paint Recipes, Real Artist Pigment Mixing, Perceptual OKLCH, Photo & Camera Color Picker, Value Breaker, and Live AR Stencil."
     }
     </script>
 
@@ -187,6 +187,7 @@
             align-items: flex-end;
             gap: 48px;
             width: 100%;
+            overflow: visible;
         }
 
         .cw-phone-wrap {
@@ -225,8 +226,8 @@
         }
 
         .cw-swatch-card--left {
-            left: -36px;
-            top: 63%;
+            left: -82px;
+            top: 19%;
         }
 
         .cw-swatch-card--top-right {
@@ -788,6 +789,12 @@
         }
 
         /* === Responsive Breakpoints (Matches Mobile 390px Figma Frame cleanly!) === */
+        @media (max-width: 1200px) {
+            .cw-swatch-card--left {
+                left: -52px;
+            }
+        }
+
         @media (max-width: 1080px) {
             .cw-hero-phones {
                 gap: 28px;
@@ -940,7 +947,7 @@
 
                     <h1 class="cw-hero-title">Every Color Wheel.<br>Pay Once.<br>Yours Forever.</h1>
 
-                    <h2 class="cw-hero-subtitle">20+ precision color theory tools for painters, illustrators &amp; UI designers — Classic RYB, Real Artist Pigment Mixing, Perceptual OKLCH, Photo Palettes, Value Breaker &amp; Live AR Stencil.</h2>
+                    <h2 class="cw-hero-subtitle">20+ precision color theory tools for painters, illustrators &amp; UI designers — Classic RYB, Paint Recipes, Real Pigment Mixing, Perceptual OKLCH, Photo Palettes, Value Breaker &amp; Live AR Stencil.</h2>
 
                     <div class="cw-cta-stack">
                         <!-- Untouched Download -> 3 Stores Button -->
@@ -958,19 +965,19 @@
                 <!-- Hero 3-iPhone Showcase (Loads dedicated ENG V7 phone exports when added, with seamless fallback to existing repo screenshots) -->
                 <div class="cw-hero-phones">
                     <div class="cw-phone-wrap cw-phone-side">
-                        <img src="images/v7-phone-02.png"
-                             data-fallback="images/ios-app-screenshot-3.v1.png"
+                        <img src="images/v7-phone-paint-recipe.png"
+                             data-fallback="images/v7-phone-02.png"
                              onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
-                             alt="Real Artist Pigment Mixing on iPhone"
+                             alt="Paint Recipe from Your Personal Paint Box on iPhone"
                              width="286" height="585">
                         <div class="cw-swatch-card cw-swatch-card--left" aria-hidden="true">
                             <div class="cw-swatch-chips">
-                                <span style="background:#F5D016;"></span>
-                                <span style="background:#D92659;"></span>
-                                <span style="background:#CC7C41;"></span>
+                                <span style="background:#F2F2F0;"></span>
+                                <span style="background:#F2C21A;"></span>
+                                <span style="background:#F9FBC6;"></span>
                             </div>
-                            <p class="cw-swatch-label">PIGMENT MIXING</p>
-                            <p class="cw-swatch-sub">PY35 + PV19 · 50% / 50%</p>
+                            <p class="cw-swatch-label">PAINT RECIPE</p>
+                            <p class="cw-swatch-sub">WHITE 97% · YELLOW 3%</p>
                         </div>
                     </div>
 
@@ -1078,28 +1085,28 @@
                 </header>
 
                 <div class="cw-feature-stack">
-                    <!-- Row 1 -->
+                    <!-- Row 1: Paint Recipe (Phone Left, Copy Right) -->
                     <article class="cw-feature-row">
                         <div class="cw-phone-stage">
-                            <img src="images/v7-phone-02.png"
-                                 data-fallback="images/ios-app-screenshot-3.v1.png"
+                            <img src="images/v7-phone-paint-recipe.png"
+                                 data-fallback="images/v7-phone-02.png"
                                  onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
-                                 alt="Real Artist Pigment Mixing and Reverse Mixing"
+                                 alt="Paint Recipe and Personal Paint Box"
                                  loading="lazy">
                         </div>
                         <div class="cw-feature-copy">
-                            <p class="cw-tag">Real Artist Pigments &amp; Reverse Mixing</p>
-                            <h3 class="cw-feature-title">Mix Real Tubes of Paint — Forward or in Reverse.</h3>
-                            <p class="cw-feature-body">Blend authentic artist pigments like Cadmium Yellow, Quinacridone Rose, Ultramarine &amp; Burnt Sienna with lifelike subtractive behavior — or pick any target shade to reverse-calculate the exact pigments and mixing ratios needed on your palette.</p>
+                            <p class="cw-tag">Paint Recipe &amp; Personal Paint Box</p>
+                            <h3 class="cw-feature-title">Paint Recipes From Your Own Paint Box.</h3>
+                            <p class="cw-feature-body">Select the real paint tubes you own and get exact mixing percentages to match any target color — complete with a live match score before you squeeze a drop of paint.</p>
                             <ul class="cw-bullets">
-                                <li>Real pigment names &amp; paint behavior — not muddy digital RGB</li>
-                                <li>Reverse Pigment Mixing reveals exact paint recipes for any target color</li>
-                                <li>Save mixed swatches directly into custom project palettes</li>
+                                <li>Select the exact paint tubes in your personal paint box</li>
+                                <li>Instant mixing percentages &amp; match accuracy for any target shade</li>
+                                <li>Generate real paint recipes from wheels, palettes, or reference photos</li>
                             </ul>
                         </div>
                     </article>
 
-                    <!-- Row 2 -->
+                    <!-- Row 2: Value Breaker (Copy Left, Phone Right) -->
                     <article class="cw-feature-row cw-feature-row--reverse">
                         <div class="cw-phone-stage">
                             <img src="images/v7-phone-04.png"
@@ -1120,7 +1127,7 @@
                         </div>
                     </article>
 
-                    <!-- Row 3 -->
+                    <!-- Row 3: Live Camera AR Stencil (Phone Left, Copy Right) -->
                     <article class="cw-feature-row">
                         <div class="cw-phone-stage">
                             <img src="images/v7-phone-05.png"
@@ -1137,6 +1144,27 @@
                                 <li>Adjustable live camera opacity &amp; alignment lock for steady tracing</li>
                                 <li>Precision studio grid overlays for traditional composition transfer</li>
                                 <li>Works on paper, canvas, panels, murals &amp; illustration boards</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Row 4: Real Artist Pigments (Copy Left, Phone Right — moved below AR Stencil) -->
+                    <article class="cw-feature-row cw-feature-row--reverse">
+                        <div class="cw-phone-stage">
+                            <img src="images/v7-phone-02.png"
+                                 data-fallback="images/ios-app-screenshot-3.v1.png"
+                                 onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}"
+                                 alt="Real Artist Pigment Mixing and Reverse Mixing"
+                                 loading="lazy">
+                        </div>
+                        <div class="cw-feature-copy">
+                            <p class="cw-tag">Real Artist Pigments &amp; Reverse Mixing</p>
+                            <h3 class="cw-feature-title">Mix Real Tubes of Paint — Forward or in Reverse.</h3>
+                            <p class="cw-feature-body">Blend authentic artist pigments like Cadmium Yellow, Quinacridone Rose, Ultramarine &amp; Burnt Sienna with lifelike subtractive behavior — or pick any target shade to reverse-calculate the exact pigments and mixing ratios needed on your palette.</p>
+                            <ul class="cw-bullets">
+                                <li>Real pigment names &amp; paint behavior — not muddy digital RGB</li>
+                                <li>Reverse Pigment Mixing reveals exact paint recipes for any target color</li>
+                                <li>Save mixed swatches directly into custom project palettes</li>
                             </ul>
                         </div>
                     </article>
@@ -1279,7 +1307,7 @@
                         <hr class="cw-divider">
                         <ul class="cw-matrix-list">
                             <li>•&nbsp;&nbsp;Real Artist Pigment Mixer</li>
-                            <li>•&nbsp;&nbsp;Reverse Pigment Mixing</li>
+                            <li>•&nbsp;&nbsp;Paint Recipe (Your Paint Box)</li>
                             <li>•&nbsp;&nbsp;Value Breaker (Notan)</li>
                             <li>•&nbsp;&nbsp;Tonal Value Checker</li>
                             <li>•&nbsp;&nbsp;Custom Hue, Tone &amp; Light</li>
