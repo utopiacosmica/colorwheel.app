@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Gesture Drawing Timer &amp; Reference Study Studio – Timed Art Practice</title>
+    <meta name="description" content="Free online gesture drawing timer and timed reference slideshow for painters and figure artists. Load your own photo folder, run 30s to 20m atelier class intervals, and practice with grayscale, squint blur, plumb lines, flip controls, and subtle audio chimes.">
+    <link rel="canonical" href="https://colorwheel.app/tools/gesture-drawing-timer/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/gesture-drawing-timer/">
+    <meta property="og:title" content="Free Gesture Drawing Timer &amp; Reference Study Studio">
+    <meta property="og:description" content="Timed figure drawing and painting study slideshow right in your browser. Drop your own references, run classic atelier class sessions, and toggle grayscale, squint blur, flip, and plumb lines.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Gesture Drawing Timer &amp; Reference Study Studio">
+    <meta name="twitter:description" content="Practice 30s gestures, 2m block-ins, and 10m atelier studies using your own photo folders with grayscale, squint blur, and audio chimes.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Gesture Drawing Timer & Reference Study Studio",
+          "url": "https://colorwheel.app/tools/gesture-drawing-timer/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based gesture drawing timer and timed reference practice studio for painters, figure artists, and illustrators. Supports local photo folders, atelier class interval presets, grayscale, squint blur, composition grids, horizontal/vertical flipping, and Web Audio chimes."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Gesture Drawing Timer",
+              "item": "https://colorwheel.app/tools/gesture-drawing-timer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my reference photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Every photo and folder you load stays 100% locally inside your browser's memory. Nothing is ever uploaded, stored externally, or shared, making it safe for private figure, portrait, and client reference libraries."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Atelier Class Mode in a gesture drawing timer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Atelier Class Mode mirrors a real live-model studio session by progressing from fast warm-up gestures (such as ten 30-second and five 1-minute poses) into medium structural block-ins (2 to 5 minutes) and finishing with a longer 10 or 20-minute rendered study."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why should painters use Squint Blur and Mid-Gray stage mode during timed studies?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Squint Blur softens minor surface detail so you can read the major light and shadow shapes immediately, just like physically squinting at a subject. Viewing references against a neutral 50% Mid-Gray ground prevents simultaneous contrast illusions caused by pure white or pure black screen backgrounds."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I control the timer with keyboard shortcuts while drawing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Press Space to play or pause, Left/Right arrows to switch images, G for grayscale, H to flip horizontally, B to toggle squint blur, R to restart the current pose, and F to enter distraction-free Zen mode."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app System === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #6E6E73;
+            --color-border: rgba(29, 29, 31, 0.12);
+            --color-surface: #FFFFFF;
+            --color-timer: #2563EB;
+            --color-timer-light: #3B82F6;
+            --color-warn: #D97706;
+            --color-urgent: #DC2626;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* === Always-On 50px Top Navigation === */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Main Full-Viewport Workspace (Fits Exactly Below 50px Top Bar) === */
+        .workspace {
+            display: flex;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace.is-zen .sidebar {
+            display: none;
+        }
+
+        /* === Left Stage Column === */
+        .stage-column {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: var(--color-bg);
+            transition: background-color 0.2s ease;
+        }
+
+        .stage-column.ground-mid {
+            background-color: #808080;
+        }
+
+        .stage-column.ground-dark {
+            background-color: #18181B;
+        }
+
+        /* Top Timer Progress Track (Distinct Studio Blue Accent) */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(37, 99, 235, 0.16);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .stage-column.ground-dark .progress-track,
+        .stage-column.ground-mid .progress-track {
+            background-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background-color: var(--color-timer);
+            transform-origin: left center;
+            transition: background-color 0.2s ease;
+        }
+
+        .stage-column.ground-dark .progress-fill,
+        .stage-column.ground-mid .progress-fill {
+            background-color: var(--color-timer-light);
+        }
+
+        .progress-fill.is-warning {
+            background-color: var(--color-warn) !important;
+        }
+
+        .progress-fill.is-urgent {
+            background-color: var(--color-urgent) !important;
+        }
+
+        /* Main Reference Display Area */
+        .stage-viewport {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 22px;
+            overflow: hidden;
+        }
+
+        .stage-viewport.is-dragover::after {
+            content: "Drop reference images anywhere to add to session";
+            position: absolute;
+            inset: 14px;
+            background-color: rgba(29, 29, 31, 0.88);
+            color: #FFFFFF;
+            border: 2px dashed #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* Empty Dropzone Card */
+        .empty-stage {
+            background-color: #FFFFFF;
+            border: 1px solid var(--color-border);
+            padding: 36px 36px;
+            max-width: 540px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .empty-stage[hidden] {
+            display: none;
+        }
+
+        .empty-badge {
+            display: inline-block;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+        }
+
+        .empty-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--color-text);
+            line-height: 1.25;
+        }
+
+        .empty-sub {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-muted);
+            line-height: 1.55;
+            max-width: 440px;
+        }
+
+        .empty-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .empty-hint {
+            font-size: 12px;
+            color: var(--color-muted);
+            margin-top: 4px;
+        }
+
+        /* Active Image Frame & Grid Overlay */
+        .image-frame {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            max-height: 100%;
+            line-height: 0;
+            overflow: hidden;
+            user-select: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .image-frame[hidden] {
+            display: none;
+        }
+
+        #study-img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100dvh - 174px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: filter 0.12s ease, transform 0.15s ease;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .grid-overlay[hidden] {
+            display: none;
+        }
+
+        .grid-overlay svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Break / Intermission Overlay */
+        .break-overlay,
+        .complete-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(29, 29, 31, 0.92);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+            z-index: 25;
+            gap: 14px;
+        }
+
+        .break-overlay[hidden],
+        .complete-overlay[hidden] {
+            display: none;
+        }
+
+        .break-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #D4D4D8;
+        }
+
+        .break-countdown {
+            font-size: clamp(54px, 9vw, 88px);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .break-sub {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            max-width: 420px;
+        }
+
+        /* Complete Overlay Stats & Review Grid */
+        .complete-card {
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 28px 32px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 85%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .complete-card h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .complete-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background-color: var(--color-bg);
+            padding: 12px 14px;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            margin-top: 2px;
+        }
+
+        .review-thumbs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+            gap: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding: 2px;
+        }
+
+        .review-thumb {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background-color: #E4E4E7;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .review-thumb:hover {
+            border-color: var(--color-text);
+        }
+
+        .complete-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        /* Floating File Name Badge (Top-Left of Stage) */
+        .stage-meta-pill {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background-color: rgba(255, 255, 255, 0.94);
+            color: var(--color-text);
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            max-width: 280px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            z-index: 12;
+        }
+
+        .stage-meta-pill[hidden] {
+            display: none;
+        }
+
+        /* Bottom Stage Control HUD */
+        .stage-hud {
+            flex-shrink: 0;
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--color-border);
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            z-index: 20;
+        }
+
+        .hud-timer-group {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .timer-display {
+            font-size: 28px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+            line-height: 1;
+        }
+
+        .timer-display.is-warning {
+            color: var(--color-warn);
+        }
+
+        .timer-display.is-urgent {
+            color: var(--color-urgent);
+        }
+
+        .pose-status {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .pose-counter {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        .pose-stage-info {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--color-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hud-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* === Right Sidebar (ColorWheel.app Style) === */
+        .sidebar {
+            width: 376px;
+            flex-shrink: 0;
+            height: 100%;
+            overflow-y: auto;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 16px 18px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text);
+        }
+
+        .section-value {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        /* === ColorWheel.app Buttons (Generous Horizontal Padding, Sharp Corners) === */
+        .tool-btn {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 16px;
+            min-height: 36px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+        }
+
+        .tool-btn:hover:not(:disabled) {
+            background-color: #EFEFEF;
+        }
+
+        .tool-btn:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: 1px;
+        }
+
+        .tool-btn.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-btn.is-active:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-btn.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+
+        .tool-btn.is-primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-btn.is-hud {
+            background-color: var(--color-bg);
+            padding: 9px 18px;
+            font-weight: 600;
+        }
+
+        .tool-btn.is-hud:hover:not(:disabled) {
+            background-color: #F0DAEA;
+        }
+
+        .tool-btn.is-hud.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-btn.is-hud.is-primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-btn.is-compact {
+            padding: 9px 12px;
+        }
+
+        .tool-btn.is-header-action {
+            min-height: 28px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .tool-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        /* Button Grids */
+        .btn-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .btn-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        /* Custom Duration Input Row */
+        .custom-time-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 6px;
+            align-items: stretch;
+            margin-top: 2px;
+        }
+
+        .field-wrap {
+            display: flex;
+            align-items: center;
+            background-color: #FFFFFF;
+            padding: 0 12px;
+            min-height: 36px;
+            gap: 6px;
+        }
+
+        .field-wrap:focus-within {
+            box-shadow: inset 0 0 0 2px var(--color-text);
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        .tool-input {
+            all: unset;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Class Schedule Breakdown */
+        .class-breakdown {
+            background-color: #FFFFFF;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .class-step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--color-muted);
+            padding: 3px 0;
+        }
+
+        .class-step.is-current {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .class-step.is-done {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        /* Queue Mini Strip inside Sidebar */
+        .queue-strip {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 2px 0 4px;
+            scrollbar-width: thin;
+        }
+
+        .queue-strip[hidden] {
+            display: none;
+        }
+
+        .queue-item {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background-color: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .queue-item.is-current {
+            border-color: var(--color-text);
+        }
+
+        .queue-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .queue-remove {
+            all: unset;
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 16px;
+            height: 16px;
+            background-color: rgba(29, 29, 31, 0.85);
+            color: #FFFFFF;
+            font-size: 11px;
+            line-height: 16px;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+
+        .queue-item:hover .queue-remove {
+            opacity: 1;
+        }
+
+        /* === ColorWheel.app Sliders === */
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .slider-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0 6px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        /* Keyboard Shortcuts Legend */
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 12px;
+            font-size: 11.5px;
+            color: var(--color-muted);
+        }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kbd {
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 400;
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* === Responsive Mobile / Tablet Layout === */
+        @media (max-width: 920px) {
+            .workspace {
+                flex-direction: column;
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+
+            .stage-column {
+                height: 62dvh;
+                min-height: 400px;
+            }
+
+            #study-img {
+                max-height: calc(62dvh - 114px);
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                overflow-y: visible;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+            }
+
+            .stage-hud {
+                justify-content: center;
+            }
+
+            .complete-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="file-input" accept="image/*" multiple hidden>
+    <input type="file" id="folder-input" accept="image/*" webkitdirectory directory multiple hidden>
+
+    <!-- Main Full-Viewport Studio Workspace -->
+    <main id="workspace" class="workspace">
+
+        <!-- Left Stage Column -->
+        <section id="stage-column" class="stage-column" aria-label="Reference Study Stage">
+            <div class="progress-track" aria-hidden="true">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="stage-viewport" class="stage-viewport">
+                <div id="stage-meta-pill" class="stage-meta-pill" hidden>Reference 1</div>
+
+                <!-- Empty State / Onboarding Card -->
+                <div id="empty-stage" class="empty-stage">
+                    <span class="empty-badge">100% Private · Runs Locally</span>
+                    <h2 class="empty-title">Timed Gesture &amp; Reference Study Studio</h2>
+                    <p class="empty-sub">
+                        Drop a folder of figure, portrait, landscape, or master study references to practice classic 30s–20m atelier sessions with squint blur, grayscale, plumb lines, and audio chimes.
+                    </p>
+                    <div class="empty-actions">
+                        <button type="button" id="empty-add-files-btn" class="tool-btn is-primary">ADD IMAGES</button>
+                        <button type="button" id="empty-add-folder-btn" class="tool-btn">ADD FOLDER</button>
+                        <button type="button" id="empty-demo-btn" class="tool-btn">LOAD PRACTICE PACK</button>
+                    </div>
+                    <div class="empty-hint">Drag &amp; drop photos anywhere · Or press ⌘V / Ctrl+V to paste an image</div>
+                </div>
+
+                <!-- Active Reference Frame -->
+                <div id="image-frame" class="image-frame" hidden>
+                    <img id="study-img" alt="Current drawing reference study">
+                    <div id="grid-overlay" class="grid-overlay" hidden aria-hidden="true"></div>
+                </div>
+
+                <!-- Break / Intermission Overlay -->
+                <div id="break-overlay" class="break-overlay" hidden>
+                    <div class="break-label">Next Pose Starting In</div>
+                    <div id="break-countdown" class="break-countdown">5</div>
+                    <div id="break-sub" class="break-sub">Turn the page and prepare your pencil or brush.</div>
+                    <button type="button" id="skip-break-btn" class="tool-btn">SKIP BREAK</button>
+                </div>
+
+                <!-- Session Complete Summary Overlay -->
+                <div id="complete-overlay" class="complete-overlay" hidden>
+                    <div class="complete-card">
+                        <h2>Study Session Complete</h2>
+                        <div class="complete-stats">
+                            <div class="stat-box">
+                                <div id="stat-poses" class="stat-val">0</div>
+                                <div class="stat-lbl">Poses Drawn</div>
+                            </div>
+                            <div class="stat-box">
+                                <div id="stat-time" class="stat-val">0m 00s</div>
+                                <div class="stat-lbl">Active Draw Time</div>
+                            </div>
+                            <div class="stat-box">
+                                <div id="stat-mode" class="stat-val">Fixed</div>
+                                <div class="stat-lbl">Session Format</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="section-title" style="margin-bottom: 8px;">Click any studied reference to review</div>
+                            <div id="review-thumbs" class="review-thumbs"></div>
+                        </div>
+                        <div class="complete-actions">
+                            <button type="button" id="restart-session-btn" class="tool-btn is-primary">RUN AGAIN</button>
+                            <button type="button" id="shuffle-restart-btn" class="tool-btn">SHUFFLE &amp; REPEAT</button>
+                            <button type="button" id="close-complete-btn" class="tool-btn">CLOSE SUMMARY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Stage Transport HUD -->
+            <div class="stage-hud">
+                <div class="hud-timer-group">
+                    <div id="timer-display" class="timer-display" aria-live="off">01:00</div>
+                    <div class="pose-status">
+                        <div id="pose-counter" class="pose-counter">No references loaded</div>
+                        <div id="pose-stage-info" class="pose-stage-info">Fixed Interval · 1m</div>
+                    </div>
+                </div>
+                <div class="hud-controls">
+                    <button type="button" id="prev-btn" class="tool-btn is-hud" disabled title="Previous Pose (Left Arrow)">PREV</button>
+                    <button type="button" id="play-pause-btn" class="tool-btn is-hud is-primary" disabled title="Start or Pause (Space)">START</button>
+                    <button type="button" id="next-btn" class="tool-btn is-hud" disabled title="Next Pose (Right Arrow)">NEXT</button>
+                    <button type="button" id="reset-pose-btn" class="tool-btn is-hud" disabled title="Restart Current Pose (R)">RESET</button>
+                    <button type="button" id="zen-btn" class="tool-btn is-hud" title="Toggle Distraction-Free Zen Mode (F)">ZEN MODE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Controls Sidebar -->
+        <aside class="sidebar" aria-label="Timer and Painter Study Controls">
+
+            <!-- 1. Reference Library -->
+            <div class="panel-section">
+                <div class="section-head">
+                    <span id="library-count" class="section-title">Reference Library · 0</span>
+                    <button type="button" id="clear-all-btn" class="tool-btn is-header-action" disabled>CLEAR ALL</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" id="add-files-btn" class="tool-btn">ADD IMAGES</button>
+                    <button type="button" id="add-folder-btn" class="tool-btn">ADD FOLDER</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" id="demo-pack-btn" class="tool-btn">DEMO PACK</button>
+                    <button type="button" id="shuffle-btn" class="tool-btn">SHUFFLE: OFF</button>
+                </div>
+                <div id="queue-strip" class="queue-strip" hidden aria-label="Loaded reference thumbnails"></div>
+            </div>
+
+            <!-- 2. Timer Mode & Intervals -->
+            <div class="panel-section">
+                <div class="section-head">
+                    <span class="section-title">Session Format</span>
+                    <span id="duration-summary" class="section-value">1m / pose</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" id="mode-fixed-btn" class="tool-btn is-active">FIXED INTERVAL</button>
+                    <button type="button" id="mode-class-btn" class="tool-btn">CLASS MODE</button>
+                </div>
+
+                <!-- Fixed Interval Controls -->
+                <div id="fixed-controls">
+                    <div class="btn-grid-4" style="margin-bottom: 6px;">
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="30">30s</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="45">45s</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn is-active" data-sec="60">1m</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="120">2m</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="300">5m</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="600">10m</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="900">15m</button>
+                        <button type="button" class="tool-btn is-compact preset-sec-btn" data-sec="1200">20m</button>
+                    </div>
+                    <div class="custom-time-row">
+                        <label class="field-wrap">
+                            <span class="field-label">Min</span>
+                            <input type="number" id="custom-min" class="tool-input" min="0" max="120" value="1" aria-label="Custom minutes">
+                        </label>
+                        <label class="field-wrap">
+                            <span class="field-label">Sec</span>
+                            <input type="number" id="custom-sec" class="tool-input" min="0" max="59" value="0" aria-label="Custom seconds">
+                        </label>
+                        <button type="button" id="apply-custom-btn" class="tool-btn" style="padding: 9px 18px;">SET</button>
+                    </div>
+                </div>
+
+                <!-- Class Mode Controls -->
+                <div id="class-controls" hidden>
+                    <div class="btn-grid-2" style="margin-bottom: 8px;">
+                        <button type="button" class="tool-btn class-preset-btn" data-class="warmup15">15m WARMUP</button>
+                        <button type="button" class="tool-btn class-preset-btn is-active" data-class="standard30">30m STANDARD</button>
+                        <button type="button" class="tool-btn class-preset-btn" data-class="atelier60">60m ATELIER</button>
+                        <button type="button" class="tool-btn class-preset-btn" data-class="portrait45">45m PORTRAIT</button>
+                    </div>
+                    <div id="class-breakdown" class="class-breakdown"></div>
+                </div>
+            </div>
+
+            <!-- 3. Pace, Breaks & Audio -->
+            <div class="panel-section">
+                <div class="section-head">
+                    <span class="section-title">Pose Break &amp; Audio</span>
+                    <span id="break-summary" class="section-value">5s break</span>
+                </div>
+                <div class="btn-grid-4">
+                    <button type="button" class="tool-btn is-compact break-btn" data-break="0">0s</button>
+                    <button type="button" class="tool-btn is-compact break-btn is-active" data-break="5">5s</button>
+                    <button type="button" class="tool-btn is-compact break-btn" data-break="10">10s</button>
+                    <button type="button" class="tool-btn is-compact break-btn" data-break="15">15s</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" id="sound-toggle-btn" class="tool-btn is-active">CHIMES: ON</button>
+                    <button type="button" id="loop-toggle-btn" class="tool-btn">LOOP: OFF</button>
+                </div>
+            </div>
+
+            <!-- 4. Painter's Study Aids -->
+            <div class="panel-section">
+                <div class="section-head">
+                    <span class="section-title">Painter Study Aids</span>
+                    <button type="button" id="reset-filters-btn" class="tool-btn is-header-action">RESET AIDS</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" id="gray-btn" class="tool-btn">GRAYSCALE</button>
+                    <button type="button" id="notan-btn" class="tool-btn">VALUE BOOST</button>
+                    <button type="button" id="flip-h-btn" class="tool-btn">FLIP HORIZ</button>
+                    <button type="button" id="flip-v-btn" class="tool-btn">UPSIDE DOWN</button>
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-row-head">
+                        <span>Squint Blur (Simplify Masses)</span>
+                        <span id="blur-val">0 px</span>
+                    </div>
+                    <input type="range" id="blur-slider" class="slider" min="0" max="10" step="0.5" value="0" aria-label="Squint Blur">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-row-head">
+                        <span>Value Contrast</span>
+                        <span id="contrast-val">100%</span>
+                    </div>
+                    <input type="range" id="contrast-slider" class="slider" min="60" max="180" step="5" value="100" aria-label="Value Contrast">
+                </div>
+
+                <div class="section-head" style="margin-top: 4px;">
+                    <span class="section-title">Composition Grid</span>
+                    <span id="grid-summary" class="section-value">Off</span>
+                </div>
+                <div class="btn-grid-4">
+                    <button type="button" class="tool-btn is-compact grid-btn is-active" data-grid="off">OFF</button>
+                    <button type="button" class="tool-btn is-compact grid-btn" data-grid="thirds">3×3</button>
+                    <button type="button" class="tool-btn is-compact grid-btn" data-grid="plumb">PLUMB</button>
+                    <button type="button" class="tool-btn is-compact grid-btn" data-grid="quad">4×4</button>
+                </div>
+
+                <div class="section-head" style="margin-top: 4px;">
+                    <span class="section-title">Stage Ground</span>
+                    <span id="ground-summary" class="section-value">Light</span>
+                </div>
+                <div class="btn-grid-3">
+                    <button type="button" class="tool-btn is-compact ground-btn is-active" data-ground="light">LIGHT</button>
+                    <button type="button" class="tool-btn is-compact ground-btn" data-ground="mid">MID-GRAY</button>
+                    <button type="button" class="tool-btn is-compact ground-btn" data-ground="dark">DARK</button>
+                </div>
+            </div>
+
+            <!-- 5. Keyboard Shortcuts -->
+            <div class="panel-section">
+                <div class="section-head">
+                    <span class="section-title">Keyboard Shortcuts</span>
+                </div>
+                <div class="shortcut-grid">
+                    <div class="shortcut-item"><span class="kbd">Space</span> Play / Pause</div>
+                    <div class="shortcut-item"><span class="kbd">← →</span> Prev / Next</div>
+                    <div class="shortcut-item"><span class="kbd">G</span> Grayscale</div>
+                    <div class="shortcut-item"><span class="kbd">H</span> Flip Horiz</div>
+                    <div class="shortcut-item"><span class="kbd">B</span> Squint Blur</div>
+                    <div class="shortcut-item"><span class="kbd">F</span> Zen Mode</div>
+                    <div class="shortcut-item"><span class="kbd">R</span> Reset Pose</div>
+                    <div class="shortcut-item"><span class="kbd">Esc</span> Exit Zen</div>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Gesture Drawing Timer &amp; Timed Reference Study Studio</h1>
+            <p>
+                Build visual speed, stronger value grouping, and confident brushwork with a dedicated <strong>gesture drawing timer</strong> designed for traditional painters, figure artists, and illustrators. Drop in your own folder of figure poses, plein air landscapes, portraits, or old-master paintings—everything runs <strong>100% locally in your browser</strong> with zero uploads, watermarks, or sign-ups.
+            </p>
+
+            <h2>Atelier Interval Guide: What to Focus On at Each Duration</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Duration</th>
+                        <th>Primary Artistic Focus</th>
+                        <th>Recommended Study Aids</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>30s – 45s</strong></td>
+                        <td>Line of action, weight distribution, sweeping rhythmic flow (no details)</td>
+                        <td>Plumb Lines, 5s Break</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1m – 2m</strong></td>
+                        <td>Major proportions, tilt of shoulders &amp; hips, silhouette &amp; negative space</td>
+                        <td>Grayscale, Plumb Lines</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5m</strong></td>
+                        <td>Two-value light/shadow block-in, shadow core edges, big color masses</td>
+                        <td>Squint Blur (3–5px), Mid-Gray Ground</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10m – 20m</strong></td>
+                        <td>Full 5-value modeling, temperature shifts, edge hierarchy &amp; focal rendering</td>
+                        <td>Mid-Gray Ground, Flip H (check symmetry)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Built-In Painter Study Aids for Faster Visual Growth</h2>
+            <p>
+                Unlike generic photo slideshows, this studio includes practical visual tools used in classical ateliers:
+            </p>
+            <ul>
+                <li><strong>Squint Blur Slider:</strong> Softens texture and photographic noise so your eye immediately locks onto the 2 or 3 largest light and dark masses before picking up a brush.</li>
+                <li><strong>Neutral 50% Mid-Gray Stage Ground:</strong> Eliminates simultaneous contrast distortion caused by bright white or pitch-black screens, letting you judge true values accurately.</li>
+                <li><strong>Upside-Down &amp; Horizontal Flip:</strong> Flip references vertically for classic right-brain contour exercises, or flip horizontally mid-study to spot proportional drift instantly.</li>
+                <li><strong>Atelier Class Mode:</strong> Automatically transitions from rapid 30-second warm-ups into 1-minute, 2-minute, 5-minute, and 10–20-minute sustained studies with subtle Web Audio chimes warning you 10 seconds before each pose ends.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>Are my reference photos uploaded to a server?</h3>
+            <p>
+                No. All files and folders stay completely private inside your browser's local memory. You can safely load personal figure photography, client portraits, or curated inspiration folders offline once the page is loaded.
+            </p>
+
+            <h3>Can I test the gesture timer without uploading photos first?</h3>
+            <p>
+                Yes. Click <strong>LOAD PRACTICE PACK</strong> to load 8 built-in geometric cast, value sphere, figure rhythm, portrait plane, and landscape composition studies so you can start warming up immediately.
+            </p>
+
+            <h3>How do breaks between poses work?</h3>
+            <p>
+                Choose a <strong>5s, 10s, or 15s break</strong> to give yourself a brief pause between references to flip your sketchbook page, wipe your palette knife, or reload your brush. If you prefer uninterrupted rapid-fire drills, set breaks to <code>0s</code>.
+            </p>
+
+            <h3>What keyboard shortcuts can I use while painting?</h3>
+            <p>
+                Press <code>Space</code> to play or pause, <code>Left</code> / <code>Right</code> arrows to skip poses, <code>G</code> for grayscale, <code>H</code> to flip horizontally, <code>B</code> to toggle squint blur, <code>R</code> to restart the current pose timer, and <code>F</code> for full-width Zen Mode.
+            </p>
+
+            <h2>Explore More Free Painting &amp; Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Composition Studio</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/tools/flip-image-mirror/" class="link-button">Flip &amp; Mirror Image</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const STORAGE_KEY = 'colorwheel-gesture-timer-v1';
+
+        const CLASS_PRESETS = {
+            warmup15: {
+                name: '15m Warmup',
+                stages: [
+                    { label: 'Gesture Warmup', count: 10, sec: 30 },
+                    { label: 'Rhythm Studies', count: 5, sec: 60 },
+                    { label: 'Quick Block-In', count: 1, sec: 300 }
+                ]
+            },
+            standard30: {
+                name: '30m Standard',
+                stages: [
+                    { label: 'Gesture Warmup', count: 10, sec: 30 },
+                    { label: 'Action Poses', count: 5, sec: 60 },
+                    { label: 'Structure Block-In', count: 2, sec: 300 },
+                    { label: 'Long Study', count: 1, sec: 600 }
+                ]
+            },
+            atelier60: {
+                name: '60m Atelier',
+                stages: [
+                    { label: 'Gesture Warmup', count: 10, sec: 30 },
+                    { label: 'Action Poses', count: 5, sec: 60 },
+                    { label: 'Contour & Rhythm', count: 5, sec: 120 },
+                    { label: 'Value Block-In', count: 2, sec: 300 },
+                    { label: 'Mid Study', count: 1, sec: 600 },
+                    { label: 'Sustained Study', count: 1, sec: 1200 }
+                ]
+            },
+            portrait45: {
+                name: '45m Portrait',
+                stages: [
+                    { label: 'Head Tilt & Planes', count: 3, sec: 300 },
+                    { label: 'Portrait Render', count: 2, sec: 900 }
+                ]
+            }
+        };
+
+        /* === State === */
+        const state = {
+            images: [],          // [{ id, name, url, isObjectUrl }]
+            order: [],           // array of indices into state.images
+            mode: 'fixed',       // 'fixed' | 'class'
+            fixedSec: 60,
+            classKey: 'standard30',
+            breakSec: 5,
+            soundOn: true,
+            loopOn: false,
+            shuffleOn: false,
+
+            // Session runtime
+            schedule: [],        // [{ imgIndex, durationSec, stageLabel, stageIndex }]
+            stepIdx: 0,
+            running: false,
+            inBreak: false,
+            remainingMs: 60000,
+            totalStepMs: 60000,
+            lastTickTime: 0,
+            warned10s: false,
+            activeDrawSeconds: 0,
+            completedSteps: [],
+
+            // Painter Study Aids
+            grayscale: false,
+            valueBoost: false,
+            flipH: false,
+            flipV: false,
+            blurPx: 0,
+            contrastPct: 100,
+            gridMode: 'off',     // 'off' | 'thirds' | 'plumb' | 'quad'
+            groundMode: 'light', // 'light' | 'mid' | 'dark'
+            zenMode: false
+        };
+
+        /* === DOM References === */
+        const workspace = document.getElementById('workspace');
+        const stageColumn = document.getElementById('stage-column');
+        const stageViewport = document.getElementById('stage-viewport');
+        const emptyStage = document.getElementById('empty-stage');
+        const imageFrame = document.getElementById('image-frame');
+        const studyImg = document.getElementById('study-img');
+        const gridOverlay = document.getElementById('grid-overlay');
+        const stageMetaPill = document.getElementById('stage-meta-pill');
+        const progressFill = document.getElementById('progress-fill');
+
+        const breakOverlay = document.getElementById('break-overlay');
+        const breakCountdown = document.getElementById('break-countdown');
+        const breakSub = document.getElementById('break-sub');
+        const completeOverlay = document.getElementById('complete-overlay');
+        const reviewThumbs = document.getElementById('review-thumbs');
+
+        const timerDisplay = document.getElementById('timer-display');
+        const poseCounter = document.getElementById('pose-counter');
+        const poseStageInfo = document.getElementById('pose-stage-info');
+
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resetPoseBtn = document.getElementById('reset-pose-btn');
+        const zenBtn = document.getElementById('zen-btn');
+
+        const fileInput = document.getElementById('file-input');
+        const folderInput = document.getElementById('folder-input');
+        const libraryCount = document.getElementById('library-count');
+        const queueStrip = document.getElementById('queue-strip');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+
+        const modeFixedBtn = document.getElementById('mode-fixed-btn');
+        const modeClassBtn = document.getElementById('mode-class-btn');
+        const fixedControls = document.getElementById('fixed-controls');
+        const classControls = document.getElementById('class-controls');
+        const classBreakdown = document.getElementById('class-breakdown');
+        const durationSummary = document.getElementById('duration-summary');
+        const customMin = document.getElementById('custom-min');
+        const customSec = document.getElementById('custom-sec');
+
+        const breakSummary = document.getElementById('break-summary');
+        const soundToggleBtn = document.getElementById('sound-toggle-btn');
+        const loopToggleBtn = document.getElementById('loop-toggle-btn');
+
+        const grayBtn = document.getElementById('gray-btn');
+        const notanBtn = document.getElementById('notan-btn');
+        const flipHBtn = document.getElementById('flip-h-btn');
+        const flipVBtn = document.getElementById('flip-v-btn');
+        const blurSlider = document.getElementById('blur-slider');
+        const blurVal = document.getElementById('blur-val');
+        const contrastSlider = document.getElementById('contrast-slider');
+        const contrastVal = document.getElementById('contrast-val');
+        const gridSummary = document.getElementById('grid-summary');
+        const groundSummary = document.getElementById('ground-summary');
+
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+        let rafId = null;
+
+        /* === Web Audio Synthesized Studio Chimes === */
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!state.soundOn) return null;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, gainPeak, delay = 0, type = 'sine') {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function playChime(kind) {
+            if (!state.soundOn) return;
+            if (kind === 'start') {
+                playTone(523.25, 0.35, 0.12, 0);
+                playTone(659.25, 0.45, 0.10, 0.09);
+            } else if (kind === 'warn') {
+                playTone(880, 0.16, 0.07, 0);
+            } else if (kind === 'next') {
+                playTone(659.25, 0.25, 0.11, 0);
+                playTone(783.99, 0.45, 0.11, 0.11);
+            } else if (kind === 'done') {
+                playTone(523.25, 0.35, 0.12, 0);
+                playTone(659.25, 0.35, 0.12, 0.12);
+                playTone(783.99, 0.45, 0.12, 0.24);
+                playTone(1046.5, 0.75, 0.12, 0.36);
+            }
+        }
+
+        /* === Helpers === */
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+        }
+
+        function formatClock(ms) {
+            const totalSec = Math.max(0, Math.ceil(ms / 1000));
+            const m = Math.floor(totalSec / 60);
+            const s = totalSec % 60;
+            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function formatShortDuration(sec) {
+            if (sec < 60) return sec + 's';
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return s === 0 ? (m + 'm') : (m + 'm ' + s + 's');
+        }
+
+        function savePrefs() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mode: state.mode,
+                    fixedSec: state.fixedSec,
+                    classKey: state.classKey,
+                    breakSec: state.breakSec,
+                    soundOn: state.soundOn,
+                    loopOn: state.loopOn,
+                    shuffleOn: state.shuffleOn,
+                    groundMode: state.groundMode,
+                    gridMode: state.gridMode
+                }));
+            } catch (e) {}
+        }
+
+        function loadPrefs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const p = JSON.parse(raw);
+                if (p.mode === 'fixed' || p.mode === 'class') state.mode = p.mode;
+                if (typeof p.fixedSec === 'number' && p.fixedSec >= 5 && p.fixedSec <= 7200) state.fixedSec = p.fixedSec;
+                if (p.classKey && CLASS_PRESETS[p.classKey]) state.classKey = p.classKey;
+                if (typeof p.breakSec === 'number' && [0, 5, 10, 15].includes(p.breakSec)) state.breakSec = p.breakSec;
+                if (typeof p.soundOn === 'boolean') state.soundOn = p.soundOn;
+                if (typeof p.loopOn === 'boolean') state.loopOn = p.loopOn;
+                if (typeof p.shuffleOn === 'boolean') state.shuffleOn = p.shuffleOn;
+                if (['light', 'mid', 'dark'].includes(p.groundMode)) state.groundMode = p.groundMode;
+                if (['off', 'thirds', 'plumb', 'quad'].includes(p.gridMode)) state.gridMode = p.gridMode;
+            } catch (e) {}
+        }
+
+        /* === Schedule & Image Order === */
+        function rebuildOrder() {
+            const indices = state.images.map((_, i) => i);
+            if (state.shuffleOn) {
+                for (let i = indices.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [indices[i], indices[j]] = [indices[j], indices[i]];
+                }
+            }
+            state.order = indices;
+        }
+
+        function rebuildSchedule(resetToStart = true) {
+            state.schedule = [];
+            const count = state.order.length;
+            if (count === 0) {
+                state.stepIdx = 0;
+                state.remainingMs = state.fixedSec * 1000;
+                state.totalStepMs = state.fixedSec * 1000;
+                updateUI();
+                return;
+            }
+
+            if (state.mode === 'fixed') {
+                for (let i = 0; i < count; i++) {
+                    state.schedule.push({
+                        imgIndex: state.order[i],
+                        durationSec: state.fixedSec,
+                        stageLabel: 'Fixed Interval',
+                        stageIndex: 0
+                    });
+                }
+            } else {
+                const preset = CLASS_PRESETS[state.classKey];
+                let cursor = 0;
+                preset.stages.forEach((stg, sIdx) => {
+                    for (let k = 0; k < stg.count; k++) {
+                        state.schedule.push({
+                            imgIndex: state.order[cursor % count],
+                            durationSec: stg.sec,
+                            stageLabel: stg.label,
+                            stageIndex: sIdx
+                        });
+                        cursor++;
+                    }
+                });
+            }
+
+            if (resetToStart) {
+                state.stepIdx = 0;
+                state.inBreak = false;
+                state.activeDrawSeconds = 0;
+                state.completedSteps = [];
+                completeOverlay.hidden = true;
+                loadStep(0, false);
+            } else {
+                state.stepIdx = Math.min(state.stepIdx, state.schedule.length - 1);
+                loadStep(state.stepIdx, false);
+            }
+        }
+
+        function loadStep(idx, autoStart) {
+            if (!state.schedule.length) return;
+            state.stepIdx = idx;
+            const step = state.schedule[idx];
+            state.inBreak = false;
+            state.warned10s = false;
+            state.totalStepMs = step.durationSec * 1000;
+            state.remainingMs = state.totalStepMs;
+            breakOverlay.hidden = true;
+            completeOverlay.hidden = true;
+
+            const imgObj = state.images[step.imgIndex];
+            if (imgObj) {
+                studyImg.src = imgObj.url;
+                studyImg.alt = imgObj.name;
+                stageMetaPill.textContent = imgObj.name;
+            }
+
+            if (autoStart) {
+                state.running = true;
+                state.lastTickTime = performance.now();
+                startLoop();
+            }
+            updateUI();
+        }
+
+        /* === Timer Engine (Drift-Free RAF) === */
+        function startLoop() {
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function tick(now) {
+            if (!state.running) return;
+            const dt = Math.min(250, Math.max(0, now - state.lastTickTime));
+            state.lastTickTime = now;
+            state.remainingMs -= dt;
+
+            if (!state.inBreak) {
+                state.activeDrawSeconds += dt / 1000;
+                if (!state.warned10s && state.totalStepMs >= 25000 && state.remainingMs <= 10000 && state.remainingMs > 0) {
+                    state.warned10s = true;
+                    playChime('warn');
+                }
+            }
+
+            if (state.remainingMs <= 0) {
+                if (state.inBreak) {
+                    playChime('start');
+                    loadStep(state.stepIdx, true);
+                    return;
+                } else {
+                    recordStepCompleted(state.stepIdx);
+                    advanceAfterPose();
+                    return;
+                }
+            }
+
+            updateTimerVisuals();
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function recordStepCompleted(idx) {
+            if (state.schedule[idx] && !state.completedSteps.includes(idx)) {
+                state.completedSteps.push(idx);
+            }
+        }
+
+        function advanceAfterPose() {
+            const nextIdx = state.stepIdx + 1;
+            if (nextIdx >= state.schedule.length) {
+                if (state.loopOn) {
+                    if (state.shuffleOn) {
+                        rebuildOrder();
+                        rebuildSchedule(false);
+                    }
+                    state.stepIdx = 0;
+                    if (state.breakSec > 0) {
+                        beginBreakForStep(0);
+                    } else {
+                        playChime('next');
+                        loadStep(0, true);
+                    }
+                } else {
+                    finishSession();
+                }
+                return;
+            }
+
+            if (state.breakSec > 0) {
+                beginBreakForStep(nextIdx);
+            } else {
+                playChime('next');
+                loadStep(nextIdx, true);
+            }
+        }
+
+        function beginBreakForStep(targetIdx) {
+            state.stepIdx = targetIdx;
+            state.inBreak = true;
+            state.totalStepMs = state.breakSec * 1000;
+            state.remainingMs = state.totalStepMs;
+            state.lastTickTime = performance.now();
+
+            const nextStep = state.schedule[targetIdx];
+            breakSub.textContent = `Up next: Pose ${targetIdx + 1} of ${state.schedule.length} (${formatShortDuration(nextStep.durationSec)} · ${nextStep.stageLabel})`;
+            breakOverlay.hidden = false;
+            playChime('next');
+            updateUI();
+            startLoop();
+        }
+
+        function finishSession() {
+            state.running = false;
+            state.inBreak = false;
+            state.remainingMs = 0;
+            cancelAnimationFrame(rafId);
+            playChime('done');
+
+            document.getElementById('stat-poses').textContent = String(state.completedSteps.length || state.schedule.length);
+            document.getElementById('stat-time').textContent = formatShortDuration(Math.round(state.activeDrawSeconds));
+            document.getElementById('stat-mode').textContent = state.mode === 'class'
+                ? CLASS_PRESETS[state.classKey].name
+                : formatShortDuration(state.fixedSec) + ' Fixed';
+
+            reviewThumbs.innerHTML = '';
+            const seen = new Set();
+            state.schedule.forEach((step, idx) => {
+                const img = state.images[step.imgIndex];
+                if (!img || seen.has(img.id)) return;
+                seen.add(img.id);
+                const el = document.createElement('img');
+                el.src = img.url;
+                el.alt = img.name;
+                el.className = 'review-thumb';
+                el.title = 'Review: ' + img.name;
+                el.addEventListener('click', () => {
+                    completeOverlay.hidden = true;
+                    loadStep(idx, false);
+                });
+                reviewThumbs.appendChild(el);
+            });
+
+            breakOverlay.hidden = true;
+            completeOverlay.hidden = false;
+            updateUI();
+        }
+
+        function togglePlayPause() {
+            if (!state.schedule.length) return;
+            ensureAudio();
+            if (!completeOverlay.hidden) {
+                rebuildSchedule(true);
+                state.running = true;
+                state.lastTickTime = performance.now();
+                playChime('start');
+                updateUI();
+                startLoop();
+                return;
+            }
+            if (state.running) {
+                state.running = false;
+                cancelAnimationFrame(rafId);
+            } else {
+                state.running = true;
+                state.lastTickTime = performance.now();
+                if (state.remainingMs === state.totalStepMs && !state.inBreak) {
+                    playChime('start');
+                }
+                startLoop();
+            }
+            updateUI();
+        }
+
+        function stepDelta(delta) {
+            if (!state.schedule.length) return;
+            const target = (state.stepIdx + delta + state.schedule.length) % state.schedule.length;
+            const wasRunning = state.running;
+            loadStep(target, wasRunning);
+        }
+
+        /* === Painter Study Aids & Grid Rendering === */
+        function applyStudyVisuals() {
+            const filters = [];
+            if (state.grayscale) filters.push('grayscale(100%)');
+            let contrast = state.contrastPct;
+            if (state.valueBoost) contrast = Math.round(contrast * 1.45);
+            if (contrast !== 100) filters.push(`contrast(${contrast}%)`);
+            if (state.blurPx > 0) filters.push(`blur(${state.blurPx}px)`);
+            studyImg.style.filter = filters.length ? filters.join(' ') : 'none';
+
+            const sx = state.flipH ? -1 : 1;
+            const sy = state.flipV ? -1 : 1;
+            studyImg.style.transform = (sx !== 1 || sy !== 1) ? `scale(${sx}, ${sy})` : 'none';
+
+            grayBtn.classList.toggle('is-active', state.grayscale);
+            notanBtn.classList.toggle('is-active', state.valueBoost);
+            flipHBtn.classList.toggle('is-active', state.flipH);
+            flipVBtn.classList.toggle('is-active', state.flipV);
+
+            blurSlider.value = state.blurPx;
+            blurVal.textContent = state.blurPx + ' px';
+            contrastSlider.value = state.contrastPct;
+            contrastVal.textContent = state.contrastPct + '%';
+
+            stageColumn.classList.remove('ground-mid', 'ground-dark');
+            if (state.groundMode === 'mid') stageColumn.classList.add('ground-mid');
+            if (state.groundMode === 'dark') stageColumn.classList.add('ground-dark');
+            document.querySelectorAll('.ground-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.ground === state.groundMode);
+            });
+            groundSummary.textContent = state.groundMode === 'mid' ? '50% Mid-Gray' : (state.groundMode === 'dark' ? 'Dark' : 'Light');
+
+            renderGridOverlay();
+            document.querySelectorAll('.grid-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.grid === state.gridMode);
+            });
+            const gridLabels = { off: 'Off', thirds: 'Rule of Thirds', plumb: 'Plumb Crosshair', quad: '4×4 Proportion' };
+            gridSummary.textContent = gridLabels[state.gridMode] || 'Off';
+        }
+
+        function renderGridOverlay() {
+            if (state.gridMode === 'off') {
+                gridOverlay.hidden = true;
+                gridOverlay.innerHTML = '';
+                return;
+            }
+            gridOverlay.hidden = false;
+            const strokeDark = 'rgba(0,0,0,0.45)';
+            const strokeLight = 'rgba(255,255,255,0.72)';
+            let lines = [];
+            if (state.gridMode === 'thirds') {
+                lines = [
+                    [33.33, 0, 33.33, 100], [66.66, 0, 66.66, 100],
+                    [0, 33.33, 100, 33.33], [0, 66.66, 100, 66.66]
+                ];
+            } else if (state.gridMode === 'plumb') {
+                lines = [
+                    [50, 0, 50, 100], [0, 50, 100, 50],
+                    [25, 0, 25, 100], [75, 0, 75, 100]
+                ];
+            } else if (state.gridMode === 'quad') {
+                lines = [
+                    [25, 0, 25, 100], [50, 0, 50, 100], [75, 0, 75, 100],
+                    [0, 25, 100, 25], [0, 50, 100, 50], [0, 75, 100, 75]
+                ];
+            }
+
+            const dualLines = lines.map(([x1, y1, x2, y2]) =>
+                `<line x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%" stroke="${strokeDark}" stroke-width="2.2" />` +
+                `<line x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%" stroke="${strokeLight}" stroke-width="1" />`
+            ).join('');
+
+            gridOverlay.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${dualLines}</svg>`;
+        }
+
+        /* === UI Sync === */
+        function updateTimerVisuals() {
+            const secLeft = Math.ceil(state.remainingMs / 1000);
+            const ratio = state.totalStepMs > 0 ? Math.max(0, Math.min(1, state.remainingMs / state.totalStepMs)) : 0;
+
+            progressFill.style.transform = `scaleX(${ratio})`;
+            const isWarn = !state.inBreak && state.totalStepMs >= 20000 && secLeft <= 10 && secLeft > 3;
+            const isUrgent = !state.inBreak && secLeft <= 3 && secLeft > 0;
+
+            progressFill.classList.toggle('is-warning', isWarn);
+            progressFill.classList.toggle('is-urgent', isUrgent);
+            timerDisplay.classList.toggle('is-warning', isWarn);
+            timerDisplay.classList.toggle('is-urgent', isUrgent);
+
+            if (state.inBreak) {
+                breakCountdown.textContent = String(Math.max(1, secLeft));
+                timerDisplay.textContent = '00:' + String(Math.max(0, secLeft)).padStart(2, '0');
+            } else {
+                timerDisplay.textContent = formatClock(state.remainingMs);
+            }
+        }
+
+        function renderQueueStrip() {
+            if (state.images.length === 0) {
+                queueStrip.hidden = true;
+                queueStrip.innerHTML = '';
+                return;
+            }
+            queueStrip.hidden = false;
+            const activeImgIdx = state.schedule[state.stepIdx] ? state.schedule[state.stepIdx].imgIndex : -1;
+            queueStrip.innerHTML = '';
+
+            state.images.forEach((img, idx) => {
+                const item = document.createElement('div');
+                item.className = 'queue-item' + (idx === activeImgIdx ? ' is-current' : '');
+                item.title = img.name;
+
+                const thumb = document.createElement('img');
+                thumb.src = img.url;
+                thumb.alt = img.name;
+                item.appendChild(thumb);
+
+                const rm = document.createElement('button');
+                rm.type = 'button';
+                rm.className = 'queue-remove';
+                rm.textContent = '×';
+                rm.title = 'Remove image';
+                rm.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeImageAt(idx);
+                });
+                item.appendChild(rm);
+
+                item.addEventListener('click', () => {
+                    const foundStep = state.schedule.findIndex(s => s.imgIndex === idx);
+                    if (foundStep >= 0) loadStep(foundStep, state.running);
+                });
+
+                queueStrip.appendChild(item);
+            });
+        }
+
+        function renderClassBreakdown() {
+            const preset = CLASS_PRESETS[state.classKey];
+            const currentStageIdx = (state.mode === 'class' && state.schedule[state.stepIdx])
+                ? state.schedule[state.stepIdx].stageIndex
+                : -1;
+
+            classBreakdown.innerHTML = preset.stages.map((stg, i) => {
+                let cls = 'class-step';
+                if (state.images.length > 0 && state.mode === 'class') {
+                    if (i === currentStageIdx) cls += ' is-current';
+                    else if (i < currentStageIdx) cls += ' is-done';
+                }
+                return `<div class="${cls}"><span>${stg.count} × ${formatShortDuration(stg.sec)} · ${stg.label}</span><span>${formatShortDuration(stg.count * stg.sec)}</span></div>`;
+            }).join('');
+        }
+
+        function updateUI() {
+            const hasImages = state.images.length > 0;
+            emptyStage.hidden = hasImages;
+            imageFrame.hidden = !hasImages;
+            stageMetaPill.hidden = !hasImages;
+
+            playPauseBtn.disabled = !hasImages;
+            prevBtn.disabled = !hasImages || state.schedule.length <= 1;
+            nextBtn.disabled = !hasImages || state.schedule.length <= 1;
+            resetPoseBtn.disabled = !hasImages;
+            clearAllBtn.disabled = !hasImages;
+
+            playPauseBtn.textContent = state.running ? 'PAUSE' : (state.remainingMs < state.totalStepMs && state.remainingMs > 0 ? 'RESUME' : 'START');
+            zenBtn.textContent = state.zenMode ? 'EXIT ZEN' : 'ZEN MODE';
+            zenBtn.classList.toggle('is-active', state.zenMode);
+            workspace.classList.toggle('is-zen', state.zenMode);
+
+            libraryCount.textContent = `Reference Library · ${state.images.length}`;
+            shuffleBtn.textContent = state.shuffleOn ? 'SHUFFLE: ON' : 'SHUFFLE: OFF';
+            shuffleBtn.classList.toggle('is-active', state.shuffleOn);
+
+            modeFixedBtn.classList.toggle('is-active', state.mode === 'fixed');
+            modeClassBtn.classList.toggle('is-active', state.mode === 'class');
+            fixedControls.hidden = state.mode !== 'fixed';
+            classControls.hidden = state.mode !== 'class';
+
+            if (state.mode === 'fixed') {
+                durationSummary.textContent = formatShortDuration(state.fixedSec) + ' / pose';
+            } else {
+                const preset = CLASS_PRESETS[state.classKey];
+                const totalPoses = preset.stages.reduce((a, s) => a + s.count, 0);
+                durationSummary.textContent = `${preset.name} · ${totalPoses} poses`;
+            }
+
+            document.querySelectorAll('.preset-sec-btn').forEach(btn => {
+                btn.classList.toggle('is-active', Number(btn.dataset.sec) === state.fixedSec);
+            });
+            document.querySelectorAll('.class-preset-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.class === state.classKey);
+            });
+            document.querySelectorAll('.break-btn').forEach(btn => {
+                btn.classList.toggle('is-active', Number(btn.dataset.break) === state.breakSec);
+            });
+
+            breakSummary.textContent = state.breakSec === 0 ? 'No break' : `${state.breakSec}s break`;
+            soundToggleBtn.textContent = state.soundOn ? 'CHIMES: ON' : 'CHIMES: OFF';
+            soundToggleBtn.classList.toggle('is-active', state.soundOn);
+            loopToggleBtn.textContent = state.loopOn ? 'LOOP: ON' : 'LOOP: OFF';
+            loopToggleBtn.classList.toggle('is-active', state.loopOn);
+
+            if (!hasImages) {
+                poseCounter.textContent = 'No references loaded';
+                poseStageInfo.textContent = state.mode === 'fixed'
+                    ? `Fixed Interval · ${formatShortDuration(state.fixedSec)}`
+                    : `${CLASS_PRESETS[state.classKey].name} Class`;
+            } else {
+                const step = state.schedule[state.stepIdx];
+                poseCounter.textContent = `Pose ${state.stepIdx + 1} of ${state.schedule.length}`;
+                poseStageInfo.textContent = state.inBreak
+                    ? 'Break · Prepare for next pose'
+                    : `${step.stageLabel} · ${formatShortDuration(step.durationSec)}`;
+            }
+
+            renderClassBreakdown();
+            renderQueueStrip();
+            updateTimerVisuals();
+            applyStudyVisuals();
+        }
+
+        /* === Image Ingestion (Files, Folders, Drag & Drop, Paste) === */
+        let nextImgId = 1;
+
+        function addImageFiles(fileList) {
+            const valid = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+            if (!valid.length) {
+                showToast('No supported image files found.');
+                return;
+            }
+            valid.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+            const wasEmpty = state.images.length === 0;
+            valid.forEach(file => {
+                state.images.push({
+                    id: 'img-' + (nextImgId++),
+                    name: file.name.replace(/\.[^/.]+$/, ''),
+                    url: URL.createObjectURL(file),
+                    isObjectUrl: true
+                });
+            });
+
+            rebuildOrder();
+            rebuildSchedule(wasEmpty);
+            showToast(`Added ${valid.length} reference${valid.length > 1 ? 's' : ''}`);
+        }
+
+        function removeImageAt(idx) {
+            const removed = state.images.splice(idx, 1)[0];
+            if (removed && removed.isObjectUrl) URL.revokeObjectURL(removed.url);
+            state.running = false;
+            cancelAnimationFrame(rafId);
+            rebuildOrder();
+            rebuildSchedule(true);
+        }
+
+        function clearAllImages() {
+            state.running = false;
+            cancelAnimationFrame(rafId);
+            state.images.forEach(img => {
+                if (img.isObjectUrl) URL.revokeObjectURL(img.url);
+            });
+            state.images = [];
+            state.order = [];
+            state.schedule = [];
+            completeOverlay.hidden = true;
+            breakOverlay.hidden = true;
+            updateUI();
+            showToast('Cleared reference library');
+        }
+
+        /* === Built-In Atelier Practice Pack Generator (Procedural Painterly Studies) === */
+        function loadPracticePack() {
+            const pack = buildProceduralPracticeStudies();
+            const wasEmpty = state.images.length === 0;
+            pack.forEach(item => {
+                state.images.push({
+                    id: 'demo-' + (nextImgId++),
+                    name: item.name,
+                    url: item.url,
+                    isObjectUrl: false
+                });
+            });
+            rebuildOrder();
+            rebuildSchedule(wasEmpty);
+            showToast('Loaded 8 Atelier Practice Studies');
+        }
+
+        function buildProceduralPracticeStudies() {
+            const W = 900, H = 1120;
+            const make = (name, drawFn) => {
+                const c = document.createElement('canvas');
+                c.width = W; c.height = H;
+                const ctx = c.getContext('2d');
+                drawFn(ctx, W, H);
+                return { name, url: c.toDataURL('image/png') };
+            };
+
+            return [
+                make('01 · Lighting Sphere Value Study', (ctx, w, h) => {
+                    const bg = ctx.createLinearGradient(0, 0, w, h);
+                    bg.addColorStop(0, '#3C3A38'); bg.addColorStop(1, '#1E1D1C');
+                    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+                    const tbl = ctx.createLinearGradient(0, h * 0.68, 0, h);
+                    tbl.addColorStop(0, '#726B63'); tbl.addColorStop(1, '#47423D');
+                    ctx.fillStyle = tbl; ctx.fillRect(0, h * 0.68, w, h * 0.32);
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(18, 17, 16, 0.78)';
+                    ctx.beginPath();
+                    ctx.ellipse(w * 0.59, h * 0.77, 250, 62, 0.05, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                    const cx = w * 0.44, cy = h * 0.52, r = 240;
+                    const grad = ctx.createRadialGradient(cx - 88, cy - 92, 18, cx, cy, r * 1.15);
+                    grad.addColorStop(0, '#FAF6EE');
+                    grad.addColorStop(0.32, '#CFC7BA');
+                    grad.addColorStop(0.65, '#59534B');
+                    grad.addColorStop(0.84, '#24211E');
+                    grad.addColorStop(1, '#4C463F');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+                }),
+
+                make('02 · Plaster Cube & Cylinder Cast', (ctx, w, h) => {
+                    ctx.fillStyle = '#2B2D30'; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#585A5E'; ctx.fillRect(0, h * 0.72, w, h * 0.28);
+                    ctx.fillStyle = 'rgba(15,16,18,0.68)';
+                    ctx.beginPath(); ctx.moveTo(260, 810); ctx.lineTo(790, 855); ctx.lineTo(720, 920); ctx.lineTo(220, 855); ctx.closePath(); ctx.fill();
+                    const cyl = ctx.createLinearGradient(510, 0, 740, 0);
+                    cyl.addColorStop(0, '#EAE6DF'); cyl.addColorStop(0.35, '#CFC9BF');
+                    cyl.addColorStop(0.72, '#4A4947'); cyl.addColorStop(0.88, '#2C2C2C'); cyl.addColorStop(1, '#585652');
+                    ctx.fillStyle = cyl; ctx.fillRect(515, 290, 220, 520);
+                    ctx.fillStyle = '#F2EFE9';
+                    ctx.beginPath(); ctx.ellipse(625, 290, 110, 36, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = cyl;
+                    ctx.beginPath(); ctx.ellipse(625, 810, 110, 36, 0, 0, Math.PI); ctx.fill();
+                    ctx.fillStyle = '#F0ECE4';
+                    ctx.beginPath(); ctx.moveTo(350, 450); ctx.lineTo(545, 515); ctx.lineTo(360, 585); ctx.lineTo(165, 515); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#B8B1A6';
+                    ctx.beginPath(); ctx.moveTo(165, 515); ctx.lineTo(360, 585); ctx.lineTo(360, 860); ctx.lineTo(165, 785); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#383633';
+                    ctx.beginPath(); ctx.moveTo(360, 585); ctx.lineTo(545, 515); ctx.lineTo(545, 785); ctx.lineTo(360, 860); ctx.closePath(); ctx.fill();
+                }),
+
+                make('03 · Contrapposto Gesture Rhythm', (ctx, w, h) => {
+                    ctx.fillStyle = '#EDE6DB'; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#D8CFC2'; ctx.fillRect(0, h * 0.84, w, h * 0.16);
+                    ctx.fillStyle = 'rgba(40,34,29,0.16)';
+                    ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.88, 165, 28, 0, 0, Math.PI * 2); ctx.fill();
+                    const shadeLimb = (x1, y1, x2, y2, r1, r2) => {
+                        const ang = Math.atan2(y2 - y1, x2 - x1);
+                        const nx = -Math.sin(ang), ny = Math.cos(ang);
+                        const g = ctx.createLinearGradient(x1 + nx * r1, y1 + ny * r1, x1 - nx * r1, y1 - ny * r1);
+                        g.addColorStop(0, '#C79B74'); g.addColorStop(0.45, '#8A5F42'); g.addColorStop(1, '#3B2518');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+                        ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+                        ctx.arc(x2, y2, r2, ang - Math.PI / 2, ang + Math.PI / 2);
+                        ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+                        ctx.arc(x1, y1, r1, ang + Math.PI / 2, ang - Math.PI / 2);
+                        ctx.closePath(); ctx.fill();
+                    };
+                    shadeLimb(540, 355, 615, 535, 30, 22);
+                    shadeLimb(615, 535, 565, 680, 21, 16);
+                    shadeLimb(495, 575, 555, 770, 44, 30);
+                    shadeLimb(555, 770, 585, 960, 28, 18);
+                    ctx.save(); ctx.translate(455, 555); ctx.rotate(0.16);
+                    const pg = ctx.createLinearGradient(-80, 0, 85, 0);
+                    pg.addColorStop(0, '#D4A882'); pg.addColorStop(0.55, '#8C6245'); pg.addColorStop(1, '#3B2416');
+                    ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(0, 0, 82, 54, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                    shadeLimb(405, 575, 425, 775, 46, 32);
+                    shadeLimb(425, 775, 435, 975, 30, 19);
+                    ctx.save(); ctx.translate(462, 395); ctx.rotate(-0.14);
+                    const rg = ctx.createLinearGradient(-95, -20, 95, 20);
+                    rg.addColorStop(0, '#DFB58F'); rg.addColorStop(0.5, '#966A4A'); rg.addColorStop(1, '#3B2518');
+                    ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(0, 0, 92, 118, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                    shadeLimb(375, 330, 310, 495, 32, 24);
+                    shadeLimb(310, 495, 375, 625, 22, 16);
+                    shadeLimb(455, 280, 448, 225, 24, 22);
+                    ctx.save(); ctx.translate(442, 185); ctx.rotate(-0.1);
+                    const hg = ctx.createRadialGradient(-24, -28, 8, 0, 0, 78);
+                    hg.addColorStop(0, '#E9C39F'); hg.addColorStop(0.55, '#986B4C'); hg.addColorStop(1, '#3A2317');
+                    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, 56, 74, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                }),
+
+                make('04 · Portrait Head Planes (Loomis)', (ctx, w, h) => {
+                    const bg = ctx.createLinearGradient(0, 0, w, h);
+                    bg.addColorStop(0, '#232A30'); bg.addColorStop(1, '#14171A');
+                    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#3B3430';
+                    ctx.beginPath(); ctx.moveTo(220, h); ctx.quadraticCurveTo(330, 860, 450, 860);
+                    ctx.quadraticCurveTo(570, 860, 680, h); ctx.closePath(); ctx.fill();
+                    const neck = ctx.createLinearGradient(370, 0, 540, 0);
+                    neck.addColorStop(0, '#C8A58B'); neck.addColorStop(0.55, '#6B5242'); neck.addColorStop(1, '#291E18');
+                    ctx.fillStyle = neck; ctx.fillRect(380, 670, 145, 220);
+                    ctx.save(); ctx.translate(455, 470); ctx.rotate(0.06);
+                    const litFace = ctx.createLinearGradient(-160, -140, 150, 160);
+                    litFace.addColorStop(0, '#F5DEC9'); litFace.addColorStop(0.45, '#CCA589');
+                    litFace.addColorStop(0.62, '#5C4436'); litFace.addColorStop(1, '#261C16');
+                    ctx.fillStyle = litFace;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -250);
+                    ctx.bezierCurveTo(165, -250, 185, -80, 168, 70);
+                    ctx.bezierCurveTo(155, 175, 72, 248, -10, 255);
+                    ctx.bezierCurveTo(-110, 248, -165, 160, -172, 45);
+                    ctx.bezierCurveTo(-185, -110, -150, -250, 0, -250);
+                    ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = 'rgba(30, 20, 15, 0.56)';
+                    ctx.beginPath();
+                    ctx.moveTo(45, -242); ctx.lineTo(175, -120); ctx.lineTo(165, 85);
+                    ctx.lineTo(55, 228); ctx.lineTo(25, 95); ctx.lineTo(48, -55); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = 'rgba(34, 22, 16, 0.65)';
+                    ctx.beginPath(); ctx.moveTo(-150, -32); ctx.lineTo(68, -24); ctx.lineTo(52, 22); ctx.lineTo(-142, 14); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#F6E4D2';
+                    ctx.beginPath(); ctx.moveTo(-45, -25); ctx.lineTo(-18, -22); ctx.lineTo(-28, 95); ctx.lineTo(-60, 88); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = 'rgba(30,19,14,0.72)';
+                    ctx.beginPath(); ctx.moveTo(-62, 88); ctx.lineTo(-16, 95); ctx.lineTo(-28, 118); ctx.lineTo(-56, 112); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = 'rgba(38,24,18,0.62)';
+                    ctx.beginPath(); ctx.ellipse(-36, 154, 46, 11, 0.04, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }),
+
+                make('05 · Dynamic Reaching Gesture', (ctx, w, h) => {
+                    ctx.fillStyle = '#F2ECE4'; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#DBD2C6'; ctx.fillRect(0, h * 0.85, w, h * 0.15);
+                    const limb = (x1, y1, x2, y2, r1, r2, tone = 0) => {
+                        const ang = Math.atan2(y2 - y1, x2 - x1);
+                        const nx = -Math.sin(ang), ny = Math.cos(ang);
+                        const g = ctx.createLinearGradient(x1 + nx * r1, y1 + ny * r1, x1 - nx * r1, y1 - ny * r1);
+                        g.addColorStop(0, tone ? '#9D7963' : '#C99B79');
+                        g.addColorStop(1, tone ? '#302119' : '#422B1E');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+                        ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+                        ctx.arc(x2, y2, r2, ang - Math.PI / 2, ang + Math.PI / 2);
+                        ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+                        ctx.arc(x1, y1, r1, ang + Math.PI / 2, ang - Math.PI / 2);
+                        ctx.closePath(); ctx.fill();
+                    };
+                    limb(520, 380, 680, 210, 30, 20, 1);
+                    limb(680, 210, 770, 125, 19, 14, 1);
+                    limb(410, 625, 250, 770, 44, 28, 1);
+                    limb(250, 770, 165, 955, 27, 17, 1);
+                    limb(445, 600, 515, 385, 74, 86, 0);
+                    limb(470, 610, 625, 765, 48, 32, 0);
+                    limb(625, 765, 595, 965, 30, 19, 0);
+                    limb(450, 390, 290, 460, 30, 22, 0);
+                    limb(290, 460, 175, 555, 21, 14, 0);
+                    ctx.save(); ctx.translate(555, 265); ctx.rotate(0.28);
+                    const hg = ctx.createRadialGradient(-20, -25, 8, 0, 0, 74);
+                    hg.addColorStop(0, '#E6BE9C'); hg.addColorStop(1, '#3B251A');
+                    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, 54, 70, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                }),
+
+                make('06 · Plein Air Mountain Value Study', (ctx, w, h) => {
+                    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.52);
+                    sky.addColorStop(0, '#6B88A8'); sky.addColorStop(0.6, '#B8C9D9'); sky.addColorStop(1, '#F1DFC6');
+                    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#9EB0C2';
+                    ctx.beginPath(); ctx.moveTo(0, 560); ctx.lineTo(240, 390); ctx.lineTo(440, 470);
+                    ctx.lineTo(690, 340); ctx.lineTo(w, 460); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#607382';
+                    ctx.beginPath(); ctx.moveTo(0, 640); ctx.lineTo(310, 485); ctx.lineTo(590, 595);
+                    ctx.lineTo(w, 495); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#A88E72';
+                    ctx.beginPath(); ctx.moveTo(310, 485); ctx.lineTo(425, 555); ctx.lineTo(340, 680); ctx.lineTo(185, 650); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#2B352C';
+                    ctx.beginPath(); ctx.moveTo(0, 725); ctx.quadraticCurveTo(320, 690, 540, 780);
+                    ctx.quadraticCurveTo(730, 845, w, 745); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#C9A978';
+                    ctx.beginPath(); ctx.moveTo(410, 742); ctx.quadraticCurveTo(510, 840, 290, h);
+                    ctx.lineTo(495, h); ctx.quadraticCurveTo(590, 855, 445, 745); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#18211B';
+                    [[145, 610, 44, 240], [210, 655, 34, 185], [760, 625, 52, 260]].forEach(([x, y, rw, rh]) => {
+                        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - rw, y + rh); ctx.lineTo(x + rw, y + rh); ctx.closePath(); ctx.fill();
+                    });
+                }),
+
+                make('07 · Chiaroscuro Vase & Fruit Still Life', (ctx, w, h) => {
+                    const bg = ctx.createRadialGradient(260, 320, 60, 450, 560, 740);
+                    bg.addColorStop(0, '#4E4136'); bg.addColorStop(1, '#12100E');
+                    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+                    const tbl = ctx.createLinearGradient(0, 790, 0, h);
+                    tbl.addColorStop(0, '#5D4836'); tbl.addColorStop(1, '#1F1711');
+                    ctx.fillStyle = tbl; ctx.fillRect(0, 790, w, h - 790);
+                    ctx.fillStyle = 'rgba(8,6,5,0.82)';
+                    ctx.beginPath(); ctx.ellipse(545, 865, 240, 55, 0.04, 0, Math.PI * 2); ctx.fill();
+                    const vg = ctx.createLinearGradient(250, 0, 565, 0);
+                    vg.addColorStop(0, '#E8D6B9'); vg.addColorStop(0.32, '#B68A5C');
+                    vg.addColorStop(0.68, '#4F3420'); vg.addColorStop(0.88, '#23160D'); vg.addColorStop(1, '#4C3627');
+                    ctx.fillStyle = vg;
+                    ctx.beginPath();
+                    ctx.moveTo(355, 300); ctx.lineTo(455, 300);
+                    ctx.bezierCurveTo(445, 415, 565, 495, 555, 665);
+                    ctx.bezierCurveTo(548, 795, 485, 855, 405, 855);
+                    ctx.bezierCurveTo(325, 855, 260, 795, 255, 665);
+                    ctx.bezierCurveTo(245, 495, 365, 415, 355, 300);
+                    ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = 'rgba(255,248,235,0.75)';
+                    ctx.beginPath(); ctx.ellipse(330, 595, 18, 68, -0.18, 0, Math.PI * 2); ctx.fill();
+                    const og = ctx.createRadialGradient(548, 765, 10, 580, 795, 85);
+                    og.addColorStop(0, '#FFD07A'); og.addColorStop(0.45, '#D46A24'); og.addColorStop(1, '#3D1708');
+                    ctx.fillStyle = og; ctx.beginPath(); ctx.arc(585, 795, 78, 0, Math.PI * 2); ctx.fill();
+                    const ag = ctx.createRadialGradient(230, 780, 8, 255, 808, 72);
+                    ag.addColorStop(0, '#E27A64'); ag.addColorStop(0.45, '#912921'); ag.addColorStop(1, '#260A09');
+                    ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(255, 812, 66, 0, Math.PI * 2); ctx.fill();
+                }),
+
+                make('08 · Seated Figure Value Block-In', (ctx, w, h) => {
+                    ctx.fillStyle = '#302D2A'; ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#6A635B'; ctx.fillRect(210, 685, 365, 340);
+                    ctx.fillStyle = '#47423D'; ctx.fillRect(465, 685, 110, 340);
+                    const form = (x1, y1, x2, y2, r1, r2) => {
+                        const ang = Math.atan2(y2 - y1, x2 - x1);
+                        const nx = -Math.sin(ang), ny = Math.cos(ang);
+                        const g = ctx.createLinearGradient(x1 + nx * r1, y1 + ny * r1, x1 - nx * r1, y1 - ny * r1);
+                        g.addColorStop(0, '#E6D4C2'); g.addColorStop(0.5, '#9B7D68'); g.addColorStop(1, '#342720');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+                        ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+                        ctx.arc(x2, y2, r2, ang - Math.PI / 2, ang + Math.PI / 2);
+                        ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+                        ctx.arc(x1, y1, r1, ang + Math.PI / 2, ang - Math.PI / 2);
+                        ctx.closePath(); ctx.fill();
+                    };
+                    form(340, 645, 595, 665, 52, 36);
+                    form(595, 665, 620, 925, 34, 21);
+                    form(355, 625, 445, 420, 74, 84);
+                    form(475, 425, 565, 595, 30, 22);
+                    form(565, 595, 525, 360, 20, 15);
+                    ctx.save(); ctx.translate(505, 305); ctx.rotate(0.24);
+                    const hg = ctx.createRadialGradient(-20, -24, 6, 0, 0, 74);
+                    hg.addColorStop(0, '#F0DFCE'); hg.addColorStop(0.55, '#997B67'); hg.addColorStop(1, '#2D211B');
+                    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, 56, 70, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                })
+            ];
+        }
+
+        /* === Event Listeners === */
+        document.getElementById('add-files-btn').addEventListener('click', () => fileInput.click());
+        document.getElementById('empty-add-files-btn').addEventListener('click', () => fileInput.click());
+        document.getElementById('add-folder-btn').addEventListener('click', () => folderInput.click());
+        document.getElementById('empty-add-folder-btn').addEventListener('click', () => folderInput.click());
+        document.getElementById('demo-pack-btn').addEventListener('click', loadPracticePack);
+        document.getElementById('empty-demo-btn').addEventListener('click', loadPracticePack);
+        clearAllBtn.addEventListener('click', clearAllImages);
+
+        fileInput.addEventListener('change', (e) => {
+            addImageFiles(e.target.files);
+            fileInput.value = '';
+        });
+        folderInput.addEventListener('change', (e) => {
+            addImageFiles(e.target.files);
+            folderInput.value = '';
+        });
+
+        let dragCounter = 0;
+        stageViewport.addEventListener('dragenter', (e) => {
+            e.preventDefault();
+            dragCounter++;
+            stageViewport.classList.add('is-dragover');
+        });
+        stageViewport.addEventListener('dragover', (e) => { e.preventDefault(); });
+        stageViewport.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dragCounter = Math.max(0, dragCounter - 1);
+            if (dragCounter === 0) stageViewport.classList.remove('is-dragover');
+        });
+        stageViewport.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dragCounter = 0;
+            stageViewport.classList.remove('is-dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                addImageFiles(e.dataTransfer.files);
+            }
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            const pastedFiles = [];
+            for (const item of items) {
+                if (item.type && item.type.startsWith('image/')) {
+                    const f = item.getAsFile();
+                    if (f) pastedFiles.push(f);
+                }
+            }
+            if (pastedFiles.length) {
+                e.preventDefault();
+                addImageFiles(pastedFiles);
+            }
+        });
+
+        playPauseBtn.addEventListener('click', togglePlayPause);
+        prevBtn.addEventListener('click', () => stepDelta(-1));
+        nextBtn.addEventListener('click', () => stepDelta(1));
+        resetPoseBtn.addEventListener('click', () => {
+            if (!state.schedule.length) return;
+            loadStep(state.stepIdx, state.running);
+            showToast('Pose timer restarted');
+        });
+        zenBtn.addEventListener('click', () => {
+            state.zenMode = !state.zenMode;
+            updateUI();
+        });
+
+        document.getElementById('skip-break-btn').addEventListener('click', () => {
+            if (state.inBreak) {
+                playChime('start');
+                loadStep(state.stepIdx, true);
+            }
+        });
+
+        document.getElementById('restart-session-btn').addEventListener('click', () => {
+            rebuildSchedule(true);
+            state.running = true;
+            state.lastTickTime = performance.now();
+            playChime('start');
+            updateUI();
+            startLoop();
+        });
+
+        document.getElementById('shuffle-restart-btn').addEventListener('click', () => {
+            state.shuffleOn = true;
+            rebuildOrder();
+            rebuildSchedule(true);
+            state.running = true;
+            state.lastTickTime = performance.now();
+            playChime('start');
+            savePrefs();
+            updateUI();
+            startLoop();
+        });
+
+        document.getElementById('close-complete-btn').addEventListener('click', () => {
+            completeOverlay.hidden = true;
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            state.shuffleOn = !state.shuffleOn;
+            rebuildOrder();
+            rebuildSchedule(true);
+            savePrefs();
+            showToast(state.shuffleOn ? 'Order shuffled' : 'Sequential order restored');
+        });
+
+        modeFixedBtn.addEventListener('click', () => {
+            if (state.mode === 'fixed') return;
+            state.mode = 'fixed';
+            state.running = false;
+            cancelAnimationFrame(rafId);
+            rebuildSchedule(true);
+            savePrefs();
+        });
+
+        modeClassBtn.addEventListener('click', () => {
+            if (state.mode === 'class') return;
+            state.mode = 'class';
+            state.running = false;
+            cancelAnimationFrame(rafId);
+            rebuildSchedule(true);
+            savePrefs();
+        });
+
+        document.querySelectorAll('.preset-sec-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sec = Number(btn.dataset.sec);
+                state.fixedSec = sec;
+                customMin.value = Math.floor(sec / 60);
+                customSec.value = sec % 60;
+                state.running = false;
+                cancelAnimationFrame(rafId);
+                rebuildSchedule(true);
+                savePrefs();
+            });
+        });
+
+        document.getElementById('apply-custom-btn').addEventListener('click', () => {
+            const m = Math.max(0, Math.min(120, parseInt(customMin.value, 10) || 0));
+            const s = Math.max(0, Math.min(59, parseInt(customSec.value, 10) || 0));
+            const total = Math.max(5, m * 60 + s);
+            state.fixedSec = total;
+            customMin.value = Math.floor(total / 60);
+            customSec.value = total % 60;
+            state.running = false;
+            cancelAnimationFrame(rafId);
+            rebuildSchedule(true);
+            savePrefs();
+            showToast(`Interval set to ${formatShortDuration(total)}`);
+        });
+
+        document.querySelectorAll('.class-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.classKey = btn.dataset.class;
+                state.running = false;
+                cancelAnimationFrame(rafId);
+                rebuildSchedule(true);
+                savePrefs();
+            });
+        });
+
+        document.querySelectorAll('.break-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.breakSec = Number(btn.dataset.break);
+                savePrefs();
+                updateUI();
+            });
+        });
+
+        soundToggleBtn.addEventListener('click', () => {
+            state.soundOn = !state.soundOn;
+            if (state.soundOn) playChime('warn');
+            savePrefs();
+            updateUI();
+        });
+
+        loopToggleBtn.addEventListener('click', () => {
+            state.loopOn = !state.loopOn;
+            savePrefs();
+            updateUI();
+        });
+
+        grayBtn.addEventListener('click', () => { state.grayscale = !state.grayscale; applyStudyVisuals(); });
+        notanBtn.addEventListener('click', () => { state.valueBoost = !state.valueBoost; applyStudyVisuals(); });
+        flipHBtn.addEventListener('click', () => { state.flipH = !state.flipH; applyStudyVisuals(); });
+        flipVBtn.addEventListener('click', () => { state.flipV = !state.flipV; applyStudyVisuals(); });
+
+        blurSlider.addEventListener('input', () => {
+            state.blurPx = parseFloat(blurSlider.value);
+            applyStudyVisuals();
+        });
+
+        contrastSlider.addEventListener('input', () => {
+            state.contrastPct = parseInt(contrastSlider.value, 10);
+            applyStudyVisuals();
+        });
+
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            state.grayscale = false;
+            state.valueBoost = false;
+            state.flipH = false;
+            state.flipV = false;
+            state.blurPx = 0;
+            state.contrastPct = 100;
+            state.gridMode = 'off';
+            applyStudyVisuals();
+            showToast('Study aids reset');
+        });
+
+        document.querySelectorAll('.grid-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.gridMode = btn.dataset.grid;
+                savePrefs();
+                applyStudyVisuals();
+            });
+        });
+
+        document.querySelectorAll('.ground-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.groundMode = btn.dataset.ground;
+                savePrefs();
+                applyStudyVisuals();
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+            const key = e.key.toLowerCase();
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlayPause();
+            } else if (e.key === 'ArrowRight' || key === 'n') {
+                e.preventDefault();
+                stepDelta(1);
+            } else if (e.key === 'ArrowLeft' || key === 'p') {
+                e.preventDefault();
+                stepDelta(-1);
+            } else if (key === 'g') {
+                state.grayscale = !state.grayscale;
+                applyStudyVisuals();
+            } else if (key === 'h') {
+                state.flipH = !state.flipH;
+                applyStudyVisuals();
+            } else if (key === 'b') {
+                state.blurPx = state.blurPx > 0 ? 0 : 4;
+                applyStudyVisuals();
+            } else if (key === 'f') {
+                state.zenMode = !state.zenMode;
+                updateUI();
+            } else if (key === 'r') {
+                if (state.schedule.length) loadStep(state.stepIdx, state.running);
+            } else if (e.key === 'Escape' && state.zenMode) {
+                state.zenMode = false;
+                updateUI();
+            }
+        });
+
+        /* === Init === */
+        loadPrefs();
+        customMin.value = Math.floor(state.fixedSec / 60);
+        customSec.value = state.fixedSec % 60;
+        state.remainingMs = state.fixedSec * 1000;
+        state.totalStepMs = state.fixedSec * 1000;
+        updateUI();
+    })();
+    </script>
+</body>
+</html>
