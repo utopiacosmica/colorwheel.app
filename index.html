@@ -1385,9 +1385,9 @@
 
                 <!-- Untouched 3-Stores .link-button Row -->
                 <div class="cw-store-row">
-                    <a href="/ios/" class="link-button">App Store (iOS)</a>
-                    <a href="/macos/" class="link-button">App Store (macOS)</a>
-                    <a href="/android/" class="link-button">Google Play (Android)</a>
+                    <a href="/ios/" class="link-button" onclick="gtag('event', 'download_ios_click', { button_location: 'bottom_cta' });">App Store (iOS)</a>
+                    <a href="/macos/" class="link-button" onclick="gtag('event', 'download_macos_click', { button_location: 'bottom_cta' });">App Store (macOS)</a>
+                    <a href="/android/" class="link-button" onclick="gtag('event', 'download_android_click', { button_location: 'bottom_cta' });">Google Play (Android)</a>
                 </div>
             </div>
         </section>
@@ -1411,9 +1411,9 @@
             event.preventDefault();
             const container = document.getElementById('button-container');
             container.innerHTML = `
-      <a href="/ios/" class="link-button">App Store (iOS)</a>
-      <a href="/macos/" class="link-button">App Store (macOS)</a>
-      <a href="/android/" class="link-button">Google Play (Android)</a>
+      <a href="/ios/" class="link-button" onclick="gtag('event', 'download_ios_click', { button_location: 'hero' });">App Store (iOS)</a>
+      <a href="/macos/" class="link-button" onclick="gtag('event', 'download_macos_click', { button_location: 'hero' });">App Store (macOS)</a>
+      <a href="/android/" class="link-button" onclick="gtag('event', 'download_android_click', { button_location: 'hero' });">Google Play (Android)</a>
     `;
         }
     </script>
