@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Mat Board &amp; Picture Frame Size Calculator – Single, Double &amp; Bottom-Weighted Mats</title>
+    <meta name="description" content="Calculate exact mat board border widths, window opening cutouts, artwork overlap, double-mat reveals, and bottom-weighted museum mats in inches (with fractions) or cm. Preview your painting live and export a printable cut sheet.">
+    <link rel="canonical" href="https://colorwheel.app/tools/mat-frame-calculator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/mat-frame-calculator/">
+    <meta property="og:title" content="Free Mat Board &amp; Picture Frame Size Calculator – Single &amp; Double Mat">
+    <meta property="og:description" content="Calculate exact picture frame mat dimensions, window cutouts, overlap, bottom-weighted museum borders, and double mat reveals. Upload your painting to preview and download a printable cut sheet.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Mat Board &amp; Picture Frame Size Calculator">
+    <meta name="twitter:description" content="Exact mat cutout dimensions, fractional inches &amp; cm, double-mat reveals, live artwork preview, and printable cut sheet.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Mat Board & Picture Frame Size Calculator",
+          "url": "https://colorwheel.app/tools/mat-frame-calculator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online mat board and picture frame size calculator for painters, artists, and framers. Computes exact mat window openings, overlap, single and double mat reveals, and museum bottom-weighted borders in inches (with 1/16-inch fractions) and centimeters, with live painting preview and printable cut sheet export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mat Board & Frame Calculator",
+              "item": "https://colorwheel.app/tools/mat-frame-calculator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much smaller should a mat window opening be than the artwork?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A standard mat window opening is cut 1/2 inch smaller in total width and height than the artwork—leaving a 1/4 inch (6 mm) overlap on all four sides so the paper stays securely behind the mat bevel without slipping through. For tight edges or signatures near the margin, use 1/8 inch (3 mm) overlap per side, or 0 for float mounting."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How wide should a picture frame mat border be?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For most paintings and prints, a mat border between 2 and 3.5 inches (5 to 9 cm) creates balanced breathing room. Small artworks (5x7 to 8x10) look best with 2 to 2.5 inch mats, medium pieces (11x14 to 16x20) suit 2.5 to 3.5 inch mats, and large gallery pieces often use 3.5 to 5 inch borders."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is a bottom-weighted (museum) mat?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A bottom-weighted mat makes the bottom border slightly wider than the top and sides—typically by 1/4 to 1 inch (0.6 to 2.5 cm). Because the human eye perceives geometrically centered objects as slightly low, adding extra bottom weight creates balanced optical centering."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do you calculate a double mat opening?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The inner (bottom) mat is cut to the standard artwork window opening (Artwork minus 2x overlap). The outer (top) mat opening is enlarged by twice the reveal width—for a standard 1/4 inch reveal, add 1/2 inch to both the width and height of the inner opening."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #6E6E73;
+            --color-border: rgba(29, 29, 31, 0.12);
+            --color-danger: #B91C1C;
+            --color-ok: #15803D;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Workspace Layout (Exact Vertical Fit Below 50px Top Bar) === */
+        .tool-workspace {
+            display: flex;
+            flex-direction: row;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        /* Left Preview Pane */
+        .preview-pane {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .stage-area {
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 24px 12px;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .stage-area.is-dragover {
+            outline: 2px dashed var(--color-text);
+            outline-offset: -10px;
+            background-color: rgba(29, 29, 31, 0.04);
+        }
+
+        #preview-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Floating Warning Banner Inside Stage */
+        .stage-warning {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #B91C1C;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            z-index: 10;
+            max-width: calc(100% - 40px);
+            text-align: center;
+        }
+
+        .stage-warning[hidden] {
+            display: none;
+        }
+
+        /* Bottom Readout Bar (Matches ColorWheel.app Studio Footer) */
+        .bottom-bar {
+            flex-shrink: 0;
+            padding: 12px 24px 14px;
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .readout-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px 18px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .readout-chip {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .readout-chip-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--color-muted);
+        }
+
+        .readout-chip-val {
+            font-weight: 600;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .readout-hint {
+            font-size: 12px;
+            color: var(--color-muted);
+            font-weight: 400;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Right Controls Sidebar */
+        .controls-pane {
+            width: 376px;
+            flex-shrink: 0;
+            height: 100%;
+            overflow-y: auto;
+            padding: 16px 20px 28px;
+            border-left: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .controls-pane::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .controls-pane::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .controls-pane::-webkit-scrollbar-thumb {
+            background: rgba(29, 29, 31, 0.2);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .group-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .group-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-text);
+        }
+
+        .group-meta {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-muted);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        /* === ColorWheel.app Buttons (Generous Side Padding) === */
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, color 0.14s ease;
+            border-radius: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .tool-button.is-active,
+        .tool-button.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-primary:hover {
+            background-color: #343438;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: var(--color-text);
+        }
+
+        .tool-button.is-compact {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .btn-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .btn-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .btn-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-wrap .tool-button {
+            flex: 1 1 auto;
+            padding: 8px 12px;
+        }
+
+        /* === ColorWheel.app Text / Number Fields === */
+        .input-pair-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto;
+            align-items: end;
+            gap: 6px;
+        }
+
+        .field-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-muted);
+        }
+
+        .tool-text-field {
+            all: unset;
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 9px 12px;
+            font-weight: 500;
+            font-size: 13px;
+            line-height: 1.2;
+            text-align: center;
+            cursor: text;
+            font-variant-numeric: tabular-nums;
+            border-radius: 0;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .dim-sep {
+            padding-bottom: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-muted);
+            user-select: none;
+        }
+
+        .swap-btn {
+            padding: 9px 12px;
+            min-width: 44px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* === ColorWheel.app Sliders === */
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .slider-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .slider-label {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider-val {
+            font-weight: 600;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0;
+            outline: none;
+            width: 100%;
+            margin: 10px 0 6px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0;
+            border: none;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0;
+            border: none;
+        }
+
+        /* Swatch Strip */
+        .swatch-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .swatch-btn {
+            all: unset;
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .swatch-btn.is-active {
+            outline: 2px solid var(--color-text);
+            outline-offset: 2px;
+        }
+
+        .color-picker-wrap {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            background: conic-gradient(#e11d48, #f59e0b, #10b981, #3b82f6, #8b5cf6, #e11d48);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .color-picker-wrap input[type="color"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+
+        /* Cut Sheet Summary Card inside Sidebar */
+        .cut-sheet-box {
+            background-color: #FFFFFF;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cut-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .cut-row + .cut-row {
+            padding-top: 5px;
+            border-top: 1px solid rgba(29, 29, 31, 0.08);
+        }
+
+        .cut-key {
+            color: var(--color-muted);
+            font-weight: 400;
+        }
+
+        .cut-val {
+            color: var(--color-text);
+            font-weight: 600;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cut-val.is-warn {
+            color: var(--color-danger);
+        }
+
+        .nearest-banner {
+            background-color: #FFFFFF;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .nearest-banner[hidden] {
+            display: none;
+        }
+
+        .nearest-text {
+            color: var(--color-text);
+            line-height: 1.3;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--color-border);
+            width: 100%;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* === Below-the-Fold SEO Content === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container ul {
+            padding-left: 20px;
+            margin: 0 0 16px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 920px) {
+            .tool-workspace {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .preview-pane {
+                height: auto;
+            }
+            .stage-area {
+                height: 54vh;
+                min-height: 340px;
+                max-height: 560px;
+                padding: 14px 12px 10px;
+            }
+            .bottom-bar {
+                padding: 10px 16px 12px;
+            }
+            .controls-pane {
+                width: 100%;
+                height: auto;
+                overflow-y: visible;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                padding: 18px 16px 28px;
+            }
+        }
+
+        /* Print Styles for Cut Sheet */
+        @media print {
+            body {
+                padding-top: 0;
+                background: #ffffff;
+            }
+            .top-nav,
+            .controls-pane,
+            .seo-section,
+            .readout-hint,
+            .toast {
+                display: none !important;
+            }
+            .tool-workspace {
+                height: auto !important;
+                display: block !important;
+                background: #ffffff !important;
+            }
+            .stage-area {
+                height: 62vh !important;
+                padding: 0 !important;
+            }
+            .bottom-bar {
+                border-top: 1px solid #1d1d1f;
+                background: #ffffff;
+                padding: 14px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Interactive Workspace -->
+    <main class="tool-workspace" aria-label="Mat Board and Picture Frame Size Calculator">
+
+        <!-- Left / Center Visual Stage -->
+        <section class="preview-pane">
+            <div id="stage-area" class="stage-area">
+                <div id="stage-warning" class="stage-warning" hidden></div>
+                <canvas id="preview-canvas" aria-label="Scaled live diagram of picture frame, mat board borders, and artwork window opening"></canvas>
+            </div>
+
+            <div class="bottom-bar">
+                <div class="readout-strip">
+                    <span class="readout-chip">
+                        <span class="readout-chip-label">Frame / Mat Cut</span>
+                        <span id="bar-frame" class="readout-chip-val">16 × 20 in</span>
+                    </span>
+                    <span class="readout-chip">
+                        <span class="readout-chip-label">Opening</span>
+                        <span id="bar-opening" class="readout-chip-val">10.5 × 13.5 in</span>
+                    </span>
+                    <span class="readout-chip">
+                        <span class="readout-chip-label">Borders (T / B / L&amp;R)</span>
+                        <span id="bar-borders" class="readout-chip-val">3.00 / 3.50 / 2.75 in</span>
+                    </span>
+                </div>
+                <div class="readout-hint">
+                    <span>Drop a painting photo onto the frame or press ⌘V / Ctrl+V to preview inside your mat</span>
+                    <span id="bar-outer-footprint">Outer Frame: 17.5 × 21.5 in</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Controls Sidebar -->
+        <aside class="controls-pane" aria-label="Mat and Frame Settings">
+
+            <!-- Mode & Units -->
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Calculation Mode</span>
+                    <span id="mode-meta" class="group-meta">Standard Frame</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" data-mode="fit">FIT TO FRAME</button>
+                    <button type="button" class="tool-button" data-mode="borders">CUSTOM BORDERS</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" data-unit="in">INCHES (in)</button>
+                    <button type="button" class="tool-button" data-unit="cm">CENTIMETERS (cm)</button>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Artwork Dimensions -->
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Artwork / Paper Size</span>
+                    <span id="art-meta" class="group-meta">11 × 14 in</span>
+                </div>
+                <div class="input-pair-row">
+                    <div class="field-wrap">
+                        <label class="field-label" for="art-w">Width</label>
+                        <input type="number" id="art-w" class="tool-text-field" step="0.125" min="1" max="120" value="11">
+                    </div>
+                    <span class="dim-sep">×</span>
+                    <div class="field-wrap">
+                        <label class="field-label" for="art-h">Height</label>
+                        <input type="number" id="art-h" class="tool-text-field" step="0.125" min="1" max="120" value="14">
+                    </div>
+                    <button type="button" id="swap-art-btn" class="tool-button swap-btn" title="Swap Portrait / Landscape Orientation" aria-label="Swap Artwork Width and Height">⇄</button>
+                </div>
+                <div id="art-presets" class="btn-grid-4"></div>
+            </div>
+
+            <!-- Frame Dimensions (Fit Mode) OR Border Slider (Borders Mode) -->
+            <div id="frame-size-group" class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Frame / Mat Outer Size</span>
+                    <span id="frame-meta" class="group-meta">16 × 20 in</span>
+                </div>
+                <div class="input-pair-row">
+                    <div class="field-wrap">
+                        <label class="field-label" for="frame-w">Width</label>
+                        <input type="number" id="frame-w" class="tool-text-field" step="0.25" min="2" max="160" value="16">
+                    </div>
+                    <span class="dim-sep">×</span>
+                    <div class="field-wrap">
+                        <label class="field-label" for="frame-h">Height</label>
+                        <input type="number" id="frame-h" class="tool-text-field" step="0.25" min="2" max="160" value="20">
+                    </div>
+                    <button type="button" id="swap-frame-btn" class="tool-button swap-btn" title="Swap Frame Orientation" aria-label="Swap Frame Width and Height">⇄</button>
+                </div>
+                <div id="frame-presets" class="btn-grid-4"></div>
+            </div>
+
+            <div id="custom-border-group" class="control-group" hidden>
+                <div class="slider-row">
+                    <div class="slider-head">
+                        <span class="slider-label">Mat Border (Top &amp; Sides)</span>
+                        <span id="border-val" class="slider-val">2.50 in</span>
+                    </div>
+                    <input type="range" id="border-slider" class="slider" min="1" max="8" step="0.125" value="2.5">
+                </div>
+                <div id="nearest-frame-banner" class="nearest-banner" hidden>
+                    <span id="nearest-frame-text" class="nearest-text"></span>
+                    <button type="button" id="snap-nearest-btn" class="tool-button is-compact is-primary">SNAP</button>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Mat Opening Overlap & Bottom Weight -->
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Cutout &amp; Optical Weight</span>
+                    <span id="overlap-meta" class="group-meta">1/4" Overlap</span>
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-head">
+                        <span class="slider-label">Artwork Overlap (per side)</span>
+                        <span id="overlap-val" class="slider-val">0.25 in</span>
+                    </div>
+                    <input type="range" id="overlap-slider" class="slider" min="0" max="1" step="0.0625" value="0.25">
+                </div>
+                <div id="overlap-presets" class="btn-grid-4"></div>
+
+                <div class="slider-row" style="margin-top: 6px;">
+                    <div class="slider-head">
+                        <span class="slider-label">Museum Bottom Weight (extra)</span>
+                        <span id="weight-val" class="slider-val">+0.50 in</span>
+                    </div>
+                    <input type="range" id="weight-slider" class="slider" min="0" max="2" step="0.125" value="0.5">
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Single vs Double Mat -->
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Mat Layers</span>
+                    <span id="mat-layer-meta" class="group-meta">Single Mat</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" data-mat-type="single">SINGLE MAT</button>
+                    <button type="button" class="tool-button" data-mat-type="double">DOUBLE MAT</button>
+                </div>
+
+                <div id="reveal-control" class="slider-row" hidden>
+                    <div class="slider-head">
+                        <span class="slider-label">Inner Mat Reveal (per side)</span>
+                        <span id="reveal-val" class="slider-val">0.25 in</span>
+                    </div>
+                    <input type="range" id="reveal-slider" class="slider" min="0.125" max="1" step="0.0625" value="0.25">
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Frame & Mat Visual Styling -->
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Frame &amp; Mat Styling</span>
+                    <span id="molding-meta" class="group-meta">1.00 in Frame</span>
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-head">
+                        <span class="slider-label">Frame Molding Width</span>
+                        <span id="molding-val" class="slider-val">1.00 in</span>
+                    </div>
+                    <input type="range" id="molding-slider" class="slider" min="0.375" max="3.5" step="0.125" value="1">
+                </div>
+
+                <div class="field-wrap" style="margin-top: 4px;">
+                    <span class="field-label">Frame Finish</span>
+                    <div id="frame-swatches" class="swatch-row"></div>
+                </div>
+
+                <div class="field-wrap" style="margin-top: 4px;">
+                    <span class="field-label">Outer Mat Color</span>
+                    <div id="outer-mat-swatches" class="swatch-row"></div>
+                </div>
+
+                <div id="inner-mat-color-wrap" class="field-wrap" style="margin-top: 4px;" hidden>
+                    <span class="field-label">Inner Mat Accent Color</span>
+                    <div id="inner-mat-swatches" class="swatch-row"></div>
+                </div>
+
+                <div class="btn-grid-2" style="margin-top: 6px;">
+                    <button type="button" id="upload-art-btn" class="tool-button">UPLOAD PHOTO</button>
+                    <button type="button" id="clear-art-btn" class="tool-button" hidden>REMOVE PHOTO</button>
+                    <button type="button" id="toggle-dims-btn" class="tool-button is-active">DIMENSIONS: ON</button>
+                </div>
+                <input type="file" id="art-file-input" accept="image/*" hidden>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Exact Cut Sheet Readout -->
+            <div class="control-group">
+                <div class="group-header">
+                    <span class="group-title">Exact Cut Sheet</span>
+                    <span id="cut-unit-meta" class="group-meta">Inches + Fractions</span>
+                </div>
+                <div id="cut-sheet-box" class="cut-sheet-box"></div>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="control-group">
+                <div class="btn-grid-2">
+                    <button type="button" id="copy-sheet-btn" class="tool-button is-primary">COPY CUT SHEET</button>
+                    <button type="button" id="download-png-btn" class="tool-button is-primary">DOWNLOAD PNG</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" id="print-sheet-btn" class="tool-button">PRINT SHEET</button>
+                    <button type="button" id="reset-btn" class="tool-button">RESET DEFAULTS</button>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Guide & Standard Reference Tables -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Mat Board &amp; Picture Frame Size Calculator – Single, Double &amp; Museum Mats</h1>
+            <p>
+                Plan accurate picture framing for watercolors, oil paintings on panel, pastels, drawings, and fine art prints in seconds. Enter your artwork size and standard frame—or dial in custom mat border widths—to get exact <strong>mat board outer cut dimensions</strong>, <strong>bevel window openings</strong>, <strong>artwork overlap</strong>, <strong>bottom-weighted museum margins</strong>, and <strong>double-mat reveal cutouts</strong> in both inches (with 1/16" fractions) and centimeters.
+            </p>
+
+            <h2>How Mat Board Math Works</h2>
+            <ul>
+                <li><strong>Mat Window Opening:</strong> Subtract twice the overlap from your artwork size: <code>Opening = Artwork − (2 × Overlap)</code>. With the standard <code>1/4"</code> (<code>0.6 cm</code>) overlap per side, an <code>11 × 14"</code> painting requires a <code>10.5 × 13.5"</code> window opening so the paper edges tuck cleanly behind the mat without slipping through.</li>
+                <li><strong>Side Mat Borders:</strong> <code>Left / Right Border = (Frame Width − Window Width) ÷ 2</code>.</li>
+                <li><strong>Bottom-Weighted (Museum) Borders:</strong> Adding <code>0.25"</code> to <code>0.75"</code> of extra weight to the bottom margin counters the optical illusion where perfectly centered art looks slightly low. In <em>Fit to Frame</em> mode, <code>Top = (Total Vertical Mat − Extra Weight) ÷ 2</code> and <code>Bottom = Top + Extra Weight</code>.</li>
+                <li><strong>Double Mat Cutouts:</strong> Both mat boards are cut to the same outer frame size. The <strong>inner (bottom) mat</strong> gets the standard artwork opening, while the <strong>outer (top) mat</strong> opening is enlarged by <code>2 × Reveal</code> (for a classic <code>1/4"</code> reveal, add <code>1/2"</code> to width and height).</li>
+            </ul>
+
+            <h2>Standard Picture Frame &amp; Artwork Mat Combinations</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Artwork Size</th>
+                        <th>Recommended Frame</th>
+                        <th>Window Opening (1/4" overlap)</th>
+                        <th>Mat Borders (Centered)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>5 × 7 in</strong> (12.7 × 17.8 cm)</td>
+                        <td><strong>8 × 10 in</strong> (20.3 × 25.4 cm)</td>
+                        <td>4 1/2 × 6 1/2 in</td>
+                        <td>1 3/4" L/R · 1 3/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8 × 10 in</strong> (20.3 × 25.4 cm)</td>
+                        <td><strong>11 × 14 in</strong> (27.9 × 35.6 cm)</td>
+                        <td>7 1/2 × 9 1/2 in</td>
+                        <td>1 3/4" L/R · 2 1/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8 × 10 in</strong> (20.3 × 25.4 cm)</td>
+                        <td><strong>12 × 16 in</strong> (30.5 × 40.6 cm)</td>
+                        <td>7 1/2 × 9 1/2 in</td>
+                        <td>2 1/4" L/R · 3 1/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9 × 12 in</strong> (22.9 × 30.5 cm)</td>
+                        <td><strong>14 × 18 in</strong> (35.6 × 45.7 cm)</td>
+                        <td>8 1/2 × 11 1/2 in</td>
+                        <td>2 3/4" L/R · 3 1/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>11 × 14 in</strong> (27.9 × 35.6 cm)</td>
+                        <td><strong>16 × 20 in</strong> (40.6 × 50.8 cm)</td>
+                        <td>10 1/2 × 13 1/2 in</td>
+                        <td>2 3/4" L/R · 3 1/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>12 × 16 in</strong> (30.5 × 40.6 cm)</td>
+                        <td><strong>18 × 24 in</strong> (45.7 × 61.0 cm)</td>
+                        <td>11 1/2 × 15 1/2 in</td>
+                        <td>3 1/4" L/R · 4 1/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>16 × 20 in</strong> (40.6 × 50.8 cm)</td>
+                        <td><strong>22 × 28 in</strong> (55.9 × 71.1 cm)</td>
+                        <td>15 1/2 × 19 1/2 in</td>
+                        <td>3 1/4" L/R · 4 1/4" T/B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>A4</strong> (21.0 × 29.7 cm)</td>
+                        <td><strong>30 × 40 cm</strong> (or A3)</td>
+                        <td>19.8 × 28.5 cm</td>
+                        <td>5.1 cm L/R · 5.75 cm T/B</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Framing Tips for Painters &amp; Printmakers</h2>
+            <h3>When to use 0 overlap (Float Mounting)</h3>
+            <p>
+                If your watercolor or pastel painting has deckled handmade edges or a signature close to the paper border, set <strong>Artwork Overlap</strong> to <code>0</code>. Instead of hiding the edge under a mat window, hinge the paper onto a backing board and leave <code>1/2"</code> to <code>1"</code> of breathing room around the exposed deckled edge inside a larger window or spacer frame.
+            </p>
+
+            <h3>Account for the Frame Rabbet</h3>
+            <p>
+                Every picture frame has a small interior lip called a <strong>rabbet</strong>—typically <code>1/4"</code> (<code>6 mm</code>) wide—that holds the glass and mat board inside the frame. Your visible mat border will appear <code>1/4"</code> narrower on each outer edge once seated in the frame, which is why gallery framers avoid cutting outer mat borders thinner than <code>1.75"</code> (<code>4.5 cm</code>).
+            </p>
+
+            <h3>Frequently Asked Questions</h3>
+            <h3>How much smaller should a mat window opening be than the artwork?</h3>
+            <p>
+                Cut the window opening <strong>1/2 inch smaller</strong> than the artwork overall (<strong>1/4 inch overlap per side</strong>). For tightly cropped compositions or small works under 5×7 inches, <strong>1/8 inch per side</strong> (1/4 inch total) keeps more of the image visible while still holding the sheet flat.
+            </p>
+
+            <h3>What is the ideal double-mat reveal width?</h3>
+            <p>
+                A <strong>1/4 inch (6 mm)</strong> reveal is the classic gallery standard. For smaller frames under 11×14 inches, a crisp <strong>1/8 inch (3 mm)</strong> or <strong>3/16 inch (5 mm)</strong> accent reveal feels cleaner and avoids overpowering the painting.
+            </p>
+
+            <h3>Can I export my measurements for a frame shop or home mat cutter?</h3>
+            <p>
+                Yes. Click <strong>COPY CUT SHEET</strong> to copy a structured spec list, <strong>DOWNLOAD PNG</strong> to save a high-resolution visual blueprint with every dimension clearly labeled, or <strong>PRINT SHEET</strong> to print directly for your studio table.
+            </p>
+
+            <h2>Explore More Free Artist Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art &amp; Frame Mockup</a>
+                <a href="/tools/gallery-wall-planner/" class="link-button">Gallery Wall Layout Planner</a>
+                <a href="/tools/add-border-to-photo/" class="link-button">Add White Border &amp; Gallery Mat</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Crop &amp; Composition Studio</a>
+                <a href="/tools/painting-photo-straightener/" class="link-button">Painting Photo Straightener</a>
+                <a href="/tools/color-wheel/" class="link-button">Interactive Color Wheel</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const STORAGE_KEY = 'colorwheel-mat-frame-calculator-v1';
+        const IN_TO_CM = 2.54;
+
+        /* === Standard Presets === */
+        const ART_PRESETS_IN = [
+            { label: '5×7', w: 5, h: 7 },
+            { label: '8×10', w: 8, h: 10 },
+            { label: '9×12', w: 9, h: 12 },
+            { label: '11×14', w: 11, h: 14 },
+            { label: '12×16', w: 12, h: 16 },
+            { label: '16×20', w: 16, h: 20 },
+            { label: '18×24', w: 18, h: 24 },
+            { label: 'A4', w: 8.27, h: 11.69 }
+        ];
+
+        const ART_PRESETS_CM = [
+            { label: '13×18', w: 13, h: 18 },
+            { label: '20×25', w: 20, h: 25 },
+            { label: 'A4', w: 21, h: 29.7 },
+            { label: '24×30', w: 24, h: 30 },
+            { label: 'A3', w: 29.7, h: 42 },
+            { label: '30×40', w: 30, h: 40 },
+            { label: '40×50', w: 40, h: 50 },
+            { label: '50×70', w: 50, h: 70 }
+        ];
+
+        const FRAME_PRESETS_IN = [
+            { label: '8×10', w: 8, h: 10 },
+            { label: '11×14', w: 11, h: 14 },
+            { label: '12×16', w: 12, h: 16 },
+            { label: '14×18', w: 14, h: 18 },
+            { label: '16×20', w: 16, h: 20 },
+            { label: '18×24', w: 18, h: 24 },
+            { label: '20×24', w: 20, h: 24 },
+            { label: '24×30', w: 24, h: 30 }
+        ];
+
+        const FRAME_PRESETS_CM = [
+            { label: '21×30', w: 21, h: 30 },
+            { label: '30×40', w: 30, h: 40 },
+            { label: 'A3', w: 29.7, h: 42 },
+            { label: '40×50', w: 40, h: 50 },
+            { label: 'A2', w: 42, h: 59.4 },
+            { label: '50×70', w: 50, h: 70 },
+            { label: '60×80', w: 60, h: 80 },
+            { label: '70×100', w: 70, h: 100 }
+        ];
+
+        const OVERLAP_PRESETS_IN = [
+            { label: '0" Float', val: 0 },
+            { label: '1/8"', val: 0.125 },
+            { label: '1/4"', val: 0.25 },
+            { label: '3/8"', val: 0.375 }
+        ];
+
+        const OVERLAP_PRESETS_CM = [
+            { label: '0 Float', val: 0 },
+            { label: '0.3 cm', val: 0.3 },
+            { label: '0.6 cm', val: 0.6 },
+            { label: '1.0 cm', val: 1.0 }
+        ];
+
+        const FRAME_FINISHES = [
+            { name: 'Matte Black', color: '#1F1F22' },
+            { name: 'Gallery White', color: '#F7F7F5' },
+            { name: 'Natural Oak', color: '#C69F72' },
+            { name: 'Walnut', color: '#5A3A28' },
+            { name: 'Antique Gold', color: '#B59449' },
+            { name: 'Brushed Pewter', color: '#707378' }
+        ];
+
+        const OUTER_MAT_COLORS = [
+            { name: 'Museum White', color: '#FFFFFF' },
+            { name: 'Warm Cream', color: '#F6F1E7' },
+            { name: 'Linen Ivory', color: '#EAE1D0' },
+            { name: 'Dove Gray', color: '#D8D9DC' },
+            { name: 'Slate', color: '#52555B' },
+            { name: 'Deep Black', color: '#202124' }
+        ];
+
+        const INNER_MAT_COLORS = [
+            { name: 'Charcoal', color: '#2B2C30' },
+            { name: 'Warm Taupe', color: '#A39686' },
+            { name: 'Gold Accent', color: '#B89B5E' },
+            { name: 'Museum White', color: '#FFFFFF' },
+            { name: 'Deep Navy', color: '#25354B' },
+            { name: 'Terracotta', color: '#9E5340' }
+        ];
+
+        const DEFAULTS = {
+            mode: 'fit',          // 'fit' | 'borders'
+            unit: 'in',           // 'in' | 'cm'
+            artW: 11,
+            artH: 14,
+            frameW: 16,
+            frameH: 20,
+            borderWidth: 2.5,     // used in 'borders' mode
+            overlap: 0.25,
+            bottomWeight: 0.5,
+            matType: 'single',    // 'single' | 'double'
+            reveal: 0.25,
+            moldingWidth: 1.0,
+            frameColor: '#1F1F22',
+            outerMatColor: '#FFFFFF',
+            innerMatColor: '#2B2C30',
+            showDims: true
+        };
+
+        let state = Object.assign({}, DEFAULTS);
+        let uploadedImg = null;
+
+        /* === DOM References === */
+        const stageArea = document.getElementById('stage-area');
+        const stageWarning = document.getElementById('stage-warning');
+        const canvas = document.getElementById('preview-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const barFrame = document.getElementById('bar-frame');
+        const barOpening = document.getElementById('bar-opening');
+        const barBorders = document.getElementById('bar-borders');
+        const barOuterFootprint = document.getElementById('bar-outer-footprint');
+
+        const modeMeta = document.getElementById('mode-meta');
+        const artMeta = document.getElementById('art-meta');
+        const frameMeta = document.getElementById('frame-meta');
+        const overlapMeta = document.getElementById('overlap-meta');
+        const matLayerMeta = document.getElementById('mat-layer-meta');
+        const moldingMeta = document.getElementById('molding-meta');
+        const cutUnitMeta = document.getElementById('cut-unit-meta');
+
+        const artWInput = document.getElementById('art-w');
+        const artHInput = document.getElementById('art-h');
+        const frameWInput = document.getElementById('frame-w');
+        const frameHInput = document.getElementById('frame-h');
+
+        const frameSizeGroup = document.getElementById('frame-size-group');
+        const customBorderGroup = document.getElementById('custom-border-group');
+        const nearestFrameBanner = document.getElementById('nearest-frame-banner');
+        const nearestFrameText = document.getElementById('nearest-frame-text');
+        const snapNearestBtn = document.getElementById('snap-nearest-btn');
+
+        const borderSlider = document.getElementById('border-slider');
+        const borderVal = document.getElementById('border-val');
+        const overlapSlider = document.getElementById('overlap-slider');
+        const overlapVal = document.getElementById('overlap-val');
+        const weightSlider = document.getElementById('weight-slider');
+        const weightVal = document.getElementById('weight-val');
+        const revealControl = document.getElementById('reveal-control');
+        const revealSlider = document.getElementById('reveal-slider');
+        const revealVal = document.getElementById('reveal-val');
+        const moldingSlider = document.getElementById('molding-slider');
+        const moldingVal = document.getElementById('molding-val');
+
+        const artPresetsEl = document.getElementById('art-presets');
+        const framePresetsEl = document.getElementById('frame-presets');
+        const overlapPresetsEl = document.getElementById('overlap-presets');
+        const frameSwatchesEl = document.getElementById('frame-swatches');
+        const outerMatSwatchesEl = document.getElementById('outer-mat-swatches');
+        const innerMatSwatchesEl = document.getElementById('inner-mat-swatches');
+        const innerMatColorWrap = document.getElementById('inner-mat-color-wrap');
+
+        const uploadArtBtn = document.getElementById('upload-art-btn');
+        const clearArtBtn = document.getElementById('clear-art-btn');
+        const artFileInput = document.getElementById('art-file-input');
+        const toggleDimsBtn = document.getElementById('toggle-dims-btn');
+        const cutSheetBox = document.getElementById('cut-sheet-box');
+        const toast = document.getElementById('toast');
+
+        let nearestMatch = null;
+
+        /* === Helpers & Math === */
+        function clamp(v, min, max) {
+            return Math.max(min, Math.min(max, v));
+        }
+
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function roundNice(val, step) {
+            return Math.round(val / step) * step;
+        }
+
+        function formatFractionInches(val) {
+            const sign = val < 0 ? '−' : '';
+            const abs = Math.abs(val);
+            const whole = Math.floor(abs + 1e-9);
+            const rem = abs - whole;
+            const sixteenths = Math.round(rem * 16);
+            if (sixteenths === 0) return sign + whole + '"';
+            if (sixteenths === 16) return sign + (whole + 1) + '"';
+            const g = gcd(sixteenths, 16);
+            const num = sixteenths / g;
+            const den = 16 / g;
+            const exact = Math.abs(rem - sixteenths / 16) < 0.008;
+            const prefix = exact ? '' : '~';
+            return prefix + sign + (whole > 0 ? whole + ' ' : '') + num + '/' + den + '"';
+        }
+
+        function fmtNum(val, decimals) {
+            const d = decimals !== undefined ? decimals : (state.unit === 'in' ? 2 : 1);
+            return parseFloat(val.toFixed(d)).toString();
+        }
+
+        function fmtMeasure(val, includeFrac) {
+            if (state.unit === 'in') {
+                const dec = fmtNum(val, 2) + '"';
+                if (!includeFrac) return dec;
+                const frac = formatFractionInches(val);
+                if (frac.replace('"', '') === fmtNum(val, 2)) return dec;
+                return `${dec} (${frac})`;
+            }
+            return fmtNum(val, 1) + ' cm';
+        }
+
+        function fmtPair(w, h, includeFrac) {
+            if (state.unit === 'in') {
+                const base = `${fmtNum(w, 2)} × ${fmtNum(h, 2)} in`;
+                if (!includeFrac) return base;
+                const fw = formatFractionInches(w);
+                const fh = formatFractionInches(h);
+                if (fw === fmtNum(w, 2) + '"' && fh === fmtNum(h, 2) + '"') return base;
+                return `${base} (${fw} × ${fh})`;
+            }
+            return `${fmtNum(w, 1)} × ${fmtNum(h, 1)} cm`;
+        }
+
+        function fmtDimShort(val) {
+            if (state.unit === 'in') {
+                return formatFractionInches(val);
+            }
+            return fmtNum(val, 1) + ' cm';
+        }
+
+        function computeMetrics() {
+            const isIn = state.unit === 'in';
+            const rabbet = isIn ? 0.25 : 0.6;
+            const artW = Math.max(0.5, Number(state.artW) || 1);
+            const artH = Math.max(0.5, Number(state.artH) || 1);
+            const overlap = Math.max(0, Number(state.overlap) || 0);
+            const bottomWeight = Math.max(0, Number(state.bottomWeight) || 0);
+            const isDouble = state.matType === 'double';
+            const reveal = isDouble ? Math.max(0.05, Number(state.reveal) || 0.25) : 0;
+            const molding = Math.max(0.2, Number(state.moldingWidth) || 1);
+
+            const innerWinW = Math.max(0.25, artW - 2 * overlap);
+            const innerWinH = Math.max(0.25, artH - 2 * overlap);
+            const topWinW = innerWinW + 2 * reveal;
+            const topWinH = innerWinH + 2 * reveal;
+
+            let frameW, frameH;
+            let leftTotal, rightTotal, topTotal, bottomTotal;
+
+            if (state.mode === 'fit') {
+                frameW = Math.max(1, Number(state.frameW) || 2);
+                frameH = Math.max(1, Number(state.frameH) || 2);
+                leftTotal = (frameW - innerWinW) / 2;
+                rightTotal = leftTotal;
+                const vertTotal = frameH - innerWinH;
+                topTotal = (vertTotal - bottomWeight) / 2;
+                bottomTotal = (vertTotal + bottomWeight) / 2;
+            } else {
+                const bw = Math.max(0.25, Number(state.borderWidth) || 2);
+                leftTotal = bw;
+                rightTotal = bw;
+                topTotal = bw;
+                bottomTotal = bw + bottomWeight;
+                frameW = innerWinW + leftTotal + rightTotal;
+                frameH = innerWinH + topTotal + bottomTotal;
+            }
+
+            // Outer (Top) Mat Borders (measured from outer mat edge to top mat window)
+            const topMatLeft = leftTotal - reveal;
+            const topMatRight = rightTotal - reveal;
+            const topMatTop = topTotal - reveal;
+            const topMatBottom = bottomTotal - reveal;
+
+            // Visible border inside the frame rabbet
+            const visLeft = leftTotal - rabbet;
+            const visTop = topTotal - rabbet;
+            const visBottom = bottomTotal - rabbet;
+
+            // Approximate outer wall footprint
+            const outerFrameW = frameW + 2 * Math.max(0, molding - rabbet);
+            const outerFrameH = frameH + 2 * Math.max(0, molding - rabbet);
+
+            // Warnings
+            const warnings = [];
+            const minSafeBorder = isIn ? 1.0 : 2.5;
+            if (2 * overlap >= artW || 2 * overlap >= artH) {
+                warnings.push('Overlap is too large for the artwork size.');
+            }
+            if (leftTotal <= 0 || topTotal <= 0 || bottomTotal <= 0) {
+                warnings.push('Artwork opening exceeds the selected frame size — increase frame size or switch to Custom Borders.');
+            } else if (isDouble && (topMatLeft <= 0 || topMatTop <= 0 || topMatBottom <= 0)) {
+                warnings.push('Double-mat reveal exceeds the outer mat border — widen frame or reduce reveal.');
+            } else if (Math.min(topMatLeft, topMatTop, topMatBottom) < minSafeBorder) {
+                warnings.push(`Mat border is narrow (under ${isIn ? '1"' : '2.5 cm'}) — remember ~${isIn ? '1/4"' : '0.6 cm'} hides under the frame lip.`);
+            }
+
+            // Find nearest standard ready-made frame (useful in Custom Borders mode)
+            const list = isIn ? FRAME_PRESETS_IN : FRAME_PRESETS_CM;
+            let best = null;
+            let bestDist = Infinity;
+            const isLandscape = frameW > frameH;
+            for (const p of list) {
+                const candidates = [
+                    { w: p.w, h: p.h, label: p.label },
+                    { w: p.h, h: p.w, label: p.w === p.h ? p.label : `${p.h}×${p.w}` }
+                ];
+                for (const c of candidates) {
+                    const candLand = c.w > c.h;
+                    if (frameW !== frameH && candLand !== isLandscape) continue;
+                    // Prefer frames that can comfortably hold the artwork opening
+                    if (c.w <= innerWinW + (isIn ? 1 : 2.5) || c.h <= innerWinH + (isIn ? 1 : 2.5)) continue;
+                    const dist = Math.hypot(c.w - frameW, c.h - frameH);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        best = c;
+                    }
+                }
+            }
+
+            return {
+                artW, artH, overlap, bottomWeight, isDouble, reveal, molding, rabbet,
+                innerWinW, innerWinH, topWinW, topWinH,
+                frameW, frameH,
+                leftTotal, rightTotal, topTotal, bottomTotal,
+                topMatLeft, topMatRight, topMatTop, topMatBottom,
+                visLeft, visTop, visBottom,
+                outerFrameW, outerFrameH,
+                warnings,
+                nearestStandard: best
+            };
+        }
+
+        /* === Color Utility for Realistic Frame Shading === */
+        function hexToRgb(hex) {
+            const c = hex.replace('#', '');
+            return [
+                parseInt(c.slice(0, 2), 16) || 30,
+                parseInt(c.slice(2, 4), 16) || 30,
+                parseInt(c.slice(4, 6), 16) || 30
+            ];
+        }
+
+        function shadeColor(hex, delta) {
+            const [r, g, b] = hexToRgb(hex);
+            return `rgb(${clamp(r + delta, 0, 255)}, ${clamp(g + delta, 0, 255)}, ${clamp(b + delta, 0, 255)})`;
+        }
+
+        function luminance(hex) {
+            const [r, g, b] = hexToRgb(hex);
+            return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        }
+
+        /* === Render Visual Diagram to Any Canvas Context === */
+        function drawDiagram(targetCtx, width, height, m, options) {
+            const opts = Object.assign({
+                bg: '#FAECF6',
+                showDims: state.showDims,
+                forExport: false
+            }, options);
+
+            targetCtx.save();
+            targetCtx.fillStyle = opts.bg;
+            targetCtx.fillRect(0, 0, width, height);
+
+            const totalW = Math.max(1, m.outerFrameW);
+            const totalH = Math.max(1, m.outerFrameH);
+
+            // Reserve generous margins for architectural dimension callouts
+            const padLeft = opts.showDims ? Math.min(115, width * 0.16) : 30;
+            const padRight = opts.showDims ? Math.min(72, width * 0.10) : 30;
+            const padTop = opts.showDims ? Math.min(72, height * 0.12) : 28;
+            const padBottom = opts.showDims ? Math.min(64, height * 0.11) : 28;
+
+            const availW = Math.max(80, width - padLeft - padRight);
+            const availH = Math.max(80, height - padTop - padBottom);
+            const scale = Math.min(availW / totalW, availH / totalH);
+
+            const outerPxW = totalW * scale;
+            const outerPxH = totalH * scale;
+            const frameLeft = (width - padLeft - padRight - outerPxW) / 2 + padLeft;
+            const frameTop = (height - padTop - padBottom - outerPxH) / 2 + padTop;
+
+            const moldingPx = Math.max(6, m.molding * scale);
+            const rabbetPx = Math.min(moldingPx * 0.35, m.rabbet * scale);
+
+            // Inner visible mat opening inside frame rabbet
+            const matOuterPxW = m.frameW * scale;
+            const matOuterPxH = m.frameH * scale;
+            const matOuterLeft = frameLeft + (outerPxW - matOuterPxW) / 2;
+            const matOuterTop = frameTop + (outerPxH - matOuterPxH) / 2;
+
+            // Visible frame glass area
+            const glassLeft = frameLeft + moldingPx;
+            const glassTop = frameTop + moldingPx;
+            const glassW = Math.max(10, outerPxW - 2 * moldingPx);
+            const glassH = Math.max(10, outerPxH - 2 * moldingPx);
+
+            // 1. Frame Drop Shadow
+            targetCtx.save();
+            targetCtx.shadowColor = 'rgba(29, 29, 31, 0.22)';
+            targetCtx.shadowBlur = Math.max(14, scale * 0.8);
+            targetCtx.shadowOffsetX = 0;
+            targetCtx.shadowOffsetY = Math.max(6, scale * 0.35);
+            targetCtx.fillStyle = state.frameColor;
+            targetCtx.fillRect(frameLeft, frameTop, outerPxW, outerPxH);
+            targetCtx.restore();
+
+            // 2. 45-Degree Mitered Frame Bars (Top, Bottom, Left, Right)
+            const fc = state.frameColor;
+            const isLightFrame = luminance(fc) > 0.72;
+            const topShade = shadeColor(fc, isLightFrame ? 4 : 20);
+            const leftShade = shadeColor(fc, isLightFrame ? -6 : 8);
+            const rightShade = shadeColor(fc, isLightFrame ? -14 : -10);
+            const botShade = shadeColor(fc, isLightFrame ? -20 : -18);
+
+            // Top bar
+            targetCtx.fillStyle = topShade;
+            targetCtx.beginPath();
+            targetCtx.moveTo(frameLeft, frameTop);
+            targetCtx.lineTo(frameLeft + outerPxW, frameTop);
+            targetCtx.lineTo(glassLeft + glassW, glassTop);
+            targetCtx.lineTo(glassLeft, glassTop);
+            targetCtx.closePath();
+            targetCtx.fill();
+
+            // Bottom bar
+            targetCtx.fillStyle = botShade;
+            targetCtx.beginPath();
+            targetCtx.moveTo(frameLeft, frameTop + outerPxH);
+            targetCtx.lineTo(frameLeft + outerPxW, frameTop + outerPxH);
+            targetCtx.lineTo(glassLeft + glassW, glassTop + glassH);
+            targetCtx.lineTo(glassLeft, glassTop + glassH);
+            targetCtx.closePath();
+            targetCtx.fill();
+
+            // Left bar
+            targetCtx.fillStyle = leftShade;
+            targetCtx.beginPath();
+            targetCtx.moveTo(frameLeft, frameTop);
+            targetCtx.lineTo(glassLeft, glassTop);
+            targetCtx.lineTo(glassLeft, glassTop + glassH);
+            targetCtx.lineTo(frameLeft, frameTop + outerPxH);
+            targetCtx.closePath();
+            targetCtx.fill();
+
+            // Right bar
+            targetCtx.fillStyle = rightShade;
+            targetCtx.beginPath();
+            targetCtx.moveTo(frameLeft + outerPxW, frameTop);
+            targetCtx.lineTo(glassLeft + glassW, glassTop);
+            targetCtx.lineTo(glassLeft + glassW, glassTop + glassH);
+            targetCtx.lineTo(frameLeft + outerPxW, frameTop + outerPxH);
+            targetCtx.closePath();
+            targetCtx.fill();
+
+            // Subtle frame outer edge hairline
+            targetCtx.strokeStyle = 'rgba(29, 29, 31, 0.25)';
+            targetCtx.lineWidth = 1;
+            targetCtx.strokeRect(frameLeft + 0.5, frameTop + 0.5, outerPxW - 1, outerPxH - 1);
+
+            // 3. Clip to Glass Area to Render Mats & Artwork Cleanly
+            targetCtx.save();
+            targetCtx.beginPath();
+            targetCtx.rect(glassLeft, glassTop, glassW, glassH);
+            targetCtx.clip();
+
+            // Outer Mat Surface
+            targetCtx.fillStyle = state.outerMatColor;
+            targetCtx.fillRect(glassLeft, glassTop, glassW, glassH);
+
+            // Recessed inner shadow from frame molding onto mat
+            const lipShadow = Math.max(4, moldingPx * 0.28);
+            const gTop = targetCtx.createLinearGradient(0, glassTop, 0, glassTop + lipShadow);
+            gTop.addColorStop(0, 'rgba(0,0,0,0.18)');
+            gTop.addColorStop(1, 'rgba(0,0,0,0)');
+            targetCtx.fillStyle = gTop;
+            targetCtx.fillRect(glassLeft, glassTop, glassW, lipShadow);
+
+            const gLeft = targetCtx.createLinearGradient(glassLeft, 0, glassLeft + lipShadow, 0);
+            gLeft.addColorStop(0, 'rgba(0,0,0,0.11)');
+            gLeft.addColorStop(1, 'rgba(0,0,0,0)');
+            targetCtx.fillStyle = gLeft;
+            targetCtx.fillRect(glassLeft, glassTop, lipShadow, glassH);
+
+            // Compute exact opening coordinates relative to mat outer cut size
+            const innerLeft = matOuterLeft + m.leftTotal * scale;
+            const innerTop = matOuterTop + m.topTotal * scale;
+            const innerPxW = m.innerWinW * scale;
+            const innerPxH = m.innerWinH * scale;
+
+            const topWinLeft = matOuterLeft + m.topMatLeft * scale;
+            const topWinTop = matOuterTop + m.topMatTop * scale;
+            const topWinPxW = m.topWinW * scale;
+            const topWinPxH = m.topWinH * scale;
+
+            const bevelPx = Math.max(1.5, Math.min(3.5, scale * 0.06));
+
+            // Double Mat Inner Layer
+            if (m.isDouble && topWinPxW > 4 && topWinPxH > 4) {
+                // Bevel core around top mat window
+                targetCtx.fillStyle = '#F7F5F0';
+                targetCtx.fillRect(topWinLeft - bevelPx, topWinTop - bevelPx, topWinPxW + 2 * bevelPx, topWinPxH + 2 * bevelPx);
+
+                targetCtx.fillStyle = state.innerMatColor;
+                targetCtx.fillRect(topWinLeft, topWinTop, topWinPxW, topWinPxH);
+
+                // Subtle shadow from outer mat onto inner mat
+                targetCtx.strokeStyle = 'rgba(0,0,0,0.16)';
+                targetCtx.lineWidth = 1;
+                targetCtx.strokeRect(topWinLeft + 0.5, topWinTop + 0.5, topWinPxW - 1, topWinPxH - 1);
+            }
+
+            // Innermost Window Opening (Artwork)
+            if (innerPxW > 2 && innerPxH > 2) {
+                // White core 45-degree bevel edge
+                targetCtx.fillStyle = '#F7F5F0';
+                targetCtx.fillRect(innerLeft - bevelPx, innerTop - bevelPx, innerPxW + 2 * bevelPx, innerPxH + 2 * bevelPx);
+
+                targetCtx.save();
+                targetCtx.beginPath();
+                targetCtx.rect(innerLeft, innerTop, innerPxW, innerPxH);
+                targetCtx.clip();
+
+                if (uploadedImg) {
+                    // Draw user painting scaled to full artwork size (including overlap tucked behind mat!)
+                    const fullArtPxW = m.artW * scale;
+                    const fullArtPxH = m.artH * scale;
+                    const artOriginX = innerLeft - m.overlap * scale;
+                    const artOriginY = innerTop - m.overlap * scale;
+
+                    // Cover-fit image cleanly inside the full artwork sheet
+                    const imgAspect = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+                    const artAspect = fullArtPxW / fullArtPxH;
+                    let drawW, drawH, drawX, drawY;
+                    if (imgAspect > artAspect) {
+                        drawH = fullArtPxH;
+                        drawW = drawH * imgAspect;
+                        drawX = artOriginX + (fullArtPxW - drawW) / 2;
+                        drawY = artOriginY;
+                    } else {
+                        drawW = fullArtPxW;
+                        drawH = drawW / imgAspect;
+                        drawX = artOriginX;
+                        drawY = artOriginY + (fullArtPxH - drawH) / 2;
+                    }
+                    targetCtx.drawImage(uploadedImg, drawX, drawY, drawW, drawH);
+                } else {
+                    // Clean gallery placeholder painting surface
+                    targetCtx.fillStyle = '#EDEAE4';
+                    targetCtx.fillRect(innerLeft, innerTop, innerPxW, innerPxH);
+
+                    // Subtle diagonal drafting lines
+                    targetCtx.strokeStyle = 'rgba(29, 29, 31, 0.06)';
+                    targetCtx.lineWidth = 1;
+                    const step = Math.max(12, Math.min(26, innerPxW / 12));
+                    targetCtx.beginPath();
+                    for (let x = -innerPxH; x < innerPxW + innerPxH; x += step) {
+                        targetCtx.moveTo(innerLeft + x, innerTop);
+                        targetCtx.lineTo(innerLeft + x - innerPxH, innerTop + innerPxH);
+                    }
+                    targetCtx.stroke();
+
+                    // Center label inside placeholder
+                    const fontSize = clamp(Math.min(innerPxW, innerPxH) * 0.085, 11, 16);
+                    targetCtx.fillStyle = '#52525B';
+                    targetCtx.textAlign = 'center';
+                    targetCtx.textBaseline = 'middle';
+                    targetCtx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
+                    targetCtx.fillText('ARTWORK WINDOW', innerLeft + innerPxW / 2, innerTop + innerPxH / 2 - fontSize * 0.85);
+
+                    targetCtx.font = `500 ${Math.max(10, fontSize * 0.86)}px Inter, -apple-system, sans-serif`;
+                    targetCtx.fillStyle = '#1D1D1F';
+                    targetCtx.fillText(
+                        `${fmtDimShort(m.innerWinW)} × ${fmtDimShort(m.innerWinH)}`,
+                        innerLeft + innerPxW / 2,
+                        innerTop + innerPxH / 2 + fontSize * 0.45
+                    );
+
+                    if (!opts.forExport && innerPxH > 110 && innerPxW > 120) {
+                        targetCtx.font = `400 ${Math.max(10, fontSize * 0.72)}px Inter, -apple-system, sans-serif`;
+                        targetCtx.fillStyle = '#71717A';
+                        targetCtx.fillText(
+                            'Click or drop photo to preview',
+                            innerLeft + innerPxW / 2,
+                            innerTop + innerPxH / 2 + fontSize * 1.85
+                        );
+                    }
+                }
+
+                // Subtle inner bevel shadow on top & left of artwork
+                targetCtx.strokeStyle = 'rgba(0,0,0,0.18)';
+                targetCtx.lineWidth = 1.25;
+                targetCtx.strokeRect(innerLeft + 0.5, innerTop + 0.5, innerPxW - 1, innerPxH - 1);
+
+                targetCtx.restore();
+            }
+
+            // Optional Dashed Artwork Sheet Edge behind Mat (shows overlap!)
+            if (opts.showDims && m.overlap > 0 && innerPxW > 20 && innerPxH > 20) {
+                const artSheetX = innerLeft - m.overlap * scale;
+                const artSheetY = innerTop - m.overlap * scale;
+                const artSheetW = m.artW * scale;
+                const artSheetH = m.artH * scale;
+                targetCtx.save();
+                targetCtx.strokeStyle = luminance(state.outerMatColor) < 0.35
+                    ? 'rgba(255,255,255,0.45)'
+                    : 'rgba(29,29,31,0.32)';
+                targetCtx.lineWidth = 1;
+                targetCtx.setLineDash([4, 4]);
+                targetCtx.strokeRect(artSheetX, artSheetY, artSheetW, artSheetH);
+                targetCtx.restore();
+            }
+
+            targetCtx.restore(); // end glass clip
+
+            // 4. Architectural Dimension Callouts
+            if (opts.showDims) {
+                const dimInk = '#1D1D1F';
+                const dimMuted = 'rgba(29, 29, 31, 0.55)';
+                const matInk = luminance(state.outerMatColor) < 0.35 ? '#FFFFFF' : '#1D1D1F';
+                const labelFont = opts.forExport ? '600 18px Inter, sans-serif' : '600 11.5px Inter, -apple-system, sans-serif';
+                const smallFont = opts.forExport ? '600 16px Inter, sans-serif' : '600 11px Inter, -apple-system, sans-serif';
+                const tick = opts.forExport ? 9 : 5;
+                const offset = opts.forExport ? 32 : 20;
+
+                const drawDimLineH = (x1, x2, y, label, color) => {
+                    if (x2 - x1 < 8) return;
+                    targetCtx.save();
+                    targetCtx.strokeStyle = color;
+                    targetCtx.fillStyle = color;
+                    targetCtx.lineWidth = opts.forExport ? 1.8 : 1;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x1, y);
+                    targetCtx.lineTo(x2, y);
+                    targetCtx.moveTo(x1, y - tick);
+                    targetCtx.lineTo(x1, y + tick);
+                    targetCtx.moveTo(x2, y - tick);
+                    targetCtx.lineTo(x2, y + tick);
+                    targetCtx.stroke();
+
+                    targetCtx.font = labelFont;
+                    const tw = targetCtx.measureText(label).width;
+                    const mid = (x1 + x2) / 2;
+                    const padX = opts.forExport ? 10 : 6;
+                    const pillH = opts.forExport ? 26 : 18;
+                    targetCtx.fillStyle = opts.bg;
+                    targetCtx.fillRect(mid - tw / 2 - padX, y - pillH / 2, tw + padX * 2, pillH);
+
+                    targetCtx.fillStyle = color;
+                    targetCtx.textAlign = 'center';
+                    targetCtx.textBaseline = 'middle';
+                    targetCtx.fillText(label, mid, y);
+                    targetCtx.restore();
+                };
+
+                const drawDimLineV = (y1, y2, x, label, color) => {
+                    if (y2 - y1 < 8) return;
+                    targetCtx.save();
+                    targetCtx.strokeStyle = color;
+                    targetCtx.fillStyle = color;
+                    targetCtx.lineWidth = opts.forExport ? 1.8 : 1;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x, y1);
+                    targetCtx.lineTo(x, y2);
+                    targetCtx.moveTo(x - tick, y1);
+                    targetCtx.lineTo(x + tick, y1);
+                    targetCtx.moveTo(x - tick, y2);
+                    targetCtx.lineTo(x + tick, y2);
+                    targetCtx.stroke();
+
+                    targetCtx.font = labelFont;
+                    const tw = targetCtx.measureText(label).width;
+                    const mid = (y1 + y2) / 2;
+                    const padX = opts.forExport ? 10 : 6;
+                    const pillH = opts.forExport ? 26 : 18;
+
+                    targetCtx.translate(x, mid);
+                    targetCtx.rotate(-Math.PI / 2);
+                    targetCtx.fillStyle = opts.bg;
+                    targetCtx.fillRect(-tw / 2 - padX, -pillH / 2, tw + padX * 2, pillH);
+                    targetCtx.fillStyle = color;
+                    targetCtx.textAlign = 'center';
+                    targetCtx.textBaseline = 'middle';
+                    targetCtx.fillText(label, 0, 0);
+                    targetCtx.restore();
+                };
+
+                // Top: Mat/Frame Size Width
+                drawDimLineH(
+                    matOuterLeft,
+                    matOuterLeft + matOuterPxW,
+                    frameTop - offset,
+                    `Frame / Mat W: ${fmtDimShort(m.frameW)}`,
+                    dimInk
+                );
+
+                // Left: Mat/Frame Size Height
+                drawDimLineV(
+                    matOuterTop,
+                    matOuterTop + matOuterPxH,
+                    frameLeft - offset,
+                    `Frame / Mat H: ${fmtDimShort(m.frameH)}`,
+                    dimInk
+                );
+
+                // Bottom: Outer Wall Footprint (if molding > rabbet)
+                drawDimLineH(
+                    frameLeft,
+                    frameLeft + outerPxW,
+                    frameTop + outerPxH + offset,
+                    `Outer Frame: ${fmtDimShort(m.outerFrameW)} × ${fmtDimShort(m.outerFrameH)}`,
+                    dimMuted
+                );
+
+                // Inside Mat Borders (Top, Bottom, Left, Right labels if border is wide enough)
+                const drawMatLabel = (x, y, text) => {
+                    targetCtx.save();
+                    targetCtx.font = smallFont;
+                    targetCtx.fillStyle = matInk;
+                    targetCtx.textAlign = 'center';
+                    targetCtx.textBaseline = 'middle';
+                    targetCtx.fillText(text, x, y);
+                    targetCtx.restore();
+                };
+
+                const topSpacePx = topWinTop - glassTop;
+                const botSpacePx = (glassTop + glassH) - (topWinTop + topWinPxH);
+                const leftSpacePx = topWinLeft - glassLeft;
+                const rightSpacePx = (glassLeft + glassW) - (topWinLeft + topWinPxW);
+                const minSpace = opts.forExport ? 28 : 18;
+
+                if (topSpacePx > minSpace && m.topTotal > 0) {
+                    drawMatLabel(
+                        matOuterLeft + matOuterPxW / 2,
+                        glassTop + topSpacePx / 2,
+                        `T: ${fmtDimShort(m.topTotal)}`
+                    );
+                }
+                if (botSpacePx > minSpace && m.bottomTotal > 0) {
+                    drawMatLabel(
+                        matOuterLeft + matOuterPxW / 2,
+                        topWinTop + topWinPxH + botSpacePx / 2,
+                        `B: ${fmtDimShort(m.bottomTotal)}`
+                    );
+                }
+                if (leftSpacePx > (opts.forExport ? 54 : 34) && m.leftTotal > 0) {
+                    drawMatLabel(
+                        glassLeft + leftSpacePx / 2,
+                        innerTop + innerPxH / 2,
+                        `L: ${fmtDimShort(m.leftTotal)}`
+                    );
+                }
+                if (rightSpacePx > (opts.forExport ? 54 : 34) && m.rightTotal > 0) {
+                    drawMatLabel(
+                        topWinLeft + topWinPxW + rightSpacePx / 2,
+                        innerTop + innerPxH / 2,
+                        `R: ${fmtDimShort(m.rightTotal)}`
+                    );
+                }
+            }
+
+            targetCtx.restore();
+        }
+
+        /* === Render Interactive Canvas === */
+        function renderCanvas(m) {
+            const rect = stageArea.getBoundingClientRect();
+            const padX = 48;
+            const padY = 30;
+            const cssW = Math.max(240, rect.width - padX);
+            const cssH = Math.max(240, rect.height - padY);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = Math.round(cssW * dpr);
+            canvas.height = Math.round(cssH * dpr);
+            canvas.style.width = cssW + 'px';
+            canvas.style.height = cssH + 'px';
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawDiagram(ctx, cssW, cssH, m, { bg: '#FAECF6', showDims: state.showDims, forExport: false });
+        }
+
+        /* === Build Dynamic Preset & Swatch Controls === */
+        function renderPresetButtons() {
+            const isIn = state.unit === 'in';
+            const artList = isIn ? ART_PRESETS_IN : ART_PRESETS_CM;
+            const frameList = isIn ? FRAME_PRESETS_IN : FRAME_PRESETS_CM;
+            const ovList = isIn ? OVERLAP_PRESETS_IN : OVERLAP_PRESETS_CM;
+
+            artPresetsEl.innerHTML = '';
+            artList.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-button is-compact';
+                btn.textContent = p.label;
+                const match = (Math.abs(state.artW - p.w) < 0.05 && Math.abs(state.artH - p.h) < 0.05) ||
+                              (Math.abs(state.artW - p.h) < 0.05 && Math.abs(state.artH - p.w) < 0.05);
+                btn.classList.toggle('is-active', match);
+                btn.addEventListener('click', () => {
+                    const keepLand = state.artW > state.artH;
+                    state.artW = keepLand ? Math.max(p.w, p.h) : Math.min(p.w, p.h);
+                    state.artH = keepLand ? Math.min(p.w, p.h) : Math.max(p.w, p.h);
+                    updateAll();
+                });
+                artPresetsEl.appendChild(btn);
+            });
+
+            framePresetsEl.innerHTML = '';
+            frameList.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-button is-compact';
+                btn.textContent = p.label;
+                const match = (Math.abs(state.frameW - p.w) < 0.05 && Math.abs(state.frameH - p.h) < 0.05) ||
+                              (Math.abs(state.frameW - p.h) < 0.05 && Math.abs(state.frameH - p.w) < 0.05);
+                btn.classList.toggle('is-active', match);
+                btn.addEventListener('click', () => {
+                    const keepLand = state.frameW > state.frameH;
+                    state.frameW = keepLand ? Math.max(p.w, p.h) : Math.min(p.w, p.h);
+                    state.frameH = keepLand ? Math.min(p.w, p.h) : Math.max(p.w, p.h);
+                    updateAll();
+                });
+                framePresetsEl.appendChild(btn);
+            });
+
+            overlapPresetsEl.innerHTML = '';
+            ovList.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-button is-compact';
+                btn.textContent = p.label;
+                btn.classList.toggle('is-active', Math.abs(state.overlap - p.val) < 0.02);
+                btn.addEventListener('click', () => {
+                    state.overlap = p.val;
+                    updateAll();
+                });
+                overlapPresetsEl.appendChild(btn);
+            });
+        }
+
+        function buildSwatches(container, items, stateKey) {
+            container.innerHTML = '';
+            items.forEach(item => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'swatch-btn';
+                b.style.backgroundColor = item.color;
+                b.title = item.name;
+                b.setAttribute('aria-label', item.name);
+                b.dataset.color = item.color.toUpperCase();
+                b.addEventListener('click', () => {
+                    state[stateKey] = item.color;
+                    updateAll();
+                });
+                container.appendChild(b);
+            });
+
+            const wrap = document.createElement('label');
+            wrap.className = 'color-picker-wrap';
+            wrap.title = 'Custom color';
+            const input = document.createElement('input');
+            input.type = 'color';
+            input.value = state[stateKey];
+            input.setAttribute('aria-label', 'Pick custom color');
+            input.addEventListener('input', () => {
+                state[stateKey] = input.value;
+                updateAll();
+            });
+            wrap.appendChild(input);
+            container.appendChild(wrap);
+        }
+
+        function syncSwatchActive(container, activeHex) {
+            const norm = activeHex.toUpperCase();
+            container.querySelectorAll('.swatch-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.color === norm);
+            });
+            const picker = container.querySelector('input[type="color"]');
+            if (picker && picker.value.toUpperCase() !== norm) picker.value = activeHex;
+        }
+
+        /* === Configure Slider Ranges per Unit === */
+        function configureSliderRanges() {
+            if (state.unit === 'in') {
+                borderSlider.min = '0.5'; borderSlider.max = '8'; borderSlider.step = '0.125';
+                overlapSlider.min = '0'; overlapSlider.max = '1'; overlapSlider.step = '0.0625';
+                weightSlider.min = '0'; weightSlider.max = '2'; weightSlider.step = '0.125';
+                revealSlider.min = '0.125'; revealSlider.max = '1'; revealSlider.step = '0.0625';
+                moldingSlider.min = '0.375'; moldingSlider.max = '3.5'; moldingSlider.step = '0.125';
+                artWInput.step = '0.125'; artHInput.step = '0.125';
+                frameWInput.step = '0.25'; frameHInput.step = '0.25';
+            } else {
+                borderSlider.min = '1.5'; borderSlider.max = '20'; borderSlider.step = '0.25';
+                overlapSlider.min = '0'; overlapSlider.max = '2.5'; overlapSlider.step = '0.1';
+                weightSlider.min = '0'; weightSlider.max = '5'; weightSlider.step = '0.25';
+                revealSlider.min = '0.3'; revealSlider.max = '2.5'; revealSlider.step = '0.1';
+                moldingSlider.min = '1'; moldingSlider.max = '9'; moldingSlider.step = '0.25';
+                artWInput.step = '0.5'; artHInput.step = '0.5';
+                frameWInput.step = '0.5'; frameHInput.step = '0.5';
+            }
+        }
+
+        /* === Build Cut Sheet UI + Text === */
+        function getCutSheetRows(m) {
+            const rows = [
+                { k: 'Frame / Mat Outer Cut', v: fmtPair(m.frameW, m.frameH, true) },
+                { k: 'Artwork / Paper Size', v: fmtPair(m.artW, m.artH, true) },
+                { k: 'Artwork Overlap (each side)', v: m.overlap === 0 ? '0 (Float Mount)' : fmtMeasure(m.overlap, true) }
+            ];
+
+            if (m.isDouble) {
+                rows.push({ k: 'Inner Mat Opening', v: fmtPair(m.innerWinW, m.innerWinH, true) });
+                rows.push({
+                    k: 'Inner Mat Borders (T / B / L&R)',
+                    v: `${fmtDimShort(m.topTotal)} / ${fmtDimShort(m.bottomTotal)} / ${fmtDimShort(m.leftTotal)}`,
+                    warn: m.topTotal <= 0 || m.leftTotal <= 0
+                });
+                rows.push({ k: 'Double Mat Reveal (per side)', v: fmtMeasure(m.reveal, true) });
+                rows.push({ k: 'Outer (Top) Mat Opening', v: fmtPair(m.topWinW, m.topWinH, true) });
+                rows.push({
+                    k: 'Outer Mat Borders (T / B / L&R)',
+                    v: `${fmtDimShort(m.topMatTop)} / ${fmtDimShort(m.topMatBottom)} / ${fmtDimShort(m.topMatLeft)}`,
+                    warn: m.topMatTop <= 0 || m.topMatLeft <= 0
+                });
+            } else {
+                rows.push({ k: 'Mat Window Opening', v: fmtPair(m.innerWinW, m.innerWinH, true) });
+                rows.push({
+                    k: 'Top / Bottom Borders',
+                    v: `${fmtMeasure(m.topTotal, true)} / ${fmtMeasure(m.bottomTotal, true)}`,
+                    warn: m.topTotal <= 0 || m.bottomTotal <= 0
+                });
+                rows.push({
+                    k: 'Left & Right Borders',
+                    v: fmtMeasure(m.leftTotal, true),
+                    warn: m.leftTotal <= 0
+                });
+            }
+
+            rows.push({
+                k: 'Outer Wall Footprint (est.)',
+                v: fmtPair(m.outerFrameW, m.outerFrameH, false)
+            });
+
+            return rows;
+        }
+
+        function buildCutSheetText(m) {
+            const lines = [
+                'MAT BOARD & PICTURE FRAME CUT SHEET',
+                '====================================',
+                `Mat Style: ${m.isDouble ? 'Double Mat' : 'Single Mat'}${m.bottomWeight > 0 ? ' (Bottom-Weighted)' : ' (Centered)'}`,
+                ''
+            ];
+            getCutSheetRows(m).forEach(r => {
+                lines.push(`${r.k}: ${r.v}`);
+            });
+            lines.push('');
+            lines.push(`Frame Molding Width: ${fmtMeasure(m.molding, false)}`);
+            lines.push(`Generated at https://colorwheel.app/tools/mat-frame-calculator/`);
+            return lines.join('\n');
+        }
+
+        /* === Master Update === */
+        function updateAll(skipInputs) {
+            configureSliderRanges();
+            const m = computeMetrics();
+
+            // Mode & Unit buttons
+            document.querySelectorAll('[data-mode]').forEach(b => {
+                b.classList.toggle('is-active', b.dataset.mode === state.mode);
+            });
+            document.querySelectorAll('[data-unit]').forEach(b => {
+                b.classList.toggle('is-active', b.dataset.unit === state.unit);
+            });
+            document.querySelectorAll('[data-mat-type]').forEach(b => {
+                b.classList.toggle('is-active', b.dataset.matType === state.matType);
+            });
+
+            frameSizeGroup.hidden = state.mode !== 'fit';
+            customBorderGroup.hidden = state.mode !== 'borders';
+            revealControl.hidden = state.matType !== 'double';
+            innerMatColorWrap.hidden = state.matType !== 'double';
+
+            if (!skipInputs) {
+                artWInput.value = fmtNum(state.artW, 3);
+                artHInput.value = fmtNum(state.artH, 3);
+                frameWInput.value = fmtNum(state.frameW, 3);
+                frameHInput.value = fmtNum(state.frameH, 3);
+            }
+
+            borderSlider.value = state.borderWidth;
+            overlapSlider.value = state.overlap;
+            weightSlider.value = state.bottomWeight;
+            revealSlider.value = state.reveal;
+            moldingSlider.value = state.moldingWidth;
+
+            // Live Labels
+            modeMeta.textContent = state.mode === 'fit' ? 'Standard Frame' : 'Custom Borders';
+            artMeta.textContent = fmtPair(m.artW, m.artH, false);
+            frameMeta.textContent = fmtPair(m.frameW, m.frameH, false);
+            overlapMeta.textContent = m.overlap === 0 ? 'Float Mount' : `${fmtDimShort(m.overlap)} Overlap`;
+            matLayerMeta.textContent = m.isDouble ? `Double (${fmtDimShort(m.reveal)} reveal)` : 'Single Mat';
+            moldingMeta.textContent = `${fmtMeasure(m.molding, false)} Frame`;
+            cutUnitMeta.textContent = state.unit === 'in' ? 'Inches + Fractions' : 'Centimeters';
+
+            borderVal.textContent = fmtMeasure(state.borderWidth, true);
+            overlapVal.textContent = m.overlap === 0 ? '0 (Float Mount)' : fmtMeasure(m.overlap, true);
+            weightVal.textContent = m.bottomWeight === 0 ? '0 (Centered)' : '+' + fmtMeasure(m.bottomWeight, true);
+            revealVal.textContent = fmtMeasure(m.reveal, true);
+            moldingVal.textContent = fmtMeasure(m.molding, true);
+
+            // Nearest ready-made frame helper in Custom Borders mode
+            nearestMatch = m.nearestStandard;
+            if (state.mode === 'borders' && nearestMatch) {
+                nearestFrameBanner.hidden = false;
+                nearestFrameText.textContent = `Closest standard frame: ${fmtPair(nearestMatch.w, nearestMatch.h, false)}`;
+            } else {
+                nearestFrameBanner.hidden = true;
+            }
+
+            // Bottom readout bar
+            barFrame.textContent = fmtPair(m.frameW, m.frameH, false);
+            barOpening.textContent = m.isDouble
+                ? `Inner ${fmtPair(m.innerWinW, m.innerWinH, false)} · Top ${fmtPair(m.topWinW, m.topWinH, false)}`
+                : fmtPair(m.innerWinW, m.innerWinH, false);
+            barBorders.textContent = `${fmtDimShort(m.topTotal)} / ${fmtDimShort(m.bottomTotal)} / ${fmtDimShort(m.leftTotal)}`;
+            barOuterFootprint.textContent = `Outer Frame: ${fmtPair(m.outerFrameW, m.outerFrameH, false)}`;
+
+            // Warning banner
+            if (m.warnings.length > 0) {
+                stageWarning.textContent = m.warnings[0];
+                stageWarning.hidden = false;
+            } else {
+                stageWarning.hidden = true;
+            }
+
+            // Photo button visibility
+            clearArtBtn.hidden = !uploadedImg;
+
+            // Dimensions button state
+            toggleDimsBtn.textContent = state.showDims ? 'DIMENSIONS: ON' : 'DIMENSIONS: OFF';
+            toggleDimsBtn.classList.toggle('is-active', state.showDims);
+
+            // Cut sheet card
+            cutSheetBox.innerHTML = '';
+            getCutSheetRows(m).forEach(r => {
+                const row = document.createElement('div');
+                row.className = 'cut-row';
+                const k = document.createElement('span');
+                k.className = 'cut-key';
+                k.textContent = r.k;
+                const v = document.createElement('span');
+                v.className = 'cut-val' + (r.warn ? ' is-warn' : '');
+                v.textContent = r.v;
+                row.appendChild(k);
+                row.appendChild(v);
+                cutSheetBox.appendChild(row);
+            });
+
+            renderPresetButtons();
+            syncSwatchActive(frameSwatchesEl, state.frameColor);
+            syncSwatchActive(outerMatSwatchesEl, state.outerMatColor);
+            syncSwatchActive(innerMatSwatchesEl, state.innerMatColor);
+
+            renderCanvas(m);
+            saveState();
+        }
+
+        /* === Unit Conversion === */
+        function switchUnit(nextUnit) {
+            if (nextUnit === state.unit) return;
+            const factor = nextUnit === 'cm' ? IN_TO_CM : (1 / IN_TO_CM);
+            const step = nextUnit === 'cm' ? 0.1 : 0.0625;
+            const bigStep = nextUnit === 'cm' ? 0.5 : 0.125;
+
+            state.artW = Math.max(1, roundNice(state.artW * factor, bigStep));
+            state.artH = Math.max(1, roundNice(state.artH * factor, bigStep));
+            state.frameW = Math.max(2, roundNice(state.frameW * factor, bigStep));
+            state.frameH = Math.max(2, roundNice(state.frameH * factor, bigStep));
+            state.borderWidth = Math.max(0.5, roundNice(state.borderWidth * factor, bigStep));
+            state.overlap = Math.max(0, roundNice(state.overlap * factor, step));
+            state.bottomWeight = Math.max(0, roundNice(state.bottomWeight * factor, bigStep));
+            state.reveal = Math.max(step, roundNice(state.reveal * factor, step));
+            state.moldingWidth = Math.max(nextUnit === 'cm' ? 1 : 0.375, roundNice(state.moldingWidth * factor, bigStep));
+            state.unit = nextUnit;
+
+            updateAll();
+        }
+
+        /* === Export High-Res Blueprint PNG === */
+        function downloadBlueprintPng() {
+            const m = computeMetrics();
+            const exportW = 2000;
+            const diagramH = 1400;
+            const rows = getCutSheetRows(m);
+            const rowH = 54;
+            const tableH = 190 + Math.ceil(rows.length / 2) * rowH;
+            const exportH = diagramH + tableH;
+
+            const off = document.createElement('canvas');
+            off.width = exportW;
+            off.height = exportH;
+            const octx = off.getContext('2d');
+
+            // Top Diagram
+            drawDiagram(octx, exportW, diagramH, m, { bg: '#FAECF6', showDims: true, forExport: true });
+
+            // Bottom Clean Cut Sheet Footer
+            octx.fillStyle = '#FFFFFF';
+            octx.fillRect(0, diagramH, exportW, tableH);
+            octx.fillStyle = '#1D1D1F';
+            octx.fillRect(0, diagramH, exportW, 3);
+
+            const padX = 90;
+            octx.fillStyle = '#1D1D1F';
+            octx.font = '600 32px Inter, -apple-system, sans-serif';
+            octx.textAlign = 'left';
+            octx.textBaseline = 'top';
+            octx.fillText('MAT BOARD & FRAME CUT SHEET', padX, diagramH + 46);
+
+            octx.fillStyle = '#6E6E73';
+            octx.font = '400 22px Inter, -apple-system, sans-serif';
+            octx.textAlign = 'right';
+            octx.fillText('colorwheel.app/tools/mat-frame-calculator/', exportW - padX, diagramH + 54);
+
+            // Two-column spec grid
+            const colGap = 80;
+            const colW = (exportW - padX * 2 - colGap) / 2;
+            const startY = diagramH + 120;
+
+            rows.forEach((r, idx) => {
+                const col = idx % 2;
+                const rowIdx = Math.floor(idx / 2);
+                const x = padX + col * (colW + colGap);
+                const y = startY + rowIdx * rowH;
+
+                octx.strokeStyle = 'rgba(29, 29, 31, 0.12)';
+                octx.lineWidth = 1;
+                octx.beginPath();
+                octx.moveTo(x, y + rowH - 8);
+                octx.lineTo(x + colW, y + rowH - 8);
+                octx.stroke();
+
+                octx.fillStyle = '#6E6E73';
+                octx.font = '400 21px Inter, -apple-system, sans-serif';
+                octx.textAlign = 'left';
+                octx.fillText(r.k, x, y + 6);
+
+                octx.fillStyle = r.warn ? '#B91C1C' : '#1D1D1F';
+                octx.font = '600 21px Inter, -apple-system, sans-serif';
+                octx.textAlign = 'right';
+                octx.fillText(r.v, x + colW, y + 6);
+            });
+
+            const link = document.createElement('a');
+            const nameSlug = `${fmtNum(m.frameW, 1)}x${fmtNum(m.frameH, 1)}${state.unit}`;
+            link.download = `mat-frame-blueprint-${nameSlug}.png`;
+            link.href = off.toDataURL('image/png');
+            link.click();
+            showToast('Downloaded cut sheet blueprint PNG!');
+        }
+
+        /* === Image Upload / Drop / Paste === */
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    uploadedImg = img;
+                    updateAll();
+                    showToast('Painting photo loaded into frame');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* === Toast & Clipboard === */
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+        }
+
+        function copyText(txt, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => showToast(label))
+                    .catch(() => fallbackCopy(txt, label));
+            } else {
+                fallbackCopy(txt, label);
+            }
+        }
+
+        function fallbackCopy(txt, label) {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(label);
+            } catch (e) {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* === Persistence === */
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    state = Object.assign({}, DEFAULTS, parsed);
+                }
+            } catch (e) {}
+        }
+
+        /* === Event Bindings === */
+        document.querySelectorAll('[data-mode]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextMode = btn.dataset.mode;
+                if (nextMode === state.mode) return;
+                const prev = computeMetrics();
+                state.mode = nextMode;
+                if (nextMode === 'borders') {
+                    // Seed border slider smoothly from current frame's top/side border
+                    state.borderWidth = Math.max(
+                        state.unit === 'in' ? 0.5 : 1.5,
+                        roundNice(Math.max(prev.leftTotal, prev.topTotal), state.unit === 'in' ? 0.125 : 0.25)
+                    );
+                } else {
+                    // Seed frame inputs from calculated custom frame size
+                    state.frameW = roundNice(prev.frameW, state.unit === 'in' ? 0.25 : 0.5);
+                    state.frameH = roundNice(prev.frameH, state.unit === 'in' ? 0.25 : 0.5);
+                }
+                updateAll();
+            });
+        });
+
+        document.querySelectorAll('[data-unit]').forEach(btn => {
+            btn.addEventListener('click', () => switchUnit(btn.dataset.unit));
+        });
+
+        document.querySelectorAll('[data-mat-type]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.matType = btn.dataset.matType;
+                updateAll();
+            });
+        });
+
+        artWInput.addEventListener('input', () => {
+            const v = parseFloat(artWInput.value);
+            if (v > 0) { state.artW = v; updateAll(true); }
+        });
+        artHInput.addEventListener('input', () => {
+            const v = parseFloat(artHInput.value);
+            if (v > 0) { state.artH = v; updateAll(true); }
+        });
+        frameWInput.addEventListener('input', () => {
+            const v = parseFloat(frameWInput.value);
+            if (v > 0) { state.frameW = v; updateAll(true); }
+        });
+        frameHInput.addEventListener('input', () => {
+            const v = parseFloat(frameHInput.value);
+            if (v > 0) { state.frameH = v; updateAll(true); }
+        });
+
+        [artWInput, artHInput, frameWInput, frameHInput].forEach(el => {
+            el.addEventListener('blur', () => updateAll(false));
+        });
+
+        document.getElementById('swap-art-btn').addEventListener('click', () => {
+            [state.artW, state.artH] = [state.artH, state.artW];
+            // Also match frame orientation in Fit mode for convenience
+            if (state.mode === 'fit' && ((state.artW > state.artH) !== (state.frameW > state.frameH))) {
+                [state.frameW, state.frameH] = [state.frameH, state.frameW];
+            }
+            updateAll();
+        });
+
+        document.getElementById('swap-frame-btn').addEventListener('click', () => {
+            [state.frameW, state.frameH] = [state.frameH, state.frameW];
+            updateAll();
+        });
+
+        snapNearestBtn.addEventListener('click', () => {
+            if (!nearestMatch) return;
+            state.mode = 'fit';
+            state.frameW = nearestMatch.w;
+            state.frameH = nearestMatch.h;
+            updateAll();
+            showToast(`Snapped to ${fmtPair(nearestMatch.w, nearestMatch.h, false)} frame`);
+        });
+
+        borderSlider.addEventListener('input', () => {
+            state.borderWidth = parseFloat(borderSlider.value);
+            updateAll();
+        });
+
+        overlapSlider.addEventListener('input', () => {
+            state.overlap = parseFloat(overlapSlider.value);
+            updateAll();
+        });
+
+        weightSlider.addEventListener('input', () => {
+            state.bottomWeight = parseFloat(weightSlider.value);
+            updateAll();
+        });
+
+        revealSlider.addEventListener('input', () => {
+            state.reveal = parseFloat(revealSlider.value);
+            updateAll();
+        });
+
+        moldingSlider.addEventListener('input', () => {
+            state.moldingWidth = parseFloat(moldingSlider.value);
+            updateAll();
+        });
+
+        uploadArtBtn.addEventListener('click', () => artFileInput.click());
+        canvas.addEventListener('click', () => artFileInput.click());
+        artFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadImageFile(e.target.files[0]);
+                e.target.value = '';
+            }
+        });
+
+        clearArtBtn.addEventListener('click', () => {
+            uploadedImg = null;
+            updateAll();
+            showToast('Removed painting photo');
+        });
+
+        toggleDimsBtn.addEventListener('click', () => {
+            state.showDims = !state.showDims;
+            updateAll();
+        });
+
+        document.getElementById('copy-sheet-btn').addEventListener('click', () => {
+            copyText(buildCutSheetText(computeMetrics()), 'Copied cut sheet to clipboard!');
+        });
+
+        document.getElementById('download-png-btn').addEventListener('click', downloadBlueprintPng);
+
+        document.getElementById('print-sheet-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            state = Object.assign({}, DEFAULTS);
+            uploadedImg = null;
+            updateAll();
+            showToast('Reset to default 11×14 in 16×20 frame');
+        });
+
+        // Drag & Drop photo onto stage
+        ['dragenter', 'dragover'].forEach(ev => {
+            stageArea.addEventListener(ev, (e) => {
+                e.preventDefault();
+                stageArea.classList.add('is-dragover');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(ev => {
+            stageArea.addEventListener(ev, (e) => {
+                e.preventDefault();
+                stageArea.classList.remove('is-dragover');
+            });
+        });
+
+        stageArea.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) loadImageFile(file);
+        });
+
+        // Clipboard Paste Photo
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    loadImageFile(item.getAsFile());
+                    break;
+                }
+            }
+        });
+
+        // Redraw cleanly on resize
+        let resizeRaf = null;
+        window.addEventListener('resize', () => {
+            if (resizeRaf) cancelAnimationFrame(resizeRaf);
+            resizeRaf = requestAnimationFrame(() => renderCanvas(computeMetrics()));
+        });
+
+        /* === Init === */
+        loadState();
+        buildSwatches(frameSwatchesEl, FRAME_FINISHES, 'frameColor');
+        buildSwatches(outerMatSwatchesEl, OUTER_MAT_COLORS, 'outerMatColor');
+        buildSwatches(innerMatSwatchesEl, INNER_MAT_COLORS, 'innerMatColor');
+        updateAll();
+    })();
+    </script>
+</body>
+</html>

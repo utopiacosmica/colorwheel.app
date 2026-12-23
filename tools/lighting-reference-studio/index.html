@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free 3D Lighting &amp; Planar Head Reference Studio for Artists (Asaro Head)</title>
+    <meta name="description" content="Interactive 3D planar head (Asaro-style) and primitive lighting reference tool for painters and portrait artists. Move Key, Rim, and Bounce lights in real time with cast shadows, Rembrandt/Loop/Butterfly presets, Kelvin color temperature, and 2/3/5-value Notan study modes.">
+    <link rel="canonical" href="https://colorwheel.app/tools/lighting-reference-studio/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/lighting-reference-studio/">
+    <meta property="og:title" content="Free 3D Lighting &amp; Planar Head Reference Studio for Artists">
+    <meta property="og:description" content="Rotate a 3D planar head, sphere, cube, cylinder, or still life under live Key, Rim, and Bounce lighting with real cast shadows, Kelvin temperature, and grayscale/Notan value study modes.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free 3D Lighting &amp; Planar Head Reference Studio for Painters">
+    <meta name="twitter:description" content="Free online Asaro-style planar head lighting simulator with Rembrandt, Loop, Butterfly, and Split presets, real-time shadows, and value study modes.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "3D Lighting & Planar Head Reference Studio",
+          "url": "https://colorwheel.app/tools/lighting-reference-studio/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free interactive 3D planar head (Asaro-style) and geometric form lighting reference simulator for painters, illustrators, and portrait artists with real-time cast shadows, Kelvin temperature controls, and value study modes."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "3D Lighting & Planar Head Studio",
+              "item": "https://colorwheel.app/tools/lighting-reference-studio/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do portrait painters use a planar head (Asaro head) for lighting reference?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A planar head simplifies the complex curves of the human face into clear flat planes—such as the forehead, brow ridge, recessed eye sockets, nose bridge, cheek zygomatic plane, and jaw—making it easy to see where light turns into form shadow and how each plane changes value."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Rembrandt, Loop, Butterfly, and Split portrait lighting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rembrandt lighting places the key light around 45 degrees off-axis and above eye level so the nose shadow connects to the cheek shadow, leaving a small triangle of light under the far eye. Loop lighting sits slightly more frontal for a short nose shadow. Butterfly (Paramount) lighting sits directly in front and above, creating a symmetrical shadow under the nose. Split lighting sits 90 degrees to the side, dividing the face into half light and half shadow."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do warm and cool light temperatures affect shadow color in painting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Under a warm key light (such as 3200K–4500K sunlight or tungsten), shadow planes receive mostly cool blue ambient sky fill (7500K–9500K), creating cool shadows. Conversely, under cool north-window daylight, shadows often lean warmer due to interior bounce light."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How should painters use the Grayscale and 2/3/5-Value study modes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Switching to Grayscale removes hue distraction so you can judge pure light-to-dark value relationships. Using 2-Value (Notan) or 3-Value mode groups planes into clear light, halftone, and shadow families before you mix paint or start blocking in a portrait."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I save a custom lighting angle as a reference image?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click Save Reference PNG in the sidebar to export a clean, high-resolution PNG snapshot of the current 3D pose and lighting setup directly from your browser without any watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        /* === Global ColorWheel.app Styles === */
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #5C5C62;
+            --color-border: rgba(29, 29, 31, 0.12);
+            --panel-width: 364px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === Main Full-Viewport Studio Workspace (Fits Below 50px Top Bar) === */
+        .studio-workspace {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            min-height: 560px;
+            background-color: var(--color-bg);
+            overflow: hidden;
+        }
+
+        /* Left Interactive 3D Stage */
+        .stage-column {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: var(--color-bg);
+        }
+
+        .viewport-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            margin: 16px 16px 0 16px;
+            background-color: #1B1C20;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        #gl-canvas,
+        #hud-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #hud-canvas {
+            pointer-events: auto;
+            cursor: grab;
+        }
+
+        #hud-canvas.is-dragging {
+            cursor: grabbing;
+        }
+
+        #hud-canvas.is-light-hover {
+            cursor: pointer;
+        }
+
+        /* Floating Top-Left Viewport Quick Mode Pills */
+        .viewport-overlay-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .viewport-pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            pointer-events: auto;
+        }
+
+        .vp-btn {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.94);
+            color: var(--color-text);
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+            white-space: nowrap;
+        }
+
+        .vp-btn:hover {
+            background-color: #EBEBEB;
+        }
+
+        .vp-btn.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .webgl-fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            text-align: center;
+            background: #1D1D1F;
+            color: #FFFFFF;
+            font-size: 15px;
+            line-height: 1.5;
+            z-index: 10;
+        }
+
+        /* Bottom Hint & Status Bar (Matches ColorWheel.app Collage Maker) */
+        .stage-footer {
+            flex-shrink: 0;
+            padding: 10px 18px 12px;
+            background-color: #FFFFFF;
+            margin: 12px 16px 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .stage-hint {
+            font-size: 12.5px;
+            font-weight: 400;
+            color: var(--color-muted);
+            line-height: 1.4;
+        }
+
+        .stage-hint strong {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .stage-stats {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+            line-height: 1.4;
+        }
+
+        /* Right Scrollable Controls Panel */
+        .controls-panel {
+            width: var(--panel-width);
+            flex-shrink: 0;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 18px 28px;
+            border-left: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .control-section {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .control-section:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-text);
+        }
+
+        .section-meta {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--color-muted);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* Crisp ColorWheel.app Buttons with Generous Horizontal Padding */
+        .btn-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .btn-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 8px 14px;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            font-size: 12.5px;
+            font-weight: 500;
+            line-height: 1.2;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn-flex .tool-button {
+            flex: 1 1 auto;
+            padding: 8px 15px;
+        }
+
+        .tool-button:hover {
+            background-color: #EBEBEB;
+        }
+
+        .tool-button:focus-visible,
+        .vp-btn:focus-visible,
+        .tool-text-field:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: 1px;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #2E2E32;
+        }
+
+        .tool-button.is-primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .tool-button.is-primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.is-secondary {
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            padding: 10px 16px;
+            width: 100%;
+        }
+
+        .tool-button.is-secondary:hover {
+            background-color: #EBEBEB;
+        }
+
+        /* Sliders Matching ColorWheel.app Sharp Square Thumb Design */
+        .slider-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .slider-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 400;
+            color: var(--color-text);
+        }
+
+        .slider-val {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kelvin-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 0;
+            outline: none;
+            margin: 8px 0 4px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            border-radius: 0;
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            border-radius: 0;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Color Input Row */
+        .color-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .swatch-btn {
+            all: unset;
+            box-sizing: border-box;
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 2px solid #FFFFFF;
+            transition: transform 0.1s;
+        }
+
+        .swatch-btn.is-active {
+            border-color: var(--color-text);
+        }
+
+        .tool-text-field {
+            all: unset;
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 36px;
+            padding: 0 12px;
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+            cursor: text;
+        }
+
+        .sub-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 4px;
+        }
+
+        .sub-group[hidden] {
+            display: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            font-size: 13.5px;
+            font-weight: 400;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        /* === Below-the-Fold SEO Guide (Exact ColorWheel.app Dark Theme) === */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.68;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container ul {
+            padding-left: 20px;
+            margin: 0 0 18px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* Responsive Mobile & Tablet Layout */
+        @media (max-width: 920px) {
+            .studio-workspace {
+                flex-direction: column;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+            }
+
+            .stage-column {
+                height: auto;
+            }
+
+            .viewport-wrap {
+                height: 60vh;
+                min-height: 360px;
+                max-height: 560px;
+                margin: 12px 12px 0 12px;
+            }
+
+            .stage-footer {
+                margin: 10px 12px 12px 12px;
+            }
+
+            .controls-panel {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                padding: 16px 14px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Main Interactive 3D Lighting Reference Studio -->
+    <main class="studio-workspace" aria-label="3D Lighting and Planar Head Reference Studio">
+
+        <!-- Left 3D Stage -->
+        <section class="stage-column">
+            <div class="viewport-wrap" id="viewport-wrap">
+                <canvas id="gl-canvas"></canvas>
+                <canvas id="hud-canvas" aria-label="Interactive 3D lighting canvas"></canvas>
+
+                <div class="viewport-overlay-top">
+                    <div class="viewport-pill-group">
+                        <button type="button" class="vp-btn is-active" id="mode-orbit-btn">Orbit Subject</button>
+                        <button type="button" class="vp-btn" id="mode-light-btn">Move Key Light</button>
+                    </div>
+                    <div class="viewport-pill-group">
+                        <button type="button" class="vp-btn" id="vp-grayscale-btn">Value Mode</button>
+                        <button type="button" class="vp-btn" id="vp-edges-btn">Plane Lines</button>
+                    </div>
+                </div>
+
+                <div class="webgl-fallback" id="webgl-fallback">
+                    WebGL is disabled or unavailable in this browser. Enable hardware acceleration or open this tool in Chrome, Safari, or Firefox to use the interactive 3D lighting studio.
+                </div>
+            </div>
+
+            <div class="stage-footer">
+                <div class="stage-hint">
+                    <strong>Drag canvas</strong> to orbit camera &middot; <strong>Drag sun handle</strong> (or hold Shift + drag) to move key light &middot; <strong>Scroll / pinch</strong> to zoom
+                </div>
+                <div class="stage-stats" id="stage-stats">
+                    Planar Head (Asaro) &middot; Rembrandt Preset &middot; Key 42&deg; / 38&deg; (5200K)
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Controls Panel -->
+        <aside class="controls-panel" aria-label="Lighting and Subject Controls">
+
+            <!-- 1. Subject -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Subject</span>
+                    <span class="section-meta" id="subject-meta">Planar Head</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" data-subject="planar-head">Planar Head</button>
+                    <button type="button" class="tool-button" data-subject="smooth-head">Smooth Head</button>
+                </div>
+                <div class="btn-grid-3">
+                    <button type="button" class="tool-button" data-subject="sphere">Sphere</button>
+                    <button type="button" class="tool-button" data-subject="cube">Cube</button>
+                    <button type="button" class="tool-button" data-subject="cylinder">Cylinder</button>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button" data-subject="cone">Cone</button>
+                    <button type="button" class="tool-button" data-subject="still-life">Still Life Trio</button>
+                </div>
+            </div>
+
+            <!-- 2. Portrait Lighting Presets -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Lighting Presets</span>
+                    <span class="section-meta" id="preset-meta">Rembrandt</span>
+                </div>
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" data-preset="rembrandt">Rembrandt</button>
+                    <button type="button" class="tool-button" data-preset="loop">Loop Light</button>
+                    <button type="button" class="tool-button" data-preset="butterfly">Butterfly</button>
+                    <button type="button" class="tool-button" data-preset="split">Split Side</button>
+                    <button type="button" class="tool-button" data-preset="underlight">Underlight</button>
+                    <button type="button" class="tool-button" data-preset="rim-drama">Back &amp; Rim</button>
+                </div>
+            </div>
+
+            <!-- 3. Key Light -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Key Light</span>
+                    <span class="section-meta" id="key-meta">42&deg; &middot; 38&deg;</span>
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Azimuth (Left / Right)</span>
+                        <span class="slider-val" id="key-az-val">42&deg;</span>
+                    </div>
+                    <input type="range" class="slider" id="key-az" min="-180" max="180" step="1" value="42" aria-label="Key light azimuth angle">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Elevation (Down / Up)</span>
+                        <span class="slider-val" id="key-el-val">38&deg;</span>
+                    </div>
+                    <input type="range" class="slider" id="key-el" min="-70" max="85" step="1" value="38" aria-label="Key light elevation angle">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Intensity</span>
+                        <span class="slider-val" id="key-int-val">135%</span>
+                    </div>
+                    <input type="range" class="slider" id="key-int" min="0" max="220" step="1" value="135" aria-label="Key light intensity">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Color Temperature</span>
+                        <span class="slider-val"><span class="kelvin-dot" id="key-k-dot"></span><span id="key-k-val">5200K</span></span>
+                    </div>
+                    <input type="range" class="slider" id="key-k" min="2000" max="10000" step="100" value="5200" aria-label="Key light Kelvin temperature">
+                </div>
+            </div>
+
+            <!-- 4. Rim Light & Ambient Bounce -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Fill, Bounce &amp; Rim</span>
+                    <button type="button" class="tool-button" id="rim-toggle-btn" style="min-height: 28px; padding: 4px 12px; font-size: 11.5px;">Rim: On</button>
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Sky Ambient Fill</span>
+                        <span class="slider-val"><span class="kelvin-dot" id="sky-k-dot"></span><span id="amb-val">26%</span></span>
+                    </div>
+                    <input type="range" class="slider" id="amb-int" min="0" max="100" step="1" value="26" aria-label="Sky ambient fill">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Shadow Sky Temp</span>
+                        <span class="slider-val" id="sky-k-val">8200K</span>
+                    </div>
+                    <input type="range" class="slider" id="sky-k" min="2500" max="11000" step="100" value="8200" aria-label="Sky shadow fill temperature">
+                </div>
+
+                <div class="slider-block">
+                    <div class="slider-label-row">
+                        <span>Ground Bounce Light</span>
+                        <span class="slider-val" id="bounce-val">24%</span>
+                    </div>
+                    <input type="range" class="slider" id="bounce-int" min="0" max="100" step="1" value="24" aria-label="Ground reflected bounce light">
+                </div>
+
+                <div class="sub-group" id="rim-controls">
+                    <div class="slider-block">
+                        <div class="slider-label-row">
+                            <span>Rim Azimuth</span>
+                            <span class="slider-val" id="rim-az-val">-135&deg;</span>
+                        </div>
+                        <input type="range" class="slider" id="rim-az" min="-180" max="180" step="1" value="-135" aria-label="Rim light azimuth">
+                    </div>
+                    <div class="slider-block">
+                        <div class="slider-label-row">
+                            <span>Rim Intensity</span>
+                            <span class="slider-val"><span class="kelvin-dot" id="rim-k-dot"></span><span id="rim-int-val">55%</span></span>
+                        </div>
+                        <input type="range" class="slider" id="rim-int" min="0" max="180" step="1" value="55" aria-label="Rim light intensity">
+                    </div>
+                    <div class="slider-block">
+                        <div class="slider-label-row">
+                            <span>Rim Temperature</span>
+                            <span class="slider-val" id="rim-k-val">7600K</span>
+                        </div>
+                        <input type="range" class="slider" id="rim-k" min="2000" max="10000" step="100" value="7600" aria-label="Rim light temperature">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Painter Study Modes -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Value &amp; Study Modes</span>
+                    <span class="section-meta" id="value-meta">Full Range</span>
+                </div>
+
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" data-steps="0">Full Shading</button>
+                    <button type="button" class="tool-button" data-steps="2">2-Val Notan</button>
+                    <button type="button" class="tool-button" data-steps="3">3-Value Study</button>
+                    <button type="button" class="tool-button" data-steps="5">5-Value Study</button>
+                </div>
+
+                <div class="btn-grid-2">
+                    <button type="button" class="tool-button is-active" id="toggle-shadows-btn">Cast Shadows</button>
+                    <button type="button" class="tool-button is-active" id="toggle-gizmo-btn">Light Gizmo</button>
+                </div>
+            </div>
+
+            <!-- 6. Material, Surface Color & Backdrop -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Surface &amp; Backdrop</span>
+                    <span class="section-meta" id="mat-meta">Plaster</span>
+                </div>
+
+                <div class="btn-grid-3">
+                    <button type="button" class="tool-button is-active" data-mat="plaster">Plaster</button>
+                    <button type="button" class="tool-button" data-mat="clay">Satin</button>
+                    <button type="button" class="tool-button" data-mat="gloss">Gloss</button>
+                </div>
+
+                <div class="color-row">
+                    <button type="button" class="swatch-btn is-active" data-color="#ECE8E0" style="background:#ECE8E0;" title="Plaster White" aria-label="Plaster White"></button>
+                    <button type="button" class="swatch-btn" data-color="#C88B6D" style="background:#C88B6D;" title="Terracotta Clay" aria-label="Terracotta Clay"></button>
+                    <button type="button" class="swatch-btn" data-color="#B9BDC4" style="background:#B9BDC4;" title="Neutral Gray" aria-label="Neutral Gray"></button>
+                    <button type="button" class="swatch-btn" data-color="#E2C0A4" style="background:#E2C0A4;" title="Warm Skin Base" aria-label="Warm Skin Base"></button>
+                    <input type="text" id="base-hex-input" class="tool-text-field" value="#ECE8E0" maxlength="7" aria-label="Custom surface HEX color">
+                </div>
+
+                <div class="btn-grid-3">
+                    <button type="button" class="tool-button is-active" data-bg="dark">Dark BG</button>
+                    <button type="button" class="tool-button" data-bg="mid">Mid Gray</button>
+                    <button type="button" class="tool-button" data-bg="light">Light BG</button>
+                </div>
+            </div>
+
+            <!-- 7. Camera Angles & Export -->
+            <div class="control-section">
+                <div class="section-header">
+                    <span class="section-title">Camera &amp; Export</span>
+                    <span class="section-meta" id="cam-meta">3/4 View</span>
+                </div>
+
+                <div class="btn-grid-3">
+                    <button type="button" class="tool-button" data-cam="front">Front</button>
+                    <button type="button" class="tool-button is-active" data-cam="three-quarter">3/4</button>
+                    <button type="button" class="tool-button" data-cam="profile">Profile</button>
+                    <button type="button" class="tool-button" data-cam="low">Low</button>
+                    <button type="button" class="tool-button" data-cam="high">High</button>
+                    <button type="button" class="tool-button" data-cam="back">Back</button>
+                </div>
+
+                <button type="button" class="tool-button is-primary" id="export-png-btn">Save Reference PNG</button>
+                <button type="button" class="tool-button is-secondary" id="reset-all-btn">Reset Studio</button>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <!-- Below-the-Fold SEO Guide for Painters & Art Students -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free 3D Lighting &amp; Planar Head Reference Studio for Painters &amp; Portrait Artists</h1>
+            <p>
+                Master portrait lighting, core shadows, and color temperature without guessing from flat photos. This free interactive <strong>3D planar head (Asaro-style) lighting simulator</strong> lets you orbit a sculpted head or classic atelier primitives (<strong>Sphere, Cube, Cylinder, Cone, and Still Life Trio</strong>) while dragging a real-time <strong>Key Light</strong>, <strong>Rim Light</strong>, <strong>Sky Ambient Fill</strong>, and <strong>Ground Bounce Light</strong> with live cast shadows.
+            </p>
+
+            <h2>Classic Portrait Lighting Setups Explained</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Lighting Preset</th>
+                        <th>Key Light Position</th>
+                        <th>Signature Shadow Pattern</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Rembrandt</strong></td>
+                        <td>~42&deg; side, 38&deg; above</td>
+                        <td>Nose shadow joins cheek shadow, leaving a bright triangle under the far eye</td>
+                        <td>Classical oil portraits, dramatic chiaroscuro, strong sculptural form</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loop Light</strong></td>
+                        <td>~26&deg; side, 30&deg; above</td>
+                        <td>Small downward loop shadow beside the nose that stays clear of the cheek</td>
+                        <td>Flattering everyday portraiture with clear three-dimensional modeling</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Butterfly (Paramount)</strong></td>
+                        <td>0&deg; center, 48&deg; above</td>
+                        <td>Symmetrical butterfly-shaped shadow directly beneath the nose and cheekbones</td>
+                        <td>Front-facing symmetrical portraits and editorial glamour lighting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Split Side</strong></td>
+                        <td>90&deg; side, 12&deg; above</td>
+                        <td>Clean vertical division separating the face into half light and half shadow</td>
+                        <td>Studying the center-line plane break and high-contrast Notan design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Underlight</strong></td>
+                        <td>0&deg; center, &minus;40&deg; below</td>
+                        <td>Inverted shadows cast upward above the nose, brows, and upper lip</td>
+                        <td>Campfire, candlelight, dramatic storytelling, and horror illustration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Back &amp; Rim</strong></td>
+                        <td>145&deg; behind, 24&deg; above</td>
+                        <td>Deep shadowed front planes outlined by a bright glowing rim highlight</td>
+                        <td>Atmospheric silhouettes, cinema lighting, and strong edge separation</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>How to Study Form Shadow &amp; Color Temperature Like a Painter</h2>
+            <ul>
+                <li><strong>Start with 2-Value Notan &amp; 3-Value Modes:</strong> Before worrying about halftones, toggle <code>2-Val Notan</code> or <code>3-Value Study</code> to see the unmistakable boundary between the light family and shadow family across the brow, nose, cheekbone, and jaw.</li>
+                <li><strong>Watch Warm Key vs. Cool Shadow Fill:</strong> Lower the Key Light to <code>3400K</code> (golden hour sun) and keep Sky Ambient Fill around <code>8500K</code> (blue zenith sky). Notice how upward-facing shadow planes pick up cool blue light while downward-facing planes under the chin and nose catch warm reflected bounce light.</li>
+                <li><strong>Compare Planar Head vs. Smooth Head:</strong> Study the sharp plane breaks on the <strong>Planar Head</strong> (optionally with <strong>Plane Lines</strong> turned on), then switch to the <strong>Smooth Head</strong> without moving your light to see how those same planes blend into soft halftones and core shadows.</li>
+                <li><strong>Check the Still Life Trio:</strong> Practice how a cast shadow from a sphere or cube drapes across neighboring geometry, and test how <code>Plaster</code>, <code>Satin</code>, and <code>Gloss</code> materials change highlight intensity without moving the core shadow.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why do portrait painters practice with an Asaro-style planar head?</h3>
+            <p>
+                Subtle organic skin transitions make it easy to lose structure and over-blend a portrait. Breaking the head into clear geometric planes trains your eye to treat every brushstroke as a plane angled toward or away from the light source—instantly improving solidity and likeness.
+            </p>
+
+            <h3>What is the difference between a form shadow and a cast shadow?</h3>
+            <p>
+                A <strong>form shadow</strong> occurs naturally where a surface turns away from the light source (producing a softer terminator and core shadow). A <strong>cast shadow</strong> occurs when one form—such as the nose, brow ridge, or chin—blocks direct light from hitting another surface, producing a sharper edge near the object that softens with distance.
+            </p>
+
+            <h3>Does this 3D lighting tool work offline and without installing software?</h3>
+            <p>
+                Yes. The entire 3D lighting engine runs locally in your browser via WebGL with no uploads, no accounts, and no watermarks on exported PNG reference images.
+            </p>
+
+            <h2>Explore More Free Painting &amp; Color Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/shadow-highlight-generator/" class="link-button">Shadow &amp; Highlight</a>
+                <a href="/tools/kelvin-light-calculator/" class="link-button">Kelvin &amp; Purkinje Calculator</a>
+                <a href="/tools/skin-tone-palette/" class="link-button">Skin Tone Palette Studio</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =====================================================================
+           1. STATE & CONSTANTS
+        ===================================================================== */
+        const STORAGE_KEY = 'colorwheel-3d-lighting-studio-v1';
+
+        const SUBJECT_LABELS = {
+            'planar-head': 'Planar Head',
+            'smooth-head': 'Smooth Head',
+            'sphere': 'Sphere',
+            'cube': 'Cube',
+            'cylinder': 'Cylinder',
+            'cone': 'Cone',
+            'still-life': 'Still Life Trio'
+        };
+
+        const PRESETS = {
+            rembrandt:   { name: 'Rembrandt',  keyAz: 42,   keyEl: 38,  keyInt: 135, keyK: 5200, ambInt: 26, skyK: 8200, bounceInt: 24, rimOn: true,  rimAz: -135, rimEl: 22, rimInt: 55,  rimK: 7600 },
+            loop:        { name: 'Loop Light', keyAz: 26,   keyEl: 30,  keyInt: 130, keyK: 5400, ambInt: 30, skyK: 7600, bounceInt: 26, rimOn: true,  rimAz: -145, rimEl: 24, rimInt: 45,  rimK: 7000 },
+            butterfly:   { name: 'Butterfly',  keyAz: 0,    keyEl: 48,  keyInt: 135, keyK: 5600, ambInt: 28, skyK: 7200, bounceInt: 38, rimOn: false, rimAz: 180,  rimEl: 30, rimInt: 40,  rimK: 6500 },
+            split:       { name: 'Split Side', keyAz: 90,   keyEl: 12,  keyInt: 145, keyK: 4800, ambInt: 16, skyK: 9000, bounceInt: 14, rimOn: true,  rimAz: -125, rimEl: 16, rimInt: 42,  rimK: 8800 },
+            underlight:  { name: 'Underlight', keyAz: 0,    keyEl: -40, keyInt: 140, keyK: 2800, ambInt: 18, skyK: 9500, bounceInt: 10, rimOn: true,  rimAz: 150,  rimEl: 38, rimInt: 52,  rimK: 8800 },
+            'rim-drama': { name: 'Back & Rim', keyAz: 145,  keyEl: 24,  keyInt: 170, keyK: 3800, ambInt: 22, skyK: 8600, bounceInt: 18, rimOn: true,  rimAz: -138, rimEl: 18, rimInt: 115, rimK: 8200 }
+        };
+
+        const CAMERA_PRESETS = {
+            'front':         { name: 'Front',    yaw: 0,     pitch: 4,   dist: 4.55 },
+            'three-quarter': { name: '3/4 View', yaw: -28,   pitch: 7,   dist: 4.55 },
+            'profile':       { name: 'Profile',  yaw: -86,   pitch: 3,   dist: 4.55 },
+            'low':           { name: 'Low',      yaw: -22,   pitch: -24, dist: 4.55 },
+            'high':          { name: 'High',     yaw: -26,   pitch: 36,  dist: 4.65 },
+            'back':          { name: 'Back',     yaw: 156,   pitch: 10,  dist: 4.65 }
+        };
+
+        const MATERIALS = {
+            plaster: { name: 'Plaster', specStrength: 0.08, shininess: 14.0 },
+            clay:    { name: 'Satin',   specStrength: 0.28, shininess: 38.0 },
+            gloss:   { name: 'Gloss',   specStrength: 0.72, shininess: 120.0 }
+        };
+
+        const BACKDROPS = {
+            dark:  { bg: [0.106, 0.110, 0.125], floor: [0.16, 0.165, 0.185] },
+            mid:   { bg: [0.32,  0.33,  0.35],  floor: [0.38, 0.39,  0.41]  },
+            light: { bg: [0.85,  0.84,  0.83],  floor: [0.78, 0.77,  0.76]  }
+        };
+
+        const DEFAULT_STATE = {
+            subject: 'planar-head',
+            preset: 'rembrandt',
+            keyAz: 42,
+            keyEl: 38,
+            keyInt: 135,
+            keyK: 5200,
+            ambInt: 26,
+            skyK: 8200,
+            bounceInt: 24,
+            rimOn: true,
+            rimAz: -135,
+            rimEl: 22,
+            rimInt: 55,
+            rimK: 7600,
+            grayscale: false,
+            valueSteps: 0,
+            shadows: true,
+            wireframe: false,
+            gizmo: true,
+            material: 'plaster',
+            baseHex: '#ECE8E0',
+            backdrop: 'dark',
+            dragMode: 'orbit',
+            camPreset: 'three-quarter',
+            camYaw: -28,
+            camPitch: 7,
+            camDist: 4.55
+        };
+
+        let state = Object.assign({}, DEFAULT_STATE);
+
+        /* =====================================================================
+           2. MATH & COLOR HELPERS
+        ===================================================================== */
+        const DEG = Math.PI / 180;
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function vec3Sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+        function vec3Cross(a, b) {
+            return [
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0]
+            ];
+        }
+        function vec3Dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+        function vec3Norm(a) {
+            const len = Math.hypot(a[0], a[1], a[2]) || 1;
+            return [a[0] / len, a[1] / len, a[2] / len];
+        }
+
+        function anglesToDir(azDeg, elDeg) {
+            const az = azDeg * DEG;
+            const el = elDeg * DEG;
+            const cosEl = Math.cos(el);
+            return [
+                Math.sin(az) * cosEl,
+                Math.sin(el),
+                Math.cos(az) * cosEl
+            ];
+        }
+
+        function mat4Multiply(a, b) {
+            const out = new Float32Array(16);
+            for (let col = 0; col < 4; col++) {
+                const b0 = b[col * 4], b1 = b[col * 4 + 1], b2 = b[col * 4 + 2], b3 = b[col * 4 + 3];
+                out[col * 4]     = a[0] * b0 + a[4] * b1 + a[8]  * b2 + a[12] * b3;
+                out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9]  * b2 + a[13] * b3;
+                out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+                out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+            }
+            return out;
+        }
+
+        function mat4Perspective(fovRad, aspect, near, far) {
+            const f = 1.0 / Math.tan(fovRad / 2);
+            const nf = 1 / (near - far);
+            const out = new Float32Array(16);
+            out[0] = f / aspect;
+            out[5] = f;
+            out[10] = (far + near) * nf;
+            out[11] = -1;
+            out[14] = (2 * far * near) * nf;
+            return out;
+        }
+
+        function mat4Ortho(l, r, b, t, n, f) {
+            const out = new Float32Array(16);
+            out[0] = 2 / (r - l);
+            out[5] = 2 / (t - b);
+            out[10] = -2 / (f - n);
+            out[12] = -(r + l) / (r - l);
+            out[13] = -(t + b) / (t - b);
+            out[14] = -(f + n) / (f - n);
+            out[15] = 1;
+            return out;
+        }
+
+        function mat4LookAt(eye, target, up) {
+            const z = vec3Norm(vec3Sub(eye, target));
+            let upVec = up;
+            if (Math.abs(vec3Dot(z, upVec)) > 0.995) upVec = [0, 0, 1];
+            const x = vec3Norm(vec3Cross(upVec, z));
+            const y = vec3Cross(z, x);
+            const out = new Float32Array(16);
+            out[0] = x[0]; out[4] = x[1]; out[8]  = x[2]; out[12] = -vec3Dot(x, eye);
+            out[1] = y[0]; out[5] = y[1]; out[9]  = y[2]; out[13] = -vec3Dot(y, eye);
+            out[2] = z[0]; out[6] = z[1]; out[10] = z[2]; out[14] = -vec3Dot(z, eye);
+            out[15] = 1;
+            return out;
+        }
+
+        function projectToScreen(point, vp, width, height) {
+            const x = point[0], y = point[1], z = point[2];
+            const cx = vp[0] * x + vp[4] * y + vp[8]  * z + vp[12];
+            const cy = vp[1] * x + vp[5] * y + vp[9]  * z + vp[13];
+            const cz = vp[2] * x + vp[6] * y + vp[10] * z + vp[14];
+            const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+            if (cw <= 0.0001) return null;
+            return {
+                x: (cx / cw * 0.5 + 0.5) * width,
+                y: (0.5 - cy / cw * 0.5) * height,
+                z: cz / cw
+            };
+        }
+
+        function kelvinToRgb(kelvin) {
+            const t = clamp(kelvin, 1500, 15000) / 100;
+            let r, g, b;
+            if (t <= 66) {
+                r = 255;
+                g = clamp(99.4708025861 * Math.log(t) - 161.1195681661, 0, 255);
+                b = t <= 19 ? 0 : clamp(138.5177312231 * Math.log(t - 10) - 305.0447927307, 0, 255);
+            } else {
+                r = clamp(329.698727446 * Math.pow(t - 60, -0.1332047592), 0, 255);
+                g = clamp(288.1221695283 * Math.pow(t - 60, -0.0755148492), 0, 255);
+                b = 255;
+            }
+            return [r / 255, g / 255, b / 255];
+        }
+
+        function rgbToCss(rgb) {
+            return `rgb(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)})`;
+        }
+
+        function hexToRgb01(hex) {
+            const clean = String(hex || '').trim().replace(/^#/, '');
+            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+            return [
+                parseInt(clean.slice(0, 2), 16) / 255,
+                parseInt(clean.slice(2, 4), 16) / 255,
+                parseInt(clean.slice(4, 6), 16) / 255
+            ];
+        }
+
+        /* =====================================================================
+           3. PROCEDURAL 3D GEOMETRY GENERATORS (ZERO EXTERNAL LIBRARIES)
+        ===================================================================== */
+        function buildMeshData(triangles, edges, smooth) {
+            // triangles: array of [p0, p1, p2] (each p is [x,y,z])
+            // edges: array of [p0, p1]
+            const pos = [];
+            const nor = [];
+            const geoNor = [];
+
+            if (!smooth) {
+                for (let i = 0; i < triangles.length; i++) {
+                    const [a, b, c] = triangles[i];
+                    const n = vec3Norm(vec3Cross(vec3Sub(b, a), vec3Sub(c, a)));
+                    pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+                    nor.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]);
+                    geoNor.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]);
+                }
+            } else {
+                // Weld vertices spatially to compute seamless smooth normals across x=0 seam
+                const accum = new Map();
+                const keyOf = (p) => `${Math.round(p[0] * 500)},${Math.round(p[1] * 500)},${Math.round(p[2] * 500)}`;
+                const faceNormals = [];
+                for (let i = 0; i < triangles.length; i++) {
+                    const [a, b, c] = triangles[i];
+                    const cr = vec3Cross(vec3Sub(b, a), vec3Sub(c, a)); // area-weighted normal
+                    const fn = vec3Norm(cr);
+                    faceNormals.push(fn);
+                    for (const p of [a, b, c]) {
+                        const k = keyOf(p);
+                        let acc = accum.get(k);
+                        if (!acc) { acc = [0, 0, 0]; accum.set(k, acc); }
+                        acc[0] += cr[0]; acc[1] += cr[1]; acc[2] += cr[2];
+                    }
+                }
+                for (let i = 0; i < triangles.length; i++) {
+                    const [a, b, c] = triangles[i];
+                    const fn = faceNormals[i];
+                    for (const p of [a, b, c]) {
+                        const sn = vec3Norm(accum.get(keyOf(p)));
+                        pos.push(p[0], p[1], p[2]);
+                        nor.push(sn[0], sn[1], sn[2]);
+                        geoNor.push(fn[0], fn[1], fn[2]);
+                    }
+                }
+            }
+
+            const edgePos = [];
+            for (let i = 0; i < edges.length; i++) {
+                const [a, b] = edges[i];
+                edgePos.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+            }
+
+            return {
+                positions: new Float32Array(pos),
+                normals: new Float32Array(nor),
+                geoNormals: new Float32Array(geoNor),
+                vertexCount: pos.length / 3,
+                edgePositions: new Float32Array(edgePos),
+                edgeVertexCount: edgePos.length / 3
+            };
+        }
+
+        function pushQuad(tris, edges, a, b, c, d, flip) {
+            if (!flip) {
+                tris.push([a, b, c], [a, c, d]);
+            } else {
+                tris.push([a, c, b], [a, d, c]);
+            }
+            edges.push([a, b], [b, c], [c, d], [d, a]);
+        }
+
+        /* --- Anatomically Sculpted Asaro-Style Planar Head --- */
+        function createHeadGeometry(smooth) {
+            // Structured right-half anatomical grid (ROWS x COLS), mirrored across x = 0.
+            // Angles from Col 0 (front centerline, 0 deg) around +X side to Col 10 (back centerline, 180 deg).
+            const angles = [0, 12, 26, 43, 62, 82, 102, 122, 142, 162, 180];
+            const rowsSpec = [
+                // 0: Crown apex
+                { y: 1.07, rx: 0.001, rzF: 0.001, rzB: 0.001, zOff: -0.08 },
+                // 1: Upper cranium dome
+                { y: 0.96, rx: 0.44,  rzF: 0.48,  rzB: 0.56,  zOff: -0.07 },
+                // 2: Upper forehead / parietal ridge
+                { y: 0.74, rx: 0.67,  rzF: 0.70,  rzB: 0.80,  zOff: -0.06 },
+                // 3: Mid forehead (clean front plane + temple turn)
+                { y: 0.52, rx: 0.72,  rzF: 0.76,  rzB: 0.85,  zOff: -0.04 },
+                // 4: Brow ridge prominence (overhanging superciliary arch)
+                { y: 0.30, rx: 0.71,  rzF: 0.80,  rzB: 0.87,  zOff: -0.03 },
+                // 5: Upper eye socket / glabella dip
+                { y: 0.17, rx: 0.69,  rzF: 0.74,  rzB: 0.87,  zOff: -0.03 },
+                // 6: Eye line / deep orbital socket + nose bridge
+                { y: 0.05, rx: 0.68,  rzF: 0.73,  rzB: 0.84,  zOff: -0.03 },
+                // 7: Lower eye rim / zygomatic rise / mid nose
+                { y: -0.08, rx: 0.67, rzF: 0.74,  rzB: 0.79,  zOff: -0.03 },
+                // 8: Cheekbone apex & nose tip level
+                { y: -0.20, rx: 0.64, rzF: 0.75,  rzB: 0.72,  zOff: -0.02 },
+                // 9: Nose underside (subnasale) & upper cheek hollow
+                { y: -0.29, rx: 0.59, rzF: 0.72,  rzB: 0.64,  zOff: -0.01 },
+                // 10: Philtrum / dental barrel
+                { y: -0.38, rx: 0.56, rzF: 0.75,  rzB: 0.56,  zOff: 0.00 },
+                // 11: Upper lip crest
+                { y: -0.45, rx: 0.55, rzF: 0.77,  rzB: 0.50,  zOff: 0.00 },
+                // 12: Mouth parting line
+                { y: -0.50, rx: 0.54, rzF: 0.71,  rzB: 0.46,  zOff: 0.00 },
+                // 13: Lower lip crest (catches overhead light)
+                { y: -0.57, rx: 0.54, rzF: 0.76,  rzB: 0.44,  zOff: 0.00 },
+                // 14: Labiomental fold (hollow under lower lip) & jaw angle (gonion)
+                { y: -0.66, rx: 0.52, rzF: 0.69,  rzB: 0.42,  zOff: 0.00 },
+                // 15: Chin block (mentum)
+                { y: -0.80, rx: 0.43, rzF: 0.76,  rzB: 0.42,  zOff: -0.01 },
+                // 16: Chin underside / jawline bottom
+                { y: -0.92, rx: 0.36, rzF: 0.57,  rzB: 0.42,  zOff: -0.02 },
+                // 17: Submental throat tuck
+                { y: -1.03, rx: 0.35, rzF: 0.27,  rzB: 0.43,  zOff: -0.05 },
+                // 18: Mid neck cylinder
+                { y: -1.28, rx: 0.36, rzF: 0.30,  rzB: 0.42,  zOff: -0.06 },
+                // 19: Collar / trapezius base
+                { y: -1.52, rx: 0.52, rzF: 0.42,  rzB: 0.48,  zOff: -0.07 }
+            ];
+
+            const grid = [];
+            for (let r = 0; r < rowsSpec.length; r++) {
+                const s = rowsSpec[r];
+                const row = [];
+                for (let c = 0; c < angles.length; c++) {
+                    const a = angles[c] * DEG;
+                    const sinA = Math.sin(a);
+                    const cosA = Math.cos(a);
+                    const rz = cosA >= 0 ? s.rzF : s.rzB;
+                    let x = sinA * s.rx;
+                    let y = s.y;
+                    let z = cosA * rz + s.zOff;
+
+                    // --- Anatomical Plane Sculpting ---
+
+                    // Flatten front forehead plane & carve crisp temple side plane
+                    if (r === 2 || r === 3) {
+                        if (c <= 2) z += 0.025;
+                        if (c === 4) { x -= 0.045; z += 0.01; } // Temple recession
+                    }
+
+                    // Brow ridge overhang & temporal corner
+                    if (r === 4) {
+                        if (c === 0) z += 0.02;
+                        if (c === 1) { z += 0.055; y += 0.01; }
+                        if (c === 2) { z += 0.065; y += 0.015; }
+                        if (c === 3) { z += 0.055; x += 0.01; }
+                        if (c === 4) { x -= 0.03; z += 0.01; }
+                    }
+
+                    // Upper eye socket recess & nose root (nasion)
+                    if (r === 5) {
+                        if (c === 0) z += 0.025; // Nasion bridge
+                        if (c === 1) { x = 0.085; z -= 0.01; }
+                        if (c === 2) { z -= 0.16; y -= 0.01; } // Deep inner eye socket
+                        if (c === 3) { z -= 0.14; }            // Outer eye socket
+                        if (c === 4) { z -= 0.01; x += 0.01; } // Lateral orbital rim
+                    }
+
+                    // Eye line: recessed socket + projecting nose bridge
+                    if (r === 6) {
+                        if (c === 0) { z += 0.14; }            // Upper nose bridge ridge
+                        if (c === 1) { x = 0.095; z += 0.04; } // Nose side plane
+                        if (c === 2) { z -= 0.14; }            // Eyeball / socket plane
+                        if (c === 3) { z -= 0.11; }            // Outer eye plane
+                        if (c === 4) { z += 0.015; x += 0.015; } // Cheekbone top turn
+                    }
+
+                    // Mid nose + lower orbital rim + zygomatic arch rise
+                    if (r === 7) {
+                        if (c === 0) { z += 0.22; }            // Mid nose bridge
+                        if (c === 1) { x = 0.11; z += 0.09; }  // Nose side wall
+                        if (c === 2) { z -= 0.03; }            // Tear trough / lower rim
+                        if (c === 3) { z += 0.045; }           // Front cheekbone plane
+                        if (c === 4) { z += 0.04; x += 0.035; }// Zygomatic corner prominence
+                    }
+
+                    // Nose tip + alar wing + cheekbone peak
+                    if (r === 8) {
+                        if (c === 0) { z += 0.29; y -= 0.015; }// Sharp sculptural nose tip
+                        if (c === 1) { x = 0.145; z += 0.14; } // Nose wing (ala)
+                        if (c === 2) { z += 0.01; }            // Nasolabial fold start
+                        if (c === 3) { z += 0.055; }           // Cheek plane
+                        if (c === 4) { z += 0.02; x += 0.035; }// Cheek side turn
+                        if (c === 5) { x -= 0.02; }            // Hollow below zygoma
+                    }
+
+                    // Underside of nose (subnasale) — critical cast shadow ledge!
+                    if (r === 9) {
+                        if (c === 0) { z += 0.04; y += 0.01; } // Septum base tucked cleanly back
+                        if (c === 1) { x = 0.14; z += 0.01; }  // Under nostril wing
+                        if (c === 2) { z += 0.015; }
+                        if (c === 3) { z += 0.01; }
+                        if (c === 4) { x -= 0.01; }            // Buccal cheek taper
+                    }
+
+                    // Philtrum & upper muzzle barrel
+                    if (r === 10) {
+                        if (c === 0) { z += 0.025; }
+                        if (c === 1) { x = 0.13; z += 0.035; }
+                        if (c === 2) { z += 0.01; }
+                    }
+
+                    // Upper lip forward plane
+                    if (r === 11) {
+                        if (c === 0) { z += 0.055; }
+                        if (c === 1) { x = 0.15; z += 0.045; }
+                        if (c === 2) { x = 0.27; z -= 0.02; }  // Mouth corner taper
+                    }
+
+                    // Mouth parting crease
+                    if (r === 12) {
+                        if (c === 0) { z += 0.01; }
+                        if (c === 1) { x = 0.15; z += 0.005; }
+                        if (c === 2) { x = 0.26; z -= 0.04; }  // Oral commissure tuck
+                    }
+
+                    // Lower lip catching top light
+                    if (r === 13) {
+                        if (c === 0) { z += 0.035; }
+                        if (c === 1) { x = 0.14; z += 0.025; }
+                        if (c === 2) { x = 0.26; z -= 0.03; }
+                    }
+
+                    // Hollow below lower lip + crisp jaw angle (gonion)
+                    if (r === 14) {
+                        if (c === 0) { z -= 0.01; }
+                        if (c === 1) { x = 0.13; z -= 0.01; }
+                        if (c === 5) { x += 0.035; y -= 0.02; }// Crisp jaw corner
+                        if (c === 6) { x += 0.02; }
+                    }
+
+                    // Sculpted flat chin block (mentum)
+                    if (r === 15) {
+                        if (c === 0) { z += 0.03; }
+                        if (c === 1) { x = 0.13; z += 0.025; }
+                        if (c === 2) { x = 0.24; z -= 0.02; }
+                        if (c === 3) { x = 0.34; }
+                        if (c === 4) { x = 0.42; y += 0.04; }  // Jawline rising to gonion
+                        if (c === 5) { x = 0.44; y += 0.09; }
+                        if (c >= 6)  { y += 0.08; }
+                    }
+
+                    // Chin underside & jawline taper
+                    if (r === 16) {
+                        if (c === 0) { z += 0.03; }
+                        if (c === 1) { x = 0.12; z += 0.02; }
+                        if (c === 4 || c === 5) { y += 0.10; }
+                        if (c >= 6) { y += 0.10; }
+                    }
+
+                    // Enforce exact centerline at c=0 and c=last
+                    if (c === 0 || c === angles.length - 1) x = 0;
+
+                    row.push([x, y, z]);
+                }
+                grid.push(row);
+            }
+
+            const tris = [];
+            const edges = [];
+            const R = grid.length;
+            const C = angles.length;
+
+            // Build both right (+X) and mirrored left (-X) halves
+            for (let side = 0; side < 2; side++) {
+                const flip = side === 1;
+                const pt = (r, c) => {
+                    const p = grid[r][c];
+                    return flip ? [-p[0], p[1], p[2]] : p;
+                };
+                for (let r = 0; r < R - 1; r++) {
+                    for (let c = 0; c < C - 1; c++) {
+                        const a = pt(r, c);
+                        const b = pt(r + 1, c);
+                        const cPt = pt(r + 1, c + 1);
+                        const d = pt(r, c + 1);
+                        if (r === 0) {
+                            // Top crown fan
+                            if (!flip) tris.push([a, b, cPt]);
+                            else tris.push([a, cPt, b]);
+                            edges.push([a, b], [b, cPt]);
+                        } else {
+                            pushQuad(tris, edges, a, b, cPt, d, flip);
+                        }
+                    }
+                }
+            }
+
+            // Cap neck bottom cleanly
+            const bottomCenter = [0, -1.52, -0.07];
+            for (let side = 0; side < 2; side++) {
+                const flip = side === 1;
+                const pt = (c) => {
+                    const p = grid[R - 1][c];
+                    return flip ? [-p[0], p[1], p[2]] : p;
+                };
+                for (let c = 0; c < C - 1; c++) {
+                    const a = pt(c);
+                    const b = pt(c + 1);
+                    if (!flip) tris.push([bottomCenter, b, a]);
+                    else tris.push([bottomCenter, a, b]);
+                }
+            }
+
+            // Add sculpted Planar Ears on both sides (brow line to nose base)
+            for (let side = 0; side < 2; side++) {
+                const sgn = side === 0 ? 1 : -1;
+                const flip = side === 1;
+                const ear = (x, y, z) => [x * sgn, y, z];
+
+                // Root points embedded cleanly into cranium side
+                const rTop  = ear(0.65,  0.22, -0.04);
+                const rMidF = ear(0.64, -0.04,  0.00);
+                const rBot  = ear(0.58, -0.28, -0.04);
+                const rBack = ear(0.63,  0.00, -0.24);
+
+                // Outer sculpted helix & lobe planes
+                const oTop  = ear(0.79,  0.24, -0.14);
+                const oMid  = ear(0.81,  0.00, -0.24);
+                const oBot  = ear(0.72, -0.29, -0.14);
+                const oIn   = ear(0.72,  0.00, -0.07); // Inner concha depression
+
+                // Front-facing ear bevels
+                pushQuad(tris, edges, rTop, rMidF, oIn, oTop, flip);
+                pushQuad(tris, edges, rMidF, rBot, oBot, oIn, flip);
+                pushQuad(tris, edges, oTop, oIn, oBot, oMid, flip);
+
+                // Back-facing ear bevels
+                pushQuad(tris, edges, oTop, oMid, rBack, rTop, flip);
+                pushQuad(tris, edges, oMid, oBot, rBot, rBack, flip);
+            }
+
+            return buildMeshData(tris, edges, smooth);
+        }
+
+        /* --- Sphere --- */
+        function createSphereGeometry(radius, cx, cy, cz, segU, segV) {
+            const tris = [];
+            const edges = [];
+            const ring = (v) => {
+                const phi = (v / segV) * Math.PI;
+                const y = cy + Math.cos(phi) * radius;
+                const r = Math.sin(phi) * radius;
+                const pts = [];
+                for (let u = 0; u <= segU; u++) {
+                    const th = (u / segU) * Math.PI * 2;
+                    pts.push([cx + Math.sin(th) * r, y, cz + Math.cos(th) * r]);
+                }
+                return pts;
+            };
+            const rings = [];
+            for (let v = 0; v <= segV; v++) rings.push(ring(v));
+            for (let v = 0; v < segV; v++) {
+                for (let u = 0; u < segU; u++) {
+                    const a = rings[v][u], b = rings[v + 1][u], c = rings[v + 1][u + 1], d = rings[v][u + 1];
+                    if (v === 0) {
+                        tris.push([a, b, c]);
+                    } else if (v === segV - 1) {
+                        tris.push([a, b, d]);
+                    } else {
+                        tris.push([a, b, c], [a, c, d]);
+                    }
+                    if (v % 3 === 0) edges.push([a, d]);
+                    if (u % 3 === 0) edges.push([a, b]);
+                }
+            }
+            return { tris, edges };
+        }
+
+        /* --- Rotated Cube --- */
+        function createBoxGeometry(w, h, d, cx, cy, cz, yawDeg) {
+            const hw = w / 2, hh = h / 2, hd = d / 2;
+            const ang = (yawDeg || 0) * DEG;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const xf = (x, y, z) => [cx + x * ca + z * sa, cy + y, cz - x * sa + z * ca];
+
+            const p000 = xf(-hw, -hh, -hd), p100 = xf(hw, -hh, -hd);
+            const p110 = xf(hw, hh, -hd),   p010 = xf(-hw, hh, -hd);
+            const p001 = xf(-hw, -hh, hd),  p101 = xf(hw, -hh, hd);
+            const p111 = xf(hw, hh, hd),    p011 = xf(-hw, hh, hd);
+
+            const tris = [];
+            const edges = [];
+            pushQuad(tris, edges, p011, p001, p101, p111, false); // Front
+            pushQuad(tris, edges, p110, p100, p000, p010, false); // Back
+            pushQuad(tris, edges, p111, p101, p100, p110, false); // Right
+            pushQuad(tris, edges, p010, p000, p001, p011, false); // Left
+            pushQuad(tris, edges, p010, p011, p111, p110, false); // Top
+            pushQuad(tris, edges, p001, p000, p100, p101, false); // Bottom
+            return { tris, edges };
+        }
+
+        /* --- Cylinder --- */
+        function createCylinderGeometry(rTop, rBot, h, cx, cy, cz, seg) {
+            const tris = [];
+            const edges = [];
+            const yTop = cy + h / 2, yBot = cy - h / 2;
+            const topCenter = [cx, yTop, cz], botCenter = [cx, yBot, cz];
+            const topRing = [], botRing = [];
+            for (let i = 0; i <= seg; i++) {
+                const th = (i / seg) * Math.PI * 2;
+                const s = Math.sin(th), c = Math.cos(th);
+                topRing.push([cx + s * rTop, yTop, cz + c * rTop]);
+                botRing.push([cx + s * rBot, yBot, cz + c * rBot]);
+            }
+            for (let i = 0; i < seg; i++) {
+                const t0 = topRing[i], t1 = topRing[i + 1];
+                const b0 = botRing[i], b1 = botRing[i + 1];
+                if (rTop > 0.001) {
+                    tris.push([t0, b0, b1], [t0, b1, t1]);
+                    tris.push([topCenter, t0, t1]);
+                    edges.push([t0, t1]);
+                } else {
+                    tris.push([topCenter, b0, b1]);
+                }
+                tris.push([botCenter, b1, b0]);
+                edges.push([b0, b1]);
+                if (i % 4 === 0) edges.push([rTop > 0.001 ? t0 : topCenter, b0]);
+            }
+            return { tris, edges };
+        }
+
+        /* --- Studio Floor Disc --- */
+        function createFloorDisc(radius, y, seg) {
+            const tris = [];
+            const center = [0, y, 0];
+            for (let i = 0; i < seg; i++) {
+                const a0 = (i / seg) * Math.PI * 2;
+                const a1 = ((i + 1) / seg) * Math.PI * 2;
+                const p0 = [Math.sin(a0) * radius, y, Math.cos(a0) * radius];
+                const p1 = [Math.sin(a1) * radius, y, Math.cos(a1) * radius];
+                tris.push([center, p0, p1]);
+            }
+            return buildMeshData(tris, [], false);
+        }
+
+        function createSubjectMesh(type) {
+            if (type === 'planar-head') return { mesh: createHeadGeometry(false), floorY: -1.52, targetY: -0.14 };
+            if (type === 'smooth-head') return { mesh: createHeadGeometry(true),  floorY: -1.52, targetY: -0.14 };
+            if (type === 'sphere') {
+                const g = createSphereGeometry(1.02, 0, 0.02, 0, 42, 28);
+                return { mesh: buildMeshData(g.tris, g.edges, true), floorY: -1.0, targetY: 0.0 };
+            }
+            if (type === 'cube') {
+                const g = createBoxGeometry(1.52, 1.52, 1.52, 0, -0.24, 0, 26);
+                return { mesh: buildMeshData(g.tris, g.edges, false), floorY: -1.0, targetY: -0.22 };
+            }
+            if (type === 'cylinder') {
+                const g = createCylinderGeometry(0.76, 0.76, 1.92, 0, -0.04, 0, 44);
+                return { mesh: buildMeshData(g.tris, g.edges, false), floorY: -1.0, targetY: -0.04, smoothSide: true };
+            }
+            if (type === 'cone') {
+                const g = createCylinderGeometry(0.0, 0.92, 2.05, 0, 0.025, 0, 44);
+                return { mesh: buildMeshData(g.tris, g.edges, true), floorY: -1.0, targetY: -0.08 };
+            }
+            // Still Life Trio: Cube + Cylinder + Sphere interacting with cast shadows
+            const box = createBoxGeometry(1.06, 1.06, 1.06, -0.78, -0.47, -0.32, 22);
+            const cyl = createCylinderGeometry(0.46, 0.46, 1.72, 0.78, -0.14, -0.36, 36);
+            const sph = createSphereGeometry(0.56, 0.06, -0.44, 0.66, 32, 22);
+            const mBox = buildMeshData(box.tris, box.edges, false);
+            const mCyl = buildMeshData(cyl.tris, cyl.edges, true);
+            const mSph = buildMeshData(sph.tris, sph.edges, true);
+            return { mesh: mergeMeshes([mBox, mCyl, mSph]), floorY: -1.0, targetY: -0.28 };
+        }
+
+        function mergeMeshes(list) {
+            let totalVerts = 0, totalEdges = 0;
+            for (const m of list) { totalVerts += m.vertexCount; totalEdges += m.edgeVertexCount; }
+            const positions = new Float32Array(totalVerts * 3);
+            const normals = new Float32Array(totalVerts * 3);
+            const geoNormals = new Float32Array(totalVerts * 3);
+            const edgePositions = new Float32Array(totalEdges * 3);
+            let vOff = 0, eOff = 0;
+            for (const m of list) {
+                positions.set(m.positions, vOff);
+                normals.set(m.normals, vOff);
+                geoNormals.set(m.geoNormals, vOff);
+                edgePositions.set(m.edgePositions, eOff);
+                vOff += m.positions.length;
+                eOff += m.edgePositions.length;
+            }
+            return { positions, normals, geoNormals, vertexCount: totalVerts, edgePositions, edgeVertexCount: totalEdges };
+        }
+
+        // Smooth curved side with crisp flat caps for standalone cylinder
+        function createCrispCylinder(r, h, seg) {
+            const sideTris = [], capTris = [], edges = [];
+            const yTop = -1.0 + h, yBot = -1.0;
+            const topC = [0, yTop, 0], botC = [0, yBot, 0];
+            const topR = [], botR = [];
+            for (let i = 0; i <= seg; i++) {
+                const th = (i / seg) * Math.PI * 2;
+                const s = Math.sin(th), c = Math.cos(th);
+                topR.push([s * r, yTop, c * r]);
+                botR.push([s * r, yBot, c * r]);
+            }
+            for (let i = 0; i < seg; i++) {
+                const t0 = topR[i], t1 = topR[i + 1], b0 = botR[i], b1 = botR[i + 1];
+                sideTris.push([t0, b0, b1], [t0, b1, t1]);
+                capTris.push([topC, t0, t1], [botC, b1, b0]);
+                edges.push([t0, t1], [b0, b1]);
+                if (i % 4 === 0) edges.push([t0, b0]);
+            }
+            return mergeMeshes([
+                buildMeshData(sideTris, edges, true),
+                buildMeshData(capTris, [], false)
+            ]);
+        }
+
+        /* =====================================================================
+           4. WEBGL1 ENGINE WITH REAL-TIME RGBA-PACKED PCF SHADOW MAPPING
+        ===================================================================== */
+        const glCanvas = document.getElementById('gl-canvas');
+        const hudCanvas = document.getElementById('hud-canvas');
+        const hudCtx = hudCanvas.getContext('2d');
+        const gl = glCanvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true, alpha: false });
+
+        if (!gl) {
+            document.getElementById('webgl-fallback').style.display = 'flex';
+            return;
+        }
+
+        function compileShader(type, src) {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+                console.error(gl.getShaderInfoLog(sh));
+            }
+            return sh;
+        }
+
+        function createProgram(vsSrc, fsSrc) {
+            const p = gl.createProgram();
+            gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+            gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+            gl.linkProgram(p);
+            if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+                console.error(gl.getProgramInfoLog(p));
+            }
+            return p;
+        }
+
+        /* --- Shadow Map Program (Pass 1) --- */
+        const shadowVS = `
+            attribute vec3 aPos;
+            uniform mat4 uLightVP;
+            void main() {
+                gl_Position = uLightVP * vec4(aPos, 1.0);
+            }
+        `;
+        const shadowFS = `
+            precision highp float;
+            vec4 packDepth(float depth) {
+                float d = clamp(depth, 0.0, 0.99999);
+                const vec4 bitShift = vec4(16777216.0, 65536.0, 256.0, 1.0);
+                const vec4 bitMask  = vec4(0.0, 1.0 / 256.0, 1.0 / 256.0, 1.0 / 256.0);
+                vec4 comp = fract(d * bitShift);
+                comp -= comp.xxyz * bitMask;
+                return comp;
+            }
+            void main() {
+                gl_FragColor = packDepth(gl_FragCoord.z);
+            }
+        `;
+
+        /* --- Main Studio Lighting Program (Pass 2) --- */
+        const mainVS = `
+            attribute vec3 aPos;
+            attribute vec3 aNor;
+            attribute vec3 aGeoNor;
+            uniform mat4 uVP;
+            uniform mat4 uLightVP;
+            varying vec3 vWorldPos;
+            varying vec3 vNor;
+            varying vec3 vGeoNor;
+            varying vec4 vShadowCoord;
+            void main() {
+                vWorldPos = aPos;
+                vNor = aNor;
+                vGeoNor = aGeoNor;
+                // Normal-offset shadow bias prevents acne & keeps Rembrandt nose shadows crisp
+                vec3 offsetPos = aPos + aGeoNor * 0.018;
+                vShadowCoord = uLightVP * vec4(offsetPos, 1.0);
+                gl_Position = uVP * vec4(aPos, 1.0);
+            }
+        `;
+
+        const mainFS = `
+            precision highp float;
+            varying vec3 vWorldPos;
+            varying vec3 vNor;
+            varying vec3 vGeoNor;
+            varying vec4 vShadowCoord;
+
+            uniform sampler2D uShadowMap;
+            uniform vec3 uCamPos;
+            uniform vec3 uBaseColor;
+            uniform vec3 uBgColor;
+            uniform float uIsFloor;
+            uniform float uFloorY;
+
+            uniform vec3 uKeyDir;
+            uniform vec3 uKeyColor;
+            uniform float uKeyInt;
+
+            uniform vec3 uRimDir;
+            uniform vec3 uRimColor;
+            uniform float uRimInt;
+
+            uniform vec3 uSkyColor;
+            uniform float uAmbInt;
+            uniform float uBounceInt;
+
+            uniform float uSpecStrength;
+            uniform float uShininess;
+            uniform float uUseShadows;
+            uniform float uGrayscale;
+            uniform float uValueSteps;
+
+            float unpackDepth(vec4 rgbaDepth) {
+                const vec4 bitShift = vec4(1.0 / 16777216.0, 1.0 / 65536.0, 1.0 / 256.0, 1.0);
+                return dot(rgbaDepth, bitShift);
+            }
+
+            float computeShadow(vec4 sc, float ndotl) {
+                if (uUseShadows < 0.5) return 1.0;
+                vec3 proj = sc.xyz / sc.w;
+                proj = proj * 0.5 + 0.5;
+                if (proj.x < 0.01 || proj.x > 0.99 || proj.y < 0.01 || proj.y > 0.99 || proj.z > 0.999) {
+                    return 1.0;
+                }
+                float bias = max(0.0022 * (1.0 - max(ndotl, 0.0)), 0.0008);
+                float texel = 1.0 / 1024.0;
+                float lit = 0.0;
+                for (int x = -1; x <= 1; x++) {
+                    for (int y = -1; y <= 1; y++) {
+                        float d = unpackDepth(texture2D(uShadowMap, proj.xy + vec2(float(x), float(y)) * texel * 1.45));
+                        lit += (proj.z - bias <= d) ? 1.0 : 0.0;
+                    }
+                }
+                return lit / 9.0;
+            }
+
+            void main() {
+                vec3 N = normalize(vNor);
+                vec3 V = normalize(uCamPos - vWorldPos);
+                vec3 L = normalize(uKeyDir);
+
+                float ndotl = max(dot(N, L), 0.0);
+                float shadow = computeShadow(vShadowCoord, ndotl);
+
+                // Direct Key diffuse
+                vec3 keyDiff = uKeyColor * uKeyInt * ndotl * shadow;
+
+                // Subtle Blinn-Phong specular highlight
+                vec3 H = normalize(L + V);
+                float spec = pow(max(dot(N, H), 0.0), uShininess) * uSpecStrength * uKeyInt * shadow;
+                if (ndotl <= 0.001 || uIsFloor > 0.5) spec = 0.0;
+
+                // Hemisphere Sky Ambient + Warm Ground Reflected Bounce
+                float upFactor = N.y * 0.5 + 0.5;
+                vec3 skyFill = uSkyColor * uAmbInt * (0.35 + 0.65 * upFactor);
+                vec3 warmBounceTint = mix(vec3(0.95, 0.78, 0.62), uKeyColor, 0.45);
+                float downFactor = clamp(-N.y * 0.65 + 0.35, 0.0, 1.0);
+                float heightFade = clamp(1.0 - (vWorldPos.y - uFloorY) * 0.22, 0.25, 1.0);
+                vec3 bounceFill = warmBounceTint * uBounceInt * downFactor * heightFade * (0.45 + 0.55 * (1.0 - ndotl * shadow));
+
+                // Rim / Kicker Light (with Fresnel boost on grazing edges)
+                vec3 R = normalize(uRimDir);
+                float rimDiff = max(dot(N, R), 0.0);
+                float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
+                vec3 rimContrib = uRimColor * uRimInt * rimDiff * (0.45 + 0.85 * fresnel);
+                if (uIsFloor > 0.5) rimContrib *= 0.15;
+
+                vec3 albedo = uBaseColor;
+                vec3 linearCol = albedo * (keyDiff + skyFill + bounceFill + rimContrib) + uKeyColor * spec;
+
+                // Subtle contact darkening near floor
+                if (uIsFloor > 0.5) {
+                    float dist = length(vWorldPos.xz);
+                    float edgeFade = smoothstep(3.8, 1.55, dist);
+                    // Gentle soft tone on floor
+                    vec3 floorTone = linearCol / (linearCol + vec3(0.85));
+                    floorTone = pow(clamp(floorTone, 0.0, 1.0), vec3(1.0 / 2.1));
+                    vec3 finalFloor = mix(uBgColor, floorTone, edgeFade);
+                    if (uGrayscale > 0.5) {
+                        float g = dot(finalFloor, vec3(0.2126, 0.7152, 0.0722));
+                        finalFloor = vec3(g);
+                    }
+                    gl_FragColor = vec4(finalFloor, 1.0);
+                    return;
+                }
+
+                // Filmic-inspired soft shoulder tone map so highlights stay sculptural
+                vec3 col = linearCol / (linearCol + vec3(0.72));
+                col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.05));
+
+                float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+
+                if (uValueSteps > 1.5) {
+                    float q;
+                    if (uValueSteps < 2.5) {
+                        // Crisp 2-Value Notan (Light family vs Shadow family)
+                        q = lum >= 0.42 ? 0.94 : 0.08;
+                    } else if (uValueSteps < 3.5) {
+                        // 3-Value Study: Shadow / Midtone / Light
+                        if (lum < 0.30) q = 0.12;
+                        else if (lum < 0.62) q = 0.52;
+                        else q = 0.92;
+                    } else {
+                        // 5-Value Study
+                        q = floor(clamp(lum, 0.0, 0.999) * 5.0) / 4.0;
+                        q = mix(0.08, 0.94, q);
+                    }
+                    if (uGrayscale > 0.5 || uValueSteps < 2.5) {
+                        col = vec3(q);
+                    } else {
+                        col = col * (q / max(lum, 0.001));
+                    }
+                } else if (uGrayscale > 0.5) {
+                    col = vec3(lum);
+                }
+
+                gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+            }
+        `;
+
+        /* --- Wireframe / Structural Plane Edges Program --- */
+        const wireVS = `
+            attribute vec3 aPos;
+            uniform mat4 uVP;
+            void main() {
+                gl_Position = uVP * vec4(aPos, 1.0);
+            }
+        `;
+        const wireFS = `
+            precision mediump float;
+            uniform vec4 uColor;
+            void main() {
+                gl_FragColor = uColor;
+            }
+        `;
+
+        const shadowProg = createProgram(shadowVS, shadowFS);
+        const mainProg   = createProgram(mainVS, mainFS);
+        const wireProg   = createProgram(wireVS, wireFS);
+
+        const sLoc = {
+            aPos: gl.getAttribLocation(shadowProg, 'aPos'),
+            uLightVP: gl.getUniformLocation(shadowProg, 'uLightVP')
+        };
+
+        const mLoc = {
+            aPos: gl.getAttribLocation(mainProg, 'aPos'),
+            aNor: gl.getAttribLocation(mainProg, 'aNor'),
+            aGeoNor: gl.getAttribLocation(mainProg, 'aGeoNor'),
+            uVP: gl.getUniformLocation(mainProg, 'uVP'),
+            uLightVP: gl.getUniformLocation(mainProg, 'uLightVP'),
+            uShadowMap: gl.getUniformLocation(mainProg, 'uShadowMap'),
+            uCamPos: gl.getUniformLocation(mainProg, 'uCamPos'),
+            uBaseColor: gl.getUniformLocation(mainProg, 'uBaseColor'),
+            uBgColor: gl.getUniformLocation(mainProg, 'uBgColor'),
+            uIsFloor: gl.getUniformLocation(mainProg, 'uIsFloor'),
+            uFloorY: gl.getUniformLocation(mainProg, 'uFloorY'),
+            uKeyDir: gl.getUniformLocation(mainProg, 'uKeyDir'),
+            uKeyColor: gl.getUniformLocation(mainProg, 'uKeyColor'),
+            uKeyInt: gl.getUniformLocation(mainProg, 'uKeyInt'),
+            uRimDir: gl.getUniformLocation(mainProg, 'uRimDir'),
+            uRimColor: gl.getUniformLocation(mainProg, 'uRimColor'),
+            uRimInt: gl.getUniformLocation(mainProg, 'uRimInt'),
+            uSkyColor: gl.getUniformLocation(mainProg, 'uSkyColor'),
+            uAmbInt: gl.getUniformLocation(mainProg, 'uAmbInt'),
+            uBounceInt: gl.getUniformLocation(mainProg, 'uBounceInt'),
+            uSpecStrength: gl.getUniformLocation(mainProg, 'uSpecStrength'),
+            uShininess: gl.getUniformLocation(mainProg, 'uShininess'),
+            uUseShadows: gl.getUniformLocation(mainProg, 'uUseShadows'),
+            uGrayscale: gl.getUniformLocation(mainProg, 'uGrayscale'),
+            uValueSteps: gl.getUniformLocation(mainProg, 'uValueSteps')
+        };
+
+        const wLoc = {
+            aPos: gl.getAttribLocation(wireProg, 'aPos'),
+            uVP: gl.getUniformLocation(wireProg, 'uVP'),
+            uColor: gl.getUniformLocation(wireProg, 'uColor')
+        };
+
+        /* --- Create 1024x1024 Shadow Framebuffer --- */
+        const SHADOW_SIZE = 1024;
+        const shadowTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SHADOW_SIZE, SHADOW_SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        const shadowDepthRB = gl.createRenderbuffer();
+        gl.bindRenderbuffer(gl.RENDERBUFFER, shadowDepthRB);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, SHADOW_SIZE, SHADOW_SIZE);
+
+        const shadowFBO = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFBO);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, shadowTex, 0);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, shadowDepthRB);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+        /* --- Upload & Cache Subject GPU Buffers --- */
+        const meshCache = {};
+        const floorCache = {};
+
+        function uploadMesh(data) {
+            const posBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, data.positions, gl.STATIC_DRAW);
+
+            const norBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, norBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, data.normals, gl.STATIC_DRAW);
+
+            const geoBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, geoBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, data.geoNormals, gl.STATIC_DRAW);
+
+            const edgeBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, data.edgePositions, gl.STATIC_DRAW);
+
+            return {
+                posBuf, norBuf, geoBuf, edgeBuf,
+                vertexCount: data.vertexCount,
+                edgeVertexCount: data.edgeVertexCount
+            };
+        }
+
+        function getSubjectAsset(type) {
+            if (!meshCache[type]) {
+                let raw;
+                if (type === 'cylinder') {
+                    raw = { mesh: createCrispCylinder(0.76, 1.92, 48), floorY: -1.0, targetY: -0.04 };
+                } else {
+                    raw = createSubjectMesh(type);
+                }
+                meshCache[type] = {
+                    gpu: uploadMesh(raw.mesh),
+                    floorY: raw.floorY,
+                    targetY: raw.targetY
+                };
+            }
+            const asset = meshCache[type];
+            const fk = String(asset.floorY);
+            if (!floorCache[fk]) {
+                floorCache[fk] = uploadMesh(createFloorDisc(4.2, asset.floorY, 48));
+            }
+            return { subject: asset.gpu, floor: floorCache[fk], floorY: asset.floorY, targetY: asset.targetY };
+        }
+
+        /* =====================================================================
+           5. RENDERING & INTERACTIVE 2D LIGHT GIZMO HUD
+        ===================================================================== */
+        let lastKeyHandle = null;
+        let lastVP = null;
+        let lastTarget = [0, -0.14, 0];
+
+        function resizeCanvases() {
+            const wrap = document.getElementById('viewport-wrap');
+            const rect = wrap.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(1, Math.round(rect.width * dpr));
+            const h = Math.max(1, Math.round(rect.height * dpr));
+            if (glCanvas.width !== w || glCanvas.height !== h) {
+                glCanvas.width = w;
+                glCanvas.height = h;
+                hudCanvas.width = w;
+                hudCanvas.height = h;
+            }
+        }
+
+        function bindMainBuffers(gpu) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, gpu.posBuf);
+            gl.enableVertexAttribArray(mLoc.aPos);
+            gl.vertexAttribPointer(mLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, gpu.norBuf);
+            gl.enableVertexAttribArray(mLoc.aNor);
+            gl.vertexAttribPointer(mLoc.aNor, 3, gl.FLOAT, false, 0, 0);
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, gpu.geoBuf);
+            gl.enableVertexAttribArray(mLoc.aGeoNor);
+            gl.vertexAttribPointer(mLoc.aGeoNor, 3, gl.FLOAT, false, 0, 0);
+        }
+
+        function render(hideGizmoForExport) {
+            resizeCanvases();
+            const w = glCanvas.width;
+            const h = glCanvas.height;
+
+            const asset = getSubjectAsset(state.subject);
+            const target = [0, asset.targetY, 0];
+            lastTarget = target;
+
+            const keyDir = anglesToDir(state.keyAz, state.keyEl);
+            const rimDir = anglesToDir(state.rimAz, state.rimEl);
+
+            // Light View-Projection for Shadow Map
+            const lightPos = [
+                target[0] + keyDir[0] * 6.0,
+                target[1] + keyDir[1] * 6.0,
+                target[2] + keyDir[2] * 6.0
+            ];
+            const lightView = mat4LookAt(lightPos, target, [0, 1, 0]);
+            const lightProj = mat4Ortho(-2.6, 2.6, -2.6, 2.6, 1.0, 13.0);
+            const lightVP = mat4Multiply(lightProj, lightView);
+
+            // --- PASS 1: Render Depth into Shadow Map ---
+            if (state.shadows && state.keyInt > 0) {
+                gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFBO);
+                gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
+                gl.enable(gl.DEPTH_TEST);
+                gl.disable(gl.CULL_FACE);
+                gl.clearColor(1, 1, 1, 1);
+                gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+                gl.useProgram(shadowProg);
+                gl.uniformMatrix4fv(sLoc.uLightVP, false, lightVP);
+
+                gl.bindBuffer(gl.ARRAY_BUFFER, asset.subject.posBuf);
+                gl.enableVertexAttribArray(sLoc.aPos);
+                gl.vertexAttribPointer(sLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+                gl.drawArrays(gl.TRIANGLES, 0, asset.subject.vertexCount);
+
+                gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            }
+
+            // --- PASS 2: Render Lit Scene ---
+            const bd = BACKDROPS[state.backdrop] || BACKDROPS.dark;
+            const bgCol = state.grayscale
+                ? (() => { const g = bd.bg[0] * 0.2126 + bd.bg[1] * 0.7152 + bd.bg[2] * 0.0722; return [g, g, g]; })()
+                : bd.bg;
+
+            gl.viewport(0, 0, w, h);
+            gl.enable(gl.DEPTH_TEST);
+            gl.enable(gl.CULL_FACE);
+            gl.cullFace(gl.BACK);
+            gl.clearColor(bgCol[0], bgCol[1], bgCol[2], 1.0);
+            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+            const camDir = anglesToDir(state.camYaw, state.camPitch);
+            const camPos = [
+                target[0] + camDir[0] * state.camDist,
+                target[1] + camDir[1] * state.camDist,
+                target[2] + camDir[2] * state.camDist
+            ];
+            const view = mat4LookAt(camPos, target, [0, 1, 0]);
+            const proj = mat4Perspective(34 * DEG, w / h, 0.2, 40.0);
+            const vp = mat4Multiply(proj, view);
+            lastVP = vp;
+
+            gl.useProgram(mainProg);
+            gl.uniformMatrix4fv(mLoc.uVP, false, vp);
+            gl.uniformMatrix4fv(mLoc.uLightVP, false, lightVP);
+            gl.uniform3fv(mLoc.uCamPos, camPos);
+            gl.uniform3fv(mLoc.uBgColor, bgCol);
+            gl.uniform1f(mLoc.uFloorY, asset.floorY);
+
+            const keyRgb = kelvinToRgb(state.keyK);
+            const rimRgb = kelvinToRgb(state.rimK);
+            const skyRgb = kelvinToRgb(state.skyK);
+            const baseRgb = hexToRgb01(state.baseHex) || [0.925, 0.910, 0.878];
+            const mat = MATERIALS[state.material] || MATERIALS.plaster;
+
+            gl.uniform3fv(mLoc.uKeyDir, keyDir);
+            gl.uniform3fv(mLoc.uKeyColor, keyRgb);
+            gl.uniform1f(mLoc.uKeyInt, state.keyInt / 100);
+
+            gl.uniform3fv(mLoc.uRimDir, rimDir);
+            gl.uniform3fv(mLoc.uRimColor, rimRgb);
+            gl.uniform1f(mLoc.uRimInt, state.rimOn ? state.rimInt / 100 : 0.0);
+
+            gl.uniform3fv(mLoc.uSkyColor, skyRgb);
+            gl.uniform1f(mLoc.uAmbInt, state.ambInt / 100);
+            gl.uniform1f(mLoc.uBounceInt, state.bounceInt / 100);
+
+            gl.uniform1f(mLoc.uSpecStrength, mat.specStrength);
+            gl.uniform1f(mLoc.uShininess, mat.shininess);
+            gl.uniform1f(mLoc.uUseShadows, state.shadows ? 1.0 : 0.0);
+            gl.uniform1f(mLoc.uGrayscale, state.grayscale ? 1.0 : 0.0);
+            gl.uniform1f(mLoc.uValueSteps, state.valueSteps);
+
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+            gl.uniform1i(mLoc.uShadowMap, 0);
+
+            // Draw Subject (with polygon offset when wireframe edges are enabled)
+            if (state.wireframe) {
+                gl.enable(gl.POLYGON_OFFSET_FILL);
+                gl.polygonOffset(1.0, 1.0);
+            }
+            gl.uniform1f(mLoc.uIsFloor, 0.0);
+            gl.uniform3fv(mLoc.uBaseColor, baseRgb);
+            bindMainBuffers(asset.subject);
+            gl.drawArrays(gl.TRIANGLES, 0, asset.subject.vertexCount);
+            if (state.wireframe) {
+                gl.disable(gl.POLYGON_OFFSET_FILL);
+            }
+
+            // Draw Floor Disc (receives cast shadow from subject)
+            gl.uniform1f(mLoc.uIsFloor, 1.0);
+            gl.uniform3fv(mLoc.uBaseColor, bd.floor);
+            bindMainBuffers(asset.floor);
+            gl.drawArrays(gl.TRIANGLES, 0, asset.floor.vertexCount);
+
+            // Draw Optional Structural Plane Lines
+            if (state.wireframe && asset.subject.edgeVertexCount > 0) {
+                gl.enable(gl.BLEND);
+                gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+                gl.useProgram(wireProg);
+                gl.uniformMatrix4fv(wLoc.uVP, false, vp);
+                const lineDark = state.backdrop === 'light' || (state.valueSteps === 2);
+                gl.uniform4f(wLoc.uColor, lineDark ? 0.1 : 0.1, lineDark ? 0.1 : 0.1, lineDark ? 0.12 : 0.12, 0.34);
+                gl.bindBuffer(gl.ARRAY_BUFFER, asset.subject.edgeBuf);
+                gl.enableVertexAttribArray(wLoc.aPos);
+                gl.vertexAttribPointer(wLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+                gl.drawArrays(gl.LINES, 0, asset.subject.edgeVertexCount);
+                gl.disable(gl.BLEND);
+            }
+
+            // --- PASS 3: 2D HUD Light Gizmo Overlay ---
+            drawHud(w, h, vp, target, keyDir, rimDir, keyRgb, rimRgb, hideGizmoForExport);
+        }
+
+        function drawHud(w, h, vp, target, keyDir, rimDir, keyRgb, rimRgb, hide) {
+            hudCtx.clearRect(0, 0, w, h);
+            lastKeyHandle = null;
+            if (hide || !state.gizmo) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const center2D = projectToScreen(target, vp, w, h);
+
+            // Rim light indicator (subtle smaller diamond)
+            if (state.rimOn && state.rimInt > 0) {
+                const rimWorld = [
+                    target[0] + rimDir[0] * 1.95,
+                    target[1] + rimDir[1] * 1.95,
+                    target[2] + rimDir[2] * 1.95
+                ];
+                const rp = projectToScreen(rimWorld, vp, w, h);
+                if (rp) {
+                    const rSize = 6.5 * dpr;
+                    hudCtx.save();
+                    hudCtx.fillStyle = rgbToCss(rimRgb);
+                    hudCtx.strokeStyle = 'rgba(29,29,31,0.85)';
+                    hudCtx.lineWidth = 1.6 * dpr;
+                    hudCtx.beginPath();
+                    hudCtx.moveTo(rp.x, rp.y - rSize);
+                    hudCtx.lineTo(rp.x + rSize, rp.y);
+                    hudCtx.lineTo(rp.x, rp.y + rSize);
+                    hudCtx.lineTo(rp.x - rSize, rp.y);
+                    hudCtx.closePath();
+                    hudCtx.fill();
+                    hudCtx.stroke();
+                    hudCtx.restore();
+                }
+            }
+
+            // Draggable Key Light Sun Orb + Ray
+            const keyWorld = [
+                target[0] + keyDir[0] * 1.95,
+                target[1] + keyDir[1] * 1.95,
+                target[2] + keyDir[2] * 1.95
+            ];
+            const kp = projectToScreen(keyWorld, vp, w, h);
+            if (!kp) return;
+
+            const pad = 26 * dpr;
+            const hx = clamp(kp.x, pad, w - pad);
+            const hy = clamp(kp.y, pad + 36 * dpr, h - pad);
+            lastKeyHandle = { x: hx / dpr, y: hy / dpr };
+
+            hudCtx.save();
+            // Dashed light direction ray toward subject
+            if (center2D) {
+                hudCtx.strokeStyle = state.backdrop === 'light' ? 'rgba(29,29,31,0.35)' : 'rgba(255,255,255,0.42)';
+                hudCtx.lineWidth = 1.4 * dpr;
+                hudCtx.setLineDash([5 * dpr, 5 * dpr]);
+                hudCtx.beginPath();
+                hudCtx.moveTo(hx, hy);
+                hudCtx.lineTo(hx + (center2D.x - hx) * 0.42, hy + (center2D.y - hy) * 0.42);
+                hudCtx.stroke();
+                hudCtx.setLineDash([]);
+            }
+
+            // Outer ring
+            const radius = 12 * dpr;
+            hudCtx.beginPath();
+            hudCtx.arc(hx, hy, radius + 4 * dpr, 0, Math.PI * 2);
+            hudCtx.strokeStyle = state.backdrop === 'light' ? 'rgba(29,29,31,0.45)' : 'rgba(255,255,255,0.55)';
+            hudCtx.lineWidth = 1.5 * dpr;
+            hudCtx.stroke();
+
+            // Key orb fill
+            hudCtx.beginPath();
+            hudCtx.arc(hx, hy, radius, 0, Math.PI * 2);
+            hudCtx.fillStyle = rgbToCss(keyRgb);
+            hudCtx.fill();
+            hudCtx.strokeStyle = '#1D1D1F';
+            hudCtx.lineWidth = 2 * dpr;
+            hudCtx.stroke();
+
+            // Crisp "KEY" label pill
+            hudCtx.font = `600 ${10 * dpr}px Inter, sans-serif`;
+            const label = 'KEY';
+            const tw = hudCtx.measureText(label).width;
+            const bx = hx - tw / 2 - 5 * dpr;
+            const by = hy + radius + 7 * dpr;
+            hudCtx.fillStyle = '#1D1D1F';
+            hudCtx.fillRect(bx, by, tw + 10 * dpr, 15 * dpr);
+            hudCtx.fillStyle = '#FFFFFF';
+            hudCtx.textAlign = 'center';
+            hudCtx.textBaseline = 'middle';
+            hudCtx.fillText(label, hx, by + 7.8 * dpr);
+            hudCtx.restore();
+        }
+
+        /* =====================================================================
+           6. POINTER INTERACTION (ORBIT CAMERA + DIRECT LIGHT DRAG + ZOOM)
+        ===================================================================== */
+        let activeDrag = null; // 'orbit' | 'light'
+        let lastPtr = { x: 0, y: 0 };
+        const activePointers = new Map();
+        let lastPinchDist = null;
+
+        function isNearKeyHandle(clientX, clientY) {
+            if (!lastKeyHandle || !state.gizmo) return false;
+            const rect = hudCanvas.getBoundingClientRect();
+            const px = clientX - rect.left;
+            const py = clientY - rect.top;
+            return Math.hypot(px - lastKeyHandle.x, py - lastKeyHandle.y) <= 28;
+        }
+
+        hudCanvas.addEventListener('pointerdown', (e) => {
+            hudCanvas.setPointerCapture(e.pointerId);
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activePointers.size === 2) {
+                const pts = Array.from(activePointers.values());
+                lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                activeDrag = null;
+                return;
+            }
+
+            if (state.dragMode === 'light' || e.shiftKey || isNearKeyHandle(e.clientX, e.clientY)) {
+                activeDrag = 'light';
+            } else {
+                activeDrag = 'orbit';
+            }
+            lastPtr = { x: e.clientX, y: e.clientY };
+            hudCanvas.classList.add('is-dragging');
+        });
+
+        hudCanvas.addEventListener('pointermove', (e) => {
+            if (activePointers.has(e.pointerId)) {
+                activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            }
+
+            if (activePointers.size === 2) {
+                const pts = Array.from(activePointers.values());
+                const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                if (lastPinchDist !== null) {
+                    const delta = (lastPinchDist - dist) * 0.012;
+                    state.camDist = clamp(state.camDist + delta, 2.6, 8.2);
+                    render();
+                }
+                lastPinchDist = dist;
+                return;
+            }
+
+            if (!activeDrag) {
+                hudCanvas.classList.toggle('is-light-hover', isNearKeyHandle(e.clientX, e.clientY));
+                return;
+            }
+
+            const dx = e.clientX - lastPtr.x;
+            const dy = e.clientY - lastPtr.y;
+            lastPtr = { x: e.clientX, y: e.clientY };
+
+            if (activeDrag === 'orbit') {
+                state.camYaw = ((state.camYaw - dx * 0.55 + 540) % 360) - 180;
+                state.camPitch = clamp(state.camPitch + dy * 0.45, -62, 78);
+                state.camPreset = '';
+                syncUI();
+                render();
+            } else if (activeDrag === 'light') {
+                state.keyAz = Math.round(((state.keyAz + dx * 0.65 + 540) % 360) - 180);
+                state.keyEl = Math.round(clamp(state.keyEl - dy * 0.55, -70, 85));
+                state.preset = '';
+                syncUI();
+                render();
+            }
+        });
+
+        function endPointer(e) {
+            activePointers.delete(e.pointerId);
+            if (activePointers.size < 2) lastPinchDist = null;
+            if (activePointers.size === 0) {
+                activeDrag = null;
+                hudCanvas.classList.remove('is-dragging');
+                saveState();
+            }
+        }
+        hudCanvas.addEventListener('pointerup', endPointer);
+        hudCanvas.addEventListener('pointercancel', endPointer);
+
+        hudCanvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            state.camDist = clamp(state.camDist + e.deltaY * 0.0035, 2.6, 8.2);
+            render();
+        }, { passive: false });
+
+        /* =====================================================================
+           7. UI BINDINGS, PERSISTENCE & PNG EXPORT
+        ===================================================================== */
+        const els = {
+            modeOrbit: document.getElementById('mode-orbit-btn'),
+            modeLight: document.getElementById('mode-light-btn'),
+            vpGray: document.getElementById('vp-grayscale-btn'),
+            vpEdges: document.getElementById('vp-edges-btn'),
+            stageStats: document.getElementById('stage-stats'),
+            subjectMeta: document.getElementById('subject-meta'),
+            presetMeta: document.getElementById('preset-meta'),
+            keyMeta: document.getElementById('key-meta'),
+            valueMeta: document.getElementById('value-meta'),
+            matMeta: document.getElementById('mat-meta'),
+            camMeta: document.getElementById('cam-meta'),
+
+            keyAz: document.getElementById('key-az'),
+            keyEl: document.getElementById('key-el'),
+            keyInt: document.getElementById('key-int'),
+            keyK: document.getElementById('key-k'),
+            keyAzVal: document.getElementById('key-az-val'),
+            keyElVal: document.getElementById('key-el-val'),
+            keyIntVal: document.getElementById('key-int-val'),
+            keyKVal: document.getElementById('key-k-val'),
+            keyKDot: document.getElementById('key-k-dot'),
+
+            ambInt: document.getElementById('amb-int'),
+            ambVal: document.getElementById('amb-val'),
+            skyK: document.getElementById('sky-k'),
+            skyKVal: document.getElementById('sky-k-val'),
+            skyKDot: document.getElementById('sky-k-dot'),
+            bounceInt: document.getElementById('bounce-int'),
+            bounceVal: document.getElementById('bounce-val'),
+
+            rimToggle: document.getElementById('rim-toggle-btn'),
+            rimControls: document.getElementById('rim-controls'),
+            rimAz: document.getElementById('rim-az'),
+            rimAzVal: document.getElementById('rim-az-val'),
+            rimInt: document.getElementById('rim-int'),
+            rimIntVal: document.getElementById('rim-int-val'),
+            rimK: document.getElementById('rim-k'),
+            rimKVal: document.getElementById('rim-k-val'),
+            rimKDot: document.getElementById('rim-k-dot'),
+
+            toggleShadows: document.getElementById('toggle-shadows-btn'),
+            toggleGizmo: document.getElementById('toggle-gizmo-btn'),
+            baseHex: document.getElementById('base-hex-input'),
+            exportPng: document.getElementById('export-png-btn'),
+            resetAll: document.getElementById('reset-all-btn'),
+            toast: document.getElementById('toast')
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            els.toast.textContent = msg;
+            els.toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { els.toast.style.opacity = '0'; }, 1700);
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    state = Object.assign({}, DEFAULT_STATE, parsed);
+                }
+            } catch (e) {}
+        }
+
+        function syncUI() {
+            // Viewport pills
+            els.modeOrbit.classList.toggle('is-active', state.dragMode === 'orbit');
+            els.modeLight.classList.toggle('is-active', state.dragMode === 'light');
+            els.vpGray.classList.toggle('is-active', state.grayscale);
+            els.vpEdges.classList.toggle('is-active', state.wireframe);
+
+            // Subjects
+            document.querySelectorAll('[data-subject]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.subject === state.subject);
+            });
+            els.subjectMeta.textContent = SUBJECT_LABELS[state.subject] || 'Planar Head';
+
+            // Presets
+            document.querySelectorAll('[data-preset]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.preset === state.preset);
+            });
+            els.presetMeta.textContent = PRESETS[state.preset] ? PRESETS[state.preset].name : 'Custom';
+
+            // Key light sliders
+            els.keyAz.value = Math.round(state.keyAz);
+            els.keyEl.value = Math.round(state.keyEl);
+            els.keyInt.value = Math.round(state.keyInt);
+            els.keyK.value = Math.round(state.keyK);
+            els.keyAzVal.textContent = `${Math.round(state.keyAz)}\u00B0`;
+            els.keyElVal.textContent = `${Math.round(state.keyEl)}\u00B0`;
+            els.keyIntVal.textContent = `${Math.round(state.keyInt)}%`;
+            els.keyKVal.textContent = `${Math.round(state.keyK)}K`;
+            els.keyKDot.style.backgroundColor = rgbToCss(kelvinToRgb(state.keyK));
+            els.keyMeta.textContent = `${Math.round(state.keyAz)}\u00B0 \u00B7 ${Math.round(state.keyEl)}\u00B0`;
+
+            // Fill, Bounce & Rim
+            els.ambInt.value = Math.round(state.ambInt);
+            els.ambVal.textContent = `${Math.round(state.ambInt)}%`;
+            els.skyK.value = Math.round(state.skyK);
+            els.skyKVal.textContent = `${Math.round(state.skyK)}K`;
+            els.skyKDot.style.backgroundColor = rgbToCss(kelvinToRgb(state.skyK));
+            els.bounceInt.value = Math.round(state.bounceInt);
+            els.bounceVal.textContent = `${Math.round(state.bounceInt)}%`;
+
+            els.rimToggle.textContent = state.rimOn ? 'Rim: On' : 'Rim: Off';
+            els.rimToggle.classList.toggle('is-active', state.rimOn);
+            els.rimControls.hidden = !state.rimOn;
+            els.rimAz.value = Math.round(state.rimAz);
+            els.rimAzVal.textContent = `${Math.round(state.rimAz)}\u00B0`;
+            els.rimInt.value = Math.round(state.rimInt);
+            els.rimIntVal.textContent = `${Math.round(state.rimInt)}%`;
+            els.rimK.value = Math.round(state.rimK);
+            els.rimKVal.textContent = `${Math.round(state.rimK)}K`;
+            els.rimKDot.style.backgroundColor = rgbToCss(kelvinToRgb(state.rimK));
+
+            // Value & Study Modes
+            document.querySelectorAll('[data-steps]').forEach(btn => {
+                btn.classList.toggle('is-active', Number(btn.dataset.steps) === state.valueSteps);
+            });
+            const stepText = state.valueSteps === 0 ? 'Full Range'
+                : state.valueSteps === 2 ? '2-Val Notan'
+                : `${state.valueSteps}-Value`;
+            els.valueMeta.textContent = state.grayscale ? `${stepText} \u00B7 Gray` : stepText;
+
+            els.toggleShadows.classList.toggle('is-active', state.shadows);
+            els.toggleGizmo.classList.toggle('is-active', state.gizmo);
+
+            // Materials & Color
+            document.querySelectorAll('[data-mat]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.mat === state.material);
+            });
+            els.matMeta.textContent = (MATERIALS[state.material] || MATERIALS.plaster).name;
+
+            if (document.activeElement !== els.baseHex) {
+                els.baseHex.value = state.baseHex.toUpperCase();
+            }
+            document.querySelectorAll('.swatch-btn').forEach(sw => {
+                sw.classList.toggle('is-active', sw.dataset.color.toUpperCase() === state.baseHex.toUpperCase());
+            });
+
+            document.querySelectorAll('[data-bg]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.bg === state.backdrop);
+            });
+
+            // Camera presets
+            document.querySelectorAll('[data-cam]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.cam === state.camPreset);
+            });
+            els.camMeta.textContent = CAMERA_PRESETS[state.camPreset]
+                ? CAMERA_PRESETS[state.camPreset].name
+                : `${Math.round(state.camYaw)}\u00B0 / ${Math.round(state.camPitch)}\u00B0`;
+
+            // Bottom live stats line
+            const presetLabel = PRESETS[state.preset] ? PRESETS[state.preset].name : 'Custom Light';
+            els.stageStats.textContent =
+                `${SUBJECT_LABELS[state.subject]} \u00B7 ${presetLabel} \u00B7 Key ${Math.round(state.keyAz)}\u00B0 / ${Math.round(state.keyEl)}\u00B0 (${Math.round(state.keyK)}K)`;
+        }
+
+        function updateAndSave() {
+            syncUI();
+            render();
+            saveState();
+        }
+
+        // Viewport quick controls
+        els.modeOrbit.addEventListener('click', () => { state.dragMode = 'orbit'; updateAndSave(); });
+        els.modeLight.addEventListener('click', () => { state.dragMode = 'light'; updateAndSave(); });
+        els.vpGray.addEventListener('click', () => { state.grayscale = !state.grayscale; updateAndSave(); });
+        els.vpEdges.addEventListener('click', () => { state.wireframe = !state.wireframe; updateAndSave(); });
+
+        // Subject selection
+        document.querySelectorAll('[data-subject]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.subject = btn.dataset.subject;
+                updateAndSave();
+            });
+        });
+
+        // Lighting presets
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const p = PRESETS[btn.dataset.preset];
+                if (!p) return;
+                state.preset = btn.dataset.preset;
+                state.keyAz = p.keyAz;
+                state.keyEl = p.keyEl;
+                state.keyInt = p.keyInt;
+                state.keyK = p.keyK;
+                state.ambInt = p.ambInt;
+                state.skyK = p.skyK;
+                state.bounceInt = p.bounceInt;
+                state.rimOn = p.rimOn;
+                state.rimAz = p.rimAz;
+                state.rimEl = p.rimEl;
+                state.rimInt = p.rimInt;
+                state.rimK = p.rimK;
+                updateAndSave();
+            });
+        });
+
+        // Key light sliders
+        const bindSlider = (el, key, clearsPreset) => {
+            el.addEventListener('input', () => {
+                state[key] = parseFloat(el.value);
+                if (clearsPreset) state.preset = '';
+                syncUI();
+                render();
+            });
+            el.addEventListener('change', saveState);
+        };
+
+        bindSlider(els.keyAz, 'keyAz', true);
+        bindSlider(els.keyEl, 'keyEl', true);
+        bindSlider(els.keyInt, 'keyInt', true);
+        bindSlider(els.keyK, 'keyK', true);
+        bindSlider(els.ambInt, 'ambInt', true);
+        bindSlider(els.skyK, 'skyK', true);
+        bindSlider(els.bounceInt, 'bounceInt', true);
+        bindSlider(els.rimAz, 'rimAz', true);
+        bindSlider(els.rimInt, 'rimInt', true);
+        bindSlider(els.rimK, 'rimK', true);
+
+        els.rimToggle.addEventListener('click', () => {
+            state.rimOn = !state.rimOn;
+            state.preset = '';
+            updateAndSave();
+        });
+
+        // Value steps
+        document.querySelectorAll('[data-steps]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.valueSteps = Number(btn.dataset.steps);
+                updateAndSave();
+            });
+        });
+
+        els.toggleShadows.addEventListener('click', () => { state.shadows = !state.shadows; updateAndSave(); });
+        els.toggleGizmo.addEventListener('click', () => { state.gizmo = !state.gizmo; updateAndSave(); });
+
+        // Material & Surface Color
+        document.querySelectorAll('[data-mat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.material = btn.dataset.mat;
+                updateAndSave();
+            });
+        });
+
+        document.querySelectorAll('.swatch-btn').forEach(sw => {
+            sw.addEventListener('click', () => {
+                state.baseHex = sw.dataset.color.toUpperCase();
+                updateAndSave();
+            });
+        });
+
+        els.baseHex.addEventListener('input', () => {
+            let v = els.baseHex.value.trim();
+            if (!v.startsWith('#')) v = '#' + v;
+            if (hexToRgb01(v)) {
+                state.baseHex = v.toUpperCase();
+                syncUI();
+                render();
+                saveState();
+            }
+        });
+        els.baseHex.addEventListener('blur', () => syncUI());
+
+        document.querySelectorAll('[data-bg]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.backdrop = btn.dataset.bg;
+                updateAndSave();
+            });
+        });
+
+        // Camera Presets
+        document.querySelectorAll('[data-cam]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const c = CAMERA_PRESETS[btn.dataset.cam];
+                if (!c) return;
+                state.camPreset = btn.dataset.cam;
+                state.camYaw = c.yaw;
+                state.camPitch = c.pitch;
+                state.camDist = c.dist;
+                updateAndSave();
+            });
+        });
+
+        // Export Clean Reference PNG (without UI gizmo)
+        els.exportPng.addEventListener('click', () => {
+            render(true);
+            const url = glCanvas.toDataURL('image/png');
+            render(false);
+            const a = document.createElement('a');
+            const slug = `${state.subject}-${state.preset || 'custom'}-lighting`;
+            a.download = `${slug}.png`;
+            a.href = url;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Reference PNG downloaded');
+        });
+
+        // Reset Studio
+        els.resetAll.addEventListener('click', () => {
+            state = Object.assign({}, DEFAULT_STATE);
+            updateAndSave();
+            showToast('Studio reset');
+        });
+
+        window.addEventListener('resize', () => render());
+
+        // Initialize
+        loadState();
+        syncUI();
+        render();
+    })();
+    </script>
+</body>
+</html>
