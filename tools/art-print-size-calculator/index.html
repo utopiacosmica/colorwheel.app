@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Print Size &amp; 300 DPI Calculator – Check Max Print Size &amp; Crop for Prints</title>
+    <meta name="description" content="Free online Art Print Size &amp; 300 DPI Calculator for painters and artists. Upload a painting photo or enter pixel dimensions to check crisp print sizes (5×7, 8×10, 11×14, 16×20, 18×24, 24×36, A4–A1), preview crop loss and white borders, and export print-ready PNG/JPG with real 300 DPI metadata.">
+    <link rel="canonical" href="https://colorwheel.app/tools/art-print-size-calculator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/art-print-size-calculator/">
+    <meta property="og:title" content="Art Print Size &amp; 300 DPI Calculator – Check Max Size &amp; Export Print Files">
+    <meta property="og:description" content="Check exactly how large you can print your painting at 300, 240, or 150 DPI, preview standard US &amp; ISO print crops, add signing borders, and export 300 DPI PNG/JPG locally in your browser.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Art Print Size &amp; 300 DPI Calculator for Painters">
+    <meta name="twitter:description" content="Find max crisp print sizes for your artwork, inspect crop loss and frame safe margins, and export print-ready 300 DPI PNG or JPG files privately in your browser.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Art Print Size & 300 DPI Calculator",
+          "url": "https://colorwheel.app/tools/art-print-size-calculator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free 100% browser-based art print size and DPI calculator for painters, illustrators, and Etsy print sellers. Check max print sizes at 300, 240, and 150 DPI across US fine-art, ISO A-series, square, and custom dimensions, preview crop loss, add white gallery signing borders, visualize frame safe margins, and export PNG or JPG with embedded DPI metadata."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Art Print Size & 300 DPI Calculator",
+              "item": "https://colorwheel.app/tools/art-print-size-calculator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I know what size I can print my painting without losing quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide your image's pixel width and height by your target DPI (300 DPI for fine-art giclée prints held close, 240 DPI for medium gallery prints, or 150 DPI for large wall posters). Upload your artwork or type its pixel dimensions into the calculator to see every standard US and ISO A-series size graded instantly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What pixel dimensions do I need for an 18×24 or 16×20 fine art print at 300 DPI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At 300 DPI, an 16×20 inch print requires 4800 × 6000 pixels, and an 18×24 inch print requires 5400 × 7200 pixels. At 240 DPI—which still looks razor-sharp at normal wall viewing distance—18×24 inches requires 4320 × 5760 pixels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this tool actually embed 300 DPI metadata in downloaded PNG and JPG files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Unlike standard browser exports that default to 72 or 96 DPI, this tool writes the exact physical DPI into the PNG pHYs chunk and JPEG JFIF APP0 header so print shops, Etsy buyers, and Photoshop read the exact print dimensions automatically."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I resize a painting for Etsy print ratios without cutting off important details?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Switch between FILL (crop to edge) to pan and inspect dimmed crop areas, or FIT INSIDE to preserve 100% of your original canvas composition surrounded by a clean white gallery border ready for signing and framing."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.12);
+            --color-good: #15803D;
+            --color-ok: #A16207;
+            --color-low: #B91C1C;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Button Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .tool-button.compact {
+            padding: 6px 10px;
+            font-size: 11px;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            font-weight: 500;
+            font-size: 12px;
+            width: 100%;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1200;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Live Print Sheet Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Quality & Metrics Strip */
+        .metrics-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .metrics-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric-chip {
+            background-color: white;
+            color: var(--color-text);
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .metric-chip .label {
+            color: var(--color-muted);
+            font-weight: 400;
+        }
+
+        .quality-badge {
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: white;
+            background-color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        .quality-badge.is-good { background-color: var(--color-good); }
+        .quality-badge.is-ok   { background-color: var(--color-ok); }
+        .quality-badge.is-low  { background-color: var(--color-low); }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 34px 44px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .stage-canvas-area.is-dragover::after {
+            content: 'DROP PAINTING OR SCAN HERE';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed var(--color-text);
+            background: rgba(250, 236, 246, 0.92);
+            color: var(--color-text);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .preview-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        #print-preview-canvas {
+            display: block;
+            box-shadow: 0 14px 40px rgba(29, 29, 31, 0.16);
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #print-preview-canvas:active {
+            cursor: grabbing;
+        }
+
+        #print-preview-canvas.no-image {
+            cursor: pointer;
+        }
+
+        .ruler-top,
+        .ruler-left {
+            position: absolute;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3px 8px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .ruler-top {
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .ruler-left {
+            left: -14px;
+            top: 50%;
+            transform: translate(-100%, -50%);
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 400px;
+            min-width: 340px;
+            max-width: 440px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 14px 16px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .input-pair {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-pair-sep {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-muted);
+            text-align: center;
+        }
+
+        .field-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .field-mini-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        /* Print Size Compatibility Cards Grid */
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .size-card {
+            all: unset;
+            box-sizing: border-box;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            transition: background-color 0.14s, color 0.14s;
+            user-select: none;
+            border-left: 3px solid transparent;
+        }
+
+        .size-card:hover {
+            background-color: #efefef;
+        }
+
+        .size-card.tier-good { border-left-color: var(--color-good); }
+        .size-card.tier-ok   { border-left-color: var(--color-ok); }
+        .size-card.tier-low  { border-left-color: var(--color-low); }
+
+        .size-card.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .size-card.is-active:hover {
+            background-color: #323236;
+        }
+
+        .size-card-title {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .size-card-meta {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--color-muted);
+            line-height: 1.15;
+        }
+
+        .size-card.is-active .size-card-meta {
+            color: #D4D4D8;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+            font-weight: 600;
+            padding: 10px 14px;
+            font-size: 13px;
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .export-grid .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .max-size-callout {
+            background-color: white;
+            padding: 9px 12px;
+            font-size: 12px;
+            line-height: 1.45;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .max-size-callout strong {
+            font-weight: 600;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 360px;
+                padding: 36px 24px;
+            }
+            .ruler-left {
+                display: none;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Art Print Size & 300 DPI Calculator -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Live Interactive Print Preview Stage -->
+            <section class="stage-pane" aria-label="Live Art Print Preview">
+                <div class="metrics-bar">
+                    <div class="metrics-group">
+                        <span id="quality-badge" class="quality-badge is-good">MUSEUM GRADE · 300 DPI</span>
+                        <span class="metric-chip"><span class="label">Effective:</span> <strong id="eff-dpi-readout">300 DPI</strong></span>
+                        <span class="metric-chip"><span class="label">Crop Loss:</span> <strong id="crop-loss-readout">0%</strong></span>
+                    </div>
+                    <div class="metrics-group">
+                        <span class="metric-chip"><span class="label">Print:</span> <strong id="print-size-readout">8 × 10 in</strong></span>
+                        <span class="metric-chip"><span class="label">Export:</span> <strong id="export-px-readout">2400 × 3000 px</strong></span>
+                    </div>
+                </div>
+
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div class="preview-wrapper">
+                        <div id="ruler-top" class="ruler-top">8 in (20.3 cm)</div>
+                        <div id="ruler-left" class="ruler-left">10 in</div>
+                        <canvas id="print-preview-canvas" width="420" height="525" aria-label="Art print crop and DPI preview"></canvas>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Drop artwork</strong> anywhere or <strong>⌘V / Ctrl+V</strong> paste · <strong>Drag</strong> to reposition crop · <strong>Scroll</strong> to zoom</span>
+                    <span id="source-dim-readout">Source: <strong>3600 × 4500 px</strong> (4:5 · 16.2 MP)</span>
+                </div>
+            </section>
+
+            <!-- Right: Print Size, DPI, Border & Export Inspector -->
+            <aside class="inspector-pane" aria-label="Print Size Calculator Controls">
+
+                <!-- 1. Artwork Source or Manual Pixels -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Artwork Source</span>
+                        <strong id="source-status-tag">Manual / Sample</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="upload-btn" class="tool-button" type="button">UPLOAD ARTWORK</button>
+                        <button id="sample-btn" class="tool-button" type="button">LOAD SAMPLE</button>
+                        <button id="clear-img-btn" class="tool-button" type="button">CLEAR</button>
+                        <input type="file" id="art-file-input" accept="image/*" hidden>
+                    </div>
+                    <div class="input-pair">
+                        <div class="field-wrap">
+                            <span class="field-mini-label">Source Width (px)</span>
+                            <input type="number" id="src-w-input" class="tool-text-field" min="100" max="30000" value="3600" aria-label="Source Image Width in Pixels">
+                        </div>
+                        <span class="input-pair-sep">×</span>
+                        <div class="field-wrap">
+                            <span class="field-mini-label">Source Height</span>
+                            <input type="number" id="src-h-input" class="tool-text-field" min="100" max="30000" value="4500" aria-label="Source Image Height in Pixels">
+                        </div>
+                    </div>
+                    <div class="max-size-callout">
+                        <span>Max crisp size at <strong id="max-dpi-label">300 DPI</strong>:</span>
+                        <strong id="max-size-readout">12.0 × 15.0 in</strong>
+                    </div>
+                </div>
+
+                <!-- 2. Target Quality (DPI) & Units -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Print Quality &amp; Units</span>
+                        <strong id="target-dpi-tag">300 DPI · Fine Art</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Target Print DPI">
+                        <button class="tool-button dpi-btn is-active" data-dpi="300" type="button">300 DPI</button>
+                        <button class="tool-button dpi-btn" data-dpi="240" type="button">240 DPI</button>
+                        <button class="tool-button dpi-btn" data-dpi="150" type="button">150 DPI</button>
+                        <button class="tool-button unit-btn is-active" data-unit="in" type="button">INCHES</button>
+                        <button class="tool-button unit-btn" data-unit="cm" type="button">CM</button>
+                    </div>
+                </div>
+
+                <!-- 3. Standard Print Sizes Matrix -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Standard Print Sizes</span>
+                        <strong id="selected-ratio-tag">4:5 Ratio</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Size Category">
+                        <button class="tool-button cat-btn is-active" data-cat="us" type="button">US / ETSY</button>
+                        <button class="tool-button cat-btn" data-cat="iso" type="button">ISO A-SERIES</button>
+                        <button class="tool-button cat-btn" data-cat="square" type="button">SQUARE</button>
+                        <button class="tool-button cat-btn" data-cat="custom" type="button">CUSTOM</button>
+                    </div>
+
+                    <div id="size-grid" class="size-grid" role="group" aria-label="Standard Art Print Sizes"></div>
+
+                    <div id="custom-size-panel" class="input-pair" hidden>
+                        <div class="field-wrap">
+                            <span class="field-mini-label" id="custom-w-label">Width (in)</span>
+                            <input type="number" id="custom-w-input" class="tool-text-field" min="1" max="120" step="0.5" value="12" aria-label="Custom Print Width">
+                        </div>
+                        <span class="input-pair-sep">×</span>
+                        <div class="field-wrap">
+                            <span class="field-mini-label" id="custom-h-label">Height (in)</span>
+                            <input type="number" id="custom-h-input" class="tool-text-field" min="1" max="120" step="0.5" value="16" aria-label="Custom Print Height">
+                        </div>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Print Orientation">
+                        <button class="tool-button orient-btn is-active" data-orient="auto" type="button">AUTO ORIENT</button>
+                        <button class="tool-button orient-btn" data-orient="portrait" type="button">PORTRAIT</button>
+                        <button class="tool-button orient-btn" data-orient="landscape" type="button">LANDSCAPE</button>
+                    </div>
+                </div>
+
+                <!-- 4. Framing, Gallery Signing Border & Print Guides -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Fit, Signing Border &amp; Guides</span>
+                        <button id="reset-crop-btn" class="tool-button compact" type="button">CENTER</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Image Fit Mode">
+                        <button class="tool-button fit-btn is-active" data-fit="fill" type="button">FILL / CROP</button>
+                        <button class="tool-button fit-btn" data-fit="fit" type="button">FIT INSIDE (0% CROP)</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Artwork Zoom</span>
+                            <span id="zoom-val">100%</span>
+                        </div>
+                        <input type="range" class="slider" id="zoom-slider" min="1" max="2.5" step="0.01" value="1" aria-label="Artwork Zoom">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>White Gallery Border</span>
+                            <span id="border-val">0.00 in</span>
+                        </div>
+                        <input type="range" class="slider" id="border-slider" min="0" max="2.5" step="0.125" value="0" aria-label="White Gallery Border Width">
+                    </div>
+
+                    <div class="btn-grid">
+                        <button class="tool-button paper-btn is-active" data-paper="#FFFFFF" type="button">PURE WHITE</button>
+                        <button class="tool-button paper-btn" data-paper="#F8F5EE" type="button">WARM COTTON</button>
+                        <button id="guide-safe-btn" class="tool-button is-active" type="button">SAFE MARGIN: ON</button>
+                        <button id="guide-bleed-btn" class="tool-button" type="button">BLEED: OFF</button>
+                    </div>
+                </div>
+
+                <!-- 5. Print-Ready Export with Embedded DPI Metadata -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Print File (Embedded DPI)</span>
+                        <strong id="export-dpi-badge">300 DPI</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Export Pixel Mode">
+                        <button class="tool-button resmode-btn is-active" data-resmode="exact" type="button">EXACT PRINT PX</button>
+                        <button class="tool-button resmode-btn" data-resmode="native" type="button">NATIVE (NO UPSCALE)</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-png-btn" class="tool-button primary" type="button">DOWNLOAD 300 DPI PNG</button>
+                        <button id="export-jpg-btn" class="tool-button" type="button">JPG (96% · DPI)</button>
+                        <button id="copy-report-btn" class="tool-button" type="button">COPY SIZE LIST</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Art Print Size &amp; 300 DPI Calculator for Painters &amp; Print Sellers</h1>
+            <p>
+                Find out exactly how large you can print your painting, watercolor scan, or digital illustration without blurriness or accidental cropping. Drop your artwork—or type its pixel dimensions—to instantly grade every standard <strong>US fine-art, Etsy, square, and ISO A-series print size</strong> at <strong>300, 240, or 150 DPI</strong>. Preview exact crop loss, add a clean white border for signing limited editions, check frame-rabbet safe margins, and export print-ready <strong>PNG or JPG files with real 300 DPI header metadata</strong>—100% privately inside your browser.
+            </p>
+
+            <h2>Art Print Size &amp; Pixel Dimension Reference Chart</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Print Size</th>
+                        <th>Metric (cm)</th>
+                        <th>Aspect Ratio</th>
+                        <th>300 DPI (Fine Art)</th>
+                        <th>240 DPI (Gallery)</th>
+                        <th>150 DPI (Poster)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>5 × 7 in</strong></td><td>12.7 × 17.8 cm</td><td>5:7</td><td><code>1500 × 2100 px</code></td><td><code>1200 × 1680 px</code></td><td><code>750 × 1050 px</code></td></tr>
+                    <tr><td><strong>8 × 10 in</strong></td><td>20.3 × 25.4 cm</td><td>4:5</td><td><code>2400 × 3000 px</code></td><td><code>1920 × 2400 px</code></td><td><code>1200 × 1500 px</code></td></tr>
+                    <tr><td><strong>9 × 12 in</strong></td><td>22.9 × 30.5 cm</td><td>3:4</td><td><code>2700 × 3600 px</code></td><td><code>2160 × 2880 px</code></td><td><code>1350 × 1800 px</code></td></tr>
+                    <tr><td><strong>11 × 14 in</strong></td><td>27.9 × 35.6 cm</td><td>11:14</td><td><code>3300 × 4200 px</code></td><td><code>2640 × 3360 px</code></td><td><code>1650 × 2100 px</code></td></tr>
+                    <tr><td><strong>12 × 16 in</strong></td><td>30.5 × 40.6 cm</td><td>3:4</td><td><code>3600 × 4800 px</code></td><td><code>2880 × 3840 px</code></td><td><code>1800 × 2400 px</code></td></tr>
+                    <tr><td><strong>16 × 20 in</strong></td><td>40.6 × 50.8 cm</td><td>4:5</td><td><code>4800 × 6000 px</code></td><td><code>3840 × 4800 px</code></td><td><code>2400 × 3000 px</code></td></tr>
+                    <tr><td><strong>18 × 24 in</strong></td><td>45.7 × 61.0 cm</td><td>3:4</td><td><code>5400 × 7200 px</code></td><td><code>4320 × 5760 px</code></td><td><code>2700 × 3600 px</code></td></tr>
+                    <tr><td><strong>24 × 36 in</strong></td><td>61.0 × 91.4 cm</td><td>2:3</td><td><code>7200 × 10800 px</code></td><td><code>5760 × 8640 px</code></td><td><code>3600 × 5400 px</code></td></tr>
+                    <tr><td><strong>A4</strong></td><td>21.0 × 29.7 cm</td><td>1:√2</td><td><code>2480 × 3508 px</code></td><td><code>1984 × 2806 px</code></td><td><code>1240 × 1754 px</code></td></tr>
+                    <tr><td><strong>A3</strong></td><td>29.7 × 42.0 cm</td><td>1:√2</td><td><code>3508 × 4961 px</code></td><td><code>2806 × 3969 px</code></td><td><code>1754 × 2480 px</code></td></tr>
+                    <tr><td><strong>A2</strong></td><td>42.0 × 59.4 cm</td><td>1:√2</td><td><code>4961 × 7016 px</code></td><td><code>3969 × 5613 px</code></td><td><code>2480 × 3508 px</code></td></tr>
+                </tbody>
+            </table>
+
+            <h2>Built for Traditional Painters &amp; Fine-Art Print Shops</h2>
+            <ul>
+                <li><strong>Real 300 DPI Metadata Injection:</strong> Standard browser exports write 72 or 96 DPI into image headers, triggering print-shop warnings even when your pixel dimensions are massive. This tool writes exact physical DPI directly into the PNG <code>pHYs</code> chunk and JPEG <code>JFIF APP0</code> header.</li>
+                <li><strong>Protect Your Signature with Safe Margins:</strong> Toggle <strong>SAFE MARGIN</strong> to preview the <code>0.25 in</code> (6 mm) frame-rabbet overlap zone so your corner signature never gets hidden behind a wooden frame or beveled mat window.</li>
+                <li><strong>Zero-Crop White Gallery Border:</strong> Painting on a non-standard stretched canvas? Switch to <strong>FIT INSIDE (0% CROP)</strong> and dial in a warm cotton or pure white signing border so 100% of your brushwork prints cleanly on standard frame sizes.</li>
+                <li><strong>100% Private Local Processing:</strong> High-resolution artwork scans never leave your device—all DPI math, crop previews, and binary exports execute locally in HTML5 Canvas.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Do I always need 300 DPI for large paintings?</h3>
+            <p>
+                For small prints held in the hand (<code>5×7</code> to <code>11×14 in</code>), <strong>300 DPI</strong> is the gold standard so brushwork and paper grain stay crisp. For larger wall pieces (<code>16×20</code>, <code>18×24</code>, <code>24×36 in</code>) viewed from several feet away, <strong>200–240 DPI</strong> prints beautifully on cotton rag paper and canvas.
+            </p>
+
+            <h3>What is the difference between Exact Print PX and Native (No Upscale)?</h3>
+            <p>
+                <strong>Exact Print PX</strong> outputs the exact pixel dimensions for your chosen size and target DPI (for example, <code>2400 × 3000 px</code> for 8×10 at 300 DPI). <strong>Native (No Upscale)</strong> preserves your original artwork pixels without artificially stretching them and embeds the true effective DPI so print software scales the sheet accurately.
+            </p>
+
+            <h3>Which print ratios should I offer for Etsy or digital art downloads?</h3>
+            <p>
+                The four most popular print ratios cover nearly every standard frame worldwide: <strong>4:5</strong> (8×10, 16×20), <strong>3:4</strong> (9×12, 12×16, 18×24), <strong>2:3</strong> (12×18, 24×36), and <strong>ISO A-series</strong> (A4, A3, A2). Click <strong>COPY SIZE LIST</strong> to grab a ready-to-paste compatibility summary for your shop listing.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/painting-photo-straightener/" class="link-button">Painting Photo Straightener</a>
+                <a href="/tools/mat-frame-calculator/" class="link-button">Mat &amp; Frame Calculator</a>
+                <a href="/tools/add-border-to-photo/" class="link-button">Add Gallery Mat Border</a>
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art Mockup</a>
+                <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Crop Studio</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Print Size Presets (Stored in Inches, Portrait Base W <= H) === */
+        const SIZE_PRESETS = {
+            us: [
+                { id: '5x7',   label: '5 × 7',   wIn: 5,   hIn: 7,   ratio: '5:7' },
+                { id: '8x10',  label: '8 × 10',  wIn: 8,   hIn: 10,  ratio: '4:5' },
+                { id: '9x12',  label: '9 × 12',  wIn: 9,   hIn: 12,  ratio: '3:4' },
+                { id: '11x14', label: '11 × 14', wIn: 11,  hIn: 14,  ratio: '11:14' },
+                { id: '12x16', label: '12 × 16', wIn: 12,  hIn: 16,  ratio: '3:4' },
+                { id: '12x18', label: '12 × 18', wIn: 12,  hIn: 18,  ratio: '2:3' },
+                { id: '16x20', label: '16 × 20', wIn: 16,  hIn: 20,  ratio: '4:5' },
+                { id: '18x24', label: '18 × 24', wIn: 18,  hIn: 24,  ratio: '3:4' },
+                { id: '24x36', label: '24 × 36', wIn: 24,  hIn: 36,  ratio: '2:3' }
+            ],
+            iso: [
+                { id: 'A5', label: 'A5', wIn: 5.827,  hIn: 8.268,  ratio: 'ISO 1:√2' },
+                { id: 'A4', label: 'A4', wIn: 8.268,  hIn: 11.693, ratio: 'ISO 1:√2' },
+                { id: 'A3', label: 'A3', wIn: 11.693, hIn: 16.535, ratio: 'ISO 1:√2' },
+                { id: 'A2', label: 'A2', wIn: 16.535, hIn: 23.386, ratio: 'ISO 1:√2' },
+                { id: 'A1', label: 'A1', wIn: 23.386, hIn: 33.110, ratio: 'ISO 1:√2' },
+                { id: 'B3', label: '50×70 cm', wIn: 19.685, hIn: 27.559, ratio: '5:7' }
+            ],
+            square: [
+                { id: '8x8',   label: '8 × 8',   wIn: 8,  hIn: 8,  ratio: '1:1' },
+                { id: '10x10', label: '10 × 10', wIn: 10, hIn: 10, ratio: '1:1' },
+                { id: '12x12', label: '12 × 12', wIn: 12, hIn: 12, ratio: '1:1' },
+                { id: '16x16', label: '16 × 16', wIn: 16, hIn: 16, ratio: '1:1' },
+                { id: '20x20', label: '20 × 20', wIn: 20, hIn: 20, ratio: '1:1' },
+                { id: '24x24', label: '24 × 24', wIn: 24, hIn: 24, ratio: '1:1' }
+            ]
+        };
+
+        const IN_TO_CM = 2.54;
+        const MAX_EXPORT_EDGE = 8192; // Safe browser canvas limit
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        /* === State === */
+        const state = {
+            img: null,
+            fileName: '',
+            srcW: 3600,
+            srcH: 4500,
+            targetDpi: 300,
+            unit: 'in',          // 'in' | 'cm'
+            category: 'us',      // 'us' | 'iso' | 'square' | 'custom'
+            selectedId: '8x10',
+            customWIn: 12,
+            customHIn: 16,
+            orient: 'auto',      // 'auto' | 'portrait' | 'landscape'
+            fitMode: 'fill',     // 'fill' | 'fit'
+            zoom: 1,
+            panX: 0,             // normalized [-1..1]
+            panY: 0,
+            borderIn: 0,
+            paperColor: '#FFFFFF',
+            showSafeMargin: true,
+            showBleed: false,
+            exportResMode: 'exact' // 'exact' | 'native'
+        };
+
+        /* === DOM Elements === */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const previewCanvas = document.getElementById('print-preview-canvas');
+        const pCtx = previewCanvas.getContext('2d');
+        const rulerTop = document.getElementById('ruler-top');
+        const rulerLeft = document.getElementById('ruler-left');
+
+        const qualityBadge = document.getElementById('quality-badge');
+        const effDpiReadout = document.getElementById('eff-dpi-readout');
+        const cropLossReadout = document.getElementById('crop-loss-readout');
+        const printSizeReadout = document.getElementById('print-size-readout');
+        const exportPxReadout = document.getElementById('export-px-readout');
+        const sourceDimReadout = document.getElementById('source-dim-readout');
+
+        const sourceStatusTag = document.getElementById('source-status-tag');
+        const srcWInput = document.getElementById('src-w-input');
+        const srcHInput = document.getElementById('src-h-input');
+        const maxDpiLabel = document.getElementById('max-dpi-label');
+        const maxSizeReadout = document.getElementById('max-size-readout');
+        const targetDpiTag = document.getElementById('target-dpi-tag');
+        const selectedRatioTag = document.getElementById('selected-ratio-tag');
+        const sizeGridEl = document.getElementById('size-grid');
+        const customSizePanel = document.getElementById('custom-size-panel');
+        const customWInput = document.getElementById('custom-w-input');
+        const customHInput = document.getElementById('custom-h-input');
+        const customWLabel = document.getElementById('custom-w-label');
+        const customHLabel = document.getElementById('custom-h-label');
+
+        const zoomSlider = document.getElementById('zoom-slider');
+        const zoomVal = document.getElementById('zoom-val');
+        const borderSlider = document.getElementById('border-slider');
+        const borderVal = document.getElementById('border-val');
+        const guideSafeBtn = document.getElementById('guide-safe-btn');
+        const guideBleedBtn = document.getElementById('guide-bleed-btn');
+        const exportDpiBadge = document.getElementById('export-dpi-badge');
+        const exportPngBtn = document.getElementById('export-png-btn');
+        const artFileInput = document.getElementById('art-file-input');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2200);
+        }
+
+        /* === Math & Formatting Helpers === */
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+            while (b) { const t = b; b = a % b; a = t; }
+            return a || 1;
+        }
+
+        function formatAspect(w, h) {
+            if (!w || !h) return '—';
+            const r = w / h;
+            const known = [
+                [1, 1, '1:1'], [4, 5, '4:5'], [5, 4, '5:4'],
+                [3, 4, '3:4'], [4, 3, '4:3'], [2, 3, '2:3'], [3, 2, '3:2'],
+                [5, 7, '5:7'], [7, 5, '7:5'], [11, 14, '11:14'], [14, 11, '14:11'],
+                [16, 9, '16:9'], [9, 16, '9:16'], [1, Math.SQRT2, '1:√2'], [Math.SQRT2, 1, '√2:1']
+            ];
+            for (const [kw, kh, label] of known) {
+                if (Math.abs(r - kw / kh) < 0.022) return label;
+            }
+            const g = gcd(w, h);
+            const rw = Math.round(w / g), rh = Math.round(h / g);
+            if (rw <= 24 && rh <= 24) return `${rw}:${rh}`;
+            return `${r.toFixed(2)}:1`;
+        }
+
+        function fmtDim(inches, decimals = 1) {
+            const val = state.unit === 'cm' ? inches * IN_TO_CM : inches;
+            const fixed = Number(val.toFixed(decimals));
+            return `${fixed}`;
+        }
+
+        function unitLabel() {
+            return state.unit === 'cm' ? 'cm' : 'in';
+        }
+
+        function getOrientedSize(wIn, hIn) {
+            if (Math.abs(wIn - hIn) < 0.01) return { wIn, hIn };
+            const minSide = Math.min(wIn, hIn);
+            const maxSide = Math.max(wIn, hIn);
+            if (state.orient === 'portrait') return { wIn: minSide, hIn: maxSide };
+            if (state.orient === 'landscape') return { wIn: maxSide, hIn: minSide };
+            // Auto follows source image orientation
+            return state.srcW > state.srcH ? { wIn: maxSide, hIn: minSide } : { wIn: minSide, hIn: maxSide };
+        }
+
+        function getActivePrintSpec() {
+            if (state.category === 'custom') {
+                const base = { wIn: clamp(state.customWIn, 1, 120), hIn: clamp(state.customHIn, 1, 120) };
+                const oriented = state.orient === 'auto' ? base : getOrientedSize(base.wIn, base.hIn);
+                return {
+                    id: 'custom',
+                    label: `${fmtDim(oriented.wIn, 1)} × ${fmtDim(oriented.hIn, 1)} ${unitLabel()}`,
+                    wIn: oriented.wIn,
+                    hIn: oriented.hIn,
+                    ratio: formatAspect(oriented.wIn, oriented.hIn)
+                };
+            }
+            const list = SIZE_PRESETS[state.category] || SIZE_PRESETS.us;
+            const found = list.find(p => p.id === state.selectedId) || list[0];
+            const oriented = getOrientedSize(found.wIn, found.hIn);
+            return {
+                id: found.id,
+                label: found.label,
+                wIn: oriented.wIn,
+                hIn: oriented.hIn,
+                ratio: found.ratio
+            };
+        }
+
+        /* === Compute Effective DPI & Crop Loss for Any Print Size === */
+        function evaluatePrintMetrics(wIn, hIn, borderIn, fitMode, zoom) {
+            const safeBorder = Math.min(borderIn, Math.min(wIn, hIn) * 0.35);
+            const innerWIn = Math.max(0.5, wIn - safeBorder * 2);
+            const innerHIn = Math.max(0.5, hIn - safeBorder * 2);
+
+            const srcAspect = state.srcW / state.srcH;
+            const innerAspect = innerWIn / innerHIn;
+
+            let drawnWIn, drawnHIn, visibleAreaRatio;
+
+            if (fitMode === 'fill') {
+                if (srcAspect > innerAspect) {
+                    // Image is wider -> height matches innerHIn, width extends beyond
+                    drawnHIn = innerHIn * zoom;
+                    drawnWIn = drawnHIn * srcAspect;
+                } else {
+                    drawnWIn = innerWIn * zoom;
+                    drawnHIn = drawnWIn / srcAspect;
+                }
+                const visFracW = Math.min(1, innerWIn / drawnWIn);
+                const visFracH = Math.min(1, innerHIn / drawnHIn);
+                visibleAreaRatio = visFracW * visFracH;
+            } else {
+                // Fit inside (0% crop at zoom=1)
+                if (srcAspect > innerAspect) {
+                    drawnWIn = innerWIn * zoom;
+                    drawnHIn = drawnWIn / srcAspect;
+                } else {
+                    drawnHIn = innerHIn * zoom;
+                    drawnWIn = drawnHIn * srcAspect;
+                }
+                const visFracW = Math.min(1, innerWIn / drawnWIn);
+                const visFracH = Math.min(1, innerHIn / drawnHIn);
+                visibleAreaRatio = visFracW * visFracH;
+            }
+
+            const effectiveDpi = Math.round(state.srcW / drawnWIn);
+            const cropLossPct = Math.max(0, Math.min(99, Math.round((1 - visibleAreaRatio) * 100)));
+
+            let tier = 'low';
+            let gradeLabel = 'LOW RES · SOFT';
+            if (effectiveDpi >= state.targetDpi) {
+                tier = 'good';
+                gradeLabel = effectiveDpi >= 300 ? 'MUSEUM GRADE · 300+ DPI' : `CRISP AT ${state.targetDpi} DPI`;
+            } else if (effectiveDpi >= Math.max(150, state.targetDpi * 0.72)) {
+                tier = 'ok';
+                gradeLabel = 'GALLERY VIEWING · GOOD';
+            } else if (effectiveDpi >= 135) {
+                tier = 'ok';
+                gradeLabel = 'WALL DISTANCE ONLY';
+            }
+
+            return { effectiveDpi, cropLossPct, tier, gradeLabel, safeBorder, innerWIn, innerHIn };
+        }
+
+        function getExportPixelDimensions(spec, metrics) {
+            const bleedIn = state.showBleed ? 0.125 : 0;
+            const totalWIn = spec.wIn + bleedIn * 2;
+            const totalHIn = spec.hIn + bleedIn * 2;
+
+            let dpiForExport = state.exportResMode === 'exact'
+                ? state.targetDpi
+                : Math.min(state.targetDpi, Math.max(72, metrics.effectiveDpi));
+
+            let outW = Math.round(totalWIn * dpiForExport);
+            let outH = Math.round(totalHIn * dpiForExport);
+
+            // Clamp safely to MAX_EXPORT_EDGE so browser canvas never fails
+            if (Math.max(outW, outH) > MAX_EXPORT_EDGE) {
+                const ratio = MAX_EXPORT_EDGE / Math.max(outW, outH);
+                outW = Math.round(outW * ratio);
+                outH = Math.round(outH * ratio);
+                dpiForExport = Math.round(outW / totalWIn);
+            }
+
+            return { outW, outH, dpiForExport, totalWIn, totalHIn, bleedIn };
+        }
+
+        /* === Procedural Sample Painting (Allows Instant Testing Without Upload) === */
+        function createSamplePainting() {
+            const c = document.createElement('canvas');
+            c.width = 1600;
+            c.height = 2000;
+            const ctx = c.getContext('2d');
+
+            // Warm painterly sky gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, 1250);
+            sky.addColorStop(0, '#3D5A73');
+            sky.addColorStop(0.45, '#7898AA');
+            sky.addColorStop(0.82, '#E4B894');
+            sky.addColorStop(1, '#F2D6B3');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            // Distant blue mountains
+            ctx.fillStyle = '#4A6074';
+            ctx.beginPath();
+            ctx.moveTo(0, 1180);
+            ctx.bezierCurveTo(320, 920, 620, 1080, 960, 900);
+            ctx.bezierCurveTo(1260, 740, 1450, 940, 1600, 860);
+            ctx.lineTo(1600, 1400);
+            ctx.lineTo(0, 1400);
+            ctx.closePath();
+            ctx.fill();
+
+            // Midground sunlit hills
+            ctx.fillStyle = '#8B6D52';
+            ctx.beginPath();
+            ctx.moveTo(0, 1300);
+            ctx.bezierCurveTo(420, 1120, 880, 1340, 1600, 1160);
+            ctx.lineTo(1600, 2000);
+            ctx.lineTo(0, 2000);
+            ctx.closePath();
+            ctx.fill();
+
+            // Foreground ochre meadow
+            const ground = ctx.createLinearGradient(0, 1350, 0, 2000);
+            ground.addColorStop(0, '#B58958');
+            ground.addColorStop(0.55, '#6B7448');
+            ground.addColorStop(1, '#2D3A29');
+            ctx.fillStyle = ground;
+            ctx.beginPath();
+            ctx.moveTo(0, 1460);
+            ctx.quadraticCurveTo(750, 1340, 1600, 1520);
+            ctx.lineTo(1600, 2000);
+            ctx.lineTo(0, 2000);
+            ctx.closePath();
+            ctx.fill();
+
+            // Painterly cypress & impasto strokes
+            const strokes = [
+                ['#1E2D24', 1120, 1020, 75, 520],
+                ['#283B2E', 1240, 1120, 62, 410],
+                ['#D97B48', 420, 1420, 160, 48],
+                ['#F4DEC0', 980, 720, 260, 42],
+                ['#E8B282', 260, 820, 320, 56]
+            ];
+            strokes.forEach(([col, x, y, w, h]) => {
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.ellipse(x, y, w / 2, h / 2, -0.06, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Subtle impasto brushwork texture
+            for (let i = 0; i < 420; i++) {
+                const bx = (i * 197) % 1600;
+                const by = (i * 313) % 2000;
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(255,248,235,0.06)' : 'rgba(29,29,31,0.05)';
+                ctx.fillRect(bx, by, 44 + (i % 60), 10 + (i % 14));
+            }
+
+            // Corner artist signature (great to test Safe Margin clipping!)
+            ctx.fillStyle = 'rgba(248, 240, 224, 0.88)';
+            ctx.font = 'italic 300 44px Georgia, serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('A. Studio ’26', 1525, 1930);
+
+            const img = new Image();
+            img.onload = () => {
+                state.img = img;
+                state.fileName = 'sample-landscape.png';
+                // Keep 3600×4500 virtual pixel size or sample's 1600×2000? Use real 3600x4500 scaled up sample so user sees crisp 300 DPI immediately
+                state.srcW = 3600;
+                state.srcH = 4500;
+                state.zoom = 1;
+                state.panX = 0;
+                state.panY = 0;
+                renderAll();
+                showToast('Loaded sample painting (3600 × 4500 px)');
+            };
+            img.src = c.toDataURL('image/png');
+        }
+
+        /* === Shared Sheet Renderer (Used for Live Preview & High-Res Export) === */
+        function renderPrintSheet(ctx, canvasW, canvasH, spec, options = {}) {
+            const { showGuides = false, bleedIn = 0 } = options;
+            const totalWIn = spec.wIn + bleedIn * 2;
+            const totalHIn = spec.hIn + bleedIn * 2;
+            const pxPerIn = canvasW / totalWIn;
+
+            const safeBorderIn = Math.min(state.borderIn, Math.min(spec.wIn, spec.hIn) * 0.35);
+            const trimX = bleedIn * pxPerIn;
+            const trimY = bleedIn * pxPerIn;
+            const trimW = spec.wIn * pxPerIn;
+            const trimH = spec.hIn * pxPerIn;
+
+            const innerX = (bleedIn + safeBorderIn) * pxPerIn;
+            const innerY = (bleedIn + safeBorderIn) * pxPerIn;
+            const innerW = Math.max(2, (spec.wIn - safeBorderIn * 2) * pxPerIn);
+            const innerH = Math.max(2, (spec.hIn - safeBorderIn * 2) * pxPerIn);
+
+            // 1. Paper background
+            ctx.fillStyle = state.paperColor;
+            ctx.fillRect(0, 0, canvasW, canvasH);
+
+            // 2. Artwork drawing (or clean studio proportion placeholder if no photo uploaded yet)
+            const srcAspect = state.srcW / state.srcH;
+            const targetBoxW = (bleedIn > 0 && safeBorderIn === 0) ? canvasW : innerW;
+            const targetBoxH = (bleedIn > 0 && safeBorderIn === 0) ? canvasH : innerH;
+            const targetBoxX = (bleedIn > 0 && safeBorderIn === 0) ? 0 : innerX;
+            const targetBoxY = (bleedIn > 0 && safeBorderIn === 0) ? 0 : innerY;
+
+            const boxAspect = targetBoxW / targetBoxH;
+            let drawnW, drawnH;
+            if (state.fitMode === 'fill') {
+                if (srcAspect > boxAspect) {
+                    drawnH = targetBoxH * state.zoom;
+                    drawnW = drawnH * srcAspect;
+                } else {
+                    drawnW = targetBoxW * state.zoom;
+                    drawnH = drawnW / srcAspect;
+                }
+            } else {
+                if (srcAspect > boxAspect) {
+                    drawnW = targetBoxW * state.zoom;
+                    drawnH = drawnW / srcAspect;
+                } else {
+                    drawnH = targetBoxH * state.zoom;
+                    drawnW = drawnH * srcAspect;
+                }
+            }
+
+            const maxPanX = Math.max(0, (drawnW - targetBoxW) / 2);
+            const maxPanY = Math.max(0, (drawnH - targetBoxH) / 2);
+            const px = clamp(state.panX, -1, 1) * maxPanX;
+            const py = clamp(state.panY, -1, 1) * maxPanY;
+
+            const drawX = targetBoxX + (targetBoxW - drawnW) / 2 + px;
+            const drawY = targetBoxY + (targetBoxH - drawnH) / 2 + py;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(targetBoxX, targetBoxY, targetBoxW, targetBoxH);
+            ctx.clip();
+
+            if (state.img) {
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(state.img, drawX, drawY, drawnW, drawnH);
+            } else {
+                // Clean proportional canvas blueprint when using Manual Pixel mode
+                ctx.fillStyle = '#EFE6EC';
+                ctx.fillRect(drawX, drawY, drawnW, drawnH);
+
+                // Subtle diagonal proportion cross
+                ctx.strokeStyle = 'rgba(29, 29, 31, 0.14)';
+                ctx.lineWidth = Math.max(1, canvasW * 0.002);
+                ctx.beginPath();
+                ctx.moveTo(drawX, drawY);
+                ctx.lineTo(drawX + drawnW, drawY + drawnH);
+                ctx.moveTo(drawX + drawnW, drawY);
+                ctx.lineTo(drawX, drawY + drawnH);
+                ctx.stroke();
+
+                // Center callout
+                ctx.fillStyle = '#1D1D1F';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const fSize = clamp(Math.round(canvasW * 0.036), 12, 22);
+                ctx.font = `600 ${fSize}px Inter, sans-serif`;
+                ctx.fillText('DROP PAINTING OR CLICK TO UPLOAD', canvasW / 2, canvasH / 2 - fSize * 0.7);
+                ctx.fillStyle = '#52525B';
+                ctx.font = `400 ${Math.round(fSize * 0.78)}px Inter, sans-serif`;
+                ctx.fillText(`Simulating ${state.srcW} × ${state.srcH} px (${formatAspect(state.srcW, state.srcH)})`, canvasW / 2, canvasH / 2 + fSize * 0.75);
+            }
+            ctx.restore();
+
+            // Subtle inner artwork hairline if white gallery border is active
+            if (safeBorderIn > 0) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(29, 29, 31, 0.12)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(innerX + 0.5, innerY + 0.5, innerW - 1, innerH - 1);
+                ctx.restore();
+            }
+
+            // 3. Print Guides (Live preview only — never baked into export!)
+            if (showGuides) {
+                ctx.save();
+                if (bleedIn > 0) {
+                    // Trim line
+                    ctx.strokeStyle = '#DC2626';
+                    ctx.lineWidth = 1.2;
+                    ctx.setLineDash([5, 4]);
+                    ctx.strokeRect(trimX + 0.5, trimY + 0.5, trimW - 1, trimH - 1);
+                }
+
+                if (state.showSafeMargin) {
+                    const safeInsetPx = 0.25 * pxPerIn;
+                    const sx = trimX + safeInsetPx;
+                    const sy = trimY + safeInsetPx;
+                    const sw = trimW - safeInsetPx * 2;
+                    const sh = trimH - safeInsetPx * 2;
+                    if (sw > 12 && sh > 12) {
+                        ctx.strokeStyle = 'rgba(29, 29, 31, 0.55)';
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([4, 4]);
+                        ctx.strokeRect(sx + 0.5, sy + 0.5, sw - 1, sh - 1);
+
+                        // Small non-intrusive safe label
+                        ctx.setLineDash([]);
+                        ctx.fillStyle = 'rgba(29, 29, 31, 0.78)';
+                        ctx.fillRect(sx + 4, sy + 4, 118, 16);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '600 9px Inter, sans-serif';
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('FRAME SAFE (0.25 IN)', sx + 9, sy + 12);
+                    }
+                }
+                ctx.restore();
+            }
+
+            return { targetBoxW, targetBoxH, drawnW, drawnH };
+        }
+
+        /* === Live Stage Render === */
+        let lastPreviewMetrics = { targetBoxW: 1, targetBoxH: 1, drawnW: 1, drawnH: 1 };
+
+        function renderStage() {
+            const spec = getActivePrintSpec();
+            const bleedIn = state.showBleed ? 0.125 : 0;
+            const totalWIn = spec.wIn + bleedIn * 2;
+            const totalHIn = spec.hIn + bleedIn * 2;
+            const aspect = totalWIn / totalHIn;
+
+            const rect = stageArea.getBoundingClientRect();
+            const availW = Math.max(180, rect.width - 110);
+            const availH = Math.max(180, rect.height - 72);
+
+            let dispW, dispH;
+            if (availW / availH > aspect) {
+                dispH = Math.floor(availH);
+                dispW = Math.floor(availH * aspect);
+            } else {
+                dispW = Math.floor(availW);
+                dispH = Math.floor(availW / aspect);
+            }
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            previewCanvas.style.width = dispW + 'px';
+            previewCanvas.style.height = dispH + 'px';
+            previewCanvas.width = Math.max(2, Math.round(dispW * dpr));
+            previewCanvas.height = Math.max(2, Math.round(dispH * dpr));
+            previewCanvas.classList.toggle('no-image', !state.img);
+
+            pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            lastPreviewMetrics = renderPrintSheet(pCtx, dispW, dispH, spec, {
+                showGuides: true,
+                bleedIn
+            });
+
+            // Rulers
+            const wMain = `${fmtDim(spec.wIn, 1)} ${unitLabel()}`;
+            const wAlt = state.unit === 'in'
+                ? `${(spec.wIn * IN_TO_CM).toFixed(1)} cm`
+                : `${spec.wIn.toFixed(1)} in`;
+            const hMain = `${fmtDim(spec.hIn, 1)} ${unitLabel()}`;
+            rulerTop.textContent = `${wMain} (${wAlt})` + (bleedIn > 0 ? ' + bleed' : '');
+            rulerLeft.textContent = hMain;
+        }
+
+        /* === Render Compatibility Size Grid & Inspector === */
+        function renderInspector() {
+            const spec = getActivePrintSpec();
+            const metrics = evaluatePrintMetrics(spec.wIn, spec.hIn, state.borderIn, state.fitMode, state.zoom);
+            const exp = getExportPixelDimensions(spec, metrics);
+
+            // Top Metrics Bar
+            qualityBadge.textContent = metrics.gradeLabel;
+            qualityBadge.className = 'quality-badge is-' + metrics.tier;
+            effDpiReadout.textContent = `${metrics.effectiveDpi} DPI`;
+            cropLossReadout.textContent = `${metrics.cropLossPct}%`;
+
+            const sizeDisplay = `${fmtDim(spec.wIn, 1)} × ${fmtDim(spec.hIn, 1)} ${unitLabel()}`;
+            printSizeReadout.textContent = sizeDisplay;
+            exportPxReadout.textContent = `${exp.outW} × ${exp.outH} px`;
+
+            const mp = ((state.srcW * state.srcH) / 1000000).toFixed(1);
+            sourceDimReadout.innerHTML = `Source: <strong>${state.srcW} × ${state.srcH} px</strong> (${formatAspect(state.srcW, state.srcH)} · ${mp} MP)`;
+
+            // Max crisp size readout
+            const maxWIn = state.srcW / state.targetDpi;
+            const maxHIn = state.srcH / state.targetDpi;
+            maxDpiLabel.textContent = `${state.targetDpi} DPI`;
+            maxSizeReadout.textContent = `${fmtDim(maxWIn, 1)} × ${fmtDim(maxHIn, 1)} ${unitLabel()}`;
+
+            // Source tags & inputs
+            sourceStatusTag.textContent = state.img ? (state.fileName.length > 22 ? state.fileName.slice(0, 19) + '…' : state.fileName) : 'Manual Pixels';
+            if (document.activeElement !== srcWInput) srcWInput.value = state.srcW;
+            if (document.activeElement !== srcHInput) srcHInput.value = state.srcH;
+            srcWInput.disabled = !!state.img;
+            srcHInput.disabled = !!state.img;
+
+            // Quality / Unit Buttons
+            const dpiDesc = state.targetDpi === 300 ? 'Fine Art' : (state.targetDpi === 240 ? 'Gallery' : 'Large Wall');
+            targetDpiTag.textContent = `${state.targetDpi} DPI · ${dpiDesc}`;
+            selectedRatioTag.textContent = `${spec.ratio} Ratio`;
+
+            document.querySelectorAll('.dpi-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.dpi) === state.targetDpi));
+            document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('is-active', b.dataset.unit === state.unit));
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('is-active', b.dataset.cat === state.category));
+            document.querySelectorAll('.orient-btn').forEach(b => b.classList.toggle('is-active', b.dataset.orient === state.orient));
+            document.querySelectorAll('.fit-btn').forEach(b => b.classList.toggle('is-active', b.dataset.fit === state.fitMode));
+            document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('is-active', b.dataset.paper === state.paperColor));
+            document.querySelectorAll('.resmode-btn').forEach(b => b.classList.toggle('is-active', b.dataset.resmode === state.exportResMode));
+
+            // Standard Size Cards or Custom Inputs
+            if (state.category === 'custom') {
+                sizeGridEl.hidden = true;
+                customSizePanel.hidden = false;
+                customWLabel.textContent = `Width (${unitLabel()})`;
+                customHLabel.textContent = `Height (${unitLabel()})`;
+                if (document.activeElement !== customWInput) customWInput.value = fmtDim(state.customWIn, 1);
+                if (document.activeElement !== customHInput) customHInput.value = fmtDim(state.customHIn, 1);
+            } else {
+                sizeGridEl.hidden = false;
+                customSizePanel.hidden = true;
+                sizeGridEl.innerHTML = '';
+                const list = SIZE_PRESETS[state.category] || SIZE_PRESETS.us;
+                list.forEach(preset => {
+                    const oriented = getOrientedSize(preset.wIn, preset.hIn);
+                    const m = evaluatePrintMetrics(oriented.wIn, oriented.hIn, state.borderIn, state.fitMode, 1);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `size-card tier-${m.tier}` + (preset.id === spec.id ? ' is-active' : '');
+                    const cardTitle = state.category === 'iso'
+                        ? preset.label
+                        : `${fmtDim(oriented.wIn, 0)}×${fmtDim(oriented.hIn, 0)} ${unitLabel()}`;
+                    btn.innerHTML = `<span class="size-card-title">${cardTitle}</span><span class="size-card-meta">${m.effectiveDpi} DPI · ${m.cropLossPct}% crop</span>`;
+                    btn.addEventListener('click', () => {
+                        state.selectedId = preset.id;
+                        state.panX = 0;
+                        state.panY = 0;
+                        renderAll();
+                    });
+                    sizeGridEl.appendChild(btn);
+                });
+            }
+
+            // Sliders & Guide Toggles
+            zoomSlider.value = state.zoom.toFixed(2);
+            zoomVal.textContent = `${Math.round(state.zoom * 100)}%`;
+
+            borderSlider.value = state.borderIn;
+            borderVal.textContent = state.unit === 'cm'
+                ? `${(state.borderIn * IN_TO_CM).toFixed(2)} cm`
+                : `${state.borderIn.toFixed(2)} in`;
+
+            guideSafeBtn.textContent = state.showSafeMargin ? 'SAFE MARGIN: ON' : 'SAFE MARGIN: OFF';
+            guideSafeBtn.classList.toggle('is-active', state.showSafeMargin);
+
+            guideBleedBtn.textContent = state.showBleed ? 'BLEED: ON' : 'BLEED: OFF';
+            guideBleedBtn.classList.toggle('is-active', state.showBleed);
+
+            // Export button labels
+            exportDpiBadge.textContent = `${exp.dpiForExport} DPI`;
+            exportPngBtn.textContent = `DOWNLOAD ${exp.dpiForExport} DPI PNG`;
+            document.getElementById('export-png-btn').disabled = !state.img;
+            document.getElementById('export-jpg-btn').disabled = !state.img;
+            document.getElementById('clear-img-btn').disabled = !state.img;
+        }
+
+        function renderAll() {
+            renderStage();
+            renderInspector();
+        }
+
+        /* === Load Uploaded / Dropped / Pasted Artwork === */
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                state.img = img;
+                state.fileName = file.name || 'Pasted Artwork';
+                state.srcW = img.naturalWidth;
+                state.srcH = img.naturalHeight;
+                state.zoom = 1;
+                state.panX = 0;
+                state.panY = 0;
+                renderAll();
+                showToast(`Loaded ${img.naturalWidth} × ${img.naturalHeight} px`);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file');
+            };
+            img.src = url;
+        }
+
+        /* === True DPI Metadata Binary Patching (PNG pHYs & JPEG JFIF APP0) === */
+        const CRC_TABLE = (() => {
+            const t = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                t[n] = c >>> 0;
+            }
+            return t;
+        })();
+
+        function crc32(bytes) {
+            let c = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+            return (c ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function writeUint32BE(arr, offset, val) {
+            arr[offset]     = (val >>> 24) & 0xFF;
+            arr[offset + 1] = (val >>> 16) & 0xFF;
+            arr[offset + 2] = (val >>> 8) & 0xFF;
+            arr[offset + 3] = val & 0xFF;
+        }
+
+        function readUint32BE(arr, offset) {
+            return ((arr[offset] << 24) | (arr[offset + 1] << 16) | (arr[offset + 2] << 8) | arr[offset + 3]) >>> 0;
+        }
+
+        async function setPngDpi(blob, dpi) {
+            const buf = new Uint8Array(await blob.arrayBuffer());
+            const ppm = Math.round(dpi / 0.0254);
+
+            // Build 21-byte pHYs chunk (4 len + 4 type + 9 data + 4 crc)
+            const physChunk = new Uint8Array(21);
+            writeUint32BE(physChunk, 0, 9);
+            physChunk[4] = 0x70; physChunk[5] = 0x48; physChunk[6] = 0x59; physChunk[7] = 0x73; // 'pHYs'
+            writeUint32BE(physChunk, 8, ppm);
+            writeUint32BE(physChunk, 12, ppm);
+            physChunk[16] = 1; // meters
+            const crc = crc32(physChunk.subarray(4, 17));
+            writeUint32BE(physChunk, 17, crc);
+
+            // Scan PNG chunks to strip any existing pHYs and insert right after IHDR
+            const outParts = [buf.subarray(0, 8)];
+            let pos = 8;
+            let inserted = false;
+            while (pos + 8 <= buf.length) {
+                const len = readUint32BE(buf, pos);
+                const type = String.fromCharCode(buf[pos + 4], buf[pos + 5], buf[pos + 6], buf[pos + 7]);
+                const chunkEnd = pos + 12 + len;
+                if (chunkEnd > buf.length) break;
+
+                if (type !== 'pHYs') {
+                    outParts.push(buf.subarray(pos, chunkEnd));
+                }
+                if (type === 'IHDR' && !inserted) {
+                    outParts.push(physChunk);
+                    inserted = true;
+                }
+                pos = chunkEnd;
+            }
+            return new Blob(outParts, { type: 'image/png' });
+        }
+
+        async function setJpegDpi(blob, dpi) {
+            const buf = new Uint8Array(await blob.arrayBuffer());
+            if (buf.length < 20 || buf[0] !== 0xFF || buf[1] !== 0xD8) return blob;
+
+            const d = clamp(Math.round(dpi), 72, 2400);
+            // Check for standard JFIF APP0 header at offset 2
+            if (buf[2] === 0xFF && buf[3] === 0xE0 &&
+                buf[6] === 0x4A && buf[7] === 0x46 && buf[8] === 0x49 && buf[9] === 0x46 && buf[10] === 0x00) {
+                buf[13] = 1; // density units = dots per inch
+                buf[14] = (d >> 8) & 0xFF;
+                buf[15] = d & 0xFF;
+                buf[16] = (d >> 8) & 0xFF;
+                buf[17] = d & 0xFF;
+                return new Blob([buf], { type: 'image/jpeg' });
+            }
+
+            // Insert clean JFIF APP0 right after SOI
+            const app0 = new Uint8Array([
+                0xFF, 0xE0, 0x00, 0x10,
+                0x4A, 0x46, 0x49, 0x46, 0x00,
+                0x01, 0x01, 0x01,
+                (d >> 8) & 0xFF, d & 0xFF,
+                (d >> 8) & 0xFF, d & 0xFF,
+                0x00, 0x00
+            ]);
+            return new Blob([buf.subarray(0, 2), app0, buf.subarray(2)], { type: 'image/jpeg' });
+        }
+
+        /* === Export High-Res Print File === */
+        function exportPrintFile(format) {
+            if (!state.img) {
+                showToast('Upload your artwork or load the sample first');
+                return;
+            }
+            const spec = getActivePrintSpec();
+            const metrics = evaluatePrintMetrics(spec.wIn, spec.hIn, state.borderIn, state.fitMode, state.zoom);
+            const exp = getExportPixelDimensions(spec, metrics);
+
+            const cvs = document.createElement('canvas');
+            cvs.width = exp.outW;
+            cvs.height = exp.outH;
+            const ctx = cvs.getContext('2d');
+
+            renderPrintSheet(ctx, exp.outW, exp.outH, spec, {
+                showGuides: false,
+                bleedIn: exp.bleedIn
+            });
+
+            const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+            const quality = format === 'jpg' ? 0.96 : 1;
+            const safeSize = `${fmtDim(spec.wIn, 1)}x${fmtDim(spec.hIn, 1)}${unitLabel()}`;
+            const filename = `art-print-${safeSize}-${exp.dpiForExport}dpi.${format}`;
+
+            cvs.toBlob(async (rawBlob) => {
+                if (!rawBlob) { showToast('Export failed — try a smaller size'); return; }
+                const finalBlob = format === 'jpg'
+                    ? await setJpegDpi(rawBlob, exp.dpiForExport)
+                    : await setPngDpi(rawBlob, exp.dpiForExport);
+
+                const url = URL.createObjectURL(finalBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1200);
+                showToast(`Exported ${format.toUpperCase()} (${exp.outW}×${exp.outH} px · ${exp.dpiForExport} DPI)`);
+            }, mime, quality);
+        }
+
+        /* === Copy Ready-to-Paste Print Compatibility Summary === */
+        function copySizeReport() {
+            const maxW = fmtDim(state.srcW / state.targetDpi, 1);
+            const maxH = fmtDim(state.srcH / state.targetDpi, 1);
+            const lines = [
+                `Artwork Print Size Report (${state.srcW} × ${state.srcH} px · ${formatAspect(state.srcW, state.srcH)})`,
+                `Max Crisp Print Size at ${state.targetDpi} DPI: ${maxW} × ${maxH} ${unitLabel()}`,
+                ''
+            ];
+
+            ['us', 'iso', 'square'].forEach(cat => {
+                const heading = cat === 'us' ? 'US / Etsy Sizes:' : (cat === 'iso' ? 'ISO A-Series:' : 'Square Sizes:');
+                lines.push(heading);
+                SIZE_PRESETS[cat].forEach(p => {
+                    const o = getOrientedSize(p.wIn, p.hIn);
+                    const m = evaluatePrintMetrics(o.wIn, o.hIn, state.borderIn, state.fitMode, 1);
+                    const tag = m.tier === 'good' ? 'OK' : (m.tier === 'ok' ? 'GOOD' : 'LOW');
+                    const name = cat === 'iso' ? p.label : `${fmtDim(o.wIn, 0)}×${fmtDim(o.hIn, 0)} ${unitLabel()}`;
+                    lines.push(`- ${name}: ${m.effectiveDpi} DPI (${m.cropLossPct}% crop) [${tag}]`);
+                });
+                lines.push('');
+            });
+
+            const text = lines.join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Copied full print size list!'))
+                    .catch(() => showToast('Clipboard unavailable'));
+            } else {
+                showToast('Clipboard unavailable');
+            }
+        }
+
+        /* === Interactive Canvas Panning, Wheel Zoom & Click-to-Upload === */
+        let isPanning = false;
+        let startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+
+        previewCanvas.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
+            if (!state.img) {
+                artFileInput.click();
+                return;
+            }
+            isPanning = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            startPanX = state.panX;
+            startPanY = state.panY;
+            previewCanvas.setPointerCapture(e.pointerId);
+        });
+
+        previewCanvas.addEventListener('pointermove', (e) => {
+            if (!isPanning || !state.img) return;
+            const maxPanX = Math.max(0, (lastPreviewMetrics.drawnW - lastPreviewMetrics.targetBoxW) / 2);
+            const maxPanY = Math.max(0, (lastPreviewMetrics.drawnH - lastPreviewMetrics.targetBoxH) / 2);
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (maxPanX > 0.5) state.panX = clamp(startPanX + dx / maxPanX, -1, 1);
+            if (maxPanY > 0.5) state.panY = clamp(startPanY + dy / maxPanY, -1, 1);
+            renderStage();
+        });
+
+        previewCanvas.addEventListener('pointerup', (e) => {
+            isPanning = false;
+            try { previewCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+        previewCanvas.addEventListener('pointercancel', () => { isPanning = false; });
+
+        previewCanvas.addEventListener('wheel', (e) => {
+            if (!state.img) return;
+            e.preventDefault();
+            state.zoom = clamp(+(state.zoom + (e.deltaY < 0 ? 0.06 : -0.06)).toFixed(2), 1, 2.5);
+            renderAll();
+        }, { passive: false });
+
+        /* === Drag & Drop + Paste === */
+        stageArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            stageArea.classList.add('is-dragover');
+        });
+        stageArea.addEventListener('dragleave', () => stageArea.classList.remove('is-dragover'));
+        stageArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            stageArea.classList.remove('is-dragover');
+            const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f) loadImageFile(f);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const blob = items[i].getAsFile();
+                    if (blob) { e.preventDefault(); loadImageFile(blob); return; }
+                }
+            }
+        });
+
+        /* === Control Bindings === */
+        document.getElementById('upload-btn').addEventListener('click', () => artFileInput.click());
+        artFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+            artFileInput.value = '';
+        });
+
+        document.getElementById('sample-btn').addEventListener('click', createSamplePainting);
+        document.getElementById('clear-img-btn').addEventListener('click', () => {
+            state.img = null;
+            state.fileName = '';
+            state.zoom = 1;
+            state.panX = 0;
+            state.panY = 0;
+            renderAll();
+            showToast('Cleared image — manual pixel mode active');
+        });
+
+        srcWInput.addEventListener('input', () => {
+            const v = parseInt(srcWInput.value, 10);
+            if (v >= 100 && v <= 30000) { state.srcW = v; renderAll(); }
+        });
+        srcHInput.addEventListener('input', () => {
+            const v = parseInt(srcHInput.value, 10);
+            if (v >= 100 && v <= 30000) { state.srcH = v; renderAll(); }
+        });
+
+        document.querySelectorAll('.dpi-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.targetDpi = Number(btn.dataset.dpi); renderAll(); });
+        });
+
+        document.querySelectorAll('.unit-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.unit = btn.dataset.unit; renderAll(); });
+        });
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.category = btn.dataset.cat;
+                if (state.category !== 'custom') {
+                    const list = SIZE_PRESETS[state.category];
+                    if (!list.some(p => p.id === state.selectedId)) state.selectedId = list[0].id;
+                }
+                state.panX = 0; state.panY = 0;
+                renderAll();
+            });
+        });
+
+        customWInput.addEventListener('input', () => {
+            const val = parseFloat(customWInput.value);
+            if (val > 0) {
+                state.customWIn = clamp(state.unit === 'cm' ? val / IN_TO_CM : val, 1, 120);
+                renderAll();
+            }
+        });
+        customHInput.addEventListener('input', () => {
+            const val = parseFloat(customHInput.value);
+            if (val > 0) {
+                state.customHIn = clamp(state.unit === 'cm' ? val / IN_TO_CM : val, 1, 120);
+                renderAll();
+            }
+        });
+
+        document.querySelectorAll('.orient-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.orient = btn.dataset.orient; state.panX = 0; state.panY = 0; renderAll(); });
+        });
+
+        document.querySelectorAll('.fit-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.fitMode = btn.dataset.fit; state.panX = 0; state.panY = 0; renderAll(); });
+        });
+
+        zoomSlider.addEventListener('input', () => {
+            state.zoom = parseFloat(zoomSlider.value);
+            renderAll();
+        });
+
+        borderSlider.addEventListener('input', () => {
+            state.borderIn = parseFloat(borderSlider.value);
+            renderAll();
+        });
+
+        document.getElementById('reset-crop-btn').addEventListener('click', () => {
+            state.zoom = 1; state.panX = 0; state.panY = 0;
+            renderAll();
+        });
+
+        document.querySelectorAll('.paper-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.paperColor = btn.dataset.paper; renderAll(); });
+        });
+
+        guideSafeBtn.addEventListener('click', () => { state.showSafeMargin = !state.showSafeMargin; renderAll(); });
+        guideBleedBtn.addEventListener('click', () => { state.showBleed = !state.showBleed; renderAll(); });
+
+        document.querySelectorAll('.resmode-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.exportResMode = btn.dataset.resmode; renderAll(); });
+        });
+
+        exportPngBtn.addEventListener('click', () => exportPrintFile('png'));
+        document.getElementById('export-jpg-btn').addEventListener('click', () => exportPrintFile('jpg'));
+        document.getElementById('copy-report-btn').addEventListener('click', copySizeReport);
+
+        window.addEventListener('resize', renderStage);
+
+        renderAll();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo to Oil &amp; Watercolor Painting Simplifier – Free Painter's Block-In Tool</title>
+    <meta name="description" content="Turn any reference photo into a clean oil painting block-in, gouache mass study, soft watercolor wash, or impasto sketch 100% privately in your browser. Adjust brush size, edge sharpness, value simplification, grisaille mode, and canvas texture, then export PNG or JPG with zero watermarks.">
+    <link rel="canonical" href="https://colorwheel.app/tools/photo-to-painting/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/photo-to-painting/">
+    <meta property="og:title" content="Photo to Oil &amp; Watercolor Simplifier – Painter's Block-In Studio">
+    <meta property="og:description" content="Simplify reference photos into paintable oil, gouache, watercolor, and impasto color masses with edge-preserving Kuwahara smoothing, split compare, and high-res export.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Photo to Oil &amp; Watercolor Painting Simplifier">
+    <meta name="twitter:description" content="Convert reference photos into clean oil block-ins, gouache shapes, and watercolor washes 100% locally in your browser with zero watermarks.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Photo to Oil & Watercolor Painting Simplifier (Painter's Block-In Studio)",
+          "url": "https://colorwheel.app/tools/photo-to-painting/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free, zero-watermark, 100% local in-browser tool that converts reference photos into paintable oil block-ins, gouache flat masses, soft watercolor washes, and alla prima impasto studies using an edge-preserving Generalized Kuwahara filter."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Photo to Painting Simplifier",
+              "item": "https://colorwheel.app/tools/photo-to-painting/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is a painterly Kuwahara simplifier different from blur or posterize?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Gaussian blur destroys the sharp silhouettes and shape edges that painters rely on, while posterize creates harsh, unnatural digital contour rings. Our edge-preserving Generalized Kuwahara algorithm merges distracting photographic micro-texture inside each form while keeping structural boundaries crisp and readable—just like squinting at a subject before blocking in a canvas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which mode works best for oil, acrylic, gouache, or watercolor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use Oil Block-In for smooth planar brush masses and classic studio underpaintings, Gouache Mass for bold graphic shapes with matte value grouping, Soft Watercolor for diffused washes with pigment edge blooms and paper highlights, and Impasto for expressive alla prima stroke relief."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use this tool for a grisaille or monochrome value study?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click the GRISAILLE toggle—or drag the Saturation slider down to -100%—to strip away hue distractions and simplify your reference into pure painterly light and shadow masses."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my reference photos uploaded to a server or watermarked?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. All integral-image calculations, Kuwahara passes, surface textures, and high-resolution PNG/JPG exports execute 100% privately inside your browser with zero uploads, zero sign-up, and zero watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Padding) */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 13px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.compact {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .tool-text-box {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: default;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            font-weight: 500;
+            font-size: 12px;
+            width: 82px;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Interactive Painting Canvas Preview Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--color-bg);
+        }
+
+        .stage-canvas-area.is-dragover::after {
+            content: 'DROP REFERENCE PHOTO HERE';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.82);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .canvas-frame {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.14);
+            background-color: white;
+            user-select: none;
+            touch-action: none;
+            overflow: hidden;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        #preview-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Interactive Before/After Split Curtain */
+        .split-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: white;
+            box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.75);
+            pointer-events: none;
+            z-index: 10;
+            transform: translateX(-50%);
+        }
+
+        .split-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background-color: var(--color-text);
+            color: white;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            pointer-events: auto;
+            cursor: ew-resize;
+            box-sizing: border-box;
+        }
+
+        .stage-badge {
+            position: absolute;
+            top: 10px;
+            background-color: rgba(29, 29, 31, 0.82);
+            color: white;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 9;
+        }
+
+        .stage-badge.left { left: 10px; }
+        .stage-badge.right { right: 10px; }
+
+        .processing-pill {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.12s;
+            z-index: 20;
+        }
+
+        .processing-pill.is-visible {
+            opacity: 1;
+        }
+
+        /* Stage Bottom Info + Dominant Paint Palette Strip */
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: #52525b;
+            font-size: 11px;
+            border-top: 1px solid rgba(29, 29, 31, 0.12);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .palette-strip-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .palette-swatch {
+            all: unset;
+            width: 22px;
+            height: 18px;
+            cursor: pointer;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            box-sizing: border-box;
+            transition: transform 0.12s;
+        }
+
+        .palette-swatch:hover {
+            transform: scale(1.15);
+            border-color: var(--color-text);
+        }
+
+        /* Right: Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 380px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid rgba(29, 29, 31, 0.12);
+            padding: 12px 14px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #52525b;
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+            font-weight: 600;
+            padding: 10px 14px;
+            font-size: 13px;
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .export-grid .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 360px;
+                padding: 14px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.12);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Painter's Block-In Simplifier -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Interactive Painting Preview Stage -->
+            <section class="stage-pane" aria-label="Interactive Painting Simplifier Canvas">
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div id="canvas-frame" class="canvas-frame">
+                        <canvas id="preview-canvas" aria-label="Simplified painting preview"></canvas>
+                        <div id="badge-left" class="stage-badge left">ORIGINAL</div>
+                        <div id="badge-right" class="stage-badge right">OIL BLOCK-IN</div>
+                        <div id="split-line" class="split-line">
+                            <div id="split-handle" class="split-handle" title="Drag to compare Original vs Painting">‹›</div>
+                        </div>
+                        <div id="processing-pill" class="processing-pill">RENDERING...</div>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Drop photo</strong> or <strong>⌘V / Ctrl+V</strong> · <strong>Hold Space</strong> to peek original · <strong>Drag divider</strong> to compare</span>
+                    <div class="palette-strip-wrap" aria-label="Dominant Simplified Paint Colors">
+                        <span>Masses:</span>
+                        <div id="palette-strip" style="display:flex;gap:4px;"></div>
+                        <span id="img-dim-readout" style="margin-left:6px;"><strong>Demo Landscape</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Painter's Controls Inspector -->
+            <aside class="inspector-pane" aria-label="Painting Simplifier Controls">
+
+                <!-- 1. Reference Image Input -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Reference Photo</span>
+                        <strong id="source-size-tag">960 × 720 px</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="upload-btn" class="tool-button is-active" type="button">UPLOAD PHOTO</button>
+                        <button id="demo-btn" class="tool-button" type="button">DEMO SCENE</button>
+                        <button id="peek-btn" class="tool-button" type="button" title="Hold to view untouched reference">PEEK ORIGINAL</button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <!-- 2. Painting Medium / Style -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Painting Style</span>
+                        <strong id="style-name-tag">Oil Block-In</strong>
+                    </div>
+                    <div class="mode-grid" role="group" aria-label="Painting Medium Style">
+                        <button class="tool-button mode-btn is-active" data-mode="oil" type="button">OIL BLOCK-IN</button>
+                        <button class="tool-button mode-btn" data-mode="gouache" type="button">GOUACHE MASS</button>
+                        <button class="tool-button mode-btn" data-mode="watercolor" type="button">WATERCOLOR</button>
+                        <button class="tool-button mode-btn" data-mode="impasto" type="button">IMPASTO</button>
+                    </div>
+                </div>
+
+                <!-- 3. Simplification & Brushwork Sliders -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Simplification &amp; Brushwork</span>
+                        <button id="reset-sliders-btn" class="tool-button compact" type="button">RESET</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Brush Size (Mass Scale)</span><span id="brush-val">7 px</span></div>
+                        <input type="range" class="slider" id="brush-slider" min="2" max="20" step="1" value="7" aria-label="Brush Size">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Edge Crispness</span><span id="edge-val">65%</span></div>
+                        <input type="range" class="slider" id="edge-slider" min="0" max="100" step="1" value="65" aria-label="Edge Crispness">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Detail Simplification</span><span id="simplify-val">40%</span></div>
+                        <input type="range" class="slider" id="simplify-slider" min="0" max="100" step="1" value="40" aria-label="Detail Simplification">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Color Chroma / Saturation</span><span id="sat-val">+10%</span></div>
+                        <input type="range" class="slider" id="sat-slider" min="-100" max="60" step="2" value="10" aria-label="Color Saturation">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span id="texture-label">Linen Canvas Texture</span><span id="tex-val">25%</span></div>
+                        <input type="range" class="slider" id="tex-slider" min="0" max="100" step="1" value="25" aria-label="Surface Texture">
+                    </div>
+                </div>
+
+                <!-- 4. Studio View Helpers -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Studio Study Helpers</span>
+                        <strong id="grid-status-tag">Grid Off</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="split-toggle-btn" class="tool-button is-active" type="button">SPLIT COMPARE</button>
+                        <button id="grisaille-btn" class="tool-button" type="button">GRISAILLE</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Composition Grid Overlay">
+                        <button class="tool-button grid-btn is-active" data-grid="none" type="button">NO GRID</button>
+                        <button class="tool-button grid-btn" data-grid="thirds" type="button">3×3</button>
+                        <button class="tool-button grid-btn" data-grid="quads" type="button">4×4</button>
+                        <button class="tool-button grid-btn" data-grid="diagonals" type="button">DIAGONALS</button>
+                    </div>
+                </div>
+
+                <!-- 5. High-Resolution Export -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Painting Reference</span>
+                        <strong id="export-mode-tag">Full Resolution</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-png-btn" class="tool-button primary" type="button">DOWNLOAD PNG</button>
+                        <button id="export-jpg-btn" class="tool-button" type="button">JPG (94%)</button>
+                        <button id="export-compare-btn" class="tool-button" type="button">BEFORE / AFTER</button>
+                        <button id="copy-png-btn" class="tool-button" type="button" style="grid-column: span 2;">COPY PNG TO CLIPBOARD</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Photo to Oil &amp; Watercolor Painting Simplifier – Painter's Block-In Studio</h1>
+            <p>
+                Turn cluttered reference photos into clean, paintable color masses <strong>100% locally in your browser</strong>. Powered by a fast edge-preserving <strong>Generalized Kuwahara filter</strong>, this tool removes distracting photographic noise—individual leaves, pores, and camera grain—while keeping major light-and-shadow silhouettes crisp so you can start your oil, acrylic, gouache, or watercolor block-in with confidence.
+            </p>
+
+            <h2>4 Painterly Simplification Modes Compared</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Style Mode</th>
+                        <th>Visual Behavior</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Oil Block-In</strong></td>
+                        <td>Smooth planar brushwork with preserved hard &amp; soft edges and subtle linen canvas weave.</td>
+                        <td>Oil &amp; acrylic underpaintings, landscape massing, portrait planes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gouache Mass</strong></td>
+                        <td>Two-pass crisp shape merging with matte value grouping and slightly velvety lifted darks.</td>
+                        <td>Gouache studies, plein air sketches, stylized illustration palettes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Soft Watercolor</strong></td>
+                        <td>Edge-preserving wet-in-wet diffusion, subtle pigment edge blooms, lifted paper whites, and cold-press grain.</td>
+                        <td>Watercolor wash planning, botanical references, loose atmospheric skies.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Impasto</strong></td>
+                        <td>Bold wide-brush strokes with subtle raking studio light relief along paint ridges and lifted chroma.</td>
+                        <td>Alla prima studies, palette-knife paintings, energetic colorist pieces.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>How Painters Use a Block-In Simplifier</h2>
+            <ul>
+                <li><strong>Eliminate Micro-Detail Early:</strong> Start with <code>Brush Size</code> at <code>10–16 px</code> and <code>Detail Simplification</code> around <code>50–70%</code> to see the 5 to 8 big shapes that actually hold the composition together.</li>
+                <li><strong>Check Values in Grisaille Mode:</strong> Toggle <strong>GRISAILLE</strong> to turn your simplified reference into a monochrome underpainting study before committing to color temperature.</li>
+                <li><strong>Compare Against Reality:</strong> Drag the live <strong>SPLIT COMPARE</strong> divider—or hold the <strong>Spacebar</strong>—to verify your simplified masses against the original photograph.</li>
+                <li><strong>Sample Dominant Paint Colors:</strong> Click any of the 6 auto-extracted swatch chips along the bottom bar to copy its HEX code for pigment recipe matching.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why use a Kuwahara simplifier instead of blur or posterize?</h3>
+            <p>
+                Standard Gaussian blur turns crisp forms into mushy fog, while digital posterizing creates rigid contour outlines that look nothing like paint. A Generalized Kuwahara filter evaluates local color variance around each pixel and smooths only within the most uniform quadrant—merging noisy interior textures while keeping true shape boundaries razor-sharp.
+            </p>
+
+            <h3>Does this tool upload or watermark my artwork and reference photos?</h3>
+            <p>
+                Never. Every integral-image pass, texture synthesis, and full-resolution PNG/JPG export runs strictly inside your browser with zero uploads, zero accounts, and zero watermarks.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/posterize-image/" class="link-button">Value Posterizer</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Style Presets === */
+        const MODE_META = {
+            oil: {
+                label: 'Oil Block-In',
+                texLabel: 'Linen Canvas Texture',
+                defaults: { brush: 7, edge: 65, simplify: 40, sat: 10, tex: 25 }
+            },
+            gouache: {
+                label: 'Gouache Mass',
+                texLabel: 'Matte Board Tooth',
+                defaults: { brush: 8, edge: 88, simplify: 65, sat: 12, tex: 18 }
+            },
+            watercolor: {
+                label: 'Soft Watercolor',
+                texLabel: 'Cold-Press Paper Grain',
+                defaults: { brush: 9, edge: 38, simplify: 35, sat: 8, tex: 35 }
+            },
+            impasto: {
+                label: 'Impasto Study',
+                texLabel: 'Brush & Knife Relief',
+                defaults: { brush: 10, edge: 75, simplify: 45, sat: 22, tex: 55 }
+            }
+        };
+
+        const state = {
+            mode: 'oil',
+            brush: 7,
+            edge: 65,
+            simplify: 40,
+            sat: 10,
+            tex: 25,
+            splitCompare: true,
+            splitPos: 0.45,
+            grisaille: false,
+            peekingOriginal: false,
+            gridOverlay: 'none',
+            fileName: 'demo-landscape',
+            srcWidth: 960,
+            srcHeight: 720
+        };
+
+        /* === Offscreen Buffers === */
+        const fullSourceCanvas = document.createElement('canvas');   // Original full-res source (capped at 2400px for memory safety)
+        const workSourceCanvas = document.createElement('canvas');   // Fast interactive preview source (capped at 960px)
+        const workPaintedCanvas = document.createElement('canvas');  // Rendered simplified preview
+        let workPalette = ['#2B4560', '#5E7C8E', '#C98A5B', '#E8C38E', '#4F6342', '#1F2A2E'];
+
+        /* === DOM References === */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const canvasFrame = document.getElementById('canvas-frame');
+        const previewCanvas = document.getElementById('preview-canvas');
+        const previewCtx = previewCanvas.getContext('2d');
+        const splitLine = document.getElementById('split-line');
+        const splitHandle = document.getElementById('split-handle');
+        const badgeLeft = document.getElementById('badge-left');
+        const badgeRight = document.getElementById('badge-right');
+        const processingPill = document.getElementById('processing-pill');
+        const paletteStrip = document.getElementById('palette-strip');
+        const imgDimReadout = document.getElementById('img-dim-readout');
+        const sourceSizeTag = document.getElementById('source-size-tag');
+        const styleNameTag = document.getElementById('style-name-tag');
+        const textureLabel = document.getElementById('texture-label');
+        const gridStatusTag = document.getElementById('grid-status-tag');
+
+        const brushSlider = document.getElementById('brush-slider');
+        const edgeSlider = document.getElementById('edge-slider');
+        const simplifySlider = document.getElementById('simplify-slider');
+        const satSlider = document.getElementById('sat-slider');
+        const texSlider = document.getElementById('tex-slider');
+
+        const brushVal = document.getElementById('brush-val');
+        const edgeVal = document.getElementById('edge-val');
+        const simplifyVal = document.getElementById('simplify-val');
+        const satVal = document.getElementById('sat-val');
+        const texVal = document.getElementById('tex-val');
+
+        const splitToggleBtn = document.getElementById('split-toggle-btn');
+        const grisailleBtn = document.getElementById('grisaille-btn');
+        const peekBtn = document.getElementById('peek-btn');
+        const fileInput = document.getElementById('file-input');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        /* === Procedural Demo Reference Scene (Sunlit Coastal Hillside + Villa + Reflections) === */
+        function generateDemoScene() {
+            const w = 960, h = 720;
+            fullSourceCanvas.width = w;
+            fullSourceCanvas.height = h;
+            const ctx = fullSourceCanvas.getContext('2d');
+
+            // Warm afternoon sky gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+            sky.addColorStop(0, '#3D6F9E');
+            sky.addColorStop(0.5, '#7EAAD0');
+            sky.addColorStop(0.84, '#E8C9A6');
+            sky.addColorStop(1, '#F5DEC0');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // Soft sunlit cumulus clouds with layered detail
+            const clouds = [
+                [180, 145, 110, 42, '#FFF7EB'], [255, 130, 95, 48, '#FFFFFF'],
+                [320, 152, 90, 36, '#F2DFCC'], [660, 120, 130, 44, '#FFF8EE'],
+                [745, 138, 100, 38, '#E6CDB8'], [565, 142, 85, 32, '#F7EAD9']
+            ];
+            clouds.forEach(([cx, cy, rx, ry, col]) => {
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Distant blue atmospheric mountain ridge
+            ctx.fillStyle = '#5D7B9B';
+            ctx.beginPath();
+            ctx.moveTo(0, 370);
+            ctx.quadraticCurveTo(170, 260, 360, 325);
+            ctx.quadraticCurveTo(560, 240, 770, 300);
+            ctx.quadraticCurveTo(880, 270, w, 315);
+            ctx.lineTo(w, 460);
+            ctx.lineTo(0, 460);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mid-ground sunlit ochre-olive hills
+            const hillGrad = ctx.createLinearGradient(0, 310, 0, 520);
+            hillGrad.addColorStop(0, '#7E8F58');
+            hillGrad.addColorStop(0.55, '#B49A5E');
+            hillGrad.addColorStop(1, '#586A3F');
+            ctx.fillStyle = hillGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, 420);
+            ctx.quadraticCurveTo(220, 330, 470, 395);
+            ctx.quadraticCurveTo(730, 330, w, 390);
+            ctx.lineTo(w, 540);
+            ctx.lineTo(0, 540);
+            ctx.closePath();
+            ctx.fill();
+
+            // Sunlit Tuscan stone villa on hill crest
+            // Light side wall
+            ctx.fillStyle = '#F2DEC0';
+            ctx.fillRect(580, 300, 102, 74);
+            // Shadow side wall
+            ctx.fillStyle = '#9D8375';
+            ctx.fillRect(682, 306, 56, 68);
+            // Terracotta roof
+            ctx.fillStyle = '#B84E36';
+            ctx.beginPath();
+            ctx.moveTo(570, 304);
+            ctx.lineTo(632, 268);
+            ctx.lineTo(746, 306);
+            ctx.lineTo(682, 308);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#823426';
+            ctx.beginPath();
+            ctx.moveTo(632, 268);
+            ctx.lineTo(682, 308);
+            ctx.lineTo(746, 306);
+            ctx.lineTo(695, 274);
+            ctx.closePath();
+            ctx.fill();
+            // Dark arched windows
+            ctx.fillStyle = '#2E313B';
+            [598, 632, 662].forEach(wx => ctx.fillRect(wx, 322, 14, 24));
+            ctx.fillRect(700, 326, 12, 22);
+
+            // Cypress trees (cool shadow + sunlit warm edge)
+            const cypresses = [[545, 376, 14, 78], [566, 378, 12, 64], [754, 376, 15, 86], [776, 380, 11, 60], [210, 405, 16, 72]];
+            cypresses.forEach(([x, baseY, rw, rh]) => {
+                ctx.fillStyle = '#253D2C';
+                ctx.beginPath();
+                ctx.ellipse(x, baseY - rh / 2, rw, rh / 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#4B6E3E';
+                ctx.beginPath();
+                ctx.ellipse(x - rw * 0.25, baseY - rh / 2, rw * 0.55, rh * 0.45, 0, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Shimmering Mediterranean bay / lake water in foreground
+            const water = ctx.createLinearGradient(0, 455, 0, h);
+            water.addColorStop(0, '#4F7FA3');
+            water.addColorStop(0.45, '#355D7E');
+            water.addColorStop(1, '#1E364D');
+            ctx.fillStyle = water;
+            ctx.fillRect(0, 455, w, h - 455);
+
+            // Warm reflections on water
+            for (let i = 0; i < 65; i++) {
+                const ry = 468 + Math.random() * 220;
+                const rx = 500 + (Math.random() - 0.5) * 260;
+                const rw = 20 + Math.random() * 65;
+                ctx.fillStyle = i % 3 === 0 ? 'rgba(245, 214, 168, 0.32)' : 'rgba(184, 96, 68, 0.22)';
+                ctx.fillRect(rx, ry, rw, 3 + Math.random() * 3);
+            }
+
+            // Foreground rocky bank + warm wildflowers & foliage detail (great test for simplification!)
+            ctx.fillStyle = '#38462A';
+            ctx.beginPath();
+            ctx.moveTo(0, 520);
+            ctx.quadraticCurveTo(200, 495, 360, 610);
+            ctx.quadraticCurveTo(440, 665, 510, h);
+            ctx.lineTo(0, h);
+            ctx.closePath();
+            ctx.fill();
+
+            // Scatter photographic foliage specks & flowers so simplification shows dramatic before/after
+            let seed = 1337;
+            const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+            for (let i = 0; i < 650; i++) {
+                const fx = rand() * 440;
+                const fy = 525 + rand() * 195;
+                if (fy < 520 + (fx / 440) * 145) continue;
+                const r = 2 + rand() * 6;
+                const pick = rand();
+                if (pick < 0.45) ctx.fillStyle = '#53683B';
+                else if (pick < 0.72) ctx.fillStyle = '#24311B';
+                else if (pick < 0.88) ctx.fillStyle = '#D99E46';
+                else ctx.fillStyle = '#CF4D3C';
+                ctx.beginPath();
+                ctx.arc(fx, fy, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Subtle camera sensor grain across entire demo photo so Kuwahara smoothing shines
+            const id = ctx.getImageData(0, 0, w, h);
+            const d = id.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const n = (rand() - 0.5) * 14;
+                d[i] = clamp(d[i] + n, 0, 255);
+                d[i + 1] = clamp(d[i + 1] + n, 0, 255);
+                d[i + 2] = clamp(d[i + 2] + n, 0, 255);
+            }
+            ctx.putImageData(id, 0, 0);
+
+            state.fileName = 'demo-landscape';
+            state.srcWidth = w;
+            state.srcHeight = h;
+            syncWorkSource();
+        }
+
+        function syncWorkSource() {
+            const maxWorkEdge = 920;
+            const fw = fullSourceCanvas.width;
+            const fh = fullSourceCanvas.height;
+            const scale = Math.min(1, maxWorkEdge / Math.max(fw, fh));
+            workSourceCanvas.width = Math.max(4, Math.round(fw * scale));
+            workSourceCanvas.height = Math.max(4, Math.round(fh * scale));
+            const wctx = workSourceCanvas.getContext('2d');
+            wctx.imageSmoothingEnabled = true;
+            wctx.imageSmoothingQuality = 'high';
+            wctx.drawImage(fullSourceCanvas, 0, 0, workSourceCanvas.width, workSourceCanvas.height);
+
+            sourceSizeTag.textContent = `${state.srcWidth} × ${state.srcHeight} px`;
+            imgDimReadout.innerHTML = `<strong>${state.srcWidth} × ${state.srcHeight} px</strong>`;
+        }
+
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                const maxFullEdge = 2400;
+                const scale = Math.min(1, maxFullEdge / Math.max(img.naturalWidth, img.naturalHeight));
+                const w = Math.max(4, Math.round(img.naturalWidth * scale));
+                const h = Math.max(4, Math.round(img.naturalHeight * scale));
+                fullSourceCanvas.width = w;
+                fullSourceCanvas.height = h;
+                const ctx = fullSourceCanvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+
+                state.fileName = (file.name || 'painting-ref').replace(/\.[^/.]+$/, '');
+                state.srcWidth = w;
+                state.srcHeight = h;
+                syncWorkSource();
+                scheduleRender(true);
+                showToast(`Loaded ${w}×${h} reference photo`);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file');
+            };
+            img.src = url;
+        }
+
+        /* =====================================================================
+           FAST O(1)-PER-PIXEL INTEGRAL-IMAGE GENERALIZED KUWAHARA ENGINE
+           ===================================================================== */
+        function buildIntegralImages(data, w, h) {
+            const S = w + 1;
+            const len = S * (h + 1);
+            const sumR = new Float64Array(len);
+            const sumG = new Float64Array(len);
+            const sumB = new Float64Array(len);
+            const sumSq = new Float64Array(len);
+
+            for (let y = 0; y < h; y++) {
+                let rowR = 0, rowG = 0, rowB = 0, rowSq = 0;
+                const rowOff = (y + 1) * S;
+                const prevOff = y * S;
+                const srcRow = y * w;
+                for (let x = 0; x < w; x++) {
+                    const p = (srcRow + x) * 4;
+                    const r = data[p], g = data[p + 1], b = data[p + 2];
+                    rowR += r;
+                    rowG += g;
+                    rowB += b;
+                    rowSq += r * r + g * g + b * b;
+                    const i = rowOff + x + 1;
+                    const ip = prevOff + x + 1;
+                    sumR[i] = sumR[ip] + rowR;
+                    sumG[i] = sumG[ip] + rowG;
+                    sumB[i] = sumB[ip] + rowB;
+                    sumSq[i] = sumSq[ip] + rowSq;
+                }
+            }
+            return { sumR, sumG, sumB, sumSq, S };
+        }
+
+        function kuwaharaPass(srcData, w, h, radius, edgeSharpness) {
+            const r = Math.max(1, Math.round(radius));
+            const { sumR, sumG, sumB, sumSq, S } = buildIntegralImages(srcData, w, h);
+            const out = new Uint8ClampedArray(srcData.length);
+            // Smooth inverse-variance exponent strength
+            const alpha = 0.25 + (edgeSharpness / 100) * 6.5;
+
+            for (let y = 0; y < h; y++) {
+                const yTop = y - r < 0 ? 0 : y - r;
+                const yBot = y + r >= h ? h - 1 : y + r;
+                const yMid0 = y;
+                const yMid1 = y + 1;
+
+                for (let x = 0; x < w; x++) {
+                    const xLeft = x - r < 0 ? 0 : x - r;
+                    const xRight = x + r >= w ? w - 1 : x + r;
+                    const xMid0 = x;
+                    const xMid1 = x + 1;
+
+                    // Q0: Top-Left [xLeft..xMid0, yTop..yMid0]
+                    let ay = yTop * S, by = yMid1 * S;
+                    let ax = xLeft, bx = xMid1;
+                    let A = ay + ax, B = ay + bx, C = by + ax, D = by + bx;
+                    let cnt = (bx - ax) * (yMid1 - yTop);
+                    let r0 = (sumR[D] - sumR[B] - sumR[C] + sumR[A]) / cnt;
+                    let g0 = (sumG[D] - sumG[B] - sumG[C] + sumG[A]) / cnt;
+                    let b0 = (sumB[D] - sumB[B] - sumB[C] + sumB[A]) / cnt;
+                    let v0 = (sumSq[D] - sumSq[B] - sumSq[C] + sumSq[A]) / cnt - (r0 * r0 + g0 * g0 + b0 * b0);
+                    if (v0 < 0) v0 = 0;
+
+                    // Q1: Top-Right [xMid0..xRight, yTop..yMid0]
+                    ax = xMid0; bx = xRight + 1;
+                    A = ay + ax; B = ay + bx; C = by + ax; D = by + bx;
+                    cnt = (bx - ax) * (yMid1 - yTop);
+                    let r1 = (sumR[D] - sumR[B] - sumR[C] + sumR[A]) / cnt;
+                    let g1 = (sumG[D] - sumG[B] - sumG[C] + sumG[A]) / cnt;
+                    let b1 = (sumB[D] - sumB[B] - sumB[C] + sumB[A]) / cnt;
+                    let v1 = (sumSq[D] - sumSq[B] - sumSq[C] + sumSq[A]) / cnt - (r1 * r1 + g1 * g1 + b1 * b1);
+                    if (v1 < 0) v1 = 0;
+
+                    // Q2: Bottom-Left [xLeft..xMid0, yMid0..yBot]
+                    ay = yMid0 * S; by = (yBot + 1) * S;
+                    ax = xLeft; bx = xMid1;
+                    A = ay + ax; B = ay + bx; C = by + ax; D = by + bx;
+                    cnt = (bx - ax) * (yBot + 1 - yMid0);
+                    let r2 = (sumR[D] - sumR[B] - sumR[C] + sumR[A]) / cnt;
+                    let g2 = (sumG[D] - sumG[B] - sumG[C] + sumG[A]) / cnt;
+                    let b2 = (sumB[D] - sumB[B] - sumB[C] + sumB[A]) / cnt;
+                    let v2 = (sumSq[D] - sumSq[B] - sumSq[C] + sumSq[A]) / cnt - (r2 * r2 + g2 * g2 + b2 * b2);
+                    if (v2 < 0) v2 = 0;
+
+                    // Q3: Bottom-Right [xMid0..xRight, yMid0..yBot]
+                    ax = xMid0; bx = xRight + 1;
+                    A = ay + ax; B = ay + bx; C = by + ax; D = by + bx;
+                    cnt = (bx - ax) * (yBot + 1 - yMid0);
+                    let r3 = (sumR[D] - sumR[B] - sumR[C] + sumR[A]) / cnt;
+                    let g3 = (sumG[D] - sumG[B] - sumG[C] + sumG[A]) / cnt;
+                    let b3 = (sumB[D] - sumB[B] - sumB[C] + sumB[A]) / cnt;
+                    let v3 = (sumSq[D] - sumSq[B] - sumSq[C] + sumSq[A]) / cnt - (r3 * r3 + g3 * g3 + b3 * b3);
+                    if (v3 < 0) v3 = 0;
+
+                    let minV = v0;
+                    if (v1 < minV) minV = v1;
+                    if (v2 < minV) minV = v2;
+                    if (v3 < minV) minV = v3;
+
+                    const denom = minV + 75;
+                    let t0 = 1 / (1 + alpha * (v0 - minV) / denom); let w0 = t0 * t0 * t0;
+                    let t1 = 1 / (1 + alpha * (v1 - minV) / denom); let w1 = t1 * t1 * t1;
+                    let t2 = 1 / (1 + alpha * (v2 - minV) / denom); let w2 = t2 * t2 * t2;
+                    let t3 = 1 / (1 + alpha * (v3 - minV) / denom); let w3 = t3 * t3 * t3;
+                    const wSum = w0 + w1 + w2 + w3;
+
+                    const p = (y * w + x) * 4;
+                    out[p]     = (r0 * w0 + r1 * w1 + r2 * w2 + r3 * w3) / wSum;
+                    out[p + 1] = (g0 * w0 + g1 * w1 + g2 * w2 + g3 * w3) / wSum;
+                    out[p + 2] = (b0 * w0 + b1 * w1 + b2 * w2 + b3 * w3) / wSum;
+                    out[p + 3] = 255;
+                }
+            }
+            return out;
+        }
+
+        /* Fast O(1) Box Blur via Integral Image (used for watercolor pigment edge blooms) */
+        function boxBlurRGB(srcData, w, h, radius) {
+            const r = Math.max(1, Math.round(radius));
+            const { sumR, sumG, sumB, S } = buildIntegralImages(srcData, w, h);
+            const out = new Uint8ClampedArray(srcData.length);
+            for (let y = 0; y < h; y++) {
+                const y0 = y - r < 0 ? 0 : y - r;
+                const y1 = y + r >= h ? h - 1 : y + r;
+                const ay = y0 * S, by = (y1 + 1) * S;
+                const dy = y1 - y0 + 1;
+                for (let x = 0; x < w; x++) {
+                    const x0 = x - r < 0 ? 0 : x - r;
+                    const x1 = x + r >= w ? w - 1 : x + r;
+                    const ax = x0, bx = x1 + 1;
+                    const cnt = (bx - ax) * dy;
+                    const A = ay + ax, B = ay + bx, C = by + ax, D = by + bx;
+                    const p = (y * w + x) * 4;
+                    out[p]     = (sumR[D] - sumR[B] - sumR[C] + sumR[A]) / cnt;
+                    out[p + 1] = (sumG[D] - sumG[B] - sumG[C] + sumG[A]) / cnt;
+                    out[p + 2] = (sumB[D] - sumB[B] - sumB[C] + sumB[A]) / cnt;
+                    out[p + 3] = 255;
+                }
+            }
+            return out;
+        }
+
+        /* Deterministic fast hash noise for canvas weave / cold-press paper */
+        function hash2D(x, y) {
+            let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+            n = (n ^ (n >>> 13)) * 1274126177;
+            return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+        }
+
+        /* === Full Painterly Pipeline (Works on Preview OR Full-Res Export Canvas) === */
+        function renderPainterlyCanvas(sourceCanvas, scaleFactor) {
+            const w = sourceCanvas.width;
+            const h = sourceCanvas.height;
+            const sctx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+            const srcImg = sctx.getImageData(0, 0, w, h);
+
+            const mode = state.mode;
+            const radius = Math.max(1, Math.round(state.brush * scaleFactor));
+            const edge = state.edge;
+            const simp = state.simplify / 100;
+            const satMult = state.grisaille ? 0 : (1 + state.sat / 100);
+            const texAmt = state.tex / 100;
+
+            // Pass 1: Core Generalized Kuwahara brushstroke massing
+            let effRadius = radius;
+            let effEdge = edge;
+            if (mode === 'watercolor') effEdge = Math.min(edge, 52);
+            if (mode === 'gouache') effEdge = Math.min(100, edge + 20);
+            if (mode === 'impasto') effRadius = Math.max(2, Math.round(radius * 1.15));
+
+            let data = kuwaharaPass(srcImg.data, w, h, effRadius, effEdge);
+
+            // Pass 2: Secondary simplification pass for bold block-in planes (Gouache / high simplification)
+            if (mode === 'gouache' || simp > 0.28) {
+                const r2 = Math.max(1, Math.round(effRadius * (mode === 'gouache' ? 0.72 : 0.62)));
+                const pass2 = kuwaharaPass(data, w, h, r2, Math.min(100, effEdge + 12));
+                const blend = mode === 'gouache' ? (0.55 + simp * 0.45) : clamp((simp - 0.25) / 0.75, 0, 1);
+                const inv = 1 - blend;
+                for (let i = 0; i < data.length; i += 4) {
+                    data[i]     = data[i] * inv + pass2[i] * blend;
+                    data[i + 1] = data[i + 1] * inv + pass2[i + 1] * blend;
+                    data[i + 2] = data[i + 2] * inv + pass2[i + 2] * blend;
+                }
+            }
+
+            // Optional Watercolor wet-edge pigment blooms (difference from softer wash)
+            let softWash = null;
+            if (mode === 'watercolor') {
+                softWash = boxBlurRGB(data, w, h, Math.max(2, Math.round(radius * 0.75)));
+            }
+
+            // Pre-copy luminance array for Impasto directional bristle/knife relief
+            let lumMap = null;
+            if (mode === 'impasto' && texAmt > 0.01) {
+                lumMap = new Float32Array(w * h);
+                for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+                    lumMap[j] = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+                }
+            }
+
+            // Smooth Value-Mass Grouping strength (soft continuous steps — never harsh digital bands)
+            const valueBands = mode === 'gouache' ? Math.round(11 - simp * 6) : Math.round(14 - simp * 7);
+            const valuePull = mode === 'gouache' ? (0.35 + simp * 0.5) : (simp * 0.52);
+
+            const outImg = new ImageData(w, h);
+            const out = outImg.data;
+            const weaveScale = Math.max(1, scaleFactor);
+
+            for (let y = 0; y < h; y++) {
+                const wy = Math.floor(y / weaveScale);
+                for (let x = 0; x < w; x++) {
+                    const idx = (y * w + x) * 4;
+                    let r = data[idx];
+                    let g = data[idx + 1];
+                    let b = data[idx + 2];
+
+                    // 1. Mode-Specific Pigment & Medium Physics
+                    if (mode === 'watercolor' && softWash) {
+                        const sr = softWash[idx], sg = softWash[idx + 1], sb = softWash[idx + 2];
+                        // Blend slight wet diffusion
+                        r = r * 0.72 + sr * 0.28;
+                        g = g * 0.72 + sg * 0.28;
+                        b = b * 0.72 + sb * 0.28;
+
+                        // Pigment pooling along wash borders (wet-edge dark halo)
+                        const edgeDiff = (Math.abs(data[idx] - sr) + Math.abs(data[idx + 1] - sg) + Math.abs(data[idx + 2] - sb)) / 3;
+                        const bloom = clamp(edgeDiff / 45, 0, 1) * 0.22;
+                        r *= (1 - bloom);
+                        g *= (1 - bloom);
+                        b *= (1 - bloom);
+
+                        // Lift brightest highlights toward warm cotton paper white
+                        const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+                        const lift = 0.08 + Math.pow(lum, 2.4) * 0.26;
+                        r = r + (252 - r) * lift;
+                        g = g + (249 - g) * lift;
+                        b = b + (242 - b) * lift;
+                    } else if (mode === 'gouache') {
+                        // Matte opaque gouache lifts deep blacks slightly for velvety finish
+                        r = 16 + r * 0.935;
+                        g = 15 + g * 0.935;
+                        b = 17 + b * 0.93;
+                    } else if (mode === 'impasto') {
+                        // Rich oil varnish micro-contrast S-curve
+                        r = clamp((r - 128) * 1.07 + 128, 0, 255);
+                        g = clamp((g - 128) * 1.07 + 128, 0, 255);
+                        b = clamp((b - 128) * 1.07 + 128, 0, 255);
+                    }
+
+                    // 2. Smooth Painterly Value-Mass Grouping
+                    if (valuePull > 0.02) {
+                        const lum = r * 0.299 + g * 0.587 + b * 0.114;
+                        const normL = lum / 255;
+                        const step = 1 / valueBands;
+                        // Smooth quantized luminance target
+                        const qL = (Math.floor(normL * valueBands) + 0.5) * step;
+                        const targetLum = clamp((normL * (1 - valuePull) + qL * valuePull) * 255, 0, 255);
+                        const ratio = lum > 1 ? (targetLum / lum) : 1;
+                        // Preserve hue while aligning value mass
+                        r = clamp(r * ratio + (lum <= 1 ? targetLum : 0), 0, 255);
+                        g = clamp(g * ratio + (lum <= 1 ? targetLum : 0), 0, 255);
+                        b = clamp(b * ratio + (lum <= 1 ? targetLum : 0), 0, 255);
+                    }
+
+                    // 3. Saturation / Chroma / Grisaille
+                    const luma = r * 0.299 + g * 0.587 + b * 0.114;
+                    r = luma + (r - luma) * satMult;
+                    g = luma + (g - luma) * satMult;
+                    b = luma + (b - luma) * satMult;
+
+                    // 4. Procedural Surface Texture / Relief
+                    if (texAmt > 0.01) {
+                        const wx = Math.floor(x / weaveScale);
+                        if (mode === 'oil') {
+                            // Subtle Belgian linen warp & weft weave
+                            const warp = Math.sin(wx * 1.45) * 0.5;
+                            const weft = Math.sin(wy * 1.45) * 0.5;
+                            const tooth = (hash2D(wx >> 1, wy >> 1) - 0.5) * 0.7;
+                            const delta = (warp * weft + tooth) * 18 * texAmt;
+                            r += delta; g += delta; b += delta;
+                        } else if (mode === 'watercolor') {
+                            // 300gsm Cold-press watercolor paper grain (coarser organic pits)
+                            const n1 = hash2D(wx >> 1, wy >> 1);
+                            const n2 = hash2D(wx >> 2, wy >> 2);
+                            const grain = (n1 * 0.55 + n2 * 0.45 - 0.5) * 26 * texAmt;
+                            r += grain; g += grain * 0.98; b += grain * 0.94;
+                        } else if (mode === 'gouache') {
+                            // Fine matte cotton rag paper tooth
+                            const fine = (hash2D(wx, wy) - 0.5) * 14 * texAmt;
+                            r += fine; g += fine; b += fine;
+                        } else if (mode === 'impasto' && lumMap) {
+                            // Raking top-left studio light across painterly stroke ridges
+                            const xm = x > 0 ? x - 1 : x;
+                            const xp = x < w - 1 ? x + 1 : x;
+                            const ym = y > 0 ? y - 1 : y;
+                            const yp = y < h - 1 ? y + 1 : y;
+                            const gx = lumMap[y * w + xp] - lumMap[y * w + xm];
+                            const gy = lumMap[yp * w + x] - lumMap[ym * w + x];
+                            const relief = clamp((gx + gy) * 0.34, -28, 28) * texAmt;
+                            const weave = Math.sin(wx * 1.1) * Math.sin(wy * 1.1) * 6 * texAmt;
+                            r += relief + weave;
+                            g += relief + weave;
+                            b += relief + weave;
+                        }
+                    }
+
+                    out[idx]     = clamp(r, 0, 255);
+                    out[idx + 1] = clamp(g, 0, 255);
+                    out[idx + 2] = clamp(b, 0, 255);
+                    out[idx + 3] = 255;
+                }
+            }
+
+            const resultCanvas = document.createElement('canvas');
+            resultCanvas.width = w;
+            resultCanvas.height = h;
+            resultCanvas.getContext('2d').putImageData(outImg, 0, 0);
+            return resultCanvas;
+        }
+
+        /* Extract 6 Dominant Simplified Paint Mass Swatches */
+        function extractSimplifiedPalette(paintedCanvas) {
+            const c = document.createElement('canvas');
+            c.width = 48; c.height = 48;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(paintedCanvas, 0, 0, 48, 48);
+            const d = ctx.getImageData(0, 0, 48, 48).data;
+            const samples = [];
+            for (let i = 0; i < d.length; i += 12) {
+                samples.push([d[i], d[i + 1], d[i + 2]]);
+            }
+            samples.sort((a, b) => (a[0] * 0.299 + a[1] * 0.587 + a[2] * 0.114) - (b[0] * 0.299 + b[1] * 0.587 + b[2] * 0.114));
+            const out = [];
+            for (let k = 0; k < 6; k++) {
+                const s = Math.floor((k / 6) * samples.length);
+                const e = Math.max(s + 1, Math.floor(((k + 1) / 6) * samples.length));
+                let rs = 0, gs = 0, bs = 0, n = 0;
+                for (let i = s; i < e; i++) { rs += samples[i][0]; gs += samples[i][1]; bs += samples[i][2]; n++; }
+                out.push(rgbToHex(rs / n, gs / n, bs / n));
+            }
+            workPalette = out;
+            renderPaletteStrip();
+        }
+
+        function renderPaletteStrip() {
+            paletteStrip.innerHTML = '';
+            workPalette.forEach(hex => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'palette-swatch';
+                btn.style.backgroundColor = hex;
+                btn.title = `Copy ${hex}`;
+                btn.setAttribute('aria-label', `Copy paint mass color ${hex}`);
+                btn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(hex);
+                        showToast(`Copied ${hex}`);
+                    } catch (e) {
+                        showToast(hex);
+                    }
+                });
+                paletteStrip.appendChild(btn);
+            });
+        }
+
+        /* === Composite Live Stage Display (Split Wipe + Optional Transfer Grid) === */
+        function drawGridLines(ctx, w, h) {
+            if (state.gridOverlay === 'none') return;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.lineWidth = Math.max(1, Math.round(Math.min(w, h) / 650));
+            ctx.shadowColor = 'rgba(29, 29, 31, 0.7)';
+            ctx.shadowBlur = 2;
+
+            if (state.gridOverlay === 'thirds' || state.gridOverlay === 'quads') {
+                const n = state.gridOverlay === 'thirds' ? 3 : 4;
+                for (let i = 1; i < n; i++) {
+                    const x = (w / n) * i;
+                    const y = (h / n) * i;
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+                }
+            } else if (state.gridOverlay === 'diagonals') {
+                ctx.beginPath();
+                ctx.moveTo(0, 0); ctx.lineTo(w, h);
+                ctx.moveTo(w, 0); ctx.lineTo(0, h);
+                ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+                ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function compositePreview() {
+            const w = workSourceCanvas.width;
+            const h = workSourceCanvas.height;
+            if (!w || !h) return;
+
+            // Fit frame cleanly inside stage area without clipping
+            const rect = stageArea.getBoundingClientRect();
+            const availW = Math.max(180, rect.width - 40);
+            const availH = Math.max(180, rect.height - 40);
+            const aspect = w / h;
+            let dispW, dispH;
+            if (availW / availH > aspect) {
+                dispH = Math.floor(availH);
+                dispW = Math.floor(availH * aspect);
+            } else {
+                dispW = Math.floor(availW);
+                dispH = Math.floor(availW / aspect);
+            }
+
+            canvasFrame.style.width = dispW + 'px';
+            canvasFrame.style.height = dispH + 'px';
+
+            if (previewCanvas.width !== w || previewCanvas.height !== h) {
+                previewCanvas.width = w;
+                previewCanvas.height = h;
+            }
+
+            previewCtx.clearRect(0, 0, w, h);
+
+            if (state.peekingOriginal) {
+                previewCtx.drawImage(workSourceCanvas, 0, 0, w, h);
+                splitLine.style.display = 'none';
+                badgeLeft.style.display = 'block';
+                badgeLeft.textContent = 'ORIGINAL REFERENCE';
+                badgeRight.style.display = 'none';
+            } else if (state.splitCompare) {
+                // Draw simplified painting on full canvas
+                previewCtx.drawImage(workPaintedCanvas, 0, 0, w, h);
+                // Clip original reference on left side of split divider
+                const splitX = Math.round(w * state.splitPos);
+                previewCtx.save();
+                previewCtx.beginPath();
+                previewCtx.rect(0, 0, splitX, h);
+                previewCtx.clip();
+                previewCtx.drawImage(workSourceCanvas, 0, 0, w, h);
+                previewCtx.restore();
+
+                splitLine.style.display = 'block';
+                splitLine.style.left = (state.splitPos * 100) + '%';
+                badgeLeft.style.display = state.splitPos > 0.14 ? 'block' : 'none';
+                badgeLeft.textContent = 'ORIGINAL';
+                badgeRight.style.display = state.splitPos < 0.86 ? 'block' : 'none';
+                badgeRight.textContent = MODE_META[state.mode].label.toUpperCase() + (state.grisaille ? ' · GRISAILLE' : '');
+            } else {
+                previewCtx.drawImage(workPaintedCanvas, 0, 0, w, h);
+                splitLine.style.display = 'none';
+                badgeLeft.style.display = 'none';
+                badgeRight.style.display = 'block';
+                badgeRight.textContent = MODE_META[state.mode].label.toUpperCase() + (state.grisaille ? ' · GRISAILLE' : '');
+            }
+
+            drawGridLines(previewCtx, w, h);
+        }
+
+        let renderTimer = null;
+        function scheduleRender(immediate = false) {
+            clearTimeout(renderTimer);
+            const run = () => {
+                processingPill.classList.add('is-visible');
+                requestAnimationFrame(() => {
+                    const painted = renderPainterlyCanvas(workSourceCanvas, 1);
+                    workPaintedCanvas.width = painted.width;
+                    workPaintedCanvas.height = painted.height;
+                    workPaintedCanvas.getContext('2d').drawImage(painted, 0, 0);
+                    extractSimplifiedPalette(workPaintedCanvas);
+                    compositePreview();
+                    processingPill.classList.remove('is-visible');
+                });
+            };
+            if (immediate) run();
+            else renderTimer = setTimeout(run, 45);
+        }
+
+        function syncInspectorUI() {
+            const meta = MODE_META[state.mode];
+            styleNameTag.textContent = meta.label;
+            textureLabel.textContent = meta.texLabel;
+
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('is-active', b.dataset.mode === state.mode));
+            document.querySelectorAll('.grid-btn').forEach(b => b.classList.toggle('is-active', b.dataset.grid === state.gridOverlay));
+
+            brushSlider.value = state.brush;
+            edgeSlider.value = state.edge;
+            simplifySlider.value = state.simplify;
+            satSlider.value = state.sat;
+            texSlider.value = state.tex;
+
+            brushVal.textContent = state.brush + ' px';
+            edgeVal.textContent = state.edge + '%';
+            simplifyVal.textContent = state.simplify + '%';
+            satVal.textContent = state.grisaille ? 'Grisaille' : ((state.sat > 0 ? '+' : '') + state.sat + '%');
+            texVal.textContent = state.tex + '%';
+
+            satSlider.disabled = state.grisaille;
+            splitToggleBtn.classList.toggle('is-active', state.splitCompare);
+            grisailleBtn.classList.toggle('is-active', state.grisaille);
+
+            const gridNames = { none: 'Grid Off', thirds: '3×3 Thirds', quads: '4×4 Grid', diagonals: 'Diagonals' };
+            gridStatusTag.textContent = gridNames[state.gridOverlay];
+        }
+
+        /* === Split Curtain Dragging === */
+        let draggingSplit = false;
+        function updateSplitFromPointer(clientX) {
+            const rect = canvasFrame.getBoundingClientRect();
+            if (!rect.width) return;
+            state.splitPos = clamp((clientX - rect.left) / rect.width, 0.02, 0.98);
+            compositePreview();
+        }
+
+        canvasFrame.addEventListener('pointerdown', (e) => {
+            if (!state.splitCompare || state.peekingOriginal) return;
+            draggingSplit = true;
+            canvasFrame.setPointerCapture(e.pointerId);
+            updateSplitFromPointer(e.clientX);
+        });
+        canvasFrame.addEventListener('pointermove', (e) => {
+            if (!draggingSplit) return;
+            updateSplitFromPointer(e.clientX);
+        });
+        canvasFrame.addEventListener('pointerup', (e) => {
+            draggingSplit = false;
+            try { canvasFrame.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+        canvasFrame.addEventListener('pointercancel', () => { draggingSplit = false; });
+
+        /* === Drag & Drop + Clipboard Paste === */
+        stageArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            stageArea.classList.add('is-dragover');
+        });
+        stageArea.addEventListener('dragleave', () => stageArea.classList.remove('is-dragover'));
+        stageArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            stageArea.classList.remove('is-dragover');
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files[0]) loadImageFile(files[0]);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const blob = items[i].getAsFile();
+                    if (blob) { e.preventDefault(); loadImageFile(blob); return; }
+                }
+            }
+        });
+
+        /* === Spacebar & Button Peek Original === */
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !e.repeat && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+                e.preventDefault();
+                state.peekingOriginal = true;
+                peekBtn.classList.add('is-active');
+                compositePreview();
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space' && state.peekingOriginal) {
+                state.peekingOriginal = false;
+                peekBtn.classList.remove('is-active');
+                compositePreview();
+            }
+        });
+
+        peekBtn.addEventListener('pointerdown', () => {
+            state.peekingOriginal = true;
+            peekBtn.classList.add('is-active');
+            compositePreview();
+        });
+        const stopPeek = () => {
+            if (!state.peekingOriginal) return;
+            state.peekingOriginal = false;
+            peekBtn.classList.remove('is-active');
+            compositePreview();
+        };
+        peekBtn.addEventListener('pointerup', stopPeek);
+        peekBtn.addEventListener('pointerleave', stopPeek);
+        peekBtn.addEventListener('pointercancel', stopPeek);
+
+        /* === Control Events === */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('demo-btn').addEventListener('click', () => {
+            generateDemoScene();
+            scheduleRender(true);
+            showToast('Loaded demo landscape');
+        });
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.mode = btn.dataset.mode;
+                const d = MODE_META[state.mode].defaults;
+                state.brush = d.brush;
+                state.edge = d.edge;
+                state.simplify = d.simplify;
+                state.sat = d.sat;
+                state.tex = d.tex;
+                syncInspectorUI();
+                scheduleRender(true);
+            });
+        });
+
+        document.getElementById('reset-sliders-btn').addEventListener('click', () => {
+            const d = MODE_META[state.mode].defaults;
+            state.brush = d.brush;
+            state.edge = d.edge;
+            state.simplify = d.simplify;
+            state.sat = d.sat;
+            state.tex = d.tex;
+            state.grisaille = false;
+            syncInspectorUI();
+            scheduleRender(true);
+            showToast('Reset to style defaults');
+        });
+
+        brushSlider.addEventListener('input', () => { state.brush = parseInt(brushSlider.value, 10); syncInspectorUI(); scheduleRender(); });
+        edgeSlider.addEventListener('input', () => { state.edge = parseInt(edgeSlider.value, 10); syncInspectorUI(); scheduleRender(); });
+        simplifySlider.addEventListener('input', () => { state.simplify = parseInt(simplifySlider.value, 10); syncInspectorUI(); scheduleRender(); });
+        satSlider.addEventListener('input', () => { state.sat = parseInt(satSlider.value, 10); syncInspectorUI(); scheduleRender(); });
+        texSlider.addEventListener('input', () => { state.tex = parseInt(texSlider.value, 10); syncInspectorUI(); scheduleRender(); });
+
+        splitToggleBtn.addEventListener('click', () => {
+            state.splitCompare = !state.splitCompare;
+            syncInspectorUI();
+            compositePreview();
+        });
+
+        grisailleBtn.addEventListener('click', () => {
+            state.grisaille = !state.grisaille;
+            syncInspectorUI();
+            scheduleRender(true);
+        });
+
+        document.querySelectorAll('.grid-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.gridOverlay = btn.dataset.grid;
+                syncInspectorUI();
+                compositePreview();
+            });
+        });
+
+        /* === Full-Resolution Offscreen Export === */
+        function buildFullResExport(includeCompareSheet) {
+            const scaleFactor = fullSourceCanvas.width / workSourceCanvas.width;
+            const paintedFull = renderPainterlyCanvas(fullSourceCanvas, scaleFactor);
+            if (!includeCompareSheet) {
+                if (state.gridOverlay !== 'none') {
+                    drawGridLines(paintedFull.getContext('2d'), paintedFull.width, paintedFull.height);
+                }
+                return paintedFull;
+            }
+            // Side-by-Side Before & After Export Sheet
+            const w = paintedFull.width;
+            const h = paintedFull.height;
+            const gap = Math.max(12, Math.round(Math.min(w, h) * 0.02));
+            const sheet = document.createElement('canvas');
+            sheet.width = w * 2 + gap * 3;
+            sheet.height = h + gap * 2;
+            const ctx = sheet.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, sheet.width, sheet.height);
+            ctx.drawImage(fullSourceCanvas, gap, gap, w, h);
+            ctx.drawImage(paintedFull, w + gap * 2, gap, w, h);
+            return sheet;
+        }
+
+        function exportFile(mime, ext, quality, compareSheet) {
+            processingPill.textContent = 'EXPORTING FULL RES...';
+            processingPill.classList.add('is-visible');
+            setTimeout(() => {
+                const cvs = buildFullResExport(compareSheet);
+                const suffix = compareSheet ? 'before-after' : state.mode;
+                const filename = `${state.fileName}-${suffix}.${ext}`;
+                cvs.toBlob((blob) => {
+                    processingPill.textContent = 'RENDERING...';
+                    processingPill.classList.remove('is-visible');
+                    if (!blob) { showToast('Export failed'); return; }
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showToast(`Downloaded ${ext.toUpperCase()} (${cvs.width}×${cvs.height})`);
+                }, mime, quality);
+            }, 30);
+        }
+
+        document.getElementById('export-png-btn').addEventListener('click', () => exportFile('image/png', 'png', 1, false));
+        document.getElementById('export-jpg-btn').addEventListener('click', () => exportFile('image/jpeg', 'jpg', 0.94, false));
+        document.getElementById('export-compare-btn').addEventListener('click', () => exportFile('image/png', 'png', 1, true));
+
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            processingPill.textContent = 'COPYING...';
+            processingPill.classList.add('is-visible');
+            setTimeout(() => {
+                const cvs = buildFullResExport(false);
+                cvs.toBlob(async (blob) => {
+                    processingPill.textContent = 'RENDERING...';
+                    processingPill.classList.remove('is-visible');
+                    if (!blob) { showToast('Copy failed'); return; }
+                    try {
+                        if (navigator.clipboard && window.ClipboardItem) {
+                            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                            showToast('Copied simplified painting to clipboard!');
+                        } else {
+                            showToast('Clipboard copy unavailable — use Download PNG.');
+                        }
+                    } catch (err) {
+                        showToast('Clipboard blocked — use Download PNG.');
+                    }
+                }, 'image/png');
+            }, 30);
+        });
+
+        window.addEventListener('resize', compositePreview);
+
+        /* === Init === */
+        generateDemoScene();
+        syncInspectorUI();
+        scheduleRender(true);
+    })();
+    </script>
+</body>
+</html>
