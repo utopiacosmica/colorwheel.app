@@ -927,12 +927,12 @@
             gouache: {
                 label: 'Gouache Mass',
                 texLabel: 'Matte Board Tooth',
-                defaults: { brush: 8, edge: 88, simplify: 65, sat: 12, tex: 18 }
+                defaults: { brush: 8, edge: 78, simplify: 55, sat: 14, tex: 32 }
             },
             watercolor: {
                 label: 'Soft Watercolor',
                 texLabel: 'Cold-Press Paper Grain',
-                defaults: { brush: 9, edge: 38, simplify: 35, sat: 8, tex: 35 }
+                defaults: { brush: 7, edge: 60, simplify: 45, sat: 16, tex: 42 }
             },
             impasto: {
                 label: 'Impasto Study',
@@ -1370,6 +1370,302 @@
             return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
         }
 
+        /* === Seamless Smooth Procedural Maps for Authentic Watercolor Paper, Granulation & Wash Flow === */
+        let wcMapsCache = null;
+        function getWatercolorMaps() {
+            if (wcMapsCache) return wcMapsCache;
+            const N = 256;
+            const paperTooth = new Float32Array(N * N);
+            const washFlow = new Float32Array(N * N);
+            const wobbleX = new Float32Array(N * N);
+            const wobbleY = new Float32Array(N * N);
+
+            function smoothPeriodicOctave(x, y, period, seedOffset) {
+                const gx = (x / N) * period;
+                const gy = (y / N) * period;
+                const x0 = Math.floor(gx);
+                const y0 = Math.floor(gy);
+                const fx = gx - x0;
+                const fy = gy - y0;
+                const ux = fx * fx * (3 - 2 * fx);
+                const uy = fy * fy * (3 - 2 * fy);
+                const x1 = (x0 + 1) % period;
+                const y1 = (y0 + 1) % period;
+                const v00 = hash2D(x0 + seedOffset, y0 + seedOffset * 3);
+                const v10 = hash2D(x1 + seedOffset, y0 + seedOffset * 3);
+                const v01 = hash2D(x0 + seedOffset, y1 + seedOffset * 3);
+                const v11 = hash2D(x1 + seedOffset, y1 + seedOffset * 3);
+                const nx0 = v00 + (v10 - v00) * ux;
+                const nx1 = v01 + (v11 - v01) * ux;
+                return nx0 + (nx1 - nx0) * uy;
+            }
+
+            for (let y = 0; y < N; y++) {
+                const row = y * N;
+                for (let x = 0; x < N; x++) {
+                    // Cold-press 300gsm organic dimples + cotton fiber grain (zero blocky pixels)
+                    const p1 = smoothPeriodicOctave(x, y, 32, 11);
+                    const p2 = smoothPeriodicOctave(x, y, 64, 37);
+                    const p3 = smoothPeriodicOctave(x, y, 128, 73);
+                    const fiber = smoothPeriodicOctave(x, (y * 2) & 255, 64, 109);
+                    paperTooth[row + x] = p1 * 0.42 + p2 * 0.32 + p3 * 0.16 + fiber * 0.10;
+
+                    // Broad uneven wet-wash drying variations
+                    const f1 = smoothPeriodicOctave(x, y, 4, 211);
+                    const f2 = smoothPeriodicOctave(x, y, 8, 307);
+                    const f3 = smoothPeriodicOctave(x, y, 16, 409);
+                    washFlow[row + x] = f1 * 0.52 + f2 * 0.32 + f3 * 0.16;
+
+                    // Fluid edge-wobble displacement vectors (centered around 0)
+                    wobbleX[row + x] = (smoothPeriodicOctave(x, y, 16, 521) * 0.65 + smoothPeriodicOctave(x, y, 32, 613) * 0.35) - 0.5;
+                    wobbleY[row + x] = (smoothPeriodicOctave(x, y, 16, 701) * 0.65 + smoothPeriodicOctave(x, y, 32, 811) * 0.35) - 0.5;
+                }
+            }
+            wcMapsCache = { N, paperTooth, washFlow, wobbleX, wobbleY };
+            return wcMapsCache;
+        }
+
+        /* === Seamless Procedural Maps for Matte Gouache Board Tooth, Flat-Brush Bristles & Paint Body === */
+        let gouacheMapsCache = null;
+        function getGouacheMaps() {
+            if (gouacheMapsCache) return gouacheMapsCache;
+            const N = 256;
+            const boardTooth = new Float32Array(N * N);
+            const brushStreak = new Float32Array(N * N);
+            const paintBody = new Float32Array(N * N);
+
+            function smoothPeriodicRect(x, y, periodX, periodY, seedOffset) {
+                const gx = ((x & 255) / N) * periodX;
+                const gy = ((y & 255) / N) * periodY;
+                const x0 = Math.floor(gx);
+                const y0 = Math.floor(gy);
+                const fx = gx - x0;
+                const fy = gy - y0;
+                const ux = fx * fx * (3 - 2 * fx);
+                const uy = fy * fy * (3 - 2 * fy);
+                const x1 = (x0 + 1) % periodX;
+                const y1 = (y0 + 1) % periodY;
+                const v00 = hash2D(x0 + seedOffset, y0 + seedOffset * 5);
+                const v10 = hash2D(x1 + seedOffset, y0 + seedOffset * 5);
+                const v01 = hash2D(x0 + seedOffset, y1 + seedOffset * 5);
+                const v11 = hash2D(x1 + seedOffset, y1 + seedOffset * 5);
+                const nx0 = v00 + (v10 - v00) * ux;
+                const nx1 = v01 + (v11 - v01) * ux;
+                return nx0 + (nx1 - nx0) * uy;
+            }
+
+            for (let y = 0; y < N; y++) {
+                const row = y * N;
+                for (let x = 0; x < N; x++) {
+                    // Velvety heavyweight matte illustration board tooth
+                    const t1 = smoothPeriodicRect(x, y, 32, 32, 131);
+                    const t2 = smoothPeriodicRect(x, y, 64, 64, 193);
+                    const t3 = smoothPeriodicRect(x, y, 128, 128, 263);
+                    boardTooth[row + x] = t1 * 0.35 + t2 * 0.40 + t3 * 0.25;
+
+                    // Seamless diagonal flat-brush bristle tracks (45° torus-wrapped coordinates)
+                    const u = (x + y) & 255;
+                    const v = (x - y + 256) & 255;
+                    const b1 = smoothPeriodicRect(u, v, 10, 64, 353);
+                    const b2 = smoothPeriodicRect(u, v, 20, 128, 419);
+                    const bCross = smoothPeriodicRect(x, y, 48, 12, 509);
+                    brushStreak[row + x] = b1 * 0.48 + b2 * 0.32 + bCross * 0.20;
+
+                    // Broad hand-loaded opaque gouache thickness undulation
+                    const p1 = smoothPeriodicRect(x, y, 6, 6, 601);
+                    const p2 = smoothPeriodicRect(x, y, 12, 12, 683);
+                    paintBody[row + x] = p1 * 0.62 + p2 * 0.38;
+                }
+            }
+            gouacheMapsCache = { N, boardTooth, brushStreak, paintBody };
+            return gouacheMapsCache;
+        }
+
+        /* Deterministic Adaptive Gouache Palette Mixer (K-Means++ in Perceptual RGB + Fast 32^3 Color LUT) */
+        function applyGouachePaletteMixing(srcData, w, h, simp, edgeNorm) {
+            // Mix K cohesive opaque gouache puddles on the palette (28 nuanced mixes down to 10 bold graphic masses)
+            const K = clamp(Math.round(28 - simp * 18), 8, 28);
+            const totalPx = w * h;
+            const targetSamples = 1024;
+            const step = Math.max(1, Math.floor(totalPx / targetSamples));
+
+            const sR = [];
+            const sG = [];
+            const sB = [];
+            let avgR = 0, avgG = 0, avgB = 0;
+            for (let p = 0; p < totalPx; p += step) {
+                const i = p * 4;
+                const r = srcData[i], g = srcData[i + 1], b = srcData[i + 2];
+                sR.push(r); sG.push(g); sB.push(b);
+                avgR += r; avgG += g; avgB += b;
+            }
+            const nS = sR.length;
+            if (nS < K) return srcData;
+            avgR /= nS; avgG /= nS; avgB /= nS;
+
+            // Deterministic farthest-point seeding (guarantees highlights, shadows & vivid accents stay represented)
+            const cR = new Float32Array(K);
+            const cG = new Float32Array(K);
+            const cB = new Float32Array(K);
+            const minDist = new Float32Array(nS);
+
+            let firstIdx = 0, bestD = -1;
+            for (let i = 0; i < nS; i++) {
+                const dr = sR[i] - avgR, dg = sG[i] - avgG, db = sB[i] - avgB;
+                const d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+                if (d > bestD) { bestD = d; firstIdx = i; }
+            }
+            cR[0] = sR[firstIdx]; cG[0] = sG[firstIdx]; cB[0] = sB[firstIdx];
+            for (let i = 0; i < nS; i++) {
+                const dr = sR[i] - cR[0], dg = sG[i] - cG[0], db = sB[i] - cB[0];
+                minDist[i] = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+            }
+
+            for (let k = 1; k < K; k++) {
+                let farIdx = 0, farD = -1;
+                for (let i = 0; i < nS; i++) {
+                    if (minDist[i] > farD) { farD = minDist[i]; farIdx = i; }
+                }
+                cR[k] = sR[farIdx]; cG[k] = sG[farIdx]; cB[k] = sB[farIdx];
+                for (let i = 0; i < nS; i++) {
+                    const dr = sR[i] - cR[k], dg = sG[i] - cG[k], db = sB[i] - cB[k];
+                    const d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+                    if (d < minDist[i]) minDist[i] = d;
+                }
+            }
+
+            // Refine palette puddles with 7 fast Lloyd iterations
+            const accR = new Float64Array(K);
+            const accG = new Float64Array(K);
+            const accB = new Float64Array(K);
+            const counts = new Int32Array(K);
+
+            for (let iter = 0; iter < 7; iter++) {
+                accR.fill(0); accG.fill(0); accB.fill(0); counts.fill(0);
+                for (let i = 0; i < nS; i++) {
+                    const r = sR[i], g = sG[i], b = sB[i];
+                    let bestK = 0, bestDist = 1e18;
+                    for (let k = 0; k < K; k++) {
+                        const dr = r - cR[k], dg = g - cG[k], db = b - cB[k];
+                        const d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+                        if (d < bestDist) { bestDist = d; bestK = k; }
+                    }
+                    accR[bestK] += r;
+                    accG[bestK] += g;
+                    accB[bestK] += b;
+                    counts[bestK]++;
+                }
+                for (let k = 0; k < K; k++) {
+                    if (counts[k] > 0) {
+                        cR[k] = accR[k] / counts[k];
+                        cG[k] = accG[k] / counts[k];
+                        cB[k] = accB[k] / counts[k];
+                    }
+                }
+            }
+
+            // Build 32x32x32 soft-clustered gouache color lookup table for O(1) full-res mapping
+            const lutSize = 32768;
+            const lutR = new Uint8Array(lutSize);
+            const lutG = new Uint8Array(lutSize);
+            const lutB = new Uint8Array(lutSize);
+            // Temperature controls crisp flat gouache planes vs soft velvety blends
+            const temp = 360 + (1 - edgeNorm) * 1450 + (1 - simp) * 550;
+            const invTemp = 1 / temp;
+
+            let idxLut = 0;
+            for (let ir = 0; ir < 32; ir++) {
+                const r = (ir << 3) + 4;
+                for (let ig = 0; ig < 32; ig++) {
+                    const g = (ig << 3) + 4;
+                    for (let ib = 0; ib < 32; ib++) {
+                        const b = (ib << 3) + 4;
+                        let minD = 1e18;
+                        for (let k = 0; k < K; k++) {
+                            const dr = r - cR[k], dg = g - cG[k], db = b - cB[k];
+                            const d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+                            if (d < minD) minD = d;
+                        }
+                        let wSum = 0, mr = 0, mg = 0, mb = 0;
+                        for (let k = 0; k < K; k++) {
+                            const dr = r - cR[k], dg = g - cG[k], db = b - cB[k];
+                            const d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+                            const diff = (d - minD) * invTemp;
+                            if (diff < 8) {
+                                const wk = Math.exp(-diff);
+                                wSum += wk;
+                                mr += cR[k] * wk;
+                                mg += cG[k] * wk;
+                                mb += cB[k] * wk;
+                            }
+                        }
+                        lutR[idxLut] = clamp(Math.round(mr / wSum), 0, 255);
+                        lutG[idxLut] = clamp(Math.round(mg / wSum), 0, 255);
+                        lutB[idxLut] = clamp(Math.round(mb / wSum), 0, 255);
+                        idxLut++;
+                    }
+                }
+            }
+
+            // Blend original planar Kuwahara colors toward mixed gouache palette puddles
+            const pull = 0.45 + simp * 0.48;
+            const invPull = 1 - pull;
+            const out = new Uint8ClampedArray(srcData.length);
+            for (let i = 0; i < srcData.length; i += 4) {
+                const r = srcData[i], g = srcData[i + 1], b = srcData[i + 2];
+                const cell = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+                out[i]     = r * invPull + lutR[cell] * pull;
+                out[i + 1] = g * invPull + lutG[cell] * pull;
+                out[i + 2] = b * invPull + lutB[cell] * pull;
+                out[i + 3] = 255;
+            }
+            return out;
+        }
+
+        /* Subtle organic fluid displacement for hand-brushed watercolor wash silhouettes */
+        function applyWatercolorEdgeWobble(srcData, w, h, ampPx, scaleFactor, maps) {
+            if (ampPx < 0.15) return srcData;
+            const out = new Uint8ClampedArray(srcData.length);
+            const { wobbleX, wobbleY } = maps;
+            const invScale = 1 / Math.max(0.5, scaleFactor * 1.35);
+            const maxX = w - 1;
+            const maxY = h - 1;
+
+            for (let y = 0; y < h; y++) {
+                const ny = ((y * invScale) | 0) & 255;
+                const nRow = ny * 256;
+                for (let x = 0; x < w; x++) {
+                    const ni = nRow + (((x * invScale) | 0) & 255);
+                    let sx = x + wobbleX[ni] * ampPx;
+                    let sy = y + wobbleY[ni] * ampPx;
+                    if (sx < 0) sx = 0; else if (sx > maxX) sx = maxX;
+                    if (sy < 0) sy = 0; else if (sy > maxY) sy = maxY;
+
+                    const x0 = sx | 0;
+                    const y0 = sy | 0;
+                    const x1 = x0 < maxX ? x0 + 1 : maxX;
+                    const y1 = y0 < maxY ? y0 + 1 : maxY;
+                    const fx = sx - x0;
+                    const fy = sy - y0;
+                    const ifx = 1 - fx;
+                    const ify = 1 - fy;
+
+                    const i00 = (y0 * w + x0) * 4;
+                    const i10 = (y0 * w + x1) * 4;
+                    const i01 = (y1 * w + x0) * 4;
+                    const i11 = (y1 * w + x1) * 4;
+                    const w00 = ifx * ify, w10 = fx * ify, w01 = ifx * fy, w11 = fx * fy;
+
+                    const dst = (y * w + x) * 4;
+                    out[dst]     = srcData[i00] * w00 + srcData[i10] * w10 + srcData[i01] * w01 + srcData[i11] * w11;
+                    out[dst + 1] = srcData[i00 + 1] * w00 + srcData[i10 + 1] * w10 + srcData[i01 + 1] * w01 + srcData[i11 + 1] * w11;
+                    out[dst + 2] = srcData[i00 + 2] * w00 + srcData[i10 + 2] * w10 + srcData[i01 + 2] * w01 + srcData[i11 + 2] * w11;
+                    out[dst + 3] = 255;
+                }
+            }
+            return out;
+        }
+
         /* === Full Painterly Pipeline (Works on Preview OR Full-Res Export Canvas) === */
         function renderPainterlyCanvas(sourceCanvas, scaleFactor) {
             const w = sourceCanvas.width;
@@ -1387,17 +1683,25 @@
             // Pass 1: Core Generalized Kuwahara brushstroke massing
             let effRadius = radius;
             let effEdge = edge;
-            if (mode === 'watercolor') effEdge = Math.min(edge, 52);
-            if (mode === 'gouache') effEdge = Math.min(100, edge + 20);
+            if (mode === 'watercolor') {
+                effRadius = Math.max(2, Math.round(radius * 0.95));
+                effEdge = 45 + edge * 0.55; // Keep clean wet-on-dry wash silhouettes instead of muddy blur
+            }
+            if (mode === 'gouache') {
+                effRadius = Math.max(2, Math.round(radius * 1.05));
+                effEdge = Math.min(100, 42 + edge * 0.58);
+            }
             if (mode === 'impasto') effRadius = Math.max(2, Math.round(radius * 1.15));
 
             let data = kuwaharaPass(srcImg.data, w, h, effRadius, effEdge);
 
-            // Pass 2: Secondary simplification pass for bold block-in planes (Gouache / high simplification)
-            if (mode === 'gouache' || simp > 0.28) {
-                const r2 = Math.max(1, Math.round(effRadius * (mode === 'gouache' ? 0.72 : 0.62)));
-                const pass2 = kuwaharaPass(data, w, h, r2, Math.min(100, effEdge + 12));
-                const blend = mode === 'gouache' ? (0.55 + simp * 0.45) : clamp((simp - 0.25) / 0.75, 0, 1);
+            // Pass 2: Secondary simplification pass for bold block-in planes (Gouache / Watercolor / high simplification)
+            if (mode === 'gouache' || mode === 'watercolor' || simp > 0.28) {
+                const r2 = Math.max(1, Math.round(effRadius * (mode === 'gouache' ? 0.72 : (mode === 'watercolor' ? 0.68 : 0.62))));
+                const pass2 = kuwaharaPass(data, w, h, r2, Math.min(100, effEdge + 14));
+                const blend = mode === 'gouache'
+                    ? (0.62 + simp * 0.38)
+                    : (mode === 'watercolor' ? (0.45 + simp * 0.55) : clamp((simp - 0.25) / 0.75, 0, 1));
                 const inv = 1 - blend;
                 for (let i = 0; i < data.length; i += 4) {
                     data[i]     = data[i] * inv + pass2[i] * blend;
@@ -1406,10 +1710,224 @@
                 }
             }
 
-            // Optional Watercolor wet-edge pigment blooms (difference from softer wash)
-            let softWash = null;
+            // Dedicated Authentic Watercolor Engine (Fluid Wobble + Capillary Tide Lines + Beer-Lambert Paper Glaze)
             if (mode === 'watercolor') {
-                softWash = boxBlurRGB(data, w, h, Math.max(2, Math.round(radius * 0.75)));
+                const wcMaps = getWatercolorMaps();
+                const edgeNorm = edge / 100;
+
+                // 1. Subtle organic fluid displacement so wash edges look hand-brushed
+                const wobbleAmp = (1.1 + (1 - edgeNorm) * 1.8) * scaleFactor;
+                data = applyWatercolorEdgeWobble(data, w, h, wobbleAmp, scaleFactor, wcMaps);
+
+                // 2. Dual-scale wash fields for wet-in-wet bleed & capillary pigment tide lines
+                const narrowWash = boxBlurRGB(data, w, h, Math.max(1, Math.round(radius * 0.35)));
+                const wideWash = boxBlurRGB(data, w, h, Math.max(2, Math.round(radius * 1.1)));
+                const wetBleed = (1 - edgeNorm) * 0.26;
+                const rimStrength = 0.34 + edgeNorm * 0.52;
+
+                const outImg = new ImageData(w, h);
+                const out = outImg.data;
+                const paperInvScale = 1 / Math.max(0.7, scaleFactor);
+                const flowScaleX = 256 / Math.max(1, w);
+                const flowScaleY = 256 / Math.max(1, h);
+                const { paperTooth, washFlow } = wcMaps;
+
+                // Warm Arches 300gsm cotton paper base
+                const paperR = 251, paperG = 247, paperB = 239;
+
+                for (let y = 0; y < h; y++) {
+                    const py = ((y * paperInvScale) | 0) & 255;
+                    const fy = ((y * flowScaleY) | 0) & 255;
+                    const pRow = py * 256;
+                    const fRow = fy * 256;
+
+                    for (let x = 0; x < w; x++) {
+                        const idx = (y * w + x) * 4;
+
+                        // Gentle wet-in-wet blending when Edge Crispness is lowered
+                        let r = data[idx] * (1 - wetBleed) + narrowWash[idx] * wetBleed;
+                        let g = data[idx + 1] * (1 - wetBleed) + narrowWash[idx + 1] * wetBleed;
+                        let b = data[idx + 2] * (1 - wetBleed) + narrowWash[idx + 2] * wetBleed;
+
+                        // Subtle wash-value simplification (soft transparent steps, never posterized)
+                        if (simp > 0.1) {
+                            const lum = r * 0.299 + g * 0.587 + b * 0.114;
+                            const normL = lum / 255;
+                            const bands = 11 - simp * 4;
+                            const qL = (Math.floor(normL * bands) + 0.5) / bands;
+                            const pull = simp * 0.16;
+                            const targetL = clamp((normL * (1 - pull) + qL * pull) * 255, 0, 255);
+                            const ratio = lum > 1 ? (targetL / lum) : 1;
+                            r = clamp(r * ratio, 0, 255);
+                            g = clamp(g * ratio, 0, 255);
+                            b = clamp(b * ratio, 0, 255);
+                        }
+
+                        // Intrinsic transparent watercolor luminance & chroma (clean glazes, never muddy)
+                        const baseLuma = r * 0.299 + g * 0.587 + b * 0.114;
+                        const wcSat = state.grisaille ? 0 : satMult * 1.14;
+                        r = clamp(baseLuma + (r - baseLuma) * wcSat, 0, 255);
+                        g = clamp(baseLuma + (g - baseLuma) * wcSat, 0, 255);
+                        b = clamp(baseLuma + (b - baseLuma) * wcSat, 0, 255);
+
+                        // Normalized wash transmittance (1 = pure unpainted cotton paper, 0 = dense dark wash)
+                        let tr = r / 255;
+                        let tg = g / 255;
+                        let tb = b / 255;
+
+                        // Lift very bright highlights cleanly into preserved paper whites (real watercolor sparkle)
+                        const lNorm = (tr * 0.299 + tg * 0.587 + tb * 0.114);
+                        if (lNorm > 0.72) {
+                            const wFade = clamp((lNorm - 0.72) / 0.22, 0, 1);
+                            const wCurve = wFade * wFade * (3 - 2 * wFade) * 0.68;
+                            tr = tr + (1 - tr) * wCurve;
+                            tg = tg + (1 - tg) * wCurve;
+                            tb = tb + (1 - tb) * wCurve;
+                        }
+                        // Slight luminous transparency in deepest darks (so blacks read as rich Payne's grey / indigo wash)
+                        const darkFloor = 0.045;
+                        tr = darkFloor + tr * (1 - darkFloor);
+                        tg = darkFloor + tg * (1 - darkFloor);
+                        tb = darkFloor + tb * (1 - darkFloor);
+
+                        // Capillary Tide-Line Pooling: pigment migrates & concentrates at inner edge of darker washes
+                        const wideLum = wideWash[idx] * 0.299 + wideWash[idx + 1] * 0.587 + wideWash[idx + 2] * 0.114;
+                        const curLum = data[idx] * 0.299 + data[idx + 1] * 0.587 + data[idx + 2] * 0.114;
+                        const edgeDrop = wideLum - curLum;
+                        let rim = 0;
+                        if (edgeDrop > 3) {
+                            rim = clamp((edgeDrop - 3) / 48, 0, 1);
+                            // Soft peak right along the boundary
+                            rim = Math.sqrt(rim) * rimStrength;
+                        }
+
+                        // Organic water-flow pooling across broad areas + cold-press paper granulation
+                        const px = ((x * paperInvScale) | 0) & 255;
+                        const fx = ((x * flowScaleX) | 0) & 255;
+                        const tooth = paperTooth[pRow + px] - 0.5;   // [-0.5..0.5], negative = paper valley
+                        const flow = washFlow[fRow + fx] - 0.5;      // [-0.5..0.5], broad wash density wobble
+
+                        // Total Beer-Lambert pigment concentration delta k (>0 richer/deeper, <0 diluted/lighter)
+                        const washPresence = clamp((1 - lNorm) * 1.45, 0, 1);
+                        let k = rim
+                              + flow * (0.34 + simp * 0.18) * washPresence
+                              - tooth * texAmt * 0.85 * washPresence; // valleys collect pigment, peaks stay lighter
+                        k = clamp(k, -0.78, 0.94);
+
+                        // Fast Beer-Lambert exponential absorption: c' = c * (1 - k * (1 - c))
+                        // Deepens value AND boosts pigment saturation simultaneously with zero gray muddiness
+                        tr = tr * (1 - k * (1 - tr));
+                        tg = tg * (1 - k * (1 - tg));
+                        tb = tb * (1 - k * (1 - tb));
+
+                        // Subtle cold-press paper relief lighting across the entire sheet (even unpainted highlights)
+                        const paperShade = 1 + tooth * texAmt * 0.095;
+                        out[idx]     = clamp(paperR * paperShade * tr, 0, 255);
+                        out[idx + 1] = clamp(paperG * paperShade * tg, 0, 255);
+                        out[idx + 2] = clamp(paperB * paperShade * tb, 0, 255);
+                        out[idx + 3] = 255;
+                    }
+                }
+
+                const resultCanvas = document.createElement('canvas');
+                resultCanvas.width = w;
+                resultCanvas.height = h;
+                resultCanvas.getContext('2d').putImageData(outImg, 0, 0);
+                return resultCanvas;
+            }
+
+            // Dedicated Authentic Gouache Mass Engine (Adaptive Palette Puddles + Edge-Lock + Matte Opaque Velvet & Flat-Brush Tooth)
+            if (mode === 'gouache') {
+                const edgeNorm = edge / 100;
+                const gMaps = getGouacheMaps();
+
+                // 1. Group colors into cohesive mixed gouache palette puddles (no digital luminance contour rings)
+                data = applyGouachePaletteMixing(data, w, h, simp, edgeNorm);
+
+                // 2. Fast edge-locking Kuwahara polish so clustered color masses have crisp, smooth hand-brushed silhouettes
+                const cleanRadius = Math.max(1, Math.round(Math.min(4 * scaleFactor, effRadius * 0.38)));
+                data = kuwaharaPass(data, w, h, cleanRadius, Math.min(100, 62 + edge * 0.38));
+
+                // 3. Luminance buffer for subtle opaque paint-overlap ridge detection
+                const gLum = new Float32Array(w * h);
+                for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+                    gLum[j] = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+                }
+
+                const outImg = new ImageData(w, h);
+                const out = outImg.data;
+                const { boardTooth, brushStreak, paintBody } = gMaps;
+                const invTexScale = 1 / Math.max(0.75, scaleFactor);
+                const bodyScaleX = 256 / Math.max(1, w);
+                const bodyScaleY = 256 / Math.max(1, h);
+                const gouacheSat = state.grisaille ? 0 : satMult * 1.08;
+
+                for (let y = 0; y < h; y++) {
+                    const ty = ((y * invTexScale) | 0) & 255;
+                    const by = ((y * bodyScaleY) | 0) & 255;
+                    const tRow = ty * 256;
+                    const bRow = by * 256;
+                    const ym = y > 0 ? y - 1 : y;
+                    const yp = y < h - 1 ? y + 1 : y;
+
+                    for (let x = 0; x < w; x++) {
+                        const idx = (y * w + x) * 4;
+                        let r = data[idx];
+                        let g = data[idx + 1];
+                        let b = data[idx + 2];
+
+                        // Velvet opaque chroma boost (rich matte midtones)
+                        const luma = r * 0.299 + g * 0.587 + b * 0.114;
+                        r = clamp(luma + (r - luma) * gouacheSat, 0, 255);
+                        g = clamp(luma + (g - luma) * gouacheSat, 0, 255);
+                        b = clamp(luma + (b - luma) * gouacheSat, 0, 255);
+
+                        // Authentic matte gouache tonal finish:
+                        // Soft velvety dark toe (preserves shadow hue without crushed glossy blacks)
+                        const matteLum = r * 0.299 + g * 0.587 + b * 0.114;
+                        const shadowToe = 19 * Math.exp(-matteLum / 52);
+                        r += shadowToe;
+                        g += shadowToe * 0.98;
+                        b += shadowToe * 1.03;
+
+                        // Creamy opaque titanium-white highlight cap (warm matte highlights)
+                        if (r > 234) r = 234 + (r - 234) * 0.78;
+                        if (g > 232) g = 232 + (g - 232) * 0.76;
+                        if (b > 228) b = 228 + (b - 228) * 0.70;
+
+                        // Seamless matte board tooth + flat-bristle stroke streaks + opaque paint body
+                        if (texAmt > 0.01) {
+                            const tx = ((x * invTexScale) | 0) & 255;
+                            const bx = ((x * bodyScaleX) | 0) & 255;
+                            const tooth = boardTooth[tRow + tx] - 0.5;
+                            const bristle = brushStreak[tRow + tx] - 0.5;
+                            const body = paintBody[bRow + bx] - 0.5;
+
+                            // Delicate opaque ridge highlight/shadow where flat gouache shapes meet
+                            const xm = x > 0 ? x - 1 : x;
+                            const xp = x < w - 1 ? x + 1 : x;
+                            const gx = gLum[y * w + xp] - gLum[y * w + xm];
+                            const gy = gLum[yp * w + x] - gLum[ym * w + x];
+                            const edgeLip = clamp((gx + gy) * 0.11, -10, 10);
+
+                            const surfaceDelta = (tooth * 15 + bristle * 13 + body * 8 + edgeLip * 0.65) * texAmt;
+                            r += surfaceDelta;
+                            g += surfaceDelta * 0.99;
+                            b += surfaceDelta * 0.97;
+                        }
+
+                        out[idx]     = clamp(r, 0, 255);
+                        out[idx + 1] = clamp(g, 0, 255);
+                        out[idx + 2] = clamp(b, 0, 255);
+                        out[idx + 3] = 255;
+                    }
+                }
+
+                const resultCanvas = document.createElement('canvas');
+                resultCanvas.width = w;
+                resultCanvas.height = h;
+                resultCanvas.getContext('2d').putImageData(outImg, 0, 0);
+                return resultCanvas;
             }
 
             // Pre-copy luminance array for Impasto directional bristle/knife relief
@@ -1422,8 +1940,8 @@
             }
 
             // Smooth Value-Mass Grouping strength (soft continuous steps — never harsh digital bands)
-            const valueBands = mode === 'gouache' ? Math.round(11 - simp * 6) : Math.round(14 - simp * 7);
-            const valuePull = mode === 'gouache' ? (0.35 + simp * 0.5) : (simp * 0.52);
+            const valueBands = Math.round(14 - simp * 7);
+            const valuePull = simp * 0.52;
 
             const outImg = new ImageData(w, h);
             const out = outImg.data;
@@ -1438,32 +1956,7 @@
                     let b = data[idx + 2];
 
                     // 1. Mode-Specific Pigment & Medium Physics
-                    if (mode === 'watercolor' && softWash) {
-                        const sr = softWash[idx], sg = softWash[idx + 1], sb = softWash[idx + 2];
-                        // Blend slight wet diffusion
-                        r = r * 0.72 + sr * 0.28;
-                        g = g * 0.72 + sg * 0.28;
-                        b = b * 0.72 + sb * 0.28;
-
-                        // Pigment pooling along wash borders (wet-edge dark halo)
-                        const edgeDiff = (Math.abs(data[idx] - sr) + Math.abs(data[idx + 1] - sg) + Math.abs(data[idx + 2] - sb)) / 3;
-                        const bloom = clamp(edgeDiff / 45, 0, 1) * 0.22;
-                        r *= (1 - bloom);
-                        g *= (1 - bloom);
-                        b *= (1 - bloom);
-
-                        // Lift brightest highlights toward warm cotton paper white
-                        const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
-                        const lift = 0.08 + Math.pow(lum, 2.4) * 0.26;
-                        r = r + (252 - r) * lift;
-                        g = g + (249 - g) * lift;
-                        b = b + (242 - b) * lift;
-                    } else if (mode === 'gouache') {
-                        // Matte opaque gouache lifts deep blacks slightly for velvety finish
-                        r = 16 + r * 0.935;
-                        g = 15 + g * 0.935;
-                        b = 17 + b * 0.93;
-                    } else if (mode === 'impasto') {
+                    if (mode === 'impasto') {
                         // Rich oil varnish micro-contrast S-curve
                         r = clamp((r - 128) * 1.07 + 128, 0, 255);
                         g = clamp((g - 128) * 1.07 + 128, 0, 255);
@@ -1501,16 +1994,6 @@
                             const tooth = (hash2D(wx >> 1, wy >> 1) - 0.5) * 0.7;
                             const delta = (warp * weft + tooth) * 18 * texAmt;
                             r += delta; g += delta; b += delta;
-                        } else if (mode === 'watercolor') {
-                            // 300gsm Cold-press watercolor paper grain (coarser organic pits)
-                            const n1 = hash2D(wx >> 1, wy >> 1);
-                            const n2 = hash2D(wx >> 2, wy >> 2);
-                            const grain = (n1 * 0.55 + n2 * 0.45 - 0.5) * 26 * texAmt;
-                            r += grain; g += grain * 0.98; b += grain * 0.94;
-                        } else if (mode === 'gouache') {
-                            // Fine matte cotton rag paper tooth
-                            const fine = (hash2D(wx, wy) - 0.5) * 14 * texAmt;
-                            r += fine; g += fine; b += fine;
                         } else if (mode === 'impasto' && lumMap) {
                             // Raking top-left studio light across painterly stroke ridges
                             const xm = x > 0 ? x - 1 : x;
