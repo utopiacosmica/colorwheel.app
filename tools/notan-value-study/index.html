@@ -54,6 +54,29 @@
           "description": "Free online Notan maker and value study generator that simplifies photos into 2, 3, 4, 5, or 9 perceptual value steps with squint blur, drawing grids, and Munsell value inspection."
         },
         {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Notan & Value Study Generator",
+              "item": "https://colorwheel.app/tools/notan-value-study/"
+            }
+          ]
+        },
+        {
           "@type": "FAQPage",
           "mainEntity": [
             {
@@ -87,12 +110,9 @@
     </script>
 
     <!-- Fonts -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
-        as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
-    </noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -102,194 +122,281 @@
     <meta name="apple-mobile-web-app-title" content="Color Wheel" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="../../css/styles.v1.css" />
-
     <!-- Copyright Roman Sevastianov 2026. All rights reserved.-->
 
     <style>
-        .notan-section {
-            height: calc(100vh - 50px);
-            height: calc(100dvh - 50px);
-            min-height: 580px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-            position: relative;
-            padding: 16px 20px;
-            box-sizing: border-box;
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             background-color: var(--color-bg);
-            transition: background-color 0.15s ease;
-            overflow: hidden;
+            padding-top: 50px;
         }
 
-        .notan-section.bg-gray {
-            background-color: #737373;
-        }
-
-        .notan-section.bg-dark {
-            background-color: #27272a;
-        }
-
-        .notan-section.bg-light {
-            background-color: #d4d4d8;
-        }
-
-        .top-controls {
+        /* Always-On Top Navigation */
+        .top-nav {
             display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex-shrink: 0;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
         }
 
-        .control-row {
+        .top-nav-left-block {
             display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
         }
 
-        .control-group {
-            display: inline-flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            align-items: center;
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
         }
 
-        .control-divider {
-            width: 1px;
-            height: 28px;
-            background-color: rgba(29, 29, 31, 0.2);
-            margin: 0 4px;
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
         }
 
-        .notan-section.bg-gray .control-divider,
-        .notan-section.bg-dark .control-divider {
-            background-color: rgba(255, 255, 255, 0.35);
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .tool-button.compact {
+        /* Shared ColorWheel.app Controls (Generous Padding) */
+        .tool-button {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 13px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: auto;
-            min-width: auto;
-            height: 39px;
-            padding: 0 12px;
-            box-sizing: border-box;
-            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
         }
 
         .tool-button.is-active {
             background-color: var(--color-text);
-            color: #ffffff;
+            color: white;
         }
 
         .tool-button.is-active:hover {
             background-color: #323236;
         }
 
+        .tool-button.compact {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
         .tool-button:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
+            opacity: 0.4;
+            cursor: default;
         }
 
-        .upload-wrapper {
-            position: relative;
-            display: inline-flex;
-        }
-
-        .file-input-hidden {
-            position: absolute;
-            inset: 0;
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
             opacity: 0;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
         }
 
-        /* Main Canvas Workspace */
-        .stage-wrapper {
-            flex: 1 1 auto;
-            min-height: 0;
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 0;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: var(--color-bg);
         }
 
-        .canvas-stage {
-            flex: 1 1 auto;
+        .workspace-split {
+            flex: 1 1 0%;
             min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Interactive Value Study Preview Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
             position: relative;
+            overflow: hidden;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px dashed transparent;
+            padding: 20px;
             box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--color-bg);
+            transition: background-color 0.15s ease;
         }
 
-        .canvas-stage.is-dragging {
-            border-color: var(--color-text);
-            background-color: rgba(29, 29, 31, 0.08);
+        .stage-canvas-area.bg-gray {
+            background-color: #737373;
         }
 
-        .notan-section.bg-gray .canvas-stage.is-dragging,
-        .notan-section.bg-dark .canvas-stage.is-dragging {
-            border-color: #ffffff;
-            background-color: rgba(0, 0, 0, 0.2);
+        .stage-canvas-area.bg-dark {
+            background-color: #27272a;
+        }
+
+        .stage-canvas-area.bg-light {
+            background-color: #d4d4d8;
+        }
+
+        .stage-canvas-area.is-dragging::after {
+            content: 'DROP REFERENCE PHOTO HERE';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.82);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .canvas-frame {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.18);
+            background-color: #18181b;
+            user-select: none;
+            overflow: hidden;
+            max-width: 100%;
+            max-height: 100%;
         }
 
         #study-canvas {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
             display: block;
             cursor: crosshair;
-            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
-            background-color: #18181b;
         }
 
-        .probe-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            height: 39px;
-            padding: 0 12px;
+        .stage-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(29, 29, 31, 0.82);
+            color: white;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 9;
+        }
+
+        /* Value Mass Distribution Bar */
+        .distribution-wrap {
+            flex: 0 0 auto;
+            padding: 0 16px 8px;
+            background-color: var(--color-bg);
             box-sizing: border-box;
-            background-color: #ffffff;
-            color: var(--color-text);
-            font-size: 14px;
-            font-weight: 500;
-            user-select: none;
-            white-space: nowrap;
-            max-width: 100%;
-            overflow: hidden;
         }
 
-        #probe-text {
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .probe-swatch {
-            width: 14px;
-            height: 14px;
-            border: 1px solid rgba(0, 0, 0, 0.35);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        /* Value Distribution Bar */
         .distribution-bar {
             display: flex;
             width: 100%;
-            height: 28px;
+            height: 24px;
             background-color: #ffffff;
             padding: 2px;
             box-sizing: border-box;
-            flex-shrink: 0;
+            border: 1px solid rgba(29, 29, 31, 0.12);
         }
 
         .dist-segment {
@@ -297,7 +404,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 500;
             overflow: hidden;
             white-space: nowrap;
@@ -305,62 +412,151 @@
             user-select: none;
         }
 
-        /* Bottom Sliders */
-        .sliders-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            flex-shrink: 0;
-            width: 100%;
+        /* Stage Bottom Info + Live Munsell Value Probe */
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: #52525b;
+            font-size: 11px;
+            border-top: 1px solid rgba(29, 29, 31, 0.12);
         }
 
-        .slider-group {
-            width: 100%;
-            margin: 0;
-        }
-
-        .slider-label {
-            background-color: #ffffff;
+        .stage-footer strong {
             color: var(--color-text);
-            padding: 5px 8px;
-            font-size: 14px;
-            display: inline-block;
-            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .probe-readout {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--color-text);
+            font-size: 11px;
+            font-weight: 500;
             user-select: none;
+            white-space: nowrap;
         }
 
-        .slider {
-            width: 100%;
-            margin: 4px 0 0;
-            background: var(--color-text);
+        .probe-swatch {
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(29, 29, 31, 0.35);
+            display: inline-block;
+            flex-shrink: 0;
+            box-sizing: border-box;
         }
 
-        .slider::-webkit-slider-thumb {
-            background: var(--color-text);
+        /* Right: Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 380px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid rgba(29, 29, 31, 0.12);
+            padding: 12px 14px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
         }
 
-        .slider::-moz-range-thumb {
-            background: var(--color-text);
-            border-color: var(--color-text);
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(29, 29, 31, 0.12);
         }
 
-        .notan-section.bg-gray .slider,
-        .notan-section.bg-dark .slider {
-            background: #ffffff;
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
-        .notan-section.bg-gray .slider::-webkit-slider-thumb,
-        .notan-section.bg-dark .slider::-webkit-slider-thumb {
-            background: #ffffff;
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #52525b;
         }
 
-        .notan-section.bg-gray .slider::-moz-range-thumb,
-        .notan-section.bg-dark .slider::-moz-range-thumb {
-            background: #ffffff;
-            border-color: #ffffff;
+        .section-head strong {
+            color: var(--color-text);
         }
 
-        /* SEO Section */
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .four-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        .four-grid .tool-button {
+            padding: 8px 6px;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            font-weight: 600;
+            padding: 10px 14px;
+            font-size: 13px;
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .export-grid .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        /* Below-the-Fold SEO Section */
         .seo-section {
             background-color: #18181b;
             color: #f4f4f5;
@@ -378,8 +574,9 @@
         .seo-container h1 {
             font-size: 26px;
             font-weight: 500;
-            margin-bottom: 16px;
+            margin: 0 0 16px;
             color: #ffffff;
+            text-align: left;
         }
 
         .seo-container h2 {
@@ -416,25 +613,27 @@
             margin-top: 24px;
         }
 
-        @media (max-width: 860px), (max-height: 620px) {
-            .notan-section {
+        @media (max-width: 920px) {
+            .tool-viewport {
                 height: auto;
-                min-height: calc(100vh - 50px);
+                min-height: calc(100dvh - 50px);
                 overflow: visible;
             }
-
-            .canvas-stage {
-                min-height: 300px;
-                max-height: 55vh;
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
             }
-
-            .sliders-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
+            .stage-canvas-area {
+                min-height: 360px;
+                padding: 14px;
             }
-
-            .control-divider {
-                display: none;
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid rgba(29, 29, 31, 0.12);
             }
         }
     </style>
@@ -443,14 +642,11 @@
 
 <body>
 
-    <!-- Top Navigation -->
+    <!-- Always-On Top Navigation -->
     <nav class="top-nav">
-        <!-- Left block -->
         <div class="top-nav-left-block">
             <a href="/tools/" class="top-nav-btn">Tools</a>
         </div>
-
-        <!-- Right block -->
         <div class="top-nav-right-block">
             <a href="/" class="top-nav-btn">Download App</a>
         </div>
@@ -458,72 +654,135 @@
 
 
     <!-- Full-Viewport Notan & Value Study Generator -->
-    <main id="notan-section" class="notan-section">
+    <main class="tool-viewport">
+        <div class="workspace-split">
 
-        <div class="top-controls">
-            <div class="control-row">
-                <div class="upload-wrapper">
-                    <button type="button" class="tool-button compact is-active" tabindex="-1">UPLOAD PHOTO</button>
-                    <input type="file" id="image-upload" class="file-input-hidden" accept="image/*" aria-label="Upload reference photo">
-                </div>
-                <button id="sample-btn" class="tool-button compact" title="Switch built-in artist reference study">SAMPLE</button>
-                <button id="original-btn" class="tool-button compact" aria-pressed="false" title="Toggle original image (O)">ORIGINAL</button>
-                <button id="reset-btn" class="tool-button compact">RESET</button>
-                <button id="download-btn" class="tool-button compact">DOWNLOAD PNG</button>
-
-                <span class="control-divider" aria-hidden="true"></span>
-
-                <div class="control-group" role="tablist" aria-label="Value steps">
-                    <button class="tool-button compact" data-levels="2" role="tab" aria-selected="false">2 NOTAN</button>
-                    <button class="tool-button compact is-active" data-levels="3" role="tab" aria-selected="true">3 VAL</button>
-                    <button class="tool-button compact" data-levels="4" role="tab" aria-selected="false">4 VAL</button>
-                    <button class="tool-button compact" data-levels="5" role="tab" aria-selected="false">5 VAL</button>
-                    <button class="tool-button compact" data-levels="9" role="tab" aria-selected="false">9 MUNSELL</button>
-                    <button class="tool-button compact" data-levels="0" role="tab" aria-selected="false">GRAY</button>
+            <!-- Left: Interactive Value Study Preview Stage -->
+            <section class="stage-pane" aria-label="Value Study Preview Stage">
+                <div id="canvas-stage" class="stage-canvas-area" aria-label="Value study preview canvas (drag and drop or paste an image)">
+                    <div id="canvas-frame" class="canvas-frame">
+                        <canvas id="study-canvas" aria-label="Value study canvas"></canvas>
+                        <div id="stage-badge" class="stage-badge">3 VALUES · B&amp;W</div>
+                    </div>
                 </div>
 
-                <span class="control-divider" aria-hidden="true"></span>
-
-                <div class="control-group" role="group" aria-label="Color style">
-                    <button class="tool-button compact is-active" data-style="bw" aria-pressed="true">B&amp;W</button>
-                    <button class="tool-button compact" data-style="color" aria-pressed="false">COLOR</button>
-                    <button class="tool-button compact" data-style="warmcool" aria-pressed="false">WARM/COOL</button>
+                <div class="distribution-wrap">
+                    <div id="distribution-bar" class="distribution-bar" aria-label="Value mass percentage breakdown"></div>
                 </div>
 
-                <span class="control-divider" aria-hidden="true"></span>
-
-                <button id="grid-btn" class="tool-button compact" title="Toggle compositional drawing grid">GRID: OFF</button>
-                <button id="bg-btn" class="tool-button compact" title="Switch viewing backdrop">BG: DEFAULT</button>
-                <div id="probe-badge" class="probe-badge">
-                    <span id="probe-swatch" class="probe-swatch" style="background-color: #808080;"></span>
-                    <span id="probe-text">Hover image to inspect value · Drop or paste photo</span>
+                <div class="stage-footer">
+                    <span><strong>Drop photo</strong> or <strong>⌘V / Ctrl+V</strong> · <strong>Press O</strong> for original · <strong>Click canvas</strong> to copy HEX</span>
+                    <div id="probe-badge" class="probe-readout">
+                        <span id="probe-swatch" class="probe-swatch" style="background-color: #808080;"></span>
+                        <span id="probe-text">Hover image to inspect Munsell value</span>
+                    </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- Right: Value Study Controls Inspector -->
+            <aside class="inspector-pane" aria-label="Notan and Value Study Controls">
+
+                <!-- 1. Reference Photo -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Reference Photo</span>
+                        <strong id="source-size-tag">900 × 600 px</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="upload-btn" class="tool-button is-active" type="button">UPLOAD PHOTO</button>
+                        <button id="sample-btn" class="tool-button" type="button" title="Switch built-in artist reference study">SAMPLE</button>
+                        <button id="original-btn" class="tool-button" type="button" aria-pressed="false" title="Toggle original image (O)">ORIGINAL</button>
+                        <input type="file" id="image-upload" accept="image/*" hidden aria-label="Upload reference photo">
+                    </div>
+                </div>
+
+                <!-- 2. Value Steps -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Value Steps</span>
+                        <strong id="levels-tag">3 Values</strong>
+                    </div>
+                    <div class="levels-grid" role="tablist" aria-label="Value steps">
+                        <button class="tool-button" data-levels="2" type="button" role="tab" aria-selected="false">2 NOTAN</button>
+                        <button class="tool-button is-active" data-levels="3" type="button" role="tab" aria-selected="true">3 VAL</button>
+                        <button class="tool-button" data-levels="4" type="button" role="tab" aria-selected="false">4 VAL</button>
+                        <button class="tool-button" data-levels="5" type="button" role="tab" aria-selected="false">5 VAL</button>
+                        <button class="tool-button" data-levels="9" type="button" role="tab" aria-selected="false">9 MUNSELL</button>
+                        <button class="tool-button" data-levels="0" type="button" role="tab" aria-selected="false">GRAY</button>
+                    </div>
+                </div>
+
+                <!-- 3. Color Style -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Color Style</span>
+                        <strong id="style-tag">Black &amp; White</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Color style">
+                        <button class="tool-button is-active" data-style="bw" type="button" aria-pressed="true">B&amp;W</button>
+                        <button class="tool-button" data-style="color" type="button" aria-pressed="false">COLOR</button>
+                        <button class="tool-button" data-style="warmcool" type="button" aria-pressed="false">WARM/COOL</button>
+                    </div>
+                </div>
+
+                <!-- 4. Value Adjustments -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Value Adjustments</span>
+                        <button id="reset-btn" class="tool-button compact" type="button">RESET</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Squint Blur</span><span id="blur-val">2 px</span></div>
+                        <input type="range" class="slider" id="blur-slider" min="0" max="16" step="1" value="2" aria-label="Squint Blur">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Value Shift</span><span id="bias-val">0</span></div>
+                        <input type="range" class="slider" id="bias-slider" min="-40" max="40" step="1" value="0" aria-label="Value Shift">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Contrast</span><span id="contrast-val">100%</span></div>
+                        <input type="range" class="slider" id="contrast-slider" min="50" max="200" step="1" value="100" aria-label="Contrast">
+                    </div>
+                </div>
+
+                <!-- 5. Studio View Helpers -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Drawing Grid &amp; Backdrop</span>
+                        <strong id="grid-status-tag">Grid Off</strong>
+                    </div>
+                    <div class="four-grid" role="group" aria-label="Drawing Grid Overlay">
+                        <button class="tool-button grid-btn is-active" data-grid-index="0" type="button">NO GRID</button>
+                        <button class="tool-button grid-btn" data-grid-index="1" type="button">3×3</button>
+                        <button class="tool-button grid-btn" data-grid-index="2" type="button">4×4</button>
+                        <button class="tool-button grid-btn" data-grid-index="3" type="button">6×6</button>
+                    </div>
+                    <div class="four-grid" role="group" aria-label="Viewing Backdrop">
+                        <button class="tool-button bg-btn is-active" data-bg-index="0" type="button">DEFAULT</button>
+                        <button class="tool-button bg-btn" data-bg-index="1" type="button">50% GRAY</button>
+                        <button class="tool-button bg-btn" data-bg-index="2" type="button">DARK</button>
+                        <button class="tool-button bg-btn" data-bg-index="3" type="button">LIGHT</button>
+                    </div>
+                </div>
+
+                <!-- 6. Export Value Study -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Value Study</span>
+                        <strong id="export-tag">PNG</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="download-btn" class="tool-button primary" type="button">DOWNLOAD PNG</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG TO CLIPBOARD</button>
+                    </div>
+                </div>
+
+            </aside>
+
         </div>
-
-        <div class="stage-wrapper">
-            <div id="canvas-stage" class="canvas-stage" aria-label="Value study preview canvas (drag and drop or paste an image)">
-                <canvas id="study-canvas"></canvas>
-            </div>
-
-            <div id="distribution-bar" class="distribution-bar" aria-label="Value mass percentage breakdown"></div>
-        </div>
-
-        <div class="sliders-grid">
-            <div class="slider-group">
-                <span id="blur-label" class="slider-label">Squint Blur: 2 px</span>
-                <input type="range" class="slider" id="blur-slider" min="0" max="16" step="1" value="2">
-            </div>
-            <div class="slider-group">
-                <span id="bias-label" class="slider-label">Value Shift: 0</span>
-                <input type="range" class="slider" id="bias-slider" min="-40" max="40" step="1" value="0">
-            </div>
-            <div class="slider-group">
-                <span id="contrast-label" class="slider-label">Contrast: 100%</span>
-                <input type="range" class="slider" id="contrast-slider" min="50" max="200" step="1" value="100">
-            </div>
-        </div>
-
     </main>
 
 
@@ -571,28 +830,36 @@
 
 
     <script>
-        const sectionEl = document.getElementById('notan-section');
         const canvasStage = document.getElementById('canvas-stage');
+        const canvasFrame = document.getElementById('canvas-frame');
         const canvas = document.getElementById('study-canvas');
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const stageBadge = document.getElementById('stage-badge');
 
+        const uploadBtn = document.getElementById('upload-btn');
         const uploadInput = document.getElementById('image-upload');
         const sampleBtn = document.getElementById('sample-btn');
         const originalBtn = document.getElementById('original-btn');
         const resetBtn = document.getElementById('reset-btn');
         const downloadBtn = document.getElementById('download-btn');
-        const gridBtn = document.getElementById('grid-btn');
-        const bgBtn = document.getElementById('bg-btn');
+        const copyPngBtn = document.getElementById('copy-png-btn');
 
         const levelButtons = document.querySelectorAll('[data-levels]');
         const styleButtons = document.querySelectorAll('[data-style]');
+        const gridButtons = document.querySelectorAll('[data-grid-index]');
+        const bgButtons = document.querySelectorAll('[data-bg-index]');
 
         const blurSlider = document.getElementById('blur-slider');
         const biasSlider = document.getElementById('bias-slider');
         const contrastSlider = document.getElementById('contrast-slider');
-        const blurLabel = document.getElementById('blur-label');
-        const biasLabel = document.getElementById('bias-label');
-        const contrastLabel = document.getElementById('contrast-label');
+        const blurVal = document.getElementById('blur-val');
+        const biasVal = document.getElementById('bias-val');
+        const contrastVal = document.getElementById('contrast-val');
+
+        const sourceSizeTag = document.getElementById('source-size-tag');
+        const levelsTag = document.getElementById('levels-tag');
+        const styleTag = document.getElementById('style-tag');
+        const gridStatusTag = document.getElementById('grid-status-tag');
 
         const distributionBar = document.getElementById('distribution-bar');
         const probeSwatch = document.getElementById('probe-swatch');
@@ -603,11 +870,24 @@
         const MAX_WORK_DIM = 960;
         const GRID_OPTIONS = [0, 3, 4, 6];
         const BG_OPTIONS = [
-            { id: 'site', label: 'BG: DEFAULT', cls: '' },
-            { id: 'gray', label: 'BG: 50% GRAY', cls: 'bg-gray' },
-            { id: 'dark', label: 'BG: DARK', cls: 'bg-dark' },
-            { id: 'light', label: 'BG: LIGHT', cls: 'bg-light' }
+            { id: 'site', label: 'Default', cls: '' },
+            { id: 'gray', label: '50% Gray', cls: 'bg-gray' },
+            { id: 'dark', label: 'Dark', cls: 'bg-dark' },
+            { id: 'light', label: 'Light', cls: 'bg-light' }
         ];
+        const LEVEL_LABELS = {
+            2: '2-Value Notan',
+            3: '3 Values',
+            4: '4 Values',
+            5: '5 Values',
+            9: '9 Munsell',
+            0: 'Continuous Gray'
+        };
+        const STYLE_LABELS = {
+            bw: 'Black & White',
+            color: 'Posterized Color',
+            warmcool: 'Warm / Cool'
+        };
 
         let state = {
             levels: 3,         // 2, 3, 4, 5, 9, or 0 (continuous grayscale)
@@ -631,7 +911,6 @@
 
         // ---------- Perceptual Luminance & OKLab Helpers ----------
 
-        // Precompute sRGB -> Linear LUT (0..255) for fast pixel loops
         const SRGB_TO_LIN = new Float32Array(256);
         for (let i = 0; i < 256; i++) {
             const c = i / 255;
@@ -644,13 +923,11 @@
             return Math.round((s < 0 ? 0 : (s > 1 ? 1 : s)) * 255);
         }
 
-        // CIE L* (0..100) from sRGB 0..255
         function rgbToLightness(r, g, b) {
             const y = 0.2126 * SRGB_TO_LIN[r] + 0.7152 * SRGB_TO_LIN[g] + 0.0722 * SRGB_TO_LIN[b];
             return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
         }
 
-        // Replace OKLab lightness L while preserving chromaticity (a, b)
         function setOklabLightness(r, g, b, targetL01) {
             const lr = SRGB_TO_LIN[r];
             const lg = SRGB_TO_LIN[g];
@@ -663,7 +940,6 @@
             const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
             const b_ = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
 
-            // Gently taper chroma near pure black/white to avoid harsh clipping
             const edgeScale = Math.min(1, targetL01 * 3.2, (1 - targetL01) * 3.2);
             const aa = a * edgeScale;
             const bb = b_ * edgeScale;
@@ -683,14 +959,13 @@
             ];
         }
 
-        // Warm/Cool Atelier Palette (Cool Ultramarine Shadows -> Warm Parchment Lights)
         function warmCoolTint(t) {
             const stops = [
-                [21, 28, 43],     // Deep cool slate
-                [66, 78, 96],     // Cool shadow mid-dark
-                [142, 138, 132],  // Neutral halftone
-                [210, 196, 174],  // Warm mid-light
-                [248, 240, 224]   // Warm sunlit parchment
+                [21, 28, 43],
+                [66, 78, 96],
+                [142, 138, 132],
+                [210, 196, 174],
+                [248, 240, 224]
             ];
             const scaled = Math.max(0, Math.min(1, t)) * (stops.length - 1);
             const idx = Math.min(stops.length - 2, Math.floor(scaled));
@@ -713,7 +988,6 @@
             const temp = new Uint8ClampedArray(src.length);
             const div = radius * 2 + 1;
 
-            // Horizontal pass
             for (let y = 0; y < h; y++) {
                 const rowOff = y * w;
                 let rSum = 0, gSum = 0, bSum = 0;
@@ -743,7 +1017,6 @@
                 }
             }
 
-            // Vertical pass
             for (let x = 0; x < w; x++) {
                 let rSum = 0, gSum = 0, bSum = 0;
 
@@ -798,7 +1071,7 @@
             const c = sourceCtx;
 
             if (index % 2 === 0) {
-                // Sample 1: Sunlit Coastal Landscape (classic Notan composition)
+                // Sample 1: Sunlit Coastal Landscape
                 const sky = c.createLinearGradient(0, 0, 0, h * 0.58);
                 sky.addColorStop(0, '#5B7FA6');
                 sky.addColorStop(0.55, '#B7CADB');
@@ -806,7 +1079,6 @@
                 c.fillStyle = sky;
                 c.fillRect(0, 0, w, h * 0.58);
 
-                // Sunlit clouds
                 c.fillStyle = '#FAF5EA';
                 c.beginPath();
                 c.ellipse(230, 145, 130, 42, -0.05, 0, Math.PI * 2);
@@ -814,7 +1086,6 @@
                 c.ellipse(670, 120, 140, 36, 0.08, 0, Math.PI * 2);
                 c.fill();
 
-                // Distant hazy mountains
                 c.fillStyle = '#8998A8';
                 c.beginPath();
                 c.moveTo(0, 345);
@@ -828,7 +1099,6 @@
                 c.closePath();
                 c.fill();
 
-                // Sea with bright sunlit path
                 const sea = c.createLinearGradient(0, 345, 0, h);
                 sea.addColorStop(0, '#6E889C');
                 sea.addColorStop(0.5, '#3E5B73');
@@ -843,7 +1113,6 @@
                 c.fillStyle = glare;
                 c.fillRect(0, 345, w, h - 345);
 
-                // Dramatic foreground cliff in shadow (right)
                 c.fillStyle = '#252429';
                 c.beginPath();
                 c.moveTo(460, 600);
@@ -855,7 +1124,6 @@
                 c.closePath();
                 c.fill();
 
-                // Sunlit top plane of cliff
                 c.fillStyle = '#C9A878';
                 c.beginPath();
                 c.moveTo(525, 420);
@@ -867,13 +1135,10 @@
                 c.closePath();
                 c.fill();
 
-                // White lighthouse catching strong side light
                 c.fillStyle = '#F7F3EA';
                 c.fillRect(652, 215, 26, 115);
-                // Shadow side of lighthouse
                 c.fillStyle = '#737D8C';
                 c.fillRect(678, 215, 16, 115);
-                // Lantern cap
                 c.fillStyle = '#1C1E24';
                 c.fillRect(648, 198, 50, 18);
                 c.beginPath();
@@ -883,7 +1148,6 @@
                 c.closePath();
                 c.fill();
 
-                // Dark foreground rocks (left framing anchor)
                 c.fillStyle = '#1B1D22';
                 c.beginPath();
                 c.moveTo(0, 600);
@@ -894,7 +1158,7 @@
                 c.closePath();
                 c.fill();
             } else {
-                // Sample 2: Classical Atelier Still Life (Sphere, Cylinder, Drapery & Cast Shadows)
+                // Sample 2: Classical Atelier Still Life
                 const wall = c.createLinearGradient(0, 0, w, h * 0.72);
                 wall.addColorStop(0, '#D7CEBE');
                 wall.addColorStop(0.55, '#8A8378');
@@ -902,7 +1166,6 @@
                 c.fillStyle = wall;
                 c.fillRect(0, 0, w, h * 0.7);
 
-                // Tabletop
                 const table = c.createLinearGradient(0, h * 0.68, w, h);
                 table.addColorStop(0, '#B9A589');
                 table.addColorStop(0.5, '#6E5B47');
@@ -910,7 +1173,6 @@
                 c.fillStyle = table;
                 c.fillRect(0, h * 0.68, w, h * 0.32);
 
-                // Dark backdrop drapery on left
                 c.fillStyle = '#21252F';
                 c.beginPath();
                 c.moveTo(0, 0);
@@ -920,13 +1182,11 @@
                 c.closePath();
                 c.fill();
 
-                // Cast shadows on table
                 c.fillStyle = 'rgba(18, 16, 15, 0.78)';
                 c.beginPath();
                 c.ellipse(545, 465, 195, 36, 0.04, 0, Math.PI * 2);
                 c.fill();
 
-                // Tall ceramic vessel (cylinder shading)
                 const vaseGrad = c.createLinearGradient(340, 0, 500, 0);
                 vaseGrad.addColorStop(0, '#F5ECE0');
                 vaseGrad.addColorStop(0.32, '#DFC4A1');
@@ -943,13 +1203,11 @@
                 c.closePath();
                 c.fill();
 
-                // Dark mouth of vessel
                 c.fillStyle = '#181412';
                 c.beginPath();
                 c.ellipse(420, 145, 45, 12, 0, 0, Math.PI * 2);
                 c.fill();
 
-                // Plaster sphere (classic light, halftone, core shadow, reflected light)
                 const sphGrad = c.createRadialGradient(275, 345, 14, 315, 395, 118);
                 sphGrad.addColorStop(0, '#FFFDF7');
                 sphGrad.addColorStop(0.38, '#DCD6CA');
@@ -961,7 +1219,6 @@
                 c.arc(315, 390, 102, 0, Math.PI * 2);
                 c.fill();
 
-                // Small terracotta fruit foreground right
                 const fruitGrad = c.createRadialGradient(545, 412, 8, 565, 435, 58);
                 fruitGrad.addColorStop(0, '#F6A566');
                 fruitGrad.addColorStop(0.45, '#C7542A');
@@ -987,11 +1244,38 @@
             captureSourceCanvas();
         }
 
+        function fitCanvasFrame() {
+            const w = canvas.width;
+            const h = canvas.height;
+            if (!w || !h) return;
+
+            const rect = canvasStage.getBoundingClientRect();
+            const availW = Math.max(180, rect.width - 40);
+            const availH = Math.max(180, rect.height - 40);
+            const aspect = w / h;
+            let dispW, dispH;
+
+            if (availW / availH > aspect) {
+                dispH = Math.floor(availH);
+                dispW = Math.floor(availH * aspect);
+            } else {
+                dispW = Math.floor(availW);
+                dispH = Math.floor(availW / aspect);
+            }
+
+            canvasFrame.style.width = dispW + 'px';
+            canvasFrame.style.height = dispH + 'px';
+            canvas.style.width = dispW + 'px';
+            canvas.style.height = dispH + 'px';
+        }
+
         function captureSourceCanvas() {
             canvas.width = sourceCanvas.width;
             canvas.height = sourceCanvas.height;
+            sourceSizeTag.textContent = `${sourceCanvas.width} × ${sourceCanvas.height} px`;
             basePixels = sourceCtx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height);
             blurredCache = { radius: -1, data: null };
+            fitCanvasFrame();
             scheduleRender();
         }
 
@@ -1064,7 +1348,6 @@
                     out[i + 1] = wc[1];
                     out[i + 2] = wc[2];
                 } else {
-                    // Posterized Color via OKLab lightness snapping
                     const col = setOklabLightness(r, g, b, normVal);
                     out[i] = col[0];
                     out[i + 1] = col[1];
@@ -1088,7 +1371,6 @@
                 const x = Math.round((w / divs) * i) + 0.5;
                 const y = Math.round((h / divs) * i) + 0.5;
 
-                // Dual-tone line (dark + light) so grid stays readable over both shadows and highlights
                 ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
                 ctx.beginPath();
                 ctx.moveTo(x, 0);
@@ -1161,25 +1443,40 @@
                 btn.setAttribute('aria-pressed', String(active));
             });
 
+            gridButtons.forEach(btn => {
+                const active = Number(btn.dataset.gridIndex) === state.gridIndex;
+                btn.classList.toggle('is-active', active);
+            });
+
+            bgButtons.forEach(btn => {
+                const active = Number(btn.dataset.bgIndex) === state.bgIndex;
+                btn.classList.toggle('is-active', active);
+            });
+
             originalBtn.classList.toggle('is-active', state.showOriginal);
             originalBtn.setAttribute('aria-pressed', String(state.showOriginal));
 
             const divs = GRID_OPTIONS[state.gridIndex];
-            gridBtn.textContent = divs ? `GRID: ${divs}×${divs}` : 'GRID: OFF';
-            gridBtn.classList.toggle('is-active', divs > 0);
-
             const bg = BG_OPTIONS[state.bgIndex];
-            bgBtn.textContent = bg.label;
-            sectionEl.classList.remove('bg-gray', 'bg-dark', 'bg-light');
-            if (bg.cls) sectionEl.classList.add(bg.cls);
+            gridStatusTag.textContent = (divs ? `${divs}×${divs}` : 'Grid Off') + ` · ${bg.label}`;
+
+            canvasStage.classList.remove('bg-gray', 'bg-dark', 'bg-light');
+            if (bg.cls) canvasStage.classList.add(bg.cls);
+
+            levelsTag.textContent = LEVEL_LABELS[state.levels] || '3 Values';
+            styleTag.textContent = STYLE_LABELS[state.style] || 'Black & White';
+
+            stageBadge.textContent = state.showOriginal
+                ? 'ORIGINAL REFERENCE'
+                : `${(LEVEL_LABELS[state.levels] || '').toUpperCase()} · ${(STYLE_LABELS[state.style] || '').toUpperCase()}`;
 
             blurSlider.value = state.blur;
             biasSlider.value = state.bias;
             contrastSlider.value = state.contrast;
 
-            blurLabel.textContent = `Squint Blur: ${state.blur} px`;
-            biasLabel.textContent = `Value Shift: ${state.bias > 0 ? '+' : ''}${state.bias}`;
-            contrastLabel.textContent = `Contrast: ${state.contrast}%`;
+            blurVal.textContent = `${state.blur} px`;
+            biasVal.textContent = `${state.bias > 0 ? '+' : ''}${state.bias}`;
+            contrastVal.textContent = `${state.contrast}%`;
 
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1196,10 +1493,10 @@
 
         function showToast(msg) {
             toastMessage.textContent = msg;
-            toastMessage.style.opacity = 1;
+            toastMessage.style.opacity = '1';
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toastMessage.style.opacity = 0;
+                toastMessage.style.opacity = '0';
             }, 2200);
         }
 
@@ -1223,6 +1520,8 @@
             };
             reader.readAsDataURL(file);
         }
+
+        uploadBtn.addEventListener('click', () => uploadInput.click());
 
         uploadInput.addEventListener('change', (e) => {
             if (e.target.files && e.target.files[0]) {
@@ -1282,6 +1581,21 @@
             });
         });
 
+        gridButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.gridIndex = Number(btn.dataset.gridIndex);
+                syncControlsUI();
+                scheduleRender();
+            });
+        });
+
+        bgButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.bgIndex = Number(btn.dataset.bgIndex);
+                syncControlsUI();
+            });
+        });
+
         sampleBtn.addEventListener('click', () => {
             state.sampleIndex = (state.sampleIndex + 1) % 2;
             state.showOriginal = false;
@@ -1303,17 +1617,7 @@
             state.showOriginal = false;
             syncControlsUI();
             scheduleRender();
-        });
-
-        gridBtn.addEventListener('click', () => {
-            state.gridIndex = (state.gridIndex + 1) % GRID_OPTIONS.length;
-            syncControlsUI();
-            scheduleRender();
-        });
-
-        bgBtn.addEventListener('click', () => {
-            state.bgIndex = (state.bgIndex + 1) % BG_OPTIONS.length;
-            syncControlsUI();
+            showToast('Reset adjustments');
         });
 
         downloadBtn.addEventListener('click', () => {
@@ -1323,6 +1627,25 @@
             link.href = canvas.toDataURL('image/png');
             link.click();
             showToast('Downloaded PNG');
+        });
+
+        copyPngBtn.addEventListener('click', () => {
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    showToast('Copy failed');
+                    return;
+                }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast('Copied value study to clipboard!');
+                    } else {
+                        showToast('Clipboard copy unavailable — use Download PNG.');
+                    }
+                } catch (_) {
+                    showToast('Clipboard blocked — use Download PNG.');
+                }
+            }, 'image/png');
         });
 
         blurSlider.addEventListener('input', () => {
@@ -1362,7 +1685,7 @@
             lastHoverHex = hex;
 
             probeSwatch.style.backgroundColor = hex;
-            probeText.textContent = `MUNSELL V${munsellVal} · L* ${Math.round(L)}% · ${hex} (click to copy)`;
+            probeText.textContent = `MUNSELL V${munsellVal} · L* ${Math.round(L)}% · ${hex}`;
         });
 
         canvas.addEventListener('click', async () => {
@@ -1385,6 +1708,8 @@
                 scheduleRender();
             }
         });
+
+        window.addEventListener('resize', fitCanvasFrame);
 
         // ---------- Init ----------
 
