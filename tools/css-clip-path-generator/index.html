@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free CSS clip-path Generator – Interactive Polygon, Circle, Ellipse &amp; Inset Mask Maker</title>
+    <meta name="description" content="Visually sculpt CSS clip-path polygons, circles, ellipses, and rounded inset masks in your browser. Drag vertex handles over your own uploaded photo or gradient, click edges to add points, snap to a 5% grid, and export clean CSS, Tailwind utilities, SVG masks, or cropped transparent PNGs.">
+    <link rel="canonical" href="https://colorwheel.app/tools/css-clip-path-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/css-clip-path-generator/">
+    <meta property="og:title" content="Interactive CSS clip-path Polygon &amp; Shape Mask Maker">
+    <meta property="og:description" content="Drag handles to create polygon(), circle(), ellipse(), and inset() CSS clip-path masks over any photo. Copy CSS or Tailwind code, or download a cropped transparent PNG.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free CSS clip-path Polygon &amp; Shape Mask Maker">
+    <meta name="twitter:description" content="Visual CSS clip-path editor with 18 presets, photo upload, 5% snap grid, Undo/Redo, Tailwind export, and transparent PNG cutouts.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Interactive CSS clip-path Polygon & Shape Mask Maker",
+          "url": "https://colorwheel.app/tools/css-clip-path-generator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free in-browser CSS clip-path generator supporting polygon(), circle(), ellipse(), and inset() shapes. Features interactive draggable handles, click-edge point insertion, double-click point deletion, 5% snap grid, Undo/Redo history, 18 UI & editorial presets, custom image upload, Tailwind CSS copy, SVG mask download, and high-resolution transparent PNG cutout export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CSS clip-path Generator",
+              "item": "https://colorwheel.app/tools/css-clip-path-generator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I add or delete polygon vertices in the clip-path editor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click directly on any polygon edge line to insert a new draggable vertex at that exact spot, or click the ADD POINT button in the inspector. Double-click any vertex handle (or select it and press Delete/Backspace) to remove it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I animate between two CSS clip-path shapes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. CSS smoothly transitions clip-path when both states use the exact same shape function (such as polygon to polygon or circle to circle) and the same number of polygon vertices. To morph a triangle into a rectangle, give the triangle 4 points with two overlapping vertices."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I use the generated clip-path in Tailwind CSS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click COPY TAILWIND to copy a ready-to-use arbitrary property class like [clip-path:polygon(0%_0%,100%_0%,100%_85%,0%_100%)] with underscores replacing spaces, compatible with both Tailwind CSS v3 and v4."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export my uploaded photo cropped into this shape as a transparent PNG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Drop or upload any photo onto the canvas, adjust your polygon, circle, ellipse, or rounded inset mask, and click CROPPED PNG to download a crisp, transparent-background cutout 100% locally in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+            --color-accent: #C82E6B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Button Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible,
+        .tool-text-field:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 8px 10px;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 1.25;
+            width: 100%;
+            min-width: 0;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Interactive Clip-Path Artboard Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .stage-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stage-right-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 26px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Checkerboard Clipping Artboard */
+        .clip-board {
+            position: relative;
+            flex-shrink: 0;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.14);
+            background-image:
+                linear-gradient(45deg, #E4E4E7 25%, transparent 25%),
+                linear-gradient(-45deg, #E4E4E7 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #E4E4E7 75%),
+                linear-gradient(-45deg, transparent 75%, #E4E4E7 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+            background-color: #FFFFFF;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .clip-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            pointer-events: none;
+        }
+
+        .clip-layer.is-ghost {
+            opacity: 0.24;
+            filter: grayscale(20%);
+        }
+
+        .snap-grid-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, rgba(29, 29, 31, 0.09) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(29, 29, 31, 0.09) 1px, transparent 1px);
+            background-size: 10% 10%;
+            z-index: 2;
+        }
+
+        /* SVG Interactive Wireframe & Draggable Handles (overflow visible so edge handles never clip) */
+        .handle-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            z-index: 6;
+            touch-action: none;
+        }
+
+        .edge-hit {
+            fill: none;
+            stroke: transparent;
+            stroke-width: 14;
+            cursor: copy;
+        }
+
+        .edge-stroke-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.9);
+            stroke-width: 3;
+            pointer-events: none;
+        }
+
+        .edge-stroke-fg {
+            fill: none;
+            stroke: #1D1D1F;
+            stroke-width: 1.5;
+            stroke-dasharray: 5 4;
+            pointer-events: none;
+        }
+
+        .handle-dot {
+            cursor: grab;
+        }
+
+        .handle-dot:active {
+            cursor: grabbing;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.82);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        /* 3-Column Polygon Presets Grid */
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 5px;
+            max-height: 196px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .preset-card {
+            all: unset;
+            box-sizing: border-box;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 8px 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.14s, color 0.14s;
+        }
+
+        .preset-card:hover {
+            background-color: #EFEFEF;
+        }
+
+        .preset-card.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .preset-thumb {
+            width: 26px;
+            height: 26px;
+            background-color: currentColor;
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+
+        .preset-name {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.2;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Selected Point Coordinate Editor */
+        .vertex-box {
+            background-color: var(--color-surface);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .coord-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .coord-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .coord-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--color-muted);
+        }
+
+        .coord-item .tool-text-field {
+            background-color: var(--color-bg);
+        }
+
+        /* Backdrop Color Picker Row */
+        .solid-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .color-swatch-input {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 36px;
+            height: 34px;
+            border: 1px solid var(--color-border);
+            padding: 0;
+            background: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .color-swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-swatch-input::-webkit-color-swatch { border: none; }
+
+        /* Live Code Box */
+        .code-box {
+            background-color: var(--color-text);
+            color: #F4F4F5;
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            line-height: 1.5;
+            word-break: break-word;
+            max-height: 96px;
+            overflow-y: auto;
+            user-select: all;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 390px;
+                padding: 20px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Interactive CSS clip-path Maker -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Interactive Handle Editor & Live Mask Preview -->
+            <section class="stage-pane" aria-label="Interactive CSS Clip-Path Canvas">
+                <div class="stage-topbar">
+                    <div class="stage-tabs" role="tablist" aria-label="Clip-Path Shape Type">
+                        <button class="tool-button shape-btn is-active" data-shape="polygon" role="tab" aria-selected="true" type="button">POLYGON</button>
+                        <button class="tool-button shape-btn" data-shape="circle" role="tab" aria-selected="false" type="button">CIRCLE</button>
+                        <button class="tool-button shape-btn" data-shape="ellipse" role="tab" aria-selected="false" type="button">ELLIPSE</button>
+                        <button class="tool-button shape-btn" data-shape="inset" role="tab" aria-selected="false" type="button">INSET</button>
+                    </div>
+                    <div class="stage-right-tools">
+                        <button id="ghost-btn" class="tool-button sm is-active" type="button" aria-pressed="true">GHOST: ON</button>
+                        <button id="snap-btn" class="tool-button sm is-active" type="button" aria-pressed="true">SNAP 5%</button>
+                        <button id="undo-btn" class="tool-button sm" type="button" disabled title="Undo (Ctrl/Cmd+Z)">UNDO</button>
+                        <button id="redo-btn" class="tool-button sm" type="button" disabled title="Redo (Ctrl/Cmd+Shift+Z)">REDO</button>
+                    </div>
+                </div>
+
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div id="clip-board" class="clip-board" aria-label="Clip-path interactive artboard">
+                        <div id="ghost-layer" class="clip-layer is-ghost"></div>
+                        <div id="clipped-layer" class="clip-layer"></div>
+                        <div id="snap-grid-overlay" class="snap-grid-overlay"></div>
+                        <svg id="handle-svg" class="handle-svg" aria-label="Draggable shape handles"></svg>
+                    </div>
+                    <div id="drop-overlay" class="drop-overlay" hidden>Drop Photo to Preview &amp; Crop Clip-Path</div>
+                </div>
+
+                <div class="stage-footer">
+                    <span id="stage-hint"><strong>Drag handles</strong> to sculpt · <strong>Click edge</strong> to add point · <strong>Double-click handle</strong> to delete · <strong>Drop / Paste</strong> photo</span>
+                    <span id="footer-meta"><strong>Polygon</strong> · 6 Vertices · 1:1</span>
+                </div>
+            </section>
+
+            <!-- Right: Presets, Vertex/Shape Fine Tuning, Backdrop & Export -->
+            <aside class="inspector-pane" aria-label="Clip-Path Controls and Code Export">
+
+                <!-- 1. Backdrop & Aspect Ratio -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Preview Backdrop &amp; Ratio</span>
+                        <strong id="ratio-tag">1:1</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Canvas Aspect Ratio">
+                        <button class="tool-button sm ratio-btn is-active" data-ratio="1:1" type="button">1:1</button>
+                        <button class="tool-button sm ratio-btn" data-ratio="4:3" type="button">4:3</button>
+                        <button class="tool-button sm ratio-btn" data-ratio="16:9" type="button">16:9</button>
+                        <button class="tool-button sm ratio-btn" data-ratio="4:5" type="button">4:5</button>
+                        <button class="tool-button sm ratio-btn" data-ratio="9:16" type="button">9:16</button>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="upload-btn" class="tool-button sm primary" type="button">UPLOAD PHOTO</button>
+                        <button class="tool-button sm bg-mode-btn is-active" data-bgmode="demo" type="button">DEMO</button>
+                        <button class="tool-button sm bg-mode-btn" data-bgmode="gradient" type="button">GRADIENT</button>
+                        <button class="tool-button sm bg-mode-btn" data-bgmode="solid" type="button">SOLID</button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                    <div id="solid-color-row" class="solid-row" hidden>
+                        <input type="color" id="solid-picker" class="color-swatch-input" value="#C82E6B" aria-label="Solid backdrop color">
+                        <input type="text" id="solid-hex" class="tool-text-field" value="#C82E6B" aria-label="Solid backdrop HEX">
+                    </div>
+                </div>
+
+                <!-- 2A. Polygon Presets & Vertex Controls -->
+                <div id="polygon-panel" class="panel-section">
+                    <div class="section-head">
+                        <span>Polygon Presets (18)</span>
+                        <strong id="poly-preset-tag">HEXAGON</strong>
+                    </div>
+                    <div id="presets-grid" class="presets-grid" role="listbox" aria-label="Polygon shape presets"></div>
+
+                    <div class="vertex-box">
+                        <div class="section-head">
+                            <span id="sel-vertex-title">Selected Vertex #1</span>
+                            <strong id="poly-count-tag">6 Points</strong>
+                        </div>
+                        <div class="coord-pair">
+                            <div class="coord-item">
+                                <span class="coord-label">X Position (%)</span>
+                                <input type="number" id="pt-x-in" class="tool-text-field" min="0" max="100" step="1" value="25" aria-label="Selected vertex X percentage">
+                            </div>
+                            <div class="coord-item">
+                                <span class="coord-label">Y Position (%)</span>
+                                <input type="number" id="pt-y-in" class="tool-text-field" min="0" max="100" step="1" value="0" aria-label="Selected vertex Y percentage">
+                            </div>
+                        </div>
+                        <div class="btn-grid">
+                            <button id="add-pt-btn" class="tool-button sm" type="button">+ ADD POINT</button>
+                            <button id="del-pt-btn" class="tool-button sm" type="button">DELETE POINT</button>
+                            <button id="flip-h-btn" class="tool-button sm" type="button">FLIP H</button>
+                            <button id="flip-v-btn" class="tool-button sm" type="button">FLIP V</button>
+                            <button id="rot-90-btn" class="tool-button sm" type="button">ROTATE 90°</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2B. Circle Controls -->
+                <div id="circle-panel" class="panel-section" hidden>
+                    <div class="section-head">
+                        <span>Circle Parameters</span>
+                        <strong>circle()</strong>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Radius</span><span id="circ-r-val">46%</span></div>
+                        <input type="range" id="circ-r-slider" class="slider" min="5" max="75" step="1" value="46" aria-label="Circle radius percentage">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Center X</span><span id="circ-cx-val">50%</span></div>
+                        <input type="range" id="circ-cx-slider" class="slider" min="0" max="100" step="1" value="50" aria-label="Circle center X">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Center Y</span><span id="circ-cy-val">50%</span></div>
+                        <input type="range" id="circ-cy-slider" class="slider" min="0" max="100" step="1" value="50" aria-label="Circle center Y">
+                    </div>
+                    <div class="btn-grid">
+                        <button id="circ-center-btn" class="tool-button sm" type="button">CENTER 50/50</button>
+                        <button id="circ-full-btn" class="tool-button sm" type="button">FULL AVATAR (50%)</button>
+                    </div>
+                </div>
+
+                <!-- 2C. Ellipse Controls -->
+                <div id="ellipse-panel" class="panel-section" hidden>
+                    <div class="section-head">
+                        <span>Ellipse Parameters</span>
+                        <strong>ellipse()</strong>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Radius X (Width)</span><span id="ell-rx-val">46%</span></div>
+                        <input type="range" id="ell-rx-slider" class="slider" min="5" max="75" step="1" value="46" aria-label="Ellipse horizontal radius">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Radius Y (Height)</span><span id="ell-ry-val">34%</span></div>
+                        <input type="range" id="ell-ry-slider" class="slider" min="5" max="75" step="1" value="34" aria-label="Ellipse vertical radius">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Center X</span><span id="ell-cx-val">50%</span></div>
+                        <input type="range" id="ell-cx-slider" class="slider" min="0" max="100" step="1" value="50" aria-label="Ellipse center X">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Center Y</span><span id="ell-cy-val">50%</span></div>
+                        <input type="range" id="ell-cy-slider" class="slider" min="0" max="100" step="1" value="50" aria-label="Ellipse center Y">
+                    </div>
+                </div>
+
+                <!-- 2D. Inset Controls -->
+                <div id="inset-panel" class="panel-section" hidden>
+                    <div class="section-head">
+                        <span>Inset Rectangle &amp; Corners</span>
+                        <strong>inset()</strong>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Top Inset</span><span id="ins-t-val">10%</span></div>
+                        <input type="range" id="ins-t-slider" class="slider" min="0" max="45" step="1" value="10" aria-label="Top inset percentage">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Right Inset</span><span id="ins-r-val">10%</span></div>
+                        <input type="range" id="ins-r-slider" class="slider" min="0" max="45" step="1" value="10" aria-label="Right inset percentage">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Bottom Inset</span><span id="ins-b-val">10%</span></div>
+                        <input type="range" id="ins-b-slider" class="slider" min="0" max="45" step="1" value="10" aria-label="Bottom inset percentage">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Left Inset</span><span id="ins-l-val">10%</span></div>
+                        <input type="range" id="ins-l-slider" class="slider" min="0" max="45" step="1" value="10" aria-label="Left inset percentage">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Corner Radius</span><span id="ins-rad-val">24 px</span></div>
+                        <input type="range" id="ins-rad-slider" class="slider" min="0" max="160" step="1" value="24" aria-label="Inset corner radius in pixels">
+                    </div>
+                </div>
+
+                <!-- 3. Generated CSS & Multi-Format Export -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Generated CSS clip-path</span>
+                        <strong id="code-shape-tag">POLYGON()</strong>
+                    </div>
+                    <div id="code-box" class="code-box" aria-label="Generated CSS clip-path code"></div>
+                    <div class="export-grid">
+                        <button id="copy-css-btn" class="tool-button primary" type="button">COPY CSS CLIP-PATH</button>
+                        <button id="copy-tw-btn" class="tool-button" type="button">COPY TAILWIND</button>
+                        <button id="download-png-btn" class="tool-button" type="button">CROPPED PNG</button>
+                        <button id="download-svg-btn" class="tool-button" type="button">SVG MASK</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Interactive CSS <code>clip-path</code> Polygon &amp; Shape Mask Maker</h1>
+            <p>
+                Sculpt responsive <code>polygon()</code>, <code>circle()</code>, <code>ellipse()</code>, and rounded <code>inset()</code> shapes visually without calculating coordinates by hand. Upload or paste any photo to preview your mask live, click any polygon edge to insert a new vertex, double-click handles to remove points, snap cleanly to a <code>5%</code> grid, and export production-ready <strong>CSS</strong>, <strong>Tailwind CSS arbitrary utilities</strong>, <strong>SVG clip masks</strong>, or crisp <strong>cropped transparent PNG cutouts</strong>—100% locally in your browser.
+            </p>
+
+            <h2>The Four Universal CSS <code>clip-path</code> Functions</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Syntax Example</th>
+                            <th>Responsive Scaling</th>
+                            <th>Best UI &amp; Design Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>polygon()</code></td>
+                            <td><code>clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);</code></td>
+                            <td>Scales fluidly with percentage X/Y coordinates</td>
+                            <td>Hexagons, stars, chevrons, notched cards, slanted hero banners</td>
+                        </tr>
+                        <tr>
+                            <td><code>circle()</code></td>
+                            <td><code>clip-path: circle(46% at 50% 50%);</code></td>
+                            <td>Radius resolves against element diagonal / √2</td>
+                            <td>Circular avatars, expanding spotlight hover reveals</td>
+                        </tr>
+                        <tr>
+                            <td><code>ellipse()</code></td>
+                            <td><code>clip-path: ellipse(46% 34% at 50% 50%);</code></td>
+                            <td>Independent horizontal &amp; vertical % radii</td>
+                            <td>Editorial portrait ovals, curved hero mask transitions</td>
+                        </tr>
+                        <tr>
+                            <td><code>inset()</code></td>
+                            <td><code>clip-path: inset(10% 10% 10% 10% round 24px);</code></td>
+                            <td>Top/Right/Bottom/Left % trims + corner radius</td>
+                            <td>Smooth wipe-reveal animations and rounded card crops</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Tips for Animating &amp; Using <code>clip-path</code> in Production</h2>
+            <ul>
+                <li><strong>Smooth Morph Animations:</strong> CSS animates <code>clip-path</code> smoothly on the GPU when both keyframes use the same function and the same number of polygon vertices. Use <strong>+ ADD POINT</strong> to pad simpler shapes (like a 3-point triangle) so they match a 4- or 6-point target shape.</li>
+                <li><strong>Works Directly in Tailwind CSS v3 &amp; v4:</strong> Click <strong>COPY TAILWIND</strong> to copy an arbitrary property class like <code>[clip-path:polygon(0%_0%,100%_0%,100%_85%,0%_100%)]</code>—or paste the raw CSS inside a Tailwind v4 <code>@utility</code> rule for reuse across templates.</li>
+                <li><strong>Hit-Testing Follows the Cutout:</strong> Clicks and hover states automatically ignore the hidden clipped-away regions outside your shape, while the element keeps its original rectangular box in page layout.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Do I still need <code>-webkit-clip-path</code>?</h3>
+            <p>
+                All current browsers (Chrome, Safari, Firefox, and Edge) support unprefixed <code>clip-path</code> for <code>polygon()</code>, <code>circle()</code>, <code>ellipse()</code>, and <code>inset()</code>. Using percentage coordinates ensures your mask adapts seamlessly across mobile and desktop screen sizes.
+            </p>
+
+            <h3>Are my uploaded photos sent to a server?</h3>
+            <p>
+                Never. Image decoding, interactive shape masking, and full-resolution transparent PNG cutout rendering happen 100% privately inside your browser with zero uploads and zero watermarks.
+            </p>
+
+            <h2>Explore More Free CSS &amp; Design Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/svg-wave-blob-generator/" class="link-button">SVG Wave &amp; Blob Generator</a>
+                <a href="/tools/cubic-bezier-generator/" class="link-button">Cubic-Bezier &amp; Spring Studio</a>
+                <a href="/tools/mesh-gradient-generator/" class="link-button">Mesh Gradient Generator</a>
+                <a href="/tools/css-filter-generator/" class="link-button">CSS Filter Generator</a>
+                <a href="/tools/gradient-generator/" class="link-button">Gradient Generator</a>
+                <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           18 Curated Polygon Presets (Percentage Coordinates [x, y] in 0..100)
+           ===================================================================== */
+        const POLY_PRESETS = [
+            { name: 'Hexagon',     pts: [[25,0],[75,0],[100,50],[75,100],[25,100],[0,50]] },
+            { name: 'Triangle',    pts: [[50,0],[100,100],[0,100]] },
+            { name: 'Slant Hero',  pts: [[0,0],[100,0],[100,82],[0,100]] },
+            { name: 'Notched Card',pts: [[0,12],[12,0],[88,0],[100,12],[100,88],[88,100],[12,100],[0,88]] },
+            { name: 'Bevel Cut',   pts: [[0,0],[84,0],[100,16],[100,100],[16,100],[0,84]] },
+            { name: 'Star',        pts: [[50,0],[61,35],[98,35],[68,57],[79,91],[50,70],[21,91],[32,57],[2,35],[39,35]] },
+            { name: 'Pentagon',    pts: [[50,0],[100,38],[82,100],[18,100],[0,38]] },
+            { name: 'Octagon',     pts: [[30,0],[70,0],[100,30],[100,70],[70,100],[30,100],[0,70],[0,30]] },
+            { name: 'Diamond',     pts: [[50,0],[100,50],[50,100],[0,50]] },
+            { name: 'Trapezoid',   pts: [[18,0],[82,0],[100,100],[0,100]] },
+            { name: 'Parallel',    pts: [[22,0],[100,0],[78,100],[0,100]] },
+            { name: 'Chevron R',   pts: [[0,0],[75,0],[100,50],[75,100],[0,100],[25,50]] },
+            { name: 'Arrow Right', pts: [[0,25],[60,25],[60,0],[100,50],[60,100],[60,75],[0,75]] },
+            { name: 'Speech',      pts: [[0,0],[100,0],[100,75],[75,75],[75,100],[50,75],[0,75]] },
+            { name: 'Ribbon',      pts: [[0,0],[100,0],[100,100],[50,78],[0,100]] },
+            { name: 'Cross',       pts: [[35,0],[65,0],[65,35],[100,35],[100,65],[65,65],[65,100],[35,100],[35,65],[0,65],[0,35],[35,35]] },
+            { name: 'Rabbet',      pts: [[0,15],[15,15],[15,0],[85,0],[85,15],[100,15],[100,85],[85,85],[85,100],[15,100],[15,85],[0,85]] },
+            { name: 'Ticket',      pts: [[0,0],[100,0],[100,38],[92,50],[100,62],[100,100],[0,100],[0,62],[8,50],[0,38]] }
+        ];
+
+        const RATIOS = {
+            '1:1':  [1, 1],
+            '4:3':  [4, 3],
+            '16:9': [16, 9],
+            '4:5':  [4, 5],
+            '9:16': [9, 16]
+        };
+
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return '#' + (c[0]+c[0]+c[1]+c[1]+c[2]+c[2]).toUpperCase();
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return '#' + c.toUpperCase();
+            return null;
+        }
+        function fmtNum(v) { return Number(v.toFixed(1)).toString(); }
+
+        /* =====================================================================
+           Built-In Crisp Editorial Architectural Demo Graphic
+           ===================================================================== */
+        function createEditorialDemoCanvas() {
+            const w = 1200, h = 1200;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d');
+
+            const bg = g.createLinearGradient(0, 0, w, h);
+            bg.addColorStop(0, '#1D2B4E');
+            bg.addColorStop(0.52, '#C84B6B');
+            bg.addColorStop(1, '#F2AE66');
+            g.fillStyle = bg;
+            g.fillRect(0, 0, w, h);
+
+            // Soft glowing sun disc
+            const sun = g.createRadialGradient(840, 310, 20, 840, 310, 320);
+            sun.addColorStop(0, 'rgba(255, 244, 212, 0.96)');
+            sun.addColorStop(0.45, 'rgba(248, 178, 114, 0.52)');
+            sun.addColorStop(1, 'rgba(248, 178, 114, 0)');
+            g.fillStyle = sun;
+            g.beginPath();
+            g.arc(840, 310, 320, 0, Math.PI * 2);
+            g.fill();
+
+            // Layered architectural ridges for clear visual mask framing
+            g.fillStyle = 'rgba(25, 34, 62, 0.58)';
+            g.beginPath();
+            g.moveTo(0, 740); g.lineTo(340, 490); g.lineTo(680, 690); g.lineTo(1040, 440); g.lineTo(w, 560); g.lineTo(w, h); g.lineTo(0, h);
+            g.closePath();
+            g.fill();
+
+            g.fillStyle = 'rgba(20, 24, 40, 0.84)';
+            g.beginPath();
+            g.moveTo(0, 880); g.lineTo(280, 690); g.lineTo(640, 850); g.lineTo(940, 660); g.lineTo(w, 770); g.lineTo(w, h); g.lineTo(0, h);
+            g.closePath();
+            g.fill();
+
+            // Crisp architectural ring accent
+            g.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+            g.lineWidth = 4;
+            g.beginPath();
+            g.arc(600, 600, 350, 0, Math.PI * 2);
+            g.stroke();
+
+            return c;
+        }
+
+        const DEMO_CANVAS = createEditorialDemoCanvas();
+        const DEMO_URL = DEMO_CANVAS.toDataURL('image/png');
+
+        /* =====================================================================
+           State + Undo/Redo History
+           ===================================================================== */
+        const state = {
+            shape: 'polygon',    // 'polygon' | 'circle' | 'ellipse' | 'inset'
+            ratio: '1:1',
+            showGhost: true,
+            snap5: true,
+            bgMode: 'demo',      // 'demo' | 'photo' | 'gradient' | 'solid'
+            solidColor: '#C82E6B',
+            uploadedImg: null,
+            uploadedUrl: '',
+
+            // Polygon
+            polyName: 'HEXAGON',
+            points: POLY_PRESETS[0].pts.map(p => [...p]),
+            selectedPt: 0,
+
+            // Circle
+            circR: 46, circCx: 50, circCy: 50,
+
+            // Ellipse
+            ellRx: 46, ellRy: 34, ellCx: 50, ellCy: 50,
+
+            // Inset
+            insT: 10, insR: 10, insB: 10, insL: 10, insRad: 24,
+
+            history: [],
+            historyIdx: -1
+        };
+
+        function snapshotState() {
+            return JSON.stringify({
+                shape: state.shape,
+                polyName: state.polyName,
+                points: state.points,
+                selectedPt: state.selectedPt,
+                circR: state.circR, circCx: state.circCx, circCy: state.circCy,
+                ellRx: state.ellRx, ellRy: state.ellRy, ellCx: state.ellCx, ellCy: state.ellCy,
+                insT: state.insT, insR: state.insR, insB: state.insB, insL: state.insL, insRad: state.insRad
+            });
+        }
+
+        function pushHistory() {
+            const snap = snapshotState();
+            if (state.historyIdx >= 0 && state.history[state.historyIdx] === snap) return;
+            state.history = state.history.slice(0, state.historyIdx + 1);
+            state.history.push(snap);
+            if (state.history.length > 50) state.history.shift();
+            state.historyIdx = state.history.length - 1;
+            updateUndoRedoButtons();
+        }
+
+        function restoreHistory(idx) {
+            if (idx < 0 || idx >= state.history.length) return;
+            const d = JSON.parse(state.history[idx]);
+            Object.assign(state, d);
+            state.historyIdx = idx;
+            renderAll();
+        }
+
+        /* === DOM References === */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const clipBoard = document.getElementById('clip-board');
+        const ghostLayer = document.getElementById('ghost-layer');
+        const clippedLayer = document.getElementById('clipped-layer');
+        const snapGridOverlay = document.getElementById('snap-grid-overlay');
+        const handleSvg = document.getElementById('handle-svg');
+        const dropOverlay = document.getElementById('drop-overlay');
+        const stageHint = document.getElementById('stage-hint');
+        const footerMeta = document.getElementById('footer-meta');
+
+        const ghostBtn = document.getElementById('ghost-btn');
+        const snapBtn = document.getElementById('snap-btn');
+        const undoBtn = document.getElementById('undo-btn');
+        const redoBtn = document.getElementById('redo-btn');
+
+        const ratioTag = document.getElementById('ratio-tag');
+        const fileInput = document.getElementById('file-input');
+        const solidColorRow = document.getElementById('solid-color-row');
+        const solidPicker = document.getElementById('solid-picker');
+        const solidHex = document.getElementById('solid-hex');
+
+        const polygonPanel = document.getElementById('polygon-panel');
+        const circlePanel = document.getElementById('circle-panel');
+        const ellipsePanel = document.getElementById('ellipse-panel');
+        const insetPanel = document.getElementById('inset-panel');
+
+        const polyPresetTag = document.getElementById('poly-preset-tag');
+        const presetsGrid = document.getElementById('presets-grid');
+        const selVertexTitle = document.getElementById('sel-vertex-title');
+        const polyCountTag = document.getElementById('poly-count-tag');
+        const ptXIn = document.getElementById('pt-x-in');
+        const ptYIn = document.getElementById('pt-y-in');
+        const delPtBtn = document.getElementById('del-pt-btn');
+
+        const circRSlider = document.getElementById('circ-r-slider');
+        const circRVal = document.getElementById('circ-r-val');
+        const circCxSlider = document.getElementById('circ-cx-slider');
+        const circCxVal = document.getElementById('circ-cx-val');
+        const circCySlider = document.getElementById('circ-cy-slider');
+        const circCyVal = document.getElementById('circ-cy-val');
+
+        const ellRxSlider = document.getElementById('ell-rx-slider');
+        const ellRxVal = document.getElementById('ell-rx-val');
+        const ellRySlider = document.getElementById('ell-ry-slider');
+        const ellRyVal = document.getElementById('ell-ry-val');
+        const ellCxSlider = document.getElementById('ell-cx-slider');
+        const ellCxVal = document.getElementById('ell-cx-val');
+        const ellCySlider = document.getElementById('ell-cy-slider');
+        const ellCyVal = document.getElementById('ell-cy-val');
+
+        const insTSlider = document.getElementById('ins-t-slider');
+        const insTVal = document.getElementById('ins-t-val');
+        const insRSlider = document.getElementById('ins-r-slider');
+        const insRVal = document.getElementById('ins-r-val');
+        const insBSlider = document.getElementById('ins-b-slider');
+        const insBVal = document.getElementById('ins-b-val');
+        const insLSlider = document.getElementById('ins-l-slider');
+        const insLVal = document.getElementById('ins-l-val');
+        const insRadSlider = document.getElementById('ins-rad-slider');
+        const insRadVal = document.getElementById('ins-rad-val');
+
+        const codeShapeTag = document.getElementById('code-shape-tag');
+        const codeBox = document.getElementById('code-box');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        function updateUndoRedoButtons() {
+            undoBtn.disabled = state.historyIdx <= 0;
+            redoBtn.disabled = state.historyIdx >= state.history.length - 1;
+        }
+
+        /* =====================================================================
+           CSS & Tailwind String Builders
+           ===================================================================== */
+        function buildClipPathValue() {
+            if (state.shape === 'polygon') {
+                const coords = state.points.map(([x, y]) => `${fmtNum(x)}% ${fmtNum(y)}%`).join(', ');
+                return `polygon(${coords})`;
+            }
+            if (state.shape === 'circle') {
+                return `circle(${fmtNum(state.circR)}% at ${fmtNum(state.circCx)}% ${fmtNum(state.circCy)}%)`;
+            }
+            if (state.shape === 'ellipse') {
+                return `ellipse(${fmtNum(state.ellRx)}% ${fmtNum(state.ellRy)}% at ${fmtNum(state.ellCx)}% ${fmtNum(state.ellCy)}%)`;
+            }
+            const roundPart = state.insRad > 0 ? ` round ${Math.round(state.insRad)}px` : '';
+            return `inset(${fmtNum(state.insT)}% ${fmtNum(state.insR)}% ${fmtNum(state.insB)}% ${fmtNum(state.insL)}%${roundPart})`;
+        }
+
+        function buildTailwindClass() {
+            // Underscores replace spaces in Tailwind arbitrary properties (compatible with v3 & v4)
+            const compact = buildClipPathValue().replace(/,\s+/g, ',').replace(/\s+/g, '_');
+            return `[clip-path:${compact}]`;
+        }
+
+        /* =====================================================================
+           Stage Layout & Interactive SVG Handle Overlay
+           ===================================================================== */
+        let boardW = 480, boardH = 480;
+
+        function layoutBoard() {
+            const rect = stageArea.getBoundingClientRect();
+            const availW = Math.max(180, Math.floor(rect.width - 52));
+            const availH = Math.max(180, Math.floor(rect.height - 52));
+            const [rw, rh] = RATIOS[state.ratio];
+            const aspect = rw / rh;
+
+            if (availW / availH > aspect) {
+                boardH = availH;
+                boardW = Math.floor(availH * aspect);
+            } else {
+                boardW = availW;
+                boardH = Math.floor(availW / aspect);
+            }
+
+            clipBoard.style.width = boardW + 'px';
+            clipBoard.style.height = boardH + 'px';
+            handleSvg.setAttribute('viewBox', `0 0 ${boardW} ${boardH}`);
+            renderHandlesSvg();
+        }
+
+        function applyBackdropStyle() {
+            let bgCss = '';
+            if (state.bgMode === 'photo' && state.uploadedUrl) {
+                bgCss = `url("${state.uploadedUrl}")`;
+            } else if (state.bgMode === 'gradient') {
+                bgCss = 'linear-gradient(135deg, #2B5876 0%, #C82E6B 52%, #F6B26B 100%)';
+            } else if (state.bgMode === 'solid') {
+                bgCss = state.solidColor;
+            } else {
+                bgCss = `url("${DEMO_URL}")`;
+            }
+
+            [ghostLayer, clippedLayer].forEach(el => {
+                if (state.bgMode === 'solid') {
+                    el.style.backgroundImage = 'none';
+                    el.style.backgroundColor = bgCss;
+                } else {
+                    el.style.backgroundColor = 'transparent';
+                    el.style.backgroundImage = bgCss;
+                }
+            });
+
+            ghostLayer.hidden = !state.showGhost;
+            clippedLayer.style.clipPath = buildClipPathValue();
+            clippedLayer.style.webkitClipPath = buildClipPathValue();
+            snapGridOverlay.hidden = !state.snap5;
+        }
+
+        function svgEl(tag, attrs = {}) {
+            const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+            return el;
+        }
+
+        function createSquareHandle(cx, cy, isSelected, color, role, idx) {
+            const sz = isSelected ? 16 : 13;
+            const rect = svgEl('rect', {
+                x: cx - sz / 2,
+                y: cy - sz / 2,
+                width: sz,
+                height: sz,
+                fill: isSelected ? '#1D1D1F' : color,
+                stroke: '#FFFFFF',
+                'stroke-width': 2.2,
+                class: 'handle-dot',
+                'data-role': role,
+                'data-idx': idx != null ? String(idx) : ''
+            });
+            return rect;
+        }
+
+        function renderHandlesSvg() {
+            handleSvg.innerHTML = '';
+            const W = boardW, H = boardH;
+
+            if (state.shape === 'polygon') {
+                const pts = state.points;
+                const polyStr = pts.map(([x, y]) => `${(x / 100) * W},${(y / 100) * H}`).join(' ');
+                handleSvg.appendChild(svgEl('polygon', { points: polyStr, class: 'edge-stroke-bg' }));
+                handleSvg.appendChild(svgEl('polygon', { points: polyStr, class: 'edge-stroke-fg' }));
+
+                // Clickable edge hit targets for inserting a new vertex anywhere on a segment
+                for (let i = 0; i < pts.length; i++) {
+                    const a = pts[i], b = pts[(i + 1) % pts.length];
+                    const line = svgEl('line', {
+                        x1: (a[0] / 100) * W, y1: (a[1] / 100) * H,
+                        x2: (b[0] / 100) * W, y2: (b[1] / 100) * H,
+                        class: 'edge-hit',
+                        'data-edge': String(i)
+                    });
+                    handleSvg.appendChild(line);
+                }
+
+                // Draggable vertices
+                pts.forEach(([x, y], i) => {
+                    const px = (x / 100) * W;
+                    const py = (y / 100) * H;
+                    const isSel = i === state.selectedPt;
+                    const h = createSquareHandle(px, py, isSel, '#C82E6B', 'poly-pt', i);
+                    handleSvg.appendChild(h);
+                });
+            } else if (state.shape === 'circle') {
+                // Spec-accurate CSS circle percentage radius: sqrt(w^2 + h^2) / sqrt(2)
+                const refLen = Math.hypot(W, H) / Math.SQRT2;
+                const cx = (state.circCx / 100) * W;
+                const cy = (state.circCy / 100) * H;
+                const rPx = (state.circR / 100) * refLen;
+
+                handleSvg.appendChild(svgEl('circle', { cx, cy, r: rPx, class: 'edge-stroke-bg' }));
+                handleSvg.appendChild(svgEl('circle', { cx, cy, r: rPx, class: 'edge-stroke-fg' }));
+                handleSvg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + rPx, y2: cy, stroke: '#C82E6B', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+
+                handleSvg.appendChild(createSquareHandle(cx, cy, true, '#1D1D1F', 'circ-center', 0));
+                handleSvg.appendChild(createSquareHandle(cx + rPx, cy, false, '#C82E6B', 'circ-radius', 0));
+            } else if (state.shape === 'ellipse') {
+                const cx = (state.ellCx / 100) * W;
+                const cy = (state.ellCy / 100) * H;
+                const rx = (state.ellRx / 100) * W;
+                const ry = (state.ellRy / 100) * H;
+
+                handleSvg.appendChild(svgEl('ellipse', { cx, cy, rx, ry, class: 'edge-stroke-bg' }));
+                handleSvg.appendChild(svgEl('ellipse', { cx, cy, rx, ry, class: 'edge-stroke-fg' }));
+                handleSvg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + rx, y2: cy, stroke: '#C82E6B', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+                handleSvg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx, y2: cy - ry, stroke: '#C82E6B', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }));
+
+                handleSvg.appendChild(createSquareHandle(cx, cy, true, '#1D1D1F', 'ell-center', 0));
+                handleSvg.appendChild(createSquareHandle(cx + rx, cy, false, '#C82E6B', 'ell-rx', 0));
+                handleSvg.appendChild(createSquareHandle(cx, cy - ry, false, '#C82E6B', 'ell-ry', 0));
+            } else if (state.shape === 'inset') {
+                const x = (state.insL / 100) * W;
+                const y = (state.insT / 100) * H;
+                const rw = Math.max(4, W - ((state.insL + state.insR) / 100) * W);
+                const rh = Math.max(4, H - ((state.insT + state.insB) / 100) * H);
+                const rad = Math.min(state.insRad, rw / 2, rh / 2);
+
+                handleSvg.appendChild(svgEl('rect', { x, y, width: rw, height: rh, rx: rad, ry: rad, class: 'edge-stroke-bg' }));
+                handleSvg.appendChild(svgEl('rect', { x, y, width: rw, height: rh, rx: rad, ry: rad, class: 'edge-stroke-fg' }));
+
+                handleSvg.appendChild(createSquareHandle(x + rw / 2, y, false, '#C82E6B', 'ins-t', 0));
+                handleSvg.appendChild(createSquareHandle(x + rw, y + rh / 2, false, '#C82E6B', 'ins-r', 0));
+                handleSvg.appendChild(createSquareHandle(x + rw / 2, y + rh, false, '#C82E6B', 'ins-b', 0));
+                handleSvg.appendChild(createSquareHandle(x, y + rh / 2, false, '#C82E6B', 'ins-l', 0));
+            }
+        }
+
+        /* =====================================================================
+           Pointer Dragging, Click-Edge Point Insertion & Double-Click Delete
+           ===================================================================== */
+        let dragInfo = null;
+
+        function snapVal(v) {
+            return state.snap5 ? Math.round(v / 5) * 5 : Math.round(v);
+        }
+
+        function pointerToBoardPct(e) {
+            const rect = clipBoard.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            return {
+                px, py,
+                xPct: clamp((px / rect.width) * 100, 0, 100),
+                yPct: clamp((py / rect.height) * 100, 0, 100)
+            };
+        }
+
+        handleSvg.addEventListener('pointerdown', (e) => {
+            const target = e.target;
+            if (!target) return;
+
+            // 1. Clicked on a polygon edge -> insert new vertex immediately and begin dragging it
+            if (target.dataset && target.dataset.edge != null) {
+                const edgeIdx = parseInt(target.dataset.edge, 10);
+                const { xPct, yPct } = pointerToBoardPct(e);
+                const nx = snapVal(xPct);
+                const ny = snapVal(yPct);
+                state.points.splice(edgeIdx + 1, 0, [nx, ny]);
+                state.selectedPt = edgeIdx + 1;
+                state.polyName = 'CUSTOM';
+                dragInfo = { role: 'poly-pt', idx: state.selectedPt, moved: true };
+                handleSvg.setPointerCapture(e.pointerId);
+                renderAll();
+                showToast(`Added vertex #${state.selectedPt + 1}`);
+                return;
+            }
+
+            // 2. Grabbed a shape handle
+            if (target.dataset && target.dataset.role) {
+                const role = target.dataset.role;
+                const idx = parseInt(target.dataset.idx || '0', 10);
+                if (role === 'poly-pt') state.selectedPt = idx;
+                dragInfo = { role, idx, moved: false };
+                handleSvg.setPointerCapture(e.pointerId);
+                renderAll();
+            }
+        });
+
+        handleSvg.addEventListener('pointermove', (e) => {
+            if (!dragInfo) return;
+            dragInfo.moved = true;
+            const { px, py, xPct, yPct } = pointerToBoardPct(e);
+            const sx = snapVal(xPct);
+            const sy = snapVal(yPct);
+
+            if (dragInfo.role === 'poly-pt') {
+                state.points[dragInfo.idx] = [sx, sy];
+                state.polyName = 'CUSTOM';
+            } else if (dragInfo.role === 'circ-center') {
+                state.circCx = sx;
+                state.circCy = sy;
+            } else if (dragInfo.role === 'circ-radius') {
+                const cxPx = (state.circCx / 100) * boardW;
+                const cyPx = (state.circCy / 100) * boardH;
+                const refLen = Math.hypot(boardW, boardH) / Math.SQRT2;
+                const distPct = (Math.hypot(px - cxPx, py - cyPx) / refLen) * 100;
+                state.circR = clamp(state.snap5 ? Math.round(distPct / 2.5) * 2.5 : Math.round(distPct), 5, 75);
+            } else if (dragInfo.role === 'ell-center') {
+                state.ellCx = sx;
+                state.ellCy = sy;
+            } else if (dragInfo.role === 'ell-rx') {
+                const dx = Math.abs(xPct - state.ellCx);
+                state.ellRx = clamp(snapVal(dx), 5, 75);
+            } else if (dragInfo.role === 'ell-ry') {
+                const dy = Math.abs(yPct - state.ellCy);
+                state.ellRy = clamp(snapVal(dy), 5, 75);
+            } else if (dragInfo.role === 'ins-t') {
+                state.insT = clamp(sy, 0, Math.max(0, 95 - state.insB));
+            } else if (dragInfo.role === 'ins-r') {
+                state.insR = clamp(snapVal(100 - xPct), 0, Math.max(0, 95 - state.insL));
+            } else if (dragInfo.role === 'ins-b') {
+                state.insB = clamp(snapVal(100 - yPct), 0, Math.max(0, 95 - state.insT));
+            } else if (dragInfo.role === 'ins-l') {
+                state.insL = clamp(sx, 0, Math.max(0, 95 - state.insR));
+            }
+
+            renderAll();
+        });
+
+        function finishDrag(e) {
+            if (!dragInfo) return;
+            const moved = dragInfo.moved;
+            dragInfo = null;
+            try { handleSvg.releasePointerCapture(e.pointerId); } catch (err) {}
+            if (moved) pushHistory();
+        }
+        handleSvg.addEventListener('pointerup', finishDrag);
+        handleSvg.addEventListener('pointercancel', finishDrag);
+
+        // Double-click any polygon handle to remove vertex
+        handleSvg.addEventListener('dblclick', (e) => {
+            const target = e.target;
+            if (!target || !target.dataset || target.dataset.role !== 'poly-pt') return;
+            if (state.points.length <= 3) { showToast('Polygon requires at least 3 vertices'); return; }
+            const idx = parseInt(target.dataset.idx, 10);
+            state.points.splice(idx, 1);
+            state.selectedPt = Math.max(0, Math.min(state.selectedPt, state.points.length - 1));
+            state.polyName = 'CUSTOM';
+            pushHistory();
+            renderAll();
+            showToast('Removed vertex');
+        });
+
+        /* =====================================================================
+           Render Inspector & Master Update
+           ===================================================================== */
+        function initPresetsGrid() {
+            presetsGrid.innerHTML = '';
+            POLY_PRESETS.forEach(pr => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'preset-card';
+                btn.dataset.preset = pr.name.toUpperCase();
+                const clipStr = `polygon(${pr.pts.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+                btn.innerHTML = `
+                    <span class="preset-thumb" style="clip-path:${clipStr};-webkit-clip-path:${clipStr};"></span>
+                    <span class="preset-name">${pr.name}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    state.shape = 'polygon';
+                    state.points = pr.pts.map(p => [...p]);
+                    state.polyName = pr.name.toUpperCase();
+                    state.selectedPt = 0;
+                    pushHistory();
+                    renderAll();
+                });
+                presetsGrid.appendChild(btn);
+            });
+        }
+
+        function renderAll() {
+            // Shape tabs & panels
+            document.querySelectorAll('.shape-btn').forEach(b => {
+                const active = b.dataset.shape === state.shape;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
+
+            polygonPanel.hidden = state.shape !== 'polygon';
+            circlePanel.hidden = state.shape !== 'circle';
+            ellipsePanel.hidden = state.shape !== 'ellipse';
+            insetPanel.hidden = state.shape !== 'inset';
+
+            // Top toggles
+            ghostBtn.textContent = state.showGhost ? 'GHOST: ON' : 'GHOST: OFF';
+            ghostBtn.classList.toggle('is-active', state.showGhost);
+            ghostBtn.setAttribute('aria-pressed', String(state.showGhost));
+
+            snapBtn.textContent = state.snap5 ? 'SNAP 5%' : 'SNAP: FREE';
+            snapBtn.classList.toggle('is-active', state.snap5);
+            snapBtn.setAttribute('aria-pressed', String(state.snap5));
+
+            // Backdrop & ratio buttons
+            document.querySelectorAll('.ratio-btn').forEach(b => b.classList.toggle('is-active', b.dataset.ratio === state.ratio));
+            document.querySelectorAll('.bg-mode-btn').forEach(b => b.classList.toggle('is-active', b.dataset.bgmode === state.bgMode));
+            ratioTag.textContent = state.ratio;
+            solidColorRow.hidden = state.bgMode !== 'solid';
+            solidPicker.value = state.solidColor;
+            if (document.activeElement !== solidHex) solidHex.value = state.solidColor;
+
+            // Polygon panel sync
+            if (state.shape === 'polygon') {
+                if (state.selectedPt >= state.points.length) state.selectedPt = 0;
+                const pt = state.points[state.selectedPt];
+                polyPresetTag.textContent = state.polyName;
+                polyCountTag.textContent = `${state.points.length} Points`;
+                selVertexTitle.textContent = `Selected Vertex #${state.selectedPt + 1}`;
+                if (document.activeElement !== ptXIn) ptXIn.value = fmtNum(pt[0]);
+                if (document.activeElement !== ptYIn) ptYIn.value = fmtNum(pt[1]);
+                delPtBtn.disabled = state.points.length <= 3;
+
+                presetsGrid.querySelectorAll('.preset-card').forEach(c => {
+                    c.classList.toggle('is-active', c.dataset.preset === state.polyName);
+                });
+                stageHint.innerHTML = '<strong>Drag handles</strong> to sculpt · <strong>Click edge</strong> to add point · <strong>Double-click handle</strong> to delete · <strong>Drop / Paste</strong> photo';
+                footerMeta.innerHTML = `<strong>Polygon</strong> · ${state.points.length} Vertices · ${state.ratio}`;
+            } else if (state.shape === 'circle') {
+                circRSlider.value = state.circR; circRVal.textContent = fmtNum(state.circR) + '%';
+                circCxSlider.value = state.circCx; circCxVal.textContent = fmtNum(state.circCx) + '%';
+                circCySlider.value = state.circCy; circCyVal.textContent = fmtNum(state.circCy) + '%';
+                stageHint.innerHTML = '<strong>Drag center handle</strong> to move · <strong>Drag outer handle</strong> to resize radius · <strong>Drop / Paste</strong> photo';
+                footerMeta.innerHTML = `<strong>Circle</strong> · r=${fmtNum(state.circR)}% · ${state.ratio}`;
+            } else if (state.shape === 'ellipse') {
+                ellRxSlider.value = state.ellRx; ellRxVal.textContent = fmtNum(state.ellRx) + '%';
+                ellRySlider.value = state.ellRy; ellRyVal.textContent = fmtNum(state.ellRy) + '%';
+                ellCxSlider.value = state.ellCx; ellCxVal.textContent = fmtNum(state.ellCx) + '%';
+                ellCySlider.value = state.ellCy; ellCyVal.textContent = fmtNum(state.ellCy) + '%';
+                stageHint.innerHTML = '<strong>Drag center</strong> to move · <strong>Drag horizontal/vertical handles</strong> for independent radii · <strong>Drop / Paste</strong> photo';
+                footerMeta.innerHTML = `<strong>Ellipse</strong> · ${fmtNum(state.ellRx)}% × ${fmtNum(state.ellRy)}% · ${state.ratio}`;
+            } else if (state.shape === 'inset') {
+                insTSlider.value = state.insT; insTVal.textContent = fmtNum(state.insT) + '%';
+                insRSlider.value = state.insR; insRVal.textContent = fmtNum(state.insR) + '%';
+                insBSlider.value = state.insB; insBVal.textContent = fmtNum(state.insB) + '%';
+                insLSlider.value = state.insL; insLVal.textContent = fmtNum(state.insL) + '%';
+                insRadSlider.value = state.insRad; insRadVal.textContent = Math.round(state.insRad) + ' px';
+                stageHint.innerHTML = '<strong>Drag any of the 4 edge handles</strong> to trim box · Adjust <strong>Corner Radius</strong> for rounded cuts';
+                footerMeta.innerHTML = `<strong>Inset</strong> · round ${Math.round(state.insRad)}px · ${state.ratio}`;
+            }
+
+            // Update CSS code readout
+            const val = buildClipPathValue();
+            codeShapeTag.textContent = state.shape.toUpperCase() + '()';
+            codeBox.textContent = `clip-path: ${val};`;
+
+            applyBackdropStyle();
+            layoutBoard();
+            updateUndoRedoButtons();
+        }
+
+        /* =====================================================================
+           High-Resolution Cropped Transparent PNG & SVG Mask Export
+           ===================================================================== */
+        function renderCroppedPngCanvas() {
+            const [rw, rh] = RATIOS[state.ratio];
+            const longEdge = 2048;
+            const W = rw >= rh ? longEdge : Math.round((longEdge * rw) / rh);
+            const H = rh > rw ? longEdge : Math.round((longEdge * rh) / rw);
+
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+
+            // 1. Build exact clipping path matching CSS spec
+            ctx.save();
+            ctx.beginPath();
+            if (state.shape === 'polygon') {
+                state.points.forEach(([x, y], i) => {
+                    const px = (x / 100) * W, py = (y / 100) * H;
+                    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                });
+                ctx.closePath();
+            } else if (state.shape === 'circle') {
+                const refLen = Math.hypot(W, H) / Math.SQRT2;
+                ctx.arc((state.circCx / 100) * W, (state.circCy / 100) * H, (state.circR / 100) * refLen, 0, Math.PI * 2);
+            } else if (state.shape === 'ellipse') {
+                ctx.ellipse((state.ellCx / 100) * W, (state.ellCy / 100) * H, (state.ellRx / 100) * W, (state.ellRy / 100) * H, 0, 0, Math.PI * 2);
+            } else if (state.shape === 'inset') {
+                const x = (state.insL / 100) * W;
+                const y = (state.insT / 100) * H;
+                const iw = Math.max(1, W - ((state.insL + state.insR) / 100) * W);
+                const ih = Math.max(1, H - ((state.insT + state.insB) / 100) * H);
+                const scaledRad = Math.min(state.insRad * (W / Math.max(1, boardW)), iw / 2, ih / 2);
+                ctx.moveTo(x + scaledRad, y);
+                ctx.arcTo(x + iw, y, x + iw, y + ih, scaledRad);
+                ctx.arcTo(x + iw, y + ih, x, y + ih, scaledRad);
+                ctx.arcTo(x, y + ih, x, y, scaledRad);
+                ctx.arcTo(x, y, x + iw, y, scaledRad);
+                ctx.closePath();
+            }
+            ctx.clip();
+
+            // 2. Paint backdrop inside clip (cover-fit for uploaded photo / demo)
+            if (state.bgMode === 'photo' && state.uploadedImg) {
+                const img = state.uploadedImg;
+                const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+                const dw = img.naturalWidth * scale;
+                const dh = img.naturalHeight * scale;
+                ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            } else if (state.bgMode === 'gradient') {
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, '#2B5876');
+                grad.addColorStop(0.52, '#C82E6B');
+                grad.addColorStop(1, '#F6B26B');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+            } else if (state.bgMode === 'solid') {
+                ctx.fillStyle = state.solidColor;
+                ctx.fillRect(0, 0, W, H);
+            } else {
+                const scale = Math.max(W / DEMO_CANVAS.width, H / DEMO_CANVAS.height);
+                const dw = DEMO_CANVAS.width * scale;
+                const dh = DEMO_CANVAS.height * scale;
+                ctx.drawImage(DEMO_CANVAS, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            }
+            ctx.restore();
+            return cvs;
+        }
+
+        function buildSvgMaskString() {
+            const [rw, rh] = RATIOS[state.ratio];
+            const W = rw >= rh ? 1000 : Math.round((1000 * rw) / rh);
+            const H = rh > rw ? 1000 : Math.round((1000 * rh) / rw);
+            let shapeXml = '';
+
+            if (state.shape === 'polygon') {
+                const pts = state.points.map(([x, y]) => `${((x / 100) * W).toFixed(1)},${((y / 100) * H).toFixed(1)}`).join(' ');
+                shapeXml = `<polygon points="${pts}" fill="#1D1D1F"/>`;
+            } else if (state.shape === 'circle') {
+                const refLen = Math.hypot(W, H) / Math.SQRT2;
+                shapeXml = `<circle cx="${((state.circCx / 100) * W).toFixed(1)}" cy="${((state.circCy / 100) * H).toFixed(1)}" r="${((state.circR / 100) * refLen).toFixed(1)}" fill="#1D1D1F"/>`;
+            } else if (state.shape === 'ellipse') {
+                shapeXml = `<ellipse cx="${((state.ellCx / 100) * W).toFixed(1)}" cy="${((state.ellCy / 100) * H).toFixed(1)}" rx="${((state.ellRx / 100) * W).toFixed(1)}" ry="${((state.ellRy / 100) * H).toFixed(1)}" fill="#1D1D1F"/>`;
+            } else {
+                const x = ((state.insL / 100) * W).toFixed(1);
+                const y = ((state.insT / 100) * H).toFixed(1);
+                const iw = Math.max(1, W - ((state.insL + state.insR) / 100) * W).toFixed(1);
+                const ih = Math.max(1, H - ((state.insT + state.insB) / 100) * H).toFixed(1);
+                const rad = (state.insRad * (W / Math.max(1, boardW))).toFixed(1);
+                shapeXml = `<rect x="${x}" y="${y}" width="${iw}" height="${ih}" rx="${rad}" ry="${rad}" fill="#1D1D1F"/>`;
+            }
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${shapeXml}</svg>`;
+        }
+
+        /* =====================================================================
+           Upload / Drop / Paste Photo Handler
+           ===================================================================== */
+        function loadPhotoFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                if (state.uploadedUrl) URL.revokeObjectURL(state.uploadedUrl);
+                state.uploadedImg = img;
+                state.uploadedUrl = url;
+                state.bgMode = 'photo';
+                renderAll();
+                showToast(`Loaded ${img.naturalWidth}×${img.naturalHeight} photo`);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file');
+            };
+            img.src = url;
+        }
+
+        /* =====================================================================
+           Event Listeners
+           ===================================================================== */
+        document.querySelectorAll('.shape-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.shape = btn.dataset.shape;
+                pushHistory();
+                renderAll();
+            });
+        });
+
+        ghostBtn.addEventListener('click', () => { state.showGhost = !state.showGhost; renderAll(); });
+        snapBtn.addEventListener('click', () => { state.snap5 = !state.snap5; renderAll(); });
+        undoBtn.addEventListener('click', () => restoreHistory(state.historyIdx - 1));
+        redoBtn.addEventListener('click', () => restoreHistory(state.historyIdx + 1));
+
+        document.querySelectorAll('.ratio-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.ratio = btn.dataset.ratio; renderAll(); });
+        });
+
+        document.querySelectorAll('.bg-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.bgMode = btn.dataset.bgmode; renderAll(); });
+        });
+
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadPhotoFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        solidPicker.addEventListener('input', () => {
+            state.solidColor = solidPicker.value.toUpperCase();
+            solidHex.value = state.solidColor;
+            renderAll();
+        });
+        solidHex.addEventListener('input', () => {
+            const p = parseHex(solidHex.value);
+            if (p) { state.solidColor = p; solidPicker.value = p; renderAll(); }
+        });
+        solidHex.addEventListener('blur', renderAll);
+
+        // Polygon point fine inputs & transforms
+        ptXIn.addEventListener('input', () => {
+            const v = parseFloat(ptXIn.value);
+            if (!Number.isNaN(v)) {
+                state.points[state.selectedPt][0] = clamp(v, 0, 100);
+                state.polyName = 'CUSTOM';
+                renderAll();
+            }
+        });
+        ptYIn.addEventListener('input', () => {
+            const v = parseFloat(ptYIn.value);
+            if (!Number.isNaN(v)) {
+                state.points[state.selectedPt][1] = clamp(v, 0, 100);
+                state.polyName = 'CUSTOM';
+                renderAll();
+            }
+        });
+        ptXIn.addEventListener('change', pushHistory);
+        ptYIn.addEventListener('change', pushHistory);
+
+        document.getElementById('add-pt-btn').addEventListener('click', () => {
+            const i = state.selectedPt;
+            const a = state.points[i];
+            const b = state.points[(i + 1) % state.points.length];
+            const mx = Math.round((a[0] + b[0]) / 2);
+            const my = Math.round((a[1] + b[1]) / 2);
+            state.points.splice(i + 1, 0, [mx, my]);
+            state.selectedPt = i + 1;
+            state.polyName = 'CUSTOM';
+            pushHistory();
+            renderAll();
+            showToast(`Added vertex #${state.selectedPt + 1}`);
+        });
+
+        delPtBtn.addEventListener('click', () => {
+            if (state.points.length <= 3) return;
+            state.points.splice(state.selectedPt, 1);
+            state.selectedPt = Math.max(0, Math.min(state.selectedPt, state.points.length - 1));
+            state.polyName = 'CUSTOM';
+            pushHistory();
+            renderAll();
+        });
+
+        document.getElementById('flip-h-btn').addEventListener('click', () => {
+            state.points = state.points.map(([x, y]) => [100 - x, y]);
+            state.polyName = 'CUSTOM';
+            pushHistory();
+            renderAll();
+        });
+
+        document.getElementById('flip-v-btn').addEventListener('click', () => {
+            state.points = state.points.map(([x, y]) => [x, 100 - y]);
+            state.polyName = 'CUSTOM';
+            pushHistory();
+            renderAll();
+        });
+
+        document.getElementById('rot-90-btn').addEventListener('click', () => {
+            state.points = state.points.map(([x, y]) => [100 - y, x]);
+            state.polyName = 'CUSTOM';
+            pushHistory();
+            renderAll();
+        });
+
+        // Circle sliders
+        circRSlider.addEventListener('input', () => { state.circR = parseFloat(circRSlider.value); renderAll(); });
+        circCxSlider.addEventListener('input', () => { state.circCx = parseFloat(circCxSlider.value); renderAll(); });
+        circCySlider.addEventListener('input', () => { state.circCy = parseFloat(circCySlider.value); renderAll(); });
+        [circRSlider, circCxSlider, circCySlider].forEach(s => s.addEventListener('change', pushHistory));
+
+        document.getElementById('circ-center-btn').addEventListener('click', () => { state.circCx = 50; state.circCy = 50; pushHistory(); renderAll(); });
+        document.getElementById('circ-full-btn').addEventListener('click', () => { state.circR = 50; state.circCx = 50; state.circCy = 50; pushHistory(); renderAll(); });
+
+        // Ellipse sliders
+        ellRxSlider.addEventListener('input', () => { state.ellRx = parseFloat(ellRxSlider.value); renderAll(); });
+        ellRySlider.addEventListener('input', () => { state.ellRy = parseFloat(ellRySlider.value); renderAll(); });
+        ellCxSlider.addEventListener('input', () => { state.ellCx = parseFloat(ellCxSlider.value); renderAll(); });
+        ellCySlider.addEventListener('input', () => { state.ellCy = parseFloat(ellCySlider.value); renderAll(); });
+        [ellRxSlider, ellRySlider, ellCxSlider, ellCySlider].forEach(s => s.addEventListener('change', pushHistory));
+
+        // Inset sliders
+        insTSlider.addEventListener('input', () => { state.insT = parseFloat(insTSlider.value); renderAll(); });
+        insRSlider.addEventListener('input', () => { state.insR = parseFloat(insRSlider.value); renderAll(); });
+        insBSlider.addEventListener('input', () => { state.insB = parseFloat(insBSlider.value); renderAll(); });
+        insLSlider.addEventListener('input', () => { state.insL = parseFloat(insLSlider.value); renderAll(); });
+        insRadSlider.addEventListener('input', () => { state.insRad = parseFloat(insRadSlider.value); renderAll(); });
+        [insTSlider, insRSlider, insBSlider, insLSlider, insRadSlider].forEach(s => s.addEventListener('change', pushHistory));
+
+        // Copy & Export Buttons
+        document.getElementById('copy-css-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(`clip-path: ${buildClipPathValue()};`)
+                .then(() => showToast('Copied CSS clip-path'))
+                .catch(() => showToast('Clipboard unavailable'));
+        });
+
+        document.getElementById('copy-tw-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(buildTailwindClass())
+                .then(() => showToast('Copied Tailwind clip-path class'))
+                .catch(() => showToast('Clipboard unavailable'));
+        });
+
+        document.getElementById('download-png-btn').addEventListener('click', () => {
+            const cvs = renderCroppedPngCanvas();
+            cvs.toBlob(blob => {
+                if (!blob) { showToast('PNG export failed'); return; }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `colorwheel-clip-${state.shape}-${cvs.width}x${cvs.height}.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`Downloaded transparent PNG (${cvs.width}×${cvs.height})`);
+            }, 'image/png');
+        });
+
+        document.getElementById('download-svg-btn').addEventListener('click', () => {
+            const svg = buildSvgMaskString();
+            const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `colorwheel-mask-${state.shape}.svg`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Downloaded SVG shape mask');
+        });
+
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            const cvs = renderCroppedPngCanvas();
+            cvs.toBlob(async (blob) => {
+                if (!blob) { showToast('Copy failed'); return; }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast('Copied cropped transparent PNG');
+                    } else {
+                        showToast('Clipboard PNG copy unavailable — use Cropped PNG');
+                    }
+                } catch (err) {
+                    showToast('Clipboard blocked — use Cropped PNG');
+                }
+            }, 'image/png');
+        });
+
+        // Drag & Drop + Clipboard Paste Photo
+        stageArea.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.hidden = false; });
+        stageArea.addEventListener('dragleave', (e) => { if (!stageArea.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stageArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.hidden = true;
+            const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f) loadPhotoFile(f);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const f = items[i].getAsFile();
+                    if (f) { e.preventDefault(); loadPhotoFile(f); return; }
+                }
+            }
+        });
+
+        // Keyboard Shortcuts: Undo/Redo & Delete Vertex
+        window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+                e.preventDefault();
+                if (e.shiftKey) restoreHistory(state.historyIdx + 1);
+                else restoreHistory(state.historyIdx - 1);
+            } else if ((e.key === 'Delete' || e.key === 'Backspace') && state.shape === 'polygon') {
+                e.preventDefault();
+                delPtBtn.click();
+            }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => layoutBoard()).observe(stageArea);
+        }
+        window.addEventListener('resize', layoutBoard);
+
+        initPresetsGrid();
+        pushHistory();
+        renderAll();
+    })();
+    </script>
+</body>
+</html>
