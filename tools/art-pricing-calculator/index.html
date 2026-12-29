@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Art &amp; Painting Pricing Calculator – Square Inch, Linear, Hourly &amp; Gallery Split</title>
+    <meta name="description" content="Calculate consistent prices for paintings and commissions free in your browser. Compare Square Inch, Linear Inch, and Hourly + Materials formulas side-by-side, check 40–50% gallery commission take-home, generate a full canvas size price ladder, and export a studio price sheet PNG or client quote.">
+    <link rel="canonical" href="https://colorwheel.app/tools/art-pricing-calculator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/art-pricing-calculator/">
+    <meta property="og:title" content="Free Art &amp; Painting Pricing Calculator – Square Inch, Linear &amp; Gallery Split">
+    <meta property="og:description" content="Price oil, acrylic, watercolor, and gouache paintings consistently using Square Inch, Linear Inch, and Time + Materials formulas, with gallery split checks, commission deposits, and exportable price sheets.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Art &amp; Painting Pricing Calculator for Artists">
+    <meta name="twitter:description" content="Compare Square Inch, Linear Inch, and Hourly + Materials formulas, check gallery commission profitability, calibrate rates from past sales, and export a PNG studio price chart.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Art & Painting Pricing Calculator",
+          "url": "https://colorwheel.app/tools/art-pricing-calculator/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online painting and art pricing calculator for painters and fine artists. Calculate consistent retail prices using Square Inch/cm², Linear Inch/cm, and Hourly + Materials + Overhead methods, check gallery commission splits (30%–50%), quote custom commissions with deposit splits, calibrate rates from past sales, and export a full canvas size price sheet as PNG or CSV."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Art & Painting Pricing Calculator",
+              "item": "https://colorwheel.app/tools/art-pricing-calculator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the best formula to price a painting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most professional painters set consistent retail prices using either the Square Inch formula (Width × Height × Rate) or the Linear Inch formula ((Width + Height) × Rate), then cross-check that number against the Time + Cost floor (Hours × Hourly Rate + Materials + Framing + Overhead) to ensure every painting remains profitable."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Square Inch and Linear Inch art pricing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Square inch pricing multiplies width by height, causing prices to climb steeply on large canvases while keeping small studies lower. Linear inch pricing adds width plus height, creating a smoother, more gradual price ladder across very small and oversized canvases."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How should I factor gallery commissions into my painting prices?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Galleries typically take a 40% to 50% commission from the retail ticket price. Always keep the same retail price across your website, studio, and galleries so you never undercut a gallery. Check your net take-home after the gallery split (Retail × (1 - Commission%) - Direct Costs) and raise your studio rate if it falls below your cost floor."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much extra should I charge for a custom painting commission?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most painters add a 15% to 25% surcharge above their standard retail rate for custom commissions to cover client consultations, sketches, revisions, and non-reusable subject matter, paired with a 50% non-refundable upfront deposit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I find my price per square inch or linear inch from a past sale?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide the price of a previously sold painting by its area (Width × Height) for your square-inch rate, or divide by (Width + Height) for your linear-inch rate. You can enter any past sale into the built-in Past Sale Rate Calibrator to set both rates automatically."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-surface: #FFFFFF;
+            --color-subtle: #F3E3EE;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.12);
+            --color-ok-bg: #EAF6EE;
+            --color-ok-text: #165B33;
+            --color-warn-bg: #FDF1E2;
+            --color-warn-text: #8A4500;
+            --color-bad-bg: #FBE7EA;
+            --color-bad-text: #8F1D2C;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Strict Internal Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.compact {
+            padding: 6px 10px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            width: 100%;
+            min-width: 0;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 4px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Live Pricing Dashboard & Studio Sheet Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            overflow: hidden;
+        }
+
+        .stage-scroll {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 18px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Primary Price Summary Card */
+        .hero-card {
+            background-color: var(--color-surface);
+            padding: 18px 20px;
+            box-shadow: 0 10px 30px rgba(29, 29, 31, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .hero-price-block {
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+
+        .eyebrow-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .eyebrow-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .health-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }
+
+        .health-pill.is-ok {
+            background-color: var(--color-ok-bg);
+            color: var(--color-ok-text);
+        }
+
+        .health-pill.is-warn {
+            background-color: var(--color-warn-bg);
+            color: var(--color-warn-text);
+        }
+
+        .health-pill.is-bad {
+            background-color: var(--color-bad-bg);
+            color: var(--color-bad-text);
+        }
+
+        .hero-price-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 14px;
+        }
+
+        .hero-price-value {
+            font-size: clamp(34px, 4.2vw, 48px);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--color-text);
+        }
+
+        .hero-commission-callout {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 6px 12px;
+            background-color: var(--color-bg);
+            border-left: 3px solid var(--color-text);
+        }
+
+        .hero-commission-callout[hidden] {
+            display: none;
+        }
+
+        .hero-commission-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .hero-commission-val {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .hero-formula-note {
+            margin: 8px 0 0;
+            font-size: 12px;
+            color: var(--color-muted);
+            line-height: 1.45;
+        }
+
+        /* Proportional Canvas Preview Box */
+        .canvas-preview-box {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background-color: var(--color-bg);
+            min-width: 0;
+        }
+
+        .canvas-frame-wrap {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .canvas-rect {
+            background-color: white;
+            border: 2px solid var(--color-text);
+            box-shadow: 3px 3px 0 rgba(29, 29, 31, 0.14);
+            transition: width 0.15s ease, height 0.15s ease;
+        }
+
+        .canvas-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .canvas-specs-main {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        .canvas-specs-sub {
+            font-size: 11px;
+            color: var(--color-muted);
+            line-height: 1.35;
+        }
+
+        /* 4-Up Breakdown Metrics Grid (Zero Clipping) */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .metric-card {
+            background-color: var(--color-bg);
+            padding: 11px 13px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            line-height: 1.35;
+            overflow-wrap: break-word;
+        }
+
+        .metric-value {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.2;
+            overflow-wrap: break-word;
+        }
+
+        .metric-sub {
+            font-size: 11px;
+            color: var(--color-muted);
+            line-height: 1.35;
+            overflow-wrap: break-word;
+        }
+
+        .gallery-grossup-bar {
+            padding: 10px 13px;
+            background-color: var(--color-subtle);
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--color-text);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gallery-grossup-bar[hidden] {
+            display: none;
+        }
+
+        /* 3-Method Comparison Selector */
+        .block-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .block-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .method-card {
+            all: unset;
+            box-sizing: border-box;
+            background-color: var(--color-surface);
+            border: 2px solid transparent;
+            padding: 13px 14px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+            transition: border-color 0.14s, background-color 0.14s;
+        }
+
+        .method-card:hover {
+            border-color: rgba(29, 29, 31, 0.35);
+        }
+
+        .method-card.is-active {
+            border-color: var(--color-text);
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .method-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .method-name {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            line-height: 1.3;
+        }
+
+        .method-card.is-active .method-name {
+            color: #D4D4D8;
+        }
+
+        .method-active-dot {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            flex-shrink: 0;
+        }
+
+        .method-card.is-active .method-active-dot {
+            background-color: white;
+            color: var(--color-text);
+        }
+
+        .method-price {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .method-formula {
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--color-muted);
+            overflow-wrap: break-word;
+        }
+
+        .method-card.is-active .method-formula {
+            color: #D4D4D8;
+        }
+
+        /* Size Price Ladder Card */
+        .stage-card {
+            background-color: var(--color-surface);
+            padding: 15px 18px;
+        }
+
+        .ladder-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .ladder-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .ladder-table th {
+            text-align: left;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--color-border);
+            white-space: nowrap;
+        }
+
+        .ladder-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(29, 29, 31, 0.07);
+            white-space: nowrap;
+        }
+
+        .ladder-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.12s;
+        }
+
+        .ladder-table tbody tr:hover {
+            background-color: var(--color-bg);
+        }
+
+        .ladder-table tbody tr.is-current {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+        }
+
+        .ladder-table tbody tr.is-current td {
+            border-bottom-color: var(--color-text);
+        }
+
+        .ladder-table td.num,
+        .ladder-table th.num {
+            text-align: right;
+        }
+
+        /* Past Sale Calibrator Row */
+        .calibrator-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+            gap: 8px;
+            align-items: end;
+        }
+
+        .mini-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .mini-field label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .mini-field .tool-text-field {
+            background-color: var(--color-bg);
+            text-align: left;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 385px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .field-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .field-wrap label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider-label-line strong {
+            font-weight: 600;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+            font-weight: 600;
+            padding: 10px 14px;
+            font-size: 13px;
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .export-grid .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 1020px) {
+            .methods-grid {
+                grid-template-columns: 1fr;
+            }
+            .calibrator-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-scroll {
+                overflow: visible;
+                padding: 14px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Art & Painting Pricing Calculator -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Live Pricing Dashboard, Method Comparison & Size Ladder -->
+            <section class="stage-pane" aria-label="Painting Pricing Summary and Studio Price Sheet">
+                <div class="stage-scroll">
+
+                    <!-- 1. Hero Recommendation Card -->
+                    <div class="hero-card">
+                        <div class="hero-top">
+                            <div class="hero-price-block">
+                                <div class="eyebrow-row">
+                                    <span id="hero-method-label" class="eyebrow-tag">Square Inch Method · Oil</span>
+                                    <span id="health-pill" class="health-pill is-ok">Profitable After Gallery Split</span>
+                                </div>
+
+                                <div class="hero-price-line">
+                                    <div id="hero-retail-price" class="hero-price-value">$800</div>
+                                    <div id="hero-commission-box" class="hero-commission-callout">
+                                        <span id="hero-comm-label" class="hero-commission-label">Custom Commission (+20%)</span>
+                                        <span id="hero-comm-val" class="hero-commission-val">$960 · $480 deposit</span>
+                                    </div>
+                                </div>
+
+                                <p id="hero-formula-note" class="hero-formula-note"></p>
+                            </div>
+
+                            <div class="canvas-preview-box" aria-label="Canvas proportion preview">
+                                <div class="canvas-frame-wrap">
+                                    <div id="canvas-rect" class="canvas-rect" style="width:44px;height:55px;"></div>
+                                </div>
+                                <div class="canvas-specs">
+                                    <span id="canvas-dim-primary" class="canvas-specs-main">16 × 20 in</span>
+                                    <span id="canvas-dim-alt" class="canvas-specs-sub">40.6 × 50.8 cm</span>
+                                    <span id="canvas-area-lin" class="canvas-specs-sub">320 sq in · 36 lin in</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Breakdown Metric Cards -->
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <span class="metric-label">Direct Sale Profit</span>
+                                <span id="metric-direct-net" class="metric-value">$715</span>
+                                <span id="metric-direct-sub" class="metric-sub">After $85 materials</span>
+                            </div>
+                            <div class="metric-card">
+                                <span id="metric-gallery-label" class="metric-label">Gallery Take-Home (50%)</span>
+                                <span id="metric-gallery-net" class="metric-value">$315</span>
+                                <span id="metric-gallery-sub" class="metric-sub">Gross $400 − $85 costs</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">Effective Hourly Wage</span>
+                                <span id="metric-hourly-val" class="metric-value">$44.70/hr</span>
+                                <span id="metric-hourly-sub" class="metric-sub">Gallery: $19.70/hr</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">Studio Cost Floor</span>
+                                <span id="metric-floor-val" class="metric-value">$558</span>
+                                <span id="metric-floor-sub" class="metric-sub">Time + costs + 15% overhead</span>
+                            </div>
+                        </div>
+
+                        <!-- Gallery Gross-Up Check -->
+                        <div id="gallery-grossup-bar" class="gallery-grossup-bar">
+                            <span id="gallery-grossup-text"></span>
+                            <button id="match-gallery-floor-btn" class="tool-button compact" type="button">MATCH GALLERY FLOOR</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Side-by-Side Formula Comparison -->
+                    <div>
+                        <div class="block-header">
+                            <span class="block-title">Compare Pricing Formulas (Click Any Card to Use)</span>
+                            <span id="active-rate-summary" class="block-title"></span>
+                        </div>
+                        <div class="methods-grid" role="radiogroup" aria-label="Pricing Formula">
+                            <button id="card-sq" class="method-card is-active" data-method="sq" type="button" role="radio" aria-checked="true">
+                                <div class="method-card-top">
+                                    <span id="card-sq-title" class="method-name">Square Inch</span>
+                                    <span class="method-active-dot" data-dot="sq">ACTIVE</span>
+                                </div>
+                                <div id="card-sq-price" class="method-price">$800</div>
+                                <div id="card-sq-formula" class="method-formula"></div>
+                            </button>
+
+                            <button id="card-lin" class="method-card" data-method="lin" type="button" role="radio" aria-checked="false">
+                                <div class="method-card-top">
+                                    <span id="card-lin-title" class="method-name">Linear Inch</span>
+                                    <span class="method-active-dot" data-dot="lin" hidden>ACTIVE</span>
+                                </div>
+                                <div id="card-lin-price" class="method-price">$790</div>
+                                <div id="card-lin-formula" class="method-formula"></div>
+                            </button>
+
+                            <button id="card-time" class="method-card" data-method="time" type="button" role="radio" aria-checked="false">
+                                <div class="method-card-top">
+                                    <span class="method-name">Time + Cost Floor</span>
+                                    <span class="method-active-dot" data-dot="time" hidden>ACTIVE</span>
+                                </div>
+                                <div id="card-time-price" class="method-price">$560</div>
+                                <div id="card-time-formula" class="method-formula"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Consistent Size Price Ladder -->
+                    <div class="stage-card">
+                        <div class="block-header">
+                            <span id="ladder-title" class="block-title">Your Portfolio Price Ladder (Click Any Size to Load)</span>
+                            <span id="ladder-subtitle" class="block-title">Same rate across every canvas</span>
+                        </div>
+                        <div class="ladder-table-wrap">
+                            <table class="ladder-table" aria-label="Canvas Size Price Ladder">
+                                <thead>
+                                    <tr>
+                                        <th>Canvas Size</th>
+                                        <th class="num" id="th-area">Area</th>
+                                        <th class="num">Retail Price</th>
+                                        <th class="num" id="th-comm">Commission</th>
+                                        <th class="num" id="th-gal">Gallery Payout</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ladder-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 4. Calibrate Rate From a Past Sale -->
+                    <div class="stage-card">
+                        <div class="block-header">
+                            <span class="block-title">Calibrate Your Rates From a Past Sale</span>
+                            <span id="calibrator-hint" class="block-title">Auto-sets Sq &amp; Linear rates</span>
+                        </div>
+                        <div class="calibrator-grid">
+                            <div class="mini-field">
+                                <label for="cal-w" id="cal-w-label">Sold Width (in)</label>
+                                <input type="number" id="cal-w" class="tool-text-field" value="16" min="1" step="0.5">
+                            </div>
+                            <div class="mini-field">
+                                <label for="cal-h" id="cal-h-label">Sold Height (in)</label>
+                                <input type="number" id="cal-h" class="tool-text-field" value="20" min="1" step="0.5">
+                            </div>
+                            <div class="mini-field">
+                                <label for="cal-price" id="cal-price-label">Sold Retail Price ($)</label>
+                                <input type="number" id="cal-price" class="tool-text-field" value="800" min="1" step="10">
+                            </div>
+                            <button id="cal-apply-btn" class="tool-button is-active" type="button">APPLY RATE</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>One price everywhere:</strong> keep the same retail price on your site, studio, and galleries</span>
+                    <span id="footer-summary"><strong>$800</strong> · 16 × 20 in · Oil</span>
+                </div>
+            </section>
+
+            <!-- Right: Studio Pricing Controls Inspector -->
+            <aside class="inspector-pane" aria-label="Pricing Calculator Controls">
+
+                <!-- 1. Units, Currency & Canvas Size -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Canvas Size &amp; Currency</span>
+                        <strong id="size-tag">16 × 20 in</strong>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="btn-grid" role="group" aria-label="Measurement Unit">
+                            <button class="tool-button unit-btn is-active" data-unit="in" type="button">INCHES</button>
+                            <button class="tool-button unit-btn" data-unit="cm" type="button">CM</button>
+                        </div>
+                        <div class="btn-grid" role="group" aria-label="Currency">
+                            <button class="tool-button curr-btn is-active" data-curr="$" type="button">$</button>
+                            <button class="tool-button curr-btn" data-curr="€" type="button">€</button>
+                            <button class="tool-button curr-btn" data-curr="£" type="button">£</button>
+                            <button class="tool-button curr-btn" data-curr="C$" type="button">C$</button>
+                        </div>
+                    </div>
+
+                    <div id="size-presets" class="btn-grid" role="group" aria-label="Standard Canvas Sizes"></div>
+
+                    <div class="two-col">
+                        <div class="field-wrap">
+                            <label for="width-input" id="width-label">Width (in)</label>
+                            <input type="number" id="width-input" class="tool-text-field" value="16" min="1" max="300" step="0.5">
+                        </div>
+                        <div class="field-wrap">
+                            <label for="height-input" id="height-label">Height (in)</label>
+                            <input type="number" id="height-input" class="tool-text-field" value="20" min="1" max="300" step="0.5">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Medium, Experience Tier & Rates -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Medium &amp; Pricing Rates</span>
+                        <strong id="tier-tag">Mid-Career</strong>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Painting Medium">
+                        <button class="tool-button med-btn is-active" data-med="Oil" type="button">Oil</button>
+                        <button class="tool-button med-btn" data-med="Acrylic" type="button">Acrylic</button>
+                        <button class="tool-button med-btn" data-med="Watercolor" type="button">Watercolor</button>
+                        <button class="tool-button med-btn" data-med="Gouache" type="button">Gouache</button>
+                        <button class="tool-button med-btn" data-med="Pastel" type="button">Pastel</button>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Career Stage Preset">
+                        <button class="tool-button tier-btn" data-tier="emerging" type="button">Emerging</button>
+                        <button class="tool-button tier-btn is-active" data-tier="mid" type="button">Mid-Career</button>
+                        <button class="tool-button tier-btn" data-tier="established" type="button">Established</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span id="sq-rate-label">Rate per Sq Inch</span>
+                            <strong id="sq-rate-val">$2.50</strong>
+                        </div>
+                        <input type="range" class="slider" id="sq-rate-slider" min="0.25" max="15" step="0.05" value="2.50" aria-label="Rate per square unit">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span id="lin-rate-label">Rate per Linear Inch</span>
+                            <strong id="lin-rate-val">$22.00</strong>
+                        </div>
+                        <input type="range" class="slider" id="lin-rate-slider" min="2" max="150" step="0.5" value="22" aria-label="Rate per linear unit">
+                    </div>
+
+                    <div class="section-head" style="margin-top:2px;">
+                        <span>Price Rounding</span>
+                        <strong id="round-tag">Nearest $10</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Price Rounding">
+                        <button class="tool-button round-btn" data-round="0" type="button">Exact</button>
+                        <button class="tool-button round-btn" data-round="5" type="button">5</button>
+                        <button class="tool-button round-btn is-active" data-round="10" type="button">10</button>
+                        <button class="tool-button round-btn" data-round="25" type="button">25</button>
+                        <button class="tool-button round-btn" data-round="50" type="button">50</button>
+                    </div>
+                </div>
+
+                <!-- 3. Time, Materials & Overhead -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Time &amp; Studio Costs</span>
+                        <strong id="direct-cost-tag">$85 Direct</strong>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Painting Hours</span>
+                            <strong id="hours-val">16 hrs</strong>
+                        </div>
+                        <input type="range" class="slider" id="hours-slider" min="1" max="120" step="1" value="16" aria-label="Painting Hours">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Target Hourly Rate</span>
+                            <strong id="hourly-val">$25/hr</strong>
+                        </div>
+                        <input type="range" class="slider" id="hourly-slider" min="10" max="150" step="1" value="25" aria-label="Target Hourly Rate">
+                    </div>
+
+                    <div class="two-col">
+                        <div class="field-wrap">
+                            <label for="materials-input" id="materials-label">Canvas &amp; Paint ($)</label>
+                            <input type="number" id="materials-input" class="tool-text-field" value="45" min="0" step="5">
+                        </div>
+                        <div class="field-wrap">
+                            <label for="framing-input" id="framing-label">Frame &amp; Pack ($)</label>
+                            <input type="number" id="framing-input" class="tool-text-field" value="40" min="0" step="5">
+                        </div>
+                    </div>
+
+                    <div class="btn-grid">
+                        <button id="framing-toggle-btn" class="tool-button is-active" type="button">FRAMING INCLUDED IN PRICE: ON</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Studio Overhead</span>
+                            <strong id="overhead-val">15%</strong>
+                        </div>
+                        <input type="range" class="slider" id="overhead-slider" min="0" max="50" step="1" value="15" aria-label="Studio Overhead Percentage">
+                    </div>
+                </div>
+
+                <!-- 4. Gallery Commission & Custom Commissions -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Gallery &amp; Commissions</span>
+                        <strong id="gallery-tag">50% Gallery</strong>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Gallery Commission Presets">
+                        <button class="tool-button gal-btn" data-gal="0" type="button">0% Direct</button>
+                        <button class="tool-button gal-btn" data-gal="30" type="button">30%</button>
+                        <button class="tool-button gal-btn" data-gal="40" type="button">40%</button>
+                        <button class="tool-button gal-btn is-active" data-gal="50" type="button">50%</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Gallery / Marketplace Fee</span>
+                            <strong id="gal-slider-val">50%</strong>
+                        </div>
+                        <input type="range" class="slider" id="gal-slider" min="0" max="60" step="1" value="50" aria-label="Gallery Commission Percentage">
+                    </div>
+
+                    <div class="btn-grid" style="margin-top:2px;">
+                        <button id="comm-toggle-btn" class="tool-button is-active" type="button">COMMISSION QUOTE: ON</button>
+                    </div>
+
+                    <div id="comm-controls">
+                        <div class="slider-row">
+                            <div class="slider-label-line">
+                                <span>Commission Surcharge</span>
+                                <strong id="comm-pct-val">+20%</strong>
+                            </div>
+                            <input type="range" class="slider" id="comm-pct-slider" min="0" max="50" step="5" value="20" aria-label="Custom Commission Surcharge">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-label-line">
+                                <span>Upfront Deposit Split</span>
+                                <strong id="deposit-pct-val">50%</strong>
+                            </div>
+                            <input type="range" class="slider" id="deposit-pct-slider" min="20" max="100" step="5" value="50" aria-label="Commission Deposit Percentage">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Export Studio Price Sheet & Client Quote -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export &amp; Studio Sheet</span>
+                        <button id="reset-btn" class="tool-button compact" type="button">RESET</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-png-btn" class="tool-button primary" type="button">DOWNLOAD PRICE SHEET PNG</button>
+                        <button id="copy-quote-btn" class="tool-button" type="button">COPY CLIENT QUOTE</button>
+                        <button id="export-csv-btn" class="tool-button" type="button">DOWNLOAD CSV</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Art &amp; Painting Pricing Calculator – Consistent Studio Prices Without Guesswork</h1>
+            <p>
+                Pricing original artwork consistently is one of the hardest parts of running a painting studio. This free <strong>Art &amp; Painting Pricing Calculator</strong> runs 100% locally in your browser so you can compare the three industry-standard fine-art formulas—<strong>Square Inch / cm²</strong>, <strong>Linear Inch / cm</strong>, and <strong>Time + Materials + Overhead</strong>—check your real net profit after a <strong>40%–50% gallery commission</strong>, quote custom commissions with upfront deposits, and export a clean studio price ladder in seconds.
+            </p>
+
+            <h2>How the Three Art Pricing Formulas Compare</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Formula</th>
+                        <th>Calculation</th>
+                        <th>Best For</th>
+                        <th>Watch Out For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Square Inch / cm²</strong></td>
+                        <td><code>Width × Height × Rate</code></td>
+                        <td>Portfolios of medium-sized canvases in one medium</td>
+                        <td>Very small paintings can price too low while oversized canvases climb steeply</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Linear Inch / cm</strong></td>
+                        <td><code>(Width + Height) × Rate</code></td>
+                        <td>Mixed portfolios ranging from 8×10 studies to 36×48 statement pieces</td>
+                        <td>Uses its own rate scale—never reuse a square-inch rate in a linear formula</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time + Cost Floor</strong></td>
+                        <td><code>(Hours × Hourly + Materials + Framing) × (1 + Overhead%)</code></td>
+                        <td>Profitability sanity check, hyper-detailed work, and first-time sellers</td>
+                        <td>Buyers pay for consistent market value, not how fast or slow you painted</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>The Golden Rule of Gallery vs. Direct Pricing</h2>
+            <p>
+                Galleries commonly take a <strong>40% to 50% commission</strong> on retail sales, while online marketplaces and art fairs typically charge 15% to 35%. Never list a painting cheaper on your own website than in a gallery—collectors compare prices, and undercutting damages gallery relationships. Instead, set <strong>one retail price everywhere</strong>, then check the <strong>Gallery Take-Home</strong> readout above to verify that your payout after commission still covers your canvas, framing, paint, and studio hours.
+            </p>
+
+            <h2>Typical Starting Rates by Career Stage</h2>
+            <ul>
+                <li><strong>Emerging Painters:</strong> Commonly start around <code>$1.00–$2.00 / sq in</code> (or <code>$10–$18 / linear in</code>) for original oil and acrylic paintings on canvas, scaling slightly lower for works on paper.</li>
+                <li><strong>Mid-Career Artists:</strong> With consistent exhibition history or repeat collectors, rates typically sit between <code>$2.00–$4.50 / sq in</code> (or <code>$20–$40 / linear in</code>).</li>
+                <li><strong>Established / Represented Artists:</strong> Often price from <code>$5.00–$12.00+ / sq in</code> depending on demand, representation, and waitlists. When an entire series sells out quickly, raise your studio rate by 10%–15% across all unsold works at once.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Should framing be included in the square-inch rate or added on top?</h3>
+            <p>
+                Most painters calculate the painting's base price from the unframed canvas size and add custom framing, crating, or gallery-quality floater frames on top. Toggle <strong>FRAMING INCLUDED IN PRICE</strong> in the right panel to compare framed vs. unframed pricing instantly.
+            </p>
+
+            <h3>How do I price a custom painting commission?</h3>
+            <p>
+                Custom commissions take extra planning, reference prep, client communication, and potential revisions—and cannot be resold if a buyer changes their mind. Standard studio practice is adding a <strong>+15% to +25% commission surcharge</strong> to your regular retail price and collecting a <strong>50% non-refundable deposit</strong> before starting.
+            </p>
+
+            <h3>How do I find my rate if I have already sold a painting?</h3>
+            <p>
+                Enter the dimensions and retail price of any painting you have successfully sold into the <strong>Calibrate Your Rates From a Past Sale</strong> panel and click <strong>APPLY RATE</strong>. The calculator immediately reverse-computes your exact square and linear rates and updates your entire canvas size ladder.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art &amp; Frame Mockup</a>
+                <a href="/tools/mat-frame-calculator/" class="link-button">Mat Board &amp; Frame Calculator</a>
+                <a href="/tools/art-print-size-calculator/" class="link-button">Art Print Size &amp; 300 DPI</a>
+                <a href="/tools/gallery-wall-planner/" class="link-button">Gallery Wall Planner</a>
+                <a href="/tools/canvas-composition-cropper/" class="link-button">Canvas Crop &amp; Composition</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        const STORAGE_KEY = 'cw-art-pricing-v1';
+
+        const PRESET_SIZES = {
+            in: [
+                [8, 10],
+                [11, 14],
+                [16, 20],
+                [18, 24],
+                [24, 30],
+                [24, 36]
+            ],
+            cm: [
+                [20, 30],
+                [30, 40],
+                [40, 50],
+                [50, 70],
+                [60, 80],
+                [80, 100]
+            ]
+        };
+
+        const LADDER_SIZES = {
+            in: [
+                [8, 10],
+                [9, 12],
+                [11, 14],
+                [16, 20],
+                [18, 24],
+                [24, 30],
+                [24, 36],
+                [30, 40],
+                [36, 48]
+            ],
+            cm: [
+                [20, 30],
+                [24, 30],
+                [30, 40],
+                [40, 50],
+                [50, 70],
+                [60, 80],
+                [70, 100],
+                [80, 100],
+                [100, 120]
+            ]
+        };
+
+        const MEDIUM_MULT = {
+            Oil: 1.0,
+            Acrylic: 0.9,
+            Watercolor: 0.78,
+            Gouache: 0.82,
+            Pastel: 0.85
+        };
+
+        const TIER_BASE_IN = {
+            emerging:    { label: 'Emerging',    sq: 1.50, lin: 14, hourly: 18 },
+            mid:         { label: 'Mid-Career',  sq: 2.50, lin: 22, hourly: 25 },
+            established: { label: 'Established', sq: 5.00, lin: 45, hourly: 45 }
+        };
+
+        const DEFAULT_STATE = {
+            unit: 'in',
+            currency: '$',
+            width: 16,
+            height: 20,
+            medium: 'Oil',
+            tier: 'mid',
+            activeMethod: 'sq', // 'sq' | 'lin' | 'time'
+            sqRate: 2.50,
+            linRate: 22.0,
+            roundTo: 10,
+            hours: 16,
+            hourlyRate: 25,
+            materialsCost: 45,
+            framingCost: 40,
+            includeFraming: true,
+            overheadPct: 15,
+            galleryPct: 50,
+            commissionOn: true,
+            commissionPct: 20,
+            depositPct: 50
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...DEFAULT_STATE };
+                const parsed = JSON.parse(raw);
+                return { ...DEFAULT_STATE, ...parsed };
+            } catch (e) {
+                return { ...DEFAULT_STATE };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        let state = loadState();
+
+        /* === Helpers === */
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function roundToStep(val, step) {
+            if (!isFinite(val)) return 0;
+            if (!step || step <= 0) return Math.round(val);
+            return Math.round(val / step) * step;
+        }
+
+        function fmtMoney(val, decimals = 0) {
+            const sign = val < 0 ? '−' : '';
+            const abs = Math.abs(val);
+            const str = abs.toLocaleString('en-US', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+            return `${sign}${state.currency}${str}`;
+        }
+
+        function fmtNum(val, decimals = 1) {
+            return Number(val.toFixed(decimals)).toString();
+        }
+
+        function unitAreaLabel() {
+            return state.unit === 'in' ? 'sq in' : 'cm²';
+        }
+
+        function unitLinLabel() {
+            return state.unit === 'in' ? 'lin in' : 'lin cm';
+        }
+
+        /* === Core Pricing Engine === */
+        function calculateForSize(w, h) {
+            const area = w * h;
+            const linear = w + h;
+            const framingAdd = state.includeFraming ? state.framingCost : 0;
+            const directCosts = state.materialsCost + framingAdd;
+
+            // Scale hours gently when computing ladder rows for other sizes
+            const baseArea = Math.max(1, state.width * state.height);
+            const isCurrentSize = Math.abs(w - state.width) < 0.01 && Math.abs(h - state.height) < 0.01;
+            const effHours = isCurrentSize
+                ? state.hours
+                : Math.max(1, state.hours * Math.pow(area / baseArea, 0.55));
+            const effDirect = isCurrentSize
+                ? directCosts
+                : (state.materialsCost * Math.pow(area / baseArea, 0.5) + framingAdd);
+
+            const laborCost = effHours * state.hourlyRate;
+            const overheadAmount = (laborCost + effDirect) * (state.overheadPct / 100);
+            const costFloor = laborCost + effDirect + overheadAmount;
+
+            const sqRaw = (area * state.sqRate) + framingAdd;
+            const linRaw = (linear * state.linRate) + framingAdd;
+            const timeRaw = costFloor;
+
+            const sqPrice = roundToStep(sqRaw, state.roundTo);
+            const linPrice = roundToStep(linRaw, state.roundTo);
+            const timePrice = roundToStep(timeRaw, state.roundTo);
+
+            const retailPrice = state.activeMethod === 'sq'
+                ? sqPrice
+                : (state.activeMethod === 'lin' ? linPrice : timePrice);
+
+            const commPrice = roundToStep(retailPrice * (1 + state.commissionPct / 100), state.roundTo);
+            const depositAmt = Math.round(commPrice * (state.depositPct / 100));
+
+            const directNet = retailPrice - effDirect;
+            const galleryCut = retailPrice * (state.galleryPct / 100);
+            const galleryGross = retailPrice - galleryCut;
+            const galleryNet = galleryGross - effDirect;
+
+            const effHourlyDirect = effHours > 0 ? directNet / effHours : 0;
+            const effHourlyGallery = effHours > 0 ? galleryNet / effHours : 0;
+
+            const galleryGrossUpNeeded = state.galleryPct < 95
+                ? roundToStep(costFloor / (1 - state.galleryPct / 100), state.roundTo)
+                : costFloor;
+
+            return {
+                w, h, area, linear, framingAdd, directCosts: effDirect,
+                laborCost, overheadAmount, costFloor,
+                sqPrice, linPrice, timePrice, retailPrice,
+                commPrice, depositAmt,
+                directNet, galleryCut, galleryGross, galleryNet,
+                effHourlyDirect, effHourlyGallery, galleryGrossUpNeeded
+            };
+        }
+
+        /* === DOM References === */
+        const el = {
+            heroMethodLabel: document.getElementById('hero-method-label'),
+            healthPill: document.getElementById('health-pill'),
+            heroRetailPrice: document.getElementById('hero-retail-price'),
+            heroCommBox: document.getElementById('hero-commission-box'),
+            heroCommLabel: document.getElementById('hero-comm-label'),
+            heroCommVal: document.getElementById('hero-comm-val'),
+            heroFormulaNote: document.getElementById('hero-formula-note'),
+            canvasRect: document.getElementById('canvas-rect'),
+            canvasDimPrimary: document.getElementById('canvas-dim-primary'),
+            canvasDimAlt: document.getElementById('canvas-dim-alt'),
+            canvasAreaLin: document.getElementById('canvas-area-lin'),
+
+            metricDirectNet: document.getElementById('metric-direct-net'),
+            metricDirectSub: document.getElementById('metric-direct-sub'),
+            metricGalleryLabel: document.getElementById('metric-gallery-label'),
+            metricGalleryNet: document.getElementById('metric-gallery-net'),
+            metricGallerySub: document.getElementById('metric-gallery-sub'),
+            metricHourlyVal: document.getElementById('metric-hourly-val'),
+            metricHourlySub: document.getElementById('metric-hourly-sub'),
+            metricFloorVal: document.getElementById('metric-floor-val'),
+            metricFloorSub: document.getElementById('metric-floor-sub'),
+
+            galleryGrossupBar: document.getElementById('gallery-grossup-bar'),
+            galleryGrossupText: document.getElementById('gallery-grossup-text'),
+            matchGalleryFloorBtn: document.getElementById('match-gallery-floor-btn'),
+
+            activeRateSummary: document.getElementById('active-rate-summary'),
+            cardSqTitle: document.getElementById('card-sq-title'),
+            cardSqPrice: document.getElementById('card-sq-price'),
+            cardSqFormula: document.getElementById('card-sq-formula'),
+            cardLinTitle: document.getElementById('card-lin-title'),
+            cardLinPrice: document.getElementById('card-lin-price'),
+            cardLinFormula: document.getElementById('card-lin-formula'),
+            cardTimePrice: document.getElementById('card-time-price'),
+            cardTimeFormula: document.getElementById('card-time-formula'),
+
+            ladderTitle: document.getElementById('ladder-title'),
+            ladderSubtitle: document.getElementById('ladder-subtitle'),
+            thArea: document.getElementById('th-area'),
+            thComm: document.getElementById('th-comm'),
+            thGal: document.getElementById('th-gal'),
+            ladderTbody: document.getElementById('ladder-tbody'),
+
+            calWLabel: document.getElementById('cal-w-label'),
+            calHLabel: document.getElementById('cal-h-label'),
+            calPriceLabel: document.getElementById('cal-price-label'),
+            calW: document.getElementById('cal-w'),
+            calH: document.getElementById('cal-h'),
+            calPrice: document.getElementById('cal-price'),
+            calApplyBtn: document.getElementById('cal-apply-btn'),
+
+            footerSummary: document.getElementById('footer-summary'),
+
+            sizeTag: document.getElementById('size-tag'),
+            sizePresets: document.getElementById('size-presets'),
+            widthLabel: document.getElementById('width-label'),
+            heightLabel: document.getElementById('height-label'),
+            widthInput: document.getElementById('width-input'),
+            heightInput: document.getElementById('height-input'),
+
+            tierTag: document.getElementById('tier-tag'),
+            sqRateLabel: document.getElementById('sq-rate-label'),
+            sqRateVal: document.getElementById('sq-rate-val'),
+            sqRateSlider: document.getElementById('sq-rate-slider'),
+            linRateLabel: document.getElementById('lin-rate-label'),
+            linRateVal: document.getElementById('lin-rate-val'),
+            linRateSlider: document.getElementById('lin-rate-slider'),
+            roundTag: document.getElementById('round-tag'),
+
+            directCostTag: document.getElementById('direct-cost-tag'),
+            hoursVal: document.getElementById('hours-val'),
+            hoursSlider: document.getElementById('hours-slider'),
+            hourlyVal: document.getElementById('hourly-val'),
+            hourlySlider: document.getElementById('hourly-slider'),
+            materialsLabel: document.getElementById('materials-label'),
+            framingLabel: document.getElementById('framing-label'),
+            materialsInput: document.getElementById('materials-input'),
+            framingInput: document.getElementById('framing-input'),
+            framingToggleBtn: document.getElementById('framing-toggle-btn'),
+            overheadVal: document.getElementById('overhead-val'),
+            overheadSlider: document.getElementById('overhead-slider'),
+
+            galleryTag: document.getElementById('gallery-tag'),
+            galSliderVal: document.getElementById('gal-slider-val'),
+            galSlider: document.getElementById('gal-slider'),
+            commToggleBtn: document.getElementById('comm-toggle-btn'),
+            commControls: document.getElementById('comm-controls'),
+            commPctVal: document.getElementById('comm-pct-val'),
+            commPctSlider: document.getElementById('comm-pct-slider'),
+            depositPctVal: document.getElementById('deposit-pct-val'),
+            depositPctSlider: document.getElementById('deposit-pct-slider'),
+
+            toast: document.getElementById('toast')
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            el.toast.textContent = msg;
+            el.toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.toast.style.opacity = '0'; }, 2000);
+        }
+
+        function syncRateSliderBounds() {
+            if (state.unit === 'in') {
+                el.sqRateSlider.min = '0.25';
+                el.sqRateSlider.max = '15';
+                el.sqRateSlider.step = '0.05';
+                el.linRateSlider.min = '2';
+                el.linRateSlider.max = '150';
+                el.linRateSlider.step = '0.5';
+            } else {
+                el.sqRateSlider.min = '0.04';
+                el.sqRateSlider.max = '2.5';
+                el.sqRateSlider.step = '0.01';
+                el.linRateSlider.min = '1';
+                el.linRateSlider.max = '60';
+                el.linRateSlider.step = '0.25';
+            }
+        }
+
+        function applyPresetRates(tierKey, mediumKey) {
+            const base = TIER_BASE_IN[tierKey] || TIER_BASE_IN.mid;
+            const mult = MEDIUM_MULT[mediumKey] || 1.0;
+            const sqIn = +(base.sq * mult).toFixed(2);
+            const linIn = +(base.lin * mult).toFixed(1);
+            state.hourlyRate = Math.round(base.hourly * (0.9 + mult * 0.1));
+            if (state.unit === 'in') {
+                state.sqRate = sqIn;
+                state.linRate = linIn;
+            } else {
+                state.sqRate = +(sqIn / 6.4516).toFixed(2);
+                state.linRate = +(linIn / 2.54).toFixed(2);
+            }
+        }
+
+        /* === Render Everything === */
+        function render() {
+            syncRateSliderBounds();
+            const res = calculateForSize(state.width, state.height);
+
+            // Hero Method & Health Pill
+            const methodNames = {
+                sq: state.unit === 'in' ? 'Square Inch Method' : 'Square cm Method',
+                lin: state.unit === 'in' ? 'Linear Inch Method' : 'Linear cm Method',
+                time: 'Time + Cost Floor Method'
+            };
+            el.heroMethodLabel.textContent = `${methodNames[state.activeMethod]} · ${state.medium}`;
+            el.heroRetailPrice.textContent = fmtMoney(res.retailPrice);
+
+            if (state.galleryPct > 0) {
+                if (res.galleryGross >= res.costFloor) {
+                    el.healthPill.className = 'health-pill is-ok';
+                    el.healthPill.textContent = 'Profitable After Gallery Split';
+                } else if (res.retailPrice >= res.costFloor) {
+                    el.healthPill.className = 'health-pill is-warn';
+                    el.healthPill.textContent = 'Profitable Direct · Tight in Gallery';
+                } else {
+                    el.healthPill.className = 'health-pill is-bad';
+                    el.healthPill.textContent = 'Below Studio Cost Floor';
+                }
+            } else {
+                if (res.retailPrice >= res.costFloor) {
+                    el.healthPill.className = 'health-pill is-ok';
+                    el.healthPill.textContent = 'Covers Time + Materials + Overhead';
+                } else {
+                    el.healthPill.className = 'health-pill is-bad';
+                    el.healthPill.textContent = 'Below Studio Cost Floor';
+                }
+            }
+
+            // Commission Callout
+            el.heroCommBox.hidden = !state.commissionOn;
+            if (state.commissionOn) {
+                el.heroCommLabel.textContent = `Custom Commission (+${state.commissionPct}%)`;
+                el.heroCommVal.textContent = `${fmtMoney(res.commPrice)} · ${fmtMoney(res.depositAmt)} deposit (${state.depositPct}%)`;
+            }
+
+            // Formula breakdown sentence
+            const framingStr = res.framingAdd > 0 ? ` + ${fmtMoney(res.framingAdd)} framing` : '';
+            if (state.activeMethod === 'sq') {
+                el.heroFormulaNote.textContent = `${fmtNum(res.area, 0)} ${unitAreaLabel()} × ${fmtMoney(state.sqRate, 2)}/${unitAreaLabel()}${framingStr}${state.roundTo ? ` · rounded to nearest ${fmtMoney(state.roundTo)}` : ''}.`;
+            } else if (state.activeMethod === 'lin') {
+                el.heroFormulaNote.textContent = `(${fmtNum(state.width)} + ${fmtNum(state.height)}) = ${fmtNum(res.linear)} ${unitLinLabel()} × ${fmtMoney(state.linRate, 2)}${framingStr}${state.roundTo ? ` · rounded to nearest ${fmtMoney(state.roundTo)}` : ''}.`;
+            } else {
+                el.heroFormulaNote.textContent = `${state.hours} hrs × ${fmtMoney(state.hourlyRate)}/hr + ${fmtMoney(res.directCosts)} direct costs + ${state.overheadPct}% studio overhead.`;
+            }
+
+            // Proportional Canvas Silhouette
+            const maxBox = 58;
+            const ratio = state.width / Math.max(0.1, state.height);
+            let rw = maxBox, rh = maxBox;
+            if (ratio >= 1) {
+                rw = maxBox;
+                rh = Math.max(14, Math.round(maxBox / ratio));
+            } else {
+                rh = maxBox;
+                rw = Math.max(14, Math.round(maxBox * ratio));
+            }
+            el.canvasRect.style.width = rw + 'px';
+            el.canvasRect.style.height = rh + 'px';
+
+            if (state.unit === 'in') {
+                el.canvasDimPrimary.textContent = `${fmtNum(state.width)} × ${fmtNum(state.height)} in`;
+                el.canvasDimAlt.textContent = `${(state.width * 2.54).toFixed(1)} × ${(state.height * 2.54).toFixed(1)} cm`;
+            } else {
+                el.canvasDimPrimary.textContent = `${fmtNum(state.width)} × ${fmtNum(state.height)} cm`;
+                el.canvasDimAlt.textContent = `${(state.width / 2.54).toFixed(1)} × ${(state.height / 2.54).toFixed(1)} in`;
+            }
+            el.canvasAreaLin.textContent = `${Math.round(res.area).toLocaleString()} ${unitAreaLabel()} · ${fmtNum(res.linear)} ${unitLinLabel()}`;
+
+            // 4 Metric Breakdown Cards
+            el.metricDirectNet.textContent = fmtMoney(res.directNet);
+            el.metricDirectSub.textContent = `After ${fmtMoney(res.directCosts)} direct costs`;
+
+            el.metricGalleryLabel.textContent = state.galleryPct > 0
+                ? `Gallery Take-Home (${state.galleryPct}% fee)`
+                : 'Gallery Take-Home (Direct)';
+            el.metricGalleryNet.textContent = fmtMoney(res.galleryNet);
+            el.metricGallerySub.textContent = state.galleryPct > 0
+                ? `Payout ${fmtMoney(res.galleryGross)} − ${fmtMoney(res.directCosts)} costs`
+                : 'No gallery fee applied';
+
+            el.metricHourlyVal.textContent = `${fmtMoney(res.effHourlyDirect, 1)}/hr`;
+            el.metricHourlySub.textContent = state.galleryPct > 0
+                ? `Gallery net: ${fmtMoney(res.effHourlyGallery, 1)}/hr`
+                : `Target: ${fmtMoney(state.hourlyRate)}/hr`;
+
+            el.metricFloorVal.textContent = fmtMoney(Math.round(res.costFloor));
+            el.metricFloorSub.textContent = `${fmtMoney(res.laborCost)} time + ${fmtMoney(res.directCosts)} costs + ${state.overheadPct}%`;
+
+            // Gallery Gross-Up Check Bar
+            const showGrossup = state.galleryPct > 0 && res.galleryGross < res.costFloor;
+            el.galleryGrossupBar.hidden = !showGrossup;
+            if (showGrossup) {
+                el.galleryGrossupText.innerHTML = `After a <strong>${state.galleryPct}% gallery commission</strong>, your payout (${fmtMoney(res.galleryGross)}) is below your ${fmtMoney(Math.round(res.costFloor))} cost floor. Retail needs <strong>${fmtMoney(res.galleryGrossUpNeeded)}</strong> to cover all time &amp; overhead in a gallery.`;
+            }
+
+            // 3 Method Comparison Cards
+            el.cardSqTitle.textContent = state.unit === 'in' ? 'Square Inch' : 'Square cm';
+            el.cardLinTitle.textContent = state.unit === 'in' ? 'Linear Inch' : 'Linear cm';
+            el.cardSqPrice.textContent = fmtMoney(res.sqPrice);
+            el.cardSqFormula.textContent = `${Math.round(res.area).toLocaleString()} ${unitAreaLabel()} × ${fmtMoney(state.sqRate, 2)}${res.framingAdd > 0 ? ` + ${fmtMoney(res.framingAdd)}` : ''}`;
+
+            el.cardLinPrice.textContent = fmtMoney(res.linPrice);
+            el.cardLinFormula.textContent = `${fmtNum(res.linear)} ${unitLinLabel()} × ${fmtMoney(state.linRate, 2)}${res.framingAdd > 0 ? ` + ${fmtMoney(res.framingAdd)}` : ''}`;
+
+            el.cardTimePrice.textContent = fmtMoney(res.timePrice);
+            el.cardTimeFormula.textContent = `${state.hours}h × ${fmtMoney(state.hourlyRate)} + ${fmtMoney(res.directCosts)} + ${state.overheadPct}%`;
+
+            document.querySelectorAll('.method-card').forEach(card => {
+                const isAct = card.dataset.method === state.activeMethod;
+                card.classList.toggle('is-active', isAct);
+                card.setAttribute('aria-checked', String(isAct));
+                const dot = card.querySelector('.method-active-dot');
+                if (dot) dot.hidden = !isAct;
+            });
+
+            el.activeRateSummary.textContent = state.activeMethod === 'sq'
+                ? `${fmtMoney(state.sqRate, 2)} / ${unitAreaLabel()}`
+                : (state.activeMethod === 'lin'
+                    ? `${fmtMoney(state.linRate, 2)} / ${unitLinLabel()}`
+                    : `${fmtMoney(state.hourlyRate)}/hr floor`);
+
+            // Size Ladder Table
+            el.thArea.textContent = state.unit === 'in' ? 'Sq / Lin In' : 'cm² / Lin cm';
+            el.thComm.textContent = state.commissionOn ? `Commission (+${state.commissionPct}%)` : 'Direct Net';
+            el.thGal.textContent = state.galleryPct > 0 ? `Gallery Payout (${100 - state.galleryPct}%)` : 'Direct Profit';
+            el.ladderSubtitle.textContent = state.activeMethod === 'sq'
+                ? `At ${fmtMoney(state.sqRate, 2)} / ${unitAreaLabel()}`
+                : (state.activeMethod === 'lin'
+                    ? `At ${fmtMoney(state.linRate, 2)} / ${unitLinLabel()}`
+                    : 'Scaled by canvas area & studio hours');
+
+            const ladderList = LADDER_SIZES[state.unit];
+            el.ladderTbody.innerHTML = '';
+            ladderList.forEach(([lw, lh]) => {
+                const rowRes = calculateForSize(lw, lh);
+                const isMatch = Math.abs(lw - state.width) < 0.01 && Math.abs(lh - state.height) < 0.01;
+                const tr = document.createElement('tr');
+                if (isMatch) tr.className = 'is-current';
+                tr.innerHTML = `
+                    <td>${lw} × ${lh} ${state.unit}</td>
+                    <td class="num">${(lw * lh).toLocaleString()} / ${lw + lh}</td>
+                    <td class="num"><strong>${fmtMoney(rowRes.retailPrice)}</strong></td>
+                    <td class="num">${state.commissionOn ? fmtMoney(rowRes.commPrice) : fmtMoney(rowRes.directNet)}</td>
+                    <td class="num">${state.galleryPct > 0 ? fmtMoney(rowRes.galleryGross) : fmtMoney(rowRes.directNet)}</td>
+                `;
+                tr.addEventListener('click', () => {
+                    state.width = lw;
+                    state.height = lh;
+                    saveState();
+                    render();
+                    showToast(`Loaded ${lw} × ${lh} ${state.unit}`);
+                });
+                el.ladderTbody.appendChild(tr);
+            });
+
+            // Calibrator Labels
+            el.calWLabel.textContent = `Sold Width (${state.unit})`;
+            el.calHLabel.textContent = `Sold Height (${state.unit})`;
+            el.calPriceLabel.textContent = `Sold Retail Price (${state.currency})`;
+
+            // Footer
+            el.footerSummary.innerHTML = `<strong>${fmtMoney(res.retailPrice)}</strong> · ${fmtNum(state.width)} × ${fmtNum(state.height)} ${state.unit} · ${state.medium}`;
+
+            // Inspector Controls Sync
+            el.sizeTag.textContent = `${fmtNum(state.width)} × ${fmtNum(state.height)} ${state.unit}`;
+            el.widthLabel.textContent = `Width (${state.unit})`;
+            el.heightLabel.textContent = `Height (${state.unit})`;
+            if (document.activeElement !== el.widthInput) el.widthInput.value = fmtNum(state.width);
+            if (document.activeElement !== el.heightInput) el.heightInput.value = fmtNum(state.height);
+
+            // Preset Size Buttons
+            el.sizePresets.innerHTML = '';
+            PRESET_SIZES[state.unit].forEach(([pw, ph]) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                const active = Math.abs(pw - state.width) < 0.01 && Math.abs(ph - state.height) < 0.01;
+                b.className = 'tool-button' + (active ? ' is-active' : '');
+                b.textContent = `${pw}×${ph}`;
+                b.addEventListener('click', () => {
+                    state.width = pw;
+                    state.height = ph;
+                    saveState();
+                    render();
+                });
+                el.sizePresets.appendChild(b);
+            });
+
+            document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('is-active', b.dataset.unit === state.unit));
+            document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('is-active', b.dataset.curr === state.currency));
+            document.querySelectorAll('.med-btn').forEach(b => b.classList.toggle('is-active', b.dataset.med === state.medium));
+            document.querySelectorAll('.tier-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tier === state.tier));
+            document.querySelectorAll('.round-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.round) === state.roundTo));
+            document.querySelectorAll('.gal-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.gal) === state.galleryPct));
+
+            el.tierTag.textContent = state.tier === 'custom' ? 'Custom' : (TIER_BASE_IN[state.tier]?.label || 'Custom');
+            el.sqRateLabel.textContent = state.unit === 'in' ? 'Rate per Sq Inch' : 'Rate per cm²';
+            el.linRateLabel.textContent = state.unit === 'in' ? 'Rate per Linear Inch' : 'Rate per Linear cm';
+            el.sqRateVal.textContent = fmtMoney(state.sqRate, 2);
+            el.linRateVal.textContent = fmtMoney(state.linRate, 2);
+            el.sqRateSlider.value = clamp(state.sqRate, parseFloat(el.sqRateSlider.min), parseFloat(el.sqRateSlider.max));
+            el.linRateSlider.value = clamp(state.linRate, parseFloat(el.linRateSlider.min), parseFloat(el.linRateSlider.max));
+
+            el.roundTag.textContent = state.roundTo === 0 ? 'Exact' : `Nearest ${fmtMoney(state.roundTo)}`;
+
+            el.directCostTag.textContent = `${fmtMoney(res.directCosts)} Direct`;
+            el.hoursVal.textContent = `${state.hours} hrs`;
+            el.hoursSlider.value = state.hours;
+            el.hourlyVal.textContent = `${fmtMoney(state.hourlyRate)}/hr`;
+            el.hourlySlider.value = state.hourlyRate;
+            el.materialsLabel.textContent = `Canvas & Paint (${state.currency})`;
+            el.framingLabel.textContent = `Frame & Pack (${state.currency})`;
+            if (document.activeElement !== el.materialsInput) el.materialsInput.value = state.materialsCost;
+            if (document.activeElement !== el.framingInput) el.framingInput.value = state.framingCost;
+
+            el.framingToggleBtn.textContent = state.includeFraming
+                ? 'FRAMING INCLUDED IN PRICE: ON'
+                : 'FRAMING INCLUDED IN PRICE: OFF';
+            el.framingToggleBtn.classList.toggle('is-active', state.includeFraming);
+
+            el.overheadVal.textContent = `${state.overheadPct}%`;
+            el.overheadSlider.value = state.overheadPct;
+
+            el.galleryTag.textContent = state.galleryPct > 0 ? `${state.galleryPct}% Gallery` : 'Direct Sale';
+            el.galSliderVal.textContent = `${state.galleryPct}%`;
+            el.galSlider.value = state.galleryPct;
+
+            el.commToggleBtn.textContent = state.commissionOn ? 'COMMISSION QUOTE: ON' : 'COMMISSION QUOTE: OFF';
+            el.commToggleBtn.classList.toggle('is-active', state.commissionOn);
+            el.commControls.style.display = state.commissionOn ? 'block' : 'none';
+            el.commPctVal.textContent = `+${state.commissionPct}%`;
+            el.commPctSlider.value = state.commissionPct;
+            el.depositPctVal.textContent = `${state.depositPct}%`;
+            el.depositPctSlider.value = state.depositPct;
+        }
+
+        /* === Export: Studio Price Sheet PNG === */
+        function exportPriceSheetPNG() {
+            const res = calculateForSize(state.width, state.height);
+            const ladder = LADDER_SIZES[state.unit];
+            const W = 1600, H = 1220;
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+
+            // Background
+            ctx.fillStyle = '#FAECF6';
+            ctx.fillRect(0, 0, W, H);
+
+            // Top black header strip
+            ctx.fillStyle = '#1D1D1F';
+            ctx.fillRect(0, 0, W, 92);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '500 28px Inter, -apple-system, sans-serif';
+            ctx.fillText('STUDIO ART PRICING SHEET', 64, 56);
+            ctx.fillStyle = '#A1A1AA';
+            ctx.font = '400 20px Inter, -apple-system, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('colorwheel.app/tools/art-pricing-calculator/', W - 64, 55);
+            ctx.textAlign = 'left';
+
+            // Main Hero Card
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(64, 136, W - 128, 300);
+
+            ctx.fillStyle = '#52525B';
+            ctx.font = '600 18px Inter, -apple-system, sans-serif';
+            const mName = state.activeMethod === 'sq'
+                ? (state.unit === 'in' ? 'SQUARE INCH FORMULA' : 'SQUARE CM FORMULA')
+                : (state.activeMethod === 'lin'
+                    ? (state.unit === 'in' ? 'LINEAR INCH FORMULA' : 'LINEAR CM FORMULA')
+                    : 'TIME + COST FLOOR FORMULA');
+            ctx.fillText(`${mName}  ·  ${state.medium.toUpperCase()}  ·  ${fmtNum(state.width)} × ${fmtNum(state.height)} ${state.unit.toUpperCase()}`, 104, 186);
+
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = '600 84px Inter, -apple-system, sans-serif';
+            ctx.fillText(fmtMoney(res.retailPrice), 104, 286);
+
+            if (state.commissionOn) {
+                ctx.fillStyle = '#FAECF6';
+                ctx.fillRect(540, 206, 460, 96);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillRect(540, 206, 6, 96);
+                ctx.fillStyle = '#52525B';
+                ctx.font = '600 16px Inter, -apple-system, sans-serif';
+                ctx.fillText(`CUSTOM COMMISSION (+${state.commissionPct}%)`, 568, 240);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 30px Inter, -apple-system, sans-serif';
+                ctx.fillText(`${fmtMoney(res.commPrice)}  (${fmtMoney(res.depositAmt)} deposit)`, 568, 282);
+            }
+
+            // 4 Metric Boxes inside Hero Card
+            const boxes = [
+                ['DIRECT SALE PROFIT', fmtMoney(res.directNet), `After ${fmtMoney(res.directCosts)} direct costs`],
+                [`GALLERY TAKE-HOME (${state.galleryPct}%)`, fmtMoney(res.galleryNet), `Payout ${fmtMoney(res.galleryGross)} before costs`],
+                ['EFFECTIVE HOURLY', `${fmtMoney(res.effHourlyDirect, 1)}/hr`, `Gallery: ${fmtMoney(res.effHourlyGallery, 1)}/hr`],
+                ['STUDIO COST FLOOR', fmtMoney(Math.round(res.costFloor)), `${state.hours} hrs + materials + ${state.overheadPct}%`]
+            ];
+            const bxW = (W - 128 - 80 - 48) / 4;
+            boxes.forEach((b, i) => {
+                const bx = 104 + i * (bxW + 16);
+                const by = 324;
+                ctx.fillStyle = '#FAECF6';
+                ctx.fillRect(bx, by, bxW, 88);
+                ctx.fillStyle = '#52525B';
+                ctx.font = '600 13px Inter, -apple-system, sans-serif';
+                ctx.fillText(b[0], bx + 16, by + 26);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 26px Inter, -apple-system, sans-serif';
+                ctx.fillText(b[1], bx + 16, by + 56);
+                ctx.fillStyle = '#52525B';
+                ctx.font = '400 13px Inter, -apple-system, sans-serif';
+                ctx.fillText(b[2], bx + 16, by + 76);
+            });
+
+            // Portfolio Size Ladder Table Card
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(64, 468, W - 128, 690);
+            ctx.fillStyle = '#52525B';
+            ctx.font = '600 18px Inter, -apple-system, sans-serif';
+            ctx.fillText(`STANDARD CANVAS PRICE LADDER (${state.medium.toUpperCase()})`, 104, 518);
+
+            // Column headers
+            const cols = [104, 480, 820, 1140, 1480];
+            ctx.fillStyle = '#52525B';
+            ctx.font = '600 16px Inter, -apple-system, sans-serif';
+            ctx.fillText('CANVAS SIZE', cols[0], 564);
+            ctx.textAlign = 'right';
+            ctx.fillText(state.unit === 'in' ? 'AREA (SQ IN)' : 'AREA (CM²)', cols[1], 564);
+            ctx.fillText('RETAIL PRICE', cols[2], 564);
+            ctx.fillText(state.commissionOn ? `COMMISSION (+${state.commissionPct}%)` : 'DIRECT PROFIT', cols[3], 564);
+            ctx.fillText(state.galleryPct > 0 ? `GALLERY PAYOUT (${100 - state.galleryPct}%)` : 'STUDIO FLOOR', cols[4], 564);
+            ctx.textAlign = 'left';
+
+            ctx.fillStyle = 'rgba(29,29,31,0.14)';
+            ctx.fillRect(104, 580, W - 208, 2);
+
+            ladder.forEach(([lw, lh], idx) => {
+                const rr = calculateForSize(lw, lh);
+                const y = 626 + idx * 58;
+                const isCur = Math.abs(lw - state.width) < 0.01 && Math.abs(lh - state.height) < 0.01;
+                if (isCur) {
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillRect(96, y - 34, W - 192, 48);
+                }
+                ctx.fillStyle = isCur ? '#FFFFFF' : '#1D1D1F';
+                ctx.font = isCur ? '600 22px Inter, -apple-system, sans-serif' : '500 21px Inter, -apple-system, sans-serif';
+                ctx.fillText(`${lw} × ${lh} ${state.unit}`, cols[0], y);
+                ctx.textAlign = 'right';
+                ctx.fillText((lw * lh).toLocaleString(), cols[1], y);
+                ctx.font = '600 22px Inter, -apple-system, sans-serif';
+                ctx.fillText(fmtMoney(rr.retailPrice), cols[2], y);
+                ctx.font = '500 21px Inter, -apple-system, sans-serif';
+                ctx.fillText(state.commissionOn ? fmtMoney(rr.commPrice) : fmtMoney(rr.directNet), cols[3], y);
+                ctx.fillText(state.galleryPct > 0 ? fmtMoney(rr.galleryGross) : fmtMoney(Math.round(rr.costFloor)), cols[4], y);
+                ctx.textAlign = 'left';
+
+                if (!isCur) {
+                    ctx.fillStyle = 'rgba(29,29,31,0.08)';
+                    ctx.fillRect(104, y + 16, W - 208, 1);
+                }
+            });
+
+            cvs.toBlob((blob) => {
+                if (!blob) { showToast('Export failed'); return; }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `art-price-sheet-${state.medium.toLowerCase()}-${state.width}x${state.height}${state.unit}.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded Studio Price Sheet PNG');
+            }, 'image/png');
+        }
+
+        /* === Export: Copy Client Quote === */
+        function copyClientQuote() {
+            const res = calculateForSize(state.width, state.height);
+            const framingNote = state.includeFraming && state.framingCost > 0 ? 'Framed' : 'Unframed';
+            const lines = [
+                `Artwork Quote — Original ${state.medium} Painting`,
+                `Dimensions: ${fmtNum(state.width)} × ${fmtNum(state.height)} ${state.unit} (${framingNote})`,
+                `Standard Retail Price: ${fmtMoney(res.retailPrice)}`
+            ];
+            if (state.commissionOn) {
+                lines.push(`Custom Commission Price (+${state.commissionPct}%): ${fmtMoney(res.commPrice)}`);
+                lines.push(`Deposit to Begin (${state.depositPct}%): ${fmtMoney(res.depositAmt)} | Balance on Completion: ${fmtMoney(res.commPrice - res.depositAmt)}`);
+            }
+            const text = lines.join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Copied client quote to clipboard'))
+                    .catch(() => showToast('Clipboard unavailable'));
+            } else {
+                showToast('Clipboard unavailable');
+            }
+        }
+
+        /* === Export: CSV Price Ladder === */
+        function exportCSV() {
+            const rows = [
+                ['Size', 'Unit', 'Area', 'Linear', 'Medium', 'Retail Price', 'Commission Price', 'Deposit', 'Gallery Payout']
+            ];
+            LADDER_SIZES[state.unit].forEach(([lw, lh]) => {
+                const rr = calculateForSize(lw, lh);
+                rows.push([
+                    `${lw}x${lh}`,
+                    state.unit,
+                    lw * lh,
+                    lw + lh,
+                    state.medium,
+                    rr.retailPrice,
+                    rr.commPrice,
+                    rr.depositAmt,
+                    Math.round(rr.galleryGross)
+                ]);
+            });
+            const csv = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `art-price-ladder-${state.medium.toLowerCase()}-${state.unit}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Downloaded CSV Price Ladder');
+        }
+
+        /* === Event Listeners === */
+        document.querySelectorAll('.method-card').forEach(card => {
+            card.addEventListener('click', () => {
+                state.activeMethod = card.dataset.method;
+                saveState();
+                render();
+            });
+        });
+
+        document.querySelectorAll('.unit-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextUnit = btn.dataset.unit;
+                if (nextUnit === state.unit) return;
+                if (nextUnit === 'cm') {
+                    state.width = Math.round(state.width * 2.54);
+                    state.height = Math.round(state.height * 2.54);
+                    state.sqRate = +(state.sqRate / 6.4516).toFixed(2);
+                    state.linRate = +(state.linRate / 2.54).toFixed(2);
+                    el.calW.value = Math.round((parseFloat(el.calW.value) || 16) * 2.54);
+                    el.calH.value = Math.round((parseFloat(el.calH.value) || 20) * 2.54);
+                } else {
+                    state.width = +(state.width / 2.54).toFixed(1);
+                    state.height = +(state.height / 2.54).toFixed(1);
+                    state.sqRate = +(state.sqRate * 6.4516).toFixed(2);
+                    state.linRate = +(state.linRate * 2.54).toFixed(1);
+                    el.calW.value = Math.round((parseFloat(el.calW.value) || 40) / 2.54);
+                    el.calH.value = Math.round((parseFloat(el.calH.value) || 50) / 2.54);
+                }
+                state.unit = nextUnit;
+                saveState();
+                render();
+            });
+        });
+
+        document.querySelectorAll('.curr-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.currency = btn.dataset.curr;
+                saveState();
+                render();
+            });
+        });
+
+        el.widthInput.addEventListener('input', () => {
+            const v = parseFloat(el.widthInput.value);
+            if (v > 0 && v <= 500) { state.width = v; saveState(); render(); }
+        });
+
+        el.heightInput.addEventListener('input', () => {
+            const v = parseFloat(el.heightInput.value);
+            if (v > 0 && v <= 500) { state.height = v; saveState(); render(); }
+        });
+
+        document.querySelectorAll('.med-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.medium = btn.dataset.med;
+                if (state.tier !== 'custom') applyPresetRates(state.tier, state.medium);
+                saveState();
+                render();
+            });
+        });
+
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.tier = btn.dataset.tier;
+                applyPresetRates(state.tier, state.medium);
+                saveState();
+                render();
+            });
+        });
+
+        el.sqRateSlider.addEventListener('input', () => {
+            state.sqRate = parseFloat(el.sqRateSlider.value);
+            state.tier = 'custom';
+            state.activeMethod = 'sq';
+            saveState();
+            render();
+        });
+
+        el.linRateSlider.addEventListener('input', () => {
+            state.linRate = parseFloat(el.linRateSlider.value);
+            state.tier = 'custom';
+            state.activeMethod = 'lin';
+            saveState();
+            render();
+        });
+
+        document.querySelectorAll('.round-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.roundTo = Number(btn.dataset.round);
+                saveState();
+                render();
+            });
+        });
+
+        el.hoursSlider.addEventListener('input', () => {
+            state.hours = parseInt(el.hoursSlider.value, 10);
+            saveState();
+            render();
+        });
+
+        el.hourlySlider.addEventListener('input', () => {
+            state.hourlyRate = parseInt(el.hourlySlider.value, 10);
+            state.tier = 'custom';
+            saveState();
+            render();
+        });
+
+        el.materialsInput.addEventListener('input', () => {
+            const v = parseFloat(el.materialsInput.value);
+            state.materialsCost = isFinite(v) && v >= 0 ? v : 0;
+            saveState();
+            render();
+        });
+
+        el.framingInput.addEventListener('input', () => {
+            const v = parseFloat(el.framingInput.value);
+            state.framingCost = isFinite(v) && v >= 0 ? v : 0;
+            saveState();
+            render();
+        });
+
+        el.framingToggleBtn.addEventListener('click', () => {
+            state.includeFraming = !state.includeFraming;
+            saveState();
+            render();
+        });
+
+        el.overheadSlider.addEventListener('input', () => {
+            state.overheadPct = parseInt(el.overheadSlider.value, 10);
+            saveState();
+            render();
+        });
+
+        document.querySelectorAll('.gal-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.galleryPct = Number(btn.dataset.gal);
+                saveState();
+                render();
+            });
+        });
+
+        el.galSlider.addEventListener('input', () => {
+            state.galleryPct = parseInt(el.galSlider.value, 10);
+            saveState();
+            render();
+        });
+
+        el.commToggleBtn.addEventListener('click', () => {
+            state.commissionOn = !state.commissionOn;
+            saveState();
+            render();
+        });
+
+        el.commPctSlider.addEventListener('input', () => {
+            state.commissionPct = parseInt(el.commPctSlider.value, 10);
+            saveState();
+            render();
+        });
+
+        el.depositPctSlider.addEventListener('input', () => {
+            state.depositPct = parseInt(el.depositPctSlider.value, 10);
+            saveState();
+            render();
+        });
+
+        // Match Gallery Floor quick fix button
+        el.matchGalleryFloorBtn.addEventListener('click', () => {
+            const res = calculateForSize(state.width, state.height);
+            const targetExFraming = Math.max(1, res.galleryGrossUpNeeded - res.framingAdd);
+            state.sqRate = +(targetExFraming / Math.max(1, res.area)).toFixed(2);
+            state.linRate = +(targetExFraming / Math.max(1, res.linear)).toFixed(2);
+            state.tier = 'custom';
+            if (state.activeMethod === 'time') state.activeMethod = 'sq';
+            saveState();
+            render();
+            showToast(`Updated rates to clear ${state.galleryPct}% gallery split`);
+        });
+
+        // Past Sale Rate Calibrator
+        el.calApplyBtn.addEventListener('click', () => {
+            const cw = parseFloat(el.calW.value);
+            const ch = parseFloat(el.calH.value);
+            const cp = parseFloat(el.calPrice.value);
+            if (!(cw > 0 && ch > 0 && cp > 0)) {
+                showToast('Enter valid past sale dimensions and price');
+                return;
+            }
+            const framingSub = state.includeFraming ? state.framingCost : 0;
+            const netRetail = Math.max(1, cp - framingSub);
+            state.sqRate = +(netRetail / (cw * ch)).toFixed(2);
+            state.linRate = +(netRetail / (cw + ch)).toFixed(2);
+            state.tier = 'custom';
+            saveState();
+            render();
+            showToast(`Calibrated: ${fmtMoney(state.sqRate, 2)}/${unitAreaLabel()} · ${fmtMoney(state.linRate, 2)}/${unitLinLabel()}`);
+        });
+
+        // Export & Reset
+        document.getElementById('export-png-btn').addEventListener('click', exportPriceSheetPNG);
+        document.getElementById('copy-quote-btn').addEventListener('click', copyClientQuote);
+        document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            state = { ...DEFAULT_STATE };
+            saveState();
+            render();
+            showToast('Reset calculator to studio defaults');
+        });
+
+        render();
+    })();
+    </script>
+</body>
+</html>
