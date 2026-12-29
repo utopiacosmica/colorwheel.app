@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limited Palette Photo Simulator – Zorn Palette &amp; Custom Pigment Gamut Preview</title>
+    <meta name="description" content="Preview any reference photo in the true mixable color gamut of limited artist palettes 100% privately in your browser. Simulate the 4-tube Zorn Palette, Apelles Classical, Primary Trio, Plein Air Earths, or custom 2–6 pigment tubes with Kubelka-Munk subtractive mixing, out-of-gamut warnings, click-to-inspect paint recipes, and full-res PNG/JPG export.">
+    <link rel="canonical" href="https://colorwheel.app/tools/limited-palette-preview/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/limited-palette-preview/">
+    <meta property="og:title" content="Limited Palette Photo Simulator – Zorn &amp; Custom Pigment Gamut Preview">
+    <meta property="og:description" content="See how any reference photo looks painted with the Zorn Palette, Plein Air Earths, Primary Trio, or your own 2–6 paint tubes. Includes out-of-gamut overlay and click-to-inspect pigment mix recipes.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Limited Palette Photo Simulator for Painters">
+    <meta name="twitter:description" content="Simulate Zorn Palette, Apelles, Primary Trio, and custom 2–6 pigment tube gamuts on any reference photo with live out-of-gamut warnings and paint recipes.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Limited Palette Photo Simulator",
+          "url": "https://colorwheel.app/tools/limited-palette-preview/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free in-browser limited color palette photo simulator for oil, acrylic, gouache, and watercolor painters. Projects reference photos into the authentic Kubelka-Munk subtractive mixing gamut of the Zorn Palette, Apelles Classical, Primary Trio, Plein Air Earths, CMY, or custom 2 to 6 artist pigment tubes, with out-of-gamut warning overlays, click-to-inspect pigment recipes, split-screen comparison, and full-resolution export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Limited Palette Photo Simulator",
+              "item": "https://colorwheel.app/tools/limited-palette-preview/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the Limited Palette Photo Simulator calculate what my paint tubes can mix?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every pigment tube is modeled using a 7-band spectral Kubelka-Munk subtractive reflectance curve. When you select a palette, the tool computes hundreds of reachable 1-, 2-, and 3-tube mixtures in perceptual CIELAB space and maps every pixel of your photo smoothly into that authentic paintable gamut."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does the Gamut Warning overlay show?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Gamut Warning highlights pixels in your reference photo whose perceptual Delta-E difference exceeds your threshold because those colors cannot be mixed accurately with your selected tubes—for example, vivid cyan skies or neon greens when painting with the 4-tube Zorn Palette."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I see how to mix a specific color from the simulated photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click or tap anywhere on the preview canvas to inspect that exact spot and get an instant 2- or 3-tube pigment percentage recipe (such as Yellow Ochre 48% + Titanium White 36% + Cadmium Red 16%) along with its Delta-E match accuracy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my reference photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. All Kubelka-Munk gamut modeling, 3D LUT projection, gamut warnings, and full-resolution PNG/JPG exports run 100% locally in your browser with zero uploads and zero watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Button Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Live Limited Palette Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Dedicated flex box so canvas strictly fits above the palette tube strip */
+        .canvas-stage-inner {
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.14);
+            background-color: #FFFFFF;
+            flex-shrink: 0;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        #preview-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .canvas-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .canvas-badge.right {
+            left: auto;
+            right: 10px;
+        }
+
+        .canvas-badge.gamut-pill {
+            top: auto;
+            bottom: 10px;
+            left: 10px;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--color-text);
+        }
+
+        /* Sample Crosshair Reticle */
+        .sample-pin {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            transform: translate(-50%, -50%);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1.5px #1D1D1F, inset 0 0 0 1.5px #1D1D1F;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Draggable Split Curtain Handle */
+        .split-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.65);
+            cursor: ew-resize;
+            z-index: 6;
+            touch-action: none;
+        }
+
+        .split-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            cursor: ew-resize;
+        }
+
+        /* Active Pigment Tube Strip Below Canvas */
+        .palette-strip-bar {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+        }
+
+        .tube-chip {
+            all: unset;
+            box-sizing: border-box;
+            flex: 1 1 0%;
+            min-width: 0;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            text-align: center;
+            transition: filter 0.12s;
+        }
+
+        .tube-chip:hover {
+            filter: brightness(1.06);
+        }
+
+        .tube-chip-name {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.25;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tube-chip-ci {
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0.88;
+            line-height: 1.25;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.82);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        /* Custom Pigment Tube Rack */
+        .tube-rack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .tube-toggle {
+            all: unset;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.12s, color 0.12s;
+            min-width: 0;
+        }
+
+        .tube-toggle:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tube-toggle.is-selected {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tube-toggle-dot {
+            width: 13px;
+            height: 13px;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            flex-shrink: 0;
+        }
+
+        .tube-toggle.is-selected .tube-toggle-dot {
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .tube-toggle-name {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tube-toggle-ci {
+            font-size: 9.5px;
+            opacity: 0.72;
+            flex-shrink: 0;
+        }
+
+        /* Click-to-Inspect Pixel Recipe Card */
+        .sample-card {
+            background-color: var(--color-surface);
+            padding: 11px 13px;
+            border-left: 3px solid var(--color-text);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sample-pair-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sample-swatches {
+            display: flex;
+            width: 68px;
+            height: 36px;
+            border: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+
+        .sample-swatches span {
+            flex: 1 1 0%;
+            height: 100%;
+        }
+
+        .sample-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .sample-meta-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .sample-meta-sub {
+            font-size: 11px;
+            color: var(--color-muted);
+        }
+
+        .recipe-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .recipe-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            background-color: var(--color-bg);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        .recipe-dot {
+            width: 10px;
+            height: 10px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        /* Gamut Stats Bar */
+        .gamut-stats-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .gamut-stat-box {
+            background-color: var(--color-surface);
+            padding: 9px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .gamut-stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--color-muted);
+        }
+
+        .gamut-stat-val {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 400px;
+                padding: 14px;
+            }
+            .canvas-stage-inner {
+                min-height: 300px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Limited Palette Photo Simulator -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Live Gamut-Projected Photo & Active Pigment Strip -->
+            <section class="stage-pane" aria-label="Limited Palette Photo Preview">
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div id="canvas-stage-inner" class="canvas-stage-inner">
+                        <div id="canvas-wrapper" class="canvas-wrapper">
+                            <canvas id="preview-canvas" aria-label="Limited palette simulated painting canvas"></canvas>
+                            <span id="left-badge" class="canvas-badge">ZORN PALETTE (4 TUBES)</span>
+                            <span id="right-badge" class="canvas-badge right" hidden>ORIGINAL PHOTO</span>
+                            <span id="gamut-corner-badge" class="canvas-badge gamut-pill">IN-GAMUT: 78%</span>
+                            <div id="sample-pin" class="sample-pin" hidden></div>
+                            <div id="split-line" class="split-line" hidden>
+                                <div class="split-handle" aria-hidden="true">◀▶</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="palette-strip-bar" class="palette-strip-bar" aria-label="Active Limited Palette Pigment Tubes"></div>
+
+                    <div id="drop-overlay" class="drop-overlay" hidden>Drop Reference Photo to Simulate Limited Palette</div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Click photo</strong> for exact pigment mix recipe · Hold <strong>Space</strong> to peek original · <strong>⌘V / Ctrl+V</strong> paste</span>
+                    <span id="footer-readout"><strong>1200 × 900 px</strong> · Zorn Palette · 4 Tubes</span>
+                </div>
+            </section>
+
+            <!-- Right: Palette Presets, Custom Tubes, Gamut Warning & Pixel Recipe -->
+            <aside class="inspector-pane" aria-label="Limited Palette Controls">
+
+                <!-- 1. Reference Photo & Split Compare -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Reference Photo</span>
+                        <strong id="source-dim-tag">Demo Scene</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="upload-btn" class="tool-button primary" type="button">UPLOAD PHOTO</button>
+                        <button id="split-btn" class="tool-button" type="button" aria-pressed="false">SPLIT: OFF</button>
+                        <button id="demo-btn" class="tool-button" type="button">DEMO</button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <!-- 2. Limited Palette Presets -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Limited Palette Preset</span>
+                        <strong id="preset-count-tag">4 TUBES</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Limited Palette Presets">
+                        <button class="tool-button preset-btn is-active" data-preset="zorn" type="button">ZORN (4)</button>
+                        <button class="tool-button preset-btn" data-preset="zorn-blue" type="button">ZORN + BLUE (5)</button>
+                        <button class="tool-button preset-btn" data-preset="apelles" type="button">APELLES (4)</button>
+                        <button class="tool-button preset-btn" data-preset="primary" type="button">PRIMARY TRIO (4)</button>
+                        <button class="tool-button preset-btn" data-preset="plein-air" type="button">PLEIN AIR (5)</button>
+                        <button class="tool-button preset-btn" data-preset="cmy" type="button">CMY + WHITE (4)</button>
+                        <button class="tool-button preset-btn" data-preset="custom" type="button">CUSTOM (2–6)</button>
+                    </div>
+
+                    <!-- Custom 2-6 Pigment Tube Rack -->
+                    <div id="custom-rack-wrap" hidden>
+                        <div class="section-head" style="margin-bottom:6px;">
+                            <span>Pick 2 to 6 Pigment Tubes</span>
+                            <strong id="custom-count-tag">4 / 6 Selected</strong>
+                        </div>
+                        <div id="tube-rack-grid" class="tube-rack-grid"></div>
+                    </div>
+                </div>
+
+                <!-- 3. Click-to-Inspect Pixel Recipe -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Sampled Pixel Paint Recipe</span>
+                        <strong id="sample-de-tag">Click Photo</strong>
+                    </div>
+                    <div id="sample-card" class="sample-card">
+                        <div class="sample-pair-row">
+                            <div class="sample-swatches" title="Left: Original Photo · Right: Palette Mix">
+                                <span id="sample-orig-sw" style="background-color:#D97B48;"></span>
+                                <span id="sample-sim-sw" style="background-color:#C7754A;"></span>
+                            </div>
+                            <div class="sample-meta">
+                                <span id="sample-title" class="sample-meta-title">Click anywhere on the photo</span>
+                                <span id="sample-sub" class="sample-meta-sub">Inspect the closest 2–3 tube subtractive recipe</span>
+                            </div>
+                        </div>
+                        <div id="sample-recipe-chips" class="recipe-chips"></div>
+                    </div>
+                </div>
+
+                <!-- 4. Gamut Warning & Mapping Controls -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Gamut Warning &amp; Mapping</span>
+                        <button id="gamut-warn-btn" class="tool-button sm" type="button" aria-pressed="false">GAMUT WARNING: OFF</button>
+                    </div>
+
+                    <div class="gamut-stats-row">
+                        <div class="gamut-stat-box">
+                            <span class="gamut-stat-label">In-Gamut Coverage</span>
+                            <span id="stat-ingamut" class="gamut-stat-val">78%</span>
+                        </div>
+                        <div class="gamut-stat-box">
+                            <span class="gamut-stat-label">Avg Shift (ΔE)</span>
+                            <span id="stat-avgde" class="gamut-stat-val">6.4</span>
+                        </div>
+                    </div>
+
+                    <div id="warn-thresh-row" class="slider-row" hidden>
+                        <div class="slider-label-line"><span>Out-of-Gamut Threshold (ΔE)</span><span id="warn-de-val">ΔE &gt; 12</span></div>
+                        <input type="range" id="warn-de-slider" class="slider" min="5" max="28" step="1" value="12" aria-label="Out of gamut Delta-E threshold">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Value Fidelity Priority</span><span id="val-prio-val">High (1.8×)</span></div>
+                        <input type="range" id="val-prio-slider" class="slider" min="1.0" max="3.0" step="0.1" value="1.8" aria-label="Value fidelity priority">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Palette Strength (Original → Simulated)</span><span id="strength-val">100%</span></div>
+                        <input type="range" id="strength-slider" class="slider" min="0" max="100" step="1" value="100" aria-label="Palette projection strength">
+                    </div>
+                </div>
+
+                <!-- 5. Export Simulated Reference -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Reference</span>
+                        <button id="bar-toggle-btn" class="tool-button sm is-active" type="button" aria-pressed="true">PALETTE BAR: ON</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-png-btn" class="tool-button primary" type="button">DOWNLOAD PNG (FULL RES)</button>
+                        <button id="export-jpg-btn" class="tool-button" type="button">JPG (94%)</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Exported</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Limited Palette Photo Simulator – Preview Any Reference in Zorn &amp; Custom Pigment Gamuts</h1>
+            <p>
+                Painting with a <strong>limited palette of 3 to 5 tubes</strong> creates effortless color harmony, cleaner shadow mixtures, and unified atmosphere—but not every photograph translates cleanly into every palette. Upload any portrait, landscape, or still-life photo to project every pixel into the <strong>authentic Kubelka-Munk subtractive mixing gamut</strong> of the <strong>Zorn Palette</strong>, <strong>Apelles Classical</strong>, <strong>Primary Trio</strong>, <strong>Plein Air Earths</strong>, or your own <strong>custom 2–6 pigment tubes</strong>. Toggle the <strong>Gamut Warning</strong> to spot unreachable colors before squeezing out paint, and click anywhere on the image for an instant 2- or 3-tube mixing recipe.
+            </p>
+
+            <h2>Classic Limited Palettes Included</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Palette</th>
+                            <th>Pigment Tubes (CI Codes)</th>
+                            <th>Strengths</th>
+                            <th>Out-of-Gamut Limits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Zorn Palette (4)</strong></td>
+                            <td>Titanium White (<code>PW6</code>), Yellow Ochre (<code>PY43</code>), Cadmium Red (<code>PR108</code>), Ivory Black (<code>PBk9</code>)</td>
+                            <td>Luminous portraits, warm skin tones, subtle olive greens, effortless color harmony</td>
+                            <td>No vivid blues, cyans, bright violets, or electric spring greens</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zorn + Blue (5)</strong></td>
+                            <td>Zorn 4 + French Ultramarine (<code>PB29</code>)</td>
+                            <td>Adds rich atmospheric skies, deep chromatic blacks, and cool portrait shadows</td>
+                            <td>Still softly muted in bright teal/turquoise &amp; neon magenta</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Apelles Classical (4)</strong></td>
+                            <td>Titanium White (<code>PW6</code>), Yellow Ochre (<code>PY43</code>), Venetian Red (<code>PR101</code>), Ivory Black (<code>PBk9</code>)</td>
+                            <td>Ancient Greek &amp; Old Master earthy gravitas with zero harsh chroma spikes</td>
+                            <td>Very narrow warm-earth gamut; bright reds and blues compress cleanly</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primary Trio (4)</strong></td>
+                            <td>Titanium White (<code>PW6</code>), Cadmium Yellow (<code>PY35</code>), Quin. Rose (<code>PV19</code>), Phthalo Blue GS (<code>PB15:3</code>)</td>
+                            <td>Wide, modern mixing range spanning vivid greens, oranges, purples, and deep darks</td>
+                            <td>Requires deliberate neutralizing to avoid overly loud greens</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plein Air Earths (5)</strong></td>
+                            <td>Titanium White (<code>PW6</code>), Raw Sienna (<code>PBr7</code>), Burnt Sienna (<code>PBr7</code>), Ultramarine (<code>PB29</code>), Viridian (<code>PG18</code>)</td>
+                            <td>Naturalistic landscapes, coastal water, sunlit stone, atmospheric mountain grays</td>
+                            <td>Muted warm reds and bright yellow-oranges</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Why Painters Prioritize Value Fidelity Over Hue</h2>
+            <p>
+                When a reference photo contains a bright cerulean sky that your 4-tube Zorn Palette cannot reproduce, the secret to making the painting still look completely convincing is keeping the <strong>value (lightness)</strong> identical while letting Ivory Black + Titanium White stand in as a relative cool blue-gray. Adjust the <strong>Value Fidelity Priority</strong> slider to control how strictly the simulator preserves original lightness (`L*`) when compressing out-of-gamut hues.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>How accurate is the click-to-inspect pigment mix recipe?</h3>
+            <p>
+                Each tube uses a real 7-band spectral Kubelka-Munk reflectance curve and relative tinting strength (for example, Phthalo Blue and Ivory Black carry much higher tinting strength than Yellow Ochre or Titanium White). The displayed percentages give you a reliable studio starting point to fine-tune on your palette.
+            </p>
+
+            <h3>What does "In-Gamut Coverage" mean?</h3>
+            <p>
+                It measures the percentage of pixels in your reference photo that your selected tubes can match within your chosen perceptual <code>ΔE</code> tolerance. If a Zorn Palette drops below 50% coverage on a vibrant garden scene, try switching to <strong>Zorn + Blue (5)</strong> or adding a single accent tube in <strong>Custom (2–6)</strong> mode to see the jump immediately.
+            </p>
+
+            <h2>Explore More Free Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
+                <a href="/tools/underpainting-generator/" class="link-button">Classical Underpainting Planner</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Pigment Brand Converter</a>
+                <a href="/tools/color-matching-game/" class="link-button">Color &amp; Value Game</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           7-Band Kubelka-Munk Subtractive Pigment Mixing Engine
+           Bands: 420nm, 460nm, 500nm, 540nm, 580nm, 620nm, 660nm (D65)
+           ===================================================================== */
+        const WX = [0.0442, 0.1260, 0.0021, 0.1139, 0.3335, 0.2825, 0.0483];
+        const WY = [0.0014, 0.0263, 0.1328, 0.3761, 0.3179, 0.1273, 0.0183];
+        const WZ = [0.2257, 0.7409, 0.1135, 0.0080, 0.0007, 0.0000, 0.0000];
+
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        function rToKS(R) { const r = clamp(R, 0.008, 0.995); return ((1 - r) * (1 - r)) / (2 * r); }
+        function ksToR(ks) { return clamp(1 + ks - Math.sqrt(ks * ks + 2 * ks), 0, 1); }
+
+        function linearToSrgb(c) {
+            const v = clamp(c, 0, 1);
+            return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+        }
+        function srgbToLinear(c) {
+            const v = clamp(c, 0, 1);
+            return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        }
+
+        function spectrumToRgb(spec) {
+            let X = 0, Y = 0, Z = 0;
+            for (let i = 0; i < 7; i++) {
+                X += spec[i] * WX[i];
+                Y += spec[i] * WY[i];
+                Z += spec[i] * WZ[i];
+            }
+            const rLin =  3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z;
+            const gLin = -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z;
+            const bLin =  0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
+            return [
+                Math.round(linearToSrgb(rLin) * 255),
+                Math.round(linearToSrgb(gLin) * 255),
+                Math.round(linearToSrgb(bLin) * 255)
+            ];
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToLab(r255, g255, b255) {
+            const r = srgbToLinear(r255 / 255);
+            const g = srgbToLinear(g255 / 255);
+            const b = srgbToLinear(b255 / 255);
+            const X = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047;
+            const Y = (0.2126729 * r + 0.7151522 * g + 0.0721750 * b) / 1.00000;
+            const Z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + 16 / 116;
+            const fx = f(X), fy = f(Y), fz = f(Z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        function getContrastText(hex) {
+            const c = hex.replace('#', '');
+            const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+            return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.56 ? '#1D1D1F' : '#FFFFFF';
+        }
+
+        /* =====================================================================
+           14 Curated Artist Pigment Tubes (Spectral Reflectance Curves)
+           ===================================================================== */
+        const PIGMENTS = {
+            titWhite:    { name: 'Titanium White',  short: 'Tit. White',  ci: 'PW6',    strength: 0.72, spec: [0.96, 0.96, 0.96, 0.96, 0.96, 0.96, 0.96] },
+            lemonYellow: { name: 'Lemon Yellow',    short: 'Lemon Yel.',  ci: 'PY175',  strength: 0.88, spec: [0.03, 0.04, 0.34, 0.85, 0.95, 0.86, 0.78] },
+            cadYellow:   { name: 'Cadmium Yellow',  short: 'Cad. Yellow', ci: 'PY35',   strength: 0.92, spec: [0.03, 0.03, 0.16, 0.74, 0.94, 0.92, 0.88] },
+            yellowOchre: { name: 'Yellow Ochre',    short: 'Yel. Ochre',  ci: 'PY43',   strength: 0.86, spec: [0.06, 0.08, 0.15, 0.34, 0.56, 0.60, 0.54] },
+            rawSienna:   { name: 'Raw Sienna',      short: 'Raw Sienna',  ci: 'PBr7',   strength: 0.84, spec: [0.05, 0.06, 0.11, 0.26, 0.48, 0.56, 0.52] },
+            burntSienna: { name: 'Burnt Sienna',    short: 'Burnt Sien.', ci: 'PBr7',   strength: 1.05, spec: [0.04, 0.04, 0.05, 0.09, 0.22, 0.44, 0.48] },
+            venetianRed: { name: 'Venetian Red',    short: 'Venetian R.', ci: 'PR101',  strength: 1.15, spec: [0.04, 0.03, 0.04, 0.05, 0.14, 0.42, 0.48] },
+            cadRed:      { name: 'Cadmium Red',     short: 'Cad. Red',    ci: 'PR108',  strength: 1.18, spec: [0.03, 0.02, 0.02, 0.03, 0.14, 0.70, 0.78] },
+            quinRose:    { name: 'Quin. Rose',      short: 'Quin. Rose',  ci: 'PV19',   strength: 1.22, spec: [0.28, 0.20, 0.04, 0.03, 0.08, 0.54, 0.72] },
+            quinMagenta: { name: 'Quin. Magenta',   short: 'Quin. Mag.',  ci: 'PR122',  strength: 1.24, spec: [0.46, 0.34, 0.06, 0.03, 0.08, 0.48, 0.66] },
+            ultramarine: { name: 'Ultramarine Blue',short: 'Ultramarine', ci: 'PB29',   strength: 1.25, spec: [0.72, 0.56, 0.18, 0.04, 0.02, 0.03, 0.12] },
+            phthaloBlue: { name: 'Phthalo Blue GS', short: 'Phthalo B.',  ci: 'PB15:3', strength: 1.38, spec: [0.18, 0.50, 0.58, 0.18, 0.03, 0.02, 0.02] },
+            viridian:    { name: 'Viridian Green',  short: 'Viridian',    ci: 'PG18',   strength: 0.96, spec: [0.08, 0.18, 0.42, 0.38, 0.12, 0.04, 0.04] },
+            ivoryBlack:  { name: 'Ivory Black',     short: 'Ivory Black', ci: 'PBk9',   strength: 1.40, spec: [0.048,0.050,0.046,0.040,0.034,0.032,0.032] }
+        };
+
+        const PIGMENT_ORDER = Object.keys(PIGMENTS);
+        PIGMENT_ORDER.forEach(k => {
+            const p = PIGMENTS[k];
+            p.ks = p.spec.map(rToKS);
+            const rgb = spectrumToRgb(p.spec);
+            p.rgb = rgb;
+            p.hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+        });
+
+        const PRESETS = {
+            zorn:        { name: 'Zorn Palette',      tubes: ['titWhite', 'yellowOchre', 'cadRed', 'ivoryBlack'] },
+            'zorn-blue': { name: 'Zorn + Blue',       tubes: ['titWhite', 'yellowOchre', 'cadRed', 'ultramarine', 'ivoryBlack'] },
+            apelles:     { name: 'Apelles Classical', tubes: ['titWhite', 'yellowOchre', 'venetianRed', 'ivoryBlack'] },
+            primary:     { name: 'Primary Trio',      tubes: ['titWhite', 'cadYellow', 'quinRose', 'phthaloBlue'] },
+            'plein-air': { name: 'Plein Air Earths',  tubes: ['titWhite', 'rawSienna', 'burntSienna', 'ultramarine', 'viridian'] },
+            cmy:         { name: 'CMY + White',       tubes: ['titWhite', 'lemonYellow', 'quinMagenta', 'phthaloBlue'] }
+        };
+
+        /* =====================================================================
+           Subtractive Gamut Sampling & Fast 15x15x15 3D LUT Builder
+           ===================================================================== */
+        const LUT_N = 15; // 15^3 = 3,375 nodes -> builds in ~6ms, silky smooth trilinear interpolation
+        const LUT_STRIDE = LUT_N;
+        const LUT_PLANE = LUT_N * LUT_N;
+
+        // Precompute CIELAB coordinates for all 3,375 sRGB lattice vertices once
+        const LATTICE_LAB = new Float32Array(LUT_N * LUT_N * LUT_N * 3);
+        (function initLatticeLab() {
+            let idx = 0;
+            for (let ri = 0; ri < LUT_N; ri++) {
+                const r = (ri / (LUT_N - 1)) * 255;
+                for (let gi = 0; gi < LUT_N; gi++) {
+                    const g = (gi / (LUT_N - 1)) * 255;
+                    for (let bi = 0; bi < LUT_N; bi++) {
+                        const b = (bi / (LUT_N - 1)) * 255;
+                        const lab = rgbToLab(r, g, b);
+                        LATTICE_LAB[idx++] = lab[0];
+                        LATTICE_LAB[idx++] = lab[1];
+                        LATTICE_LAB[idx++] = lab[2];
+                    }
+                }
+            }
+        })();
+
+        function mixKeysToEntry(keys, weights) {
+            let totalEff = 0;
+            const eff = new Array(keys.length);
+            for (let i = 0; i < keys.length; i++) {
+                eff[i] = weights[i] * PIGMENTS[keys[i]].strength;
+                totalEff += eff[i];
+            }
+            const spec = new Array(7);
+            for (let b = 0; b < 7; b++) {
+                let ks = 0;
+                for (let i = 0; i < keys.length; i++) {
+                    ks += (eff[i] / totalEff) * PIGMENTS[keys[i]].ks[b];
+                }
+                spec[b] = ksToR(ks);
+            }
+            const rgb = spectrumToRgb(spec);
+            const lab = rgbToLab(rgb[0], rgb[1], rgb[2]);
+            return {
+                r: rgb[0], g: rgb[1], b: rgb[2],
+                L: lab[0], a: lab[1], bL: lab[2],
+                keys, weights
+            };
+        }
+
+        function generateGamutSamples(tubeKeys) {
+            const samples = [];
+            const k = tubeKeys.length;
+
+            // 1. Pure tubes
+            for (let i = 0; i < k; i++) {
+                samples.push(mixKeysToEntry([tubeKeys[i]], [1]));
+            }
+
+            // 2. All 2-tube mixtures (nonlinear spacing gives finer control near high-tinting darks)
+            const pairSteps = [0.06, 0.14, 0.24, 0.36, 0.50, 0.64, 0.76, 0.86, 0.94];
+            for (let i = 0; i < k; i++) {
+                for (let j = i + 1; j < k; j++) {
+                    for (let s = 0; s < pairSteps.length; s++) {
+                        const t = pairSteps[s];
+                        samples.push(mixKeysToEntry([tubeKeys[i], tubeKeys[j]], [1 - t, t]));
+                    }
+                }
+            }
+
+            // 3. All 3-tube barycentric interior mixtures (divisor 6 -> 10 clean interior points per triple)
+            if (k >= 3) {
+                const div = k <= 5 ? 6 : 5;
+                for (let i = 0; i < k; i++) {
+                    for (let j = i + 1; j < k; j++) {
+                        for (let m = j + 1; m < k; m++) {
+                            for (let a = 1; a < div - 1; a++) {
+                                for (let b = 1; b < div - a; b++) {
+                                    const c = div - a - b;
+                                    samples.push(mixKeysToEntry(
+                                        [tubeKeys[i], tubeKeys[j], tubeKeys[m]],
+                                        [a / div, b / div, c / div]
+                                    ));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return samples;
+        }
+
+        function buildGamutLut(samples, valueWeight) {
+            const count = LUT_N * LUT_N * LUT_N;
+            const lutRgb = new Float32Array(count * 3);
+            const lutDe = new Float32Array(count);
+
+            const nS = samples.length;
+            const sL = new Float32Array(nS);
+            const sA = new Float32Array(nS);
+            const sB = new Float32Array(nS);
+            const sR = new Float32Array(nS);
+            const sG = new Float32Array(nS);
+            const sBl = new Float32Array(nS);
+            for (let i = 0; i < nS; i++) {
+                sL[i] = samples[i].L; sA[i] = samples[i].a; sB[i] = samples[i].bL;
+                sR[i] = samples[i].r; sG[i] = samples[i].g; sBl[i] = samples[i].b;
+            }
+
+            const wL2 = valueWeight * valueWeight;
+            for (let node = 0; node < count; node++) {
+                const base = node * 3;
+                const L = LATTICE_LAB[base];
+                const a = LATTICE_LAB[base + 1];
+                const b = LATTICE_LAB[base + 2];
+
+                let bestIdx = 0;
+                let bestCost = 1e12;
+                for (let s = 0; s < nS; s++) {
+                    const dL = L - sL[s];
+                    const da = a - sA[s];
+                    const db = b - sB[s];
+                    const cost = wL2 * dL * dL + da * da + db * db;
+                    if (cost < bestCost) {
+                        bestCost = cost;
+                        bestIdx = s;
+                    }
+                }
+                lutRgb[base]     = sR[bestIdx];
+                lutRgb[base + 1] = sG[bestIdx];
+                lutRgb[base + 2] = sBl[bestIdx];
+
+                const eL = L - sL[bestIdx];
+                const eA = a - sA[bestIdx];
+                const eB = b - sB[bestIdx];
+                lutDe[node] = Math.sqrt(eL * eL + eA * eA + eB * eB);
+            }
+            return { lutRgb, lutDe };
+        }
+
+        /* =====================================================================
+           Built-In Vibrant Demo Painting Reference (Shows Full Hue Spectrum)
+           ===================================================================== */
+        function createVibrantDemoPhoto() {
+            const w = 1200, h = 900;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d');
+
+            // Vivid Mediterranean cerulean sky gradient
+            const sky = g.createLinearGradient(0, 0, 0, 460);
+            sky.addColorStop(0, '#1668B8');
+            sky.addColorStop(0.55, '#4AA4DC');
+            sky.addColorStop(1, '#D7EBF2');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, w, 460);
+
+            // Warm sunlit clouds
+            const clouds = [[240, 140, 160, 48], [340, 155, 130, 40], [880, 120, 180, 52], [990, 145, 120, 38]];
+            clouds.forEach(([x, y, rx, ry]) => {
+                const cg = g.createRadialGradient(x - 20, y - 14, 12, x, y, rx);
+                cg.addColorStop(0, '#FFFDF5');
+                cg.addColorStop(0.7, '#F0EAE2');
+                cg.addColorStop(1, 'rgba(220,228,238,0)');
+                g.fillStyle = cg;
+                g.beginPath();
+                g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+                g.fill();
+            });
+
+            // Distant violet-blue mountain range
+            g.fillStyle = '#536298';
+            g.beginPath();
+            g.moveTo(0, 450);
+            g.lineTo(180, 320);
+            g.lineTo(390, 380);
+            g.lineTo(660, 278);
+            g.lineTo(940, 365);
+            g.lineTo(1200, 310);
+            g.lineTo(1200, 465);
+            g.lineTo(0, 465);
+            g.closePath();
+            g.fill();
+
+            // Turquoise sea strip
+            const sea = g.createLinearGradient(0, 445, 0, 575);
+            sea.addColorStop(0, '#1C8EA6');
+            sea.addColorStop(1, '#105A78');
+            g.fillStyle = sea;
+            g.fillRect(0, 445, w, 130);
+
+            // Sunlit golden hills & lush green meadow
+            const hill = g.createLinearGradient(0, 540, 0, h);
+            hill.addColorStop(0, '#7AA832');
+            hill.addColorStop(0.45, '#3E7A2E');
+            hill.addColorStop(1, '#1D421E');
+            g.fillStyle = hill;
+            g.beginPath();
+            g.moveTo(0, 555);
+            g.quadraticCurveTo(360, 495, 760, 560);
+            g.quadraticCurveTo(1000, 595, 1200, 535);
+            g.lineTo(1200, h);
+            g.lineTo(0, h);
+            g.closePath();
+            g.fill();
+
+            // Warm terracotta Mediterranean cottage on left-midground
+            g.fillStyle = '#E8D6B5';
+            g.fillRect(180, 438, 210, 148);
+            g.fillStyle = '#B89E7A';
+            g.fillRect(342, 438, 48, 148); // shadow wall
+            // Terracotta roof
+            g.fillStyle = '#C95432';
+            g.beginPath();
+            g.moveTo(162, 444);
+            g.lineTo(286, 372);
+            g.lineTo(408, 444);
+            g.closePath();
+            g.fill();
+            // Cobalt shutters & doorway
+            g.fillStyle = '#1E5AA8';
+            g.fillRect(214, 476, 38, 46);
+            g.fillRect(284, 476, 38, 46);
+            g.fillStyle = '#38221A';
+            g.fillRect(250, 520, 34, 66);
+
+            // Sunlit golden ochre path
+            g.fillStyle = '#DFB664';
+            g.beginPath();
+            g.moveTo(260, 586);
+            g.quadraticCurveTo(420, 680, 540, h);
+            g.lineTo(220, h);
+            g.quadraticCurveTo(240, 710, 250, 586);
+            g.closePath();
+            g.fill();
+
+            // Vibrant foreground wildflowers (Crimson poppies, Magenta blooms, Lemon marigolds, Violet lavender)
+            const flowers = [
+                [660, 710, 26, '#E22424'], [735, 745, 30, '#D91C2A'], [815, 690, 22, '#EC3B28'],
+                [905, 760, 28, '#E02030'], [600, 785, 24, '#F03028'], [1040, 725, 26, '#D61E2E'],
+                [775, 810, 25, '#D42288'], [870, 825, 24, '#C81E7E'], [985, 805, 27, '#E02C92'],
+                [530, 735, 22, '#F7DA1A'], [695, 660, 20, '#F5C400'], [955, 685, 22, '#FBE22A'],
+                [1095, 795, 24, '#7B34C8'], [1140, 750, 22, '#6A2CC0'], [125, 740, 26, '#E62A24'],
+                [85, 800, 24, '#F7D818'], [165, 825, 22, '#D8268C']
+            ];
+            flowers.forEach(([x, y, r, col]) => {
+                g.fillStyle = col;
+                g.beginPath();
+                g.arc(x, y, r, 0, Math.PI * 2);
+                g.fill();
+                g.fillStyle = '#2B1810';
+                g.beginPath();
+                g.arc(x, y, r * 0.28, 0, Math.PI * 2);
+                g.fill();
+            });
+
+            // Ceramic cyan-glazed pitcher in right-foreground to test turquoise gamut limits
+            const pGrad = g.createRadialGradient(975, 590, 12, 995, 620, 78);
+            pGrad.addColorStop(0, '#7CE8E8');
+            pGrad.addColorStop(0.45, '#18A8B8');
+            pGrad.addColorStop(0.85, '#0D5262');
+            pGrad.addColorStop(1, '#08323D');
+            g.fillStyle = pGrad;
+            g.beginPath();
+            g.ellipse(995, 620, 52, 66, 0, 0, Math.PI * 2);
+            g.fill();
+
+            return c;
+        }
+
+        /* =====================================================================
+           Apply 3D LUT with Trilinear Interpolation to Any Canvas
+           ===================================================================== */
+        function applyLutToCanvas(sourceCanvas, lutObj, strength, showWarn, warnThresh) {
+            const w = sourceCanvas.width;
+            const h = sourceCanvas.height;
+            const out = document.createElement('canvas');
+            out.width = w; out.height = h;
+            const octx = out.getContext('2d', { willReadFrequently: true });
+            octx.drawImage(sourceCanvas, 0, 0);
+
+            const imgData = octx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            const lutRgb = lutObj.lutRgb;
+            const lutDe = lutObj.lutDe;
+            const scale = (LUT_N - 1) / 255;
+            const alpha = strength / 100;
+            const invAlpha = 1 - alpha;
+
+            let inGamutCount = 0;
+            let totalDe = 0;
+            const totalPx = w * h;
+
+            for (let idx = 0, p = 0; idx < totalPx; idx++, p += 4) {
+                const r0 = d[p], g0 = d[p + 1], b0 = d[p + 2];
+
+                const rf = r0 * scale;
+                const gf = g0 * scale;
+                const bf = b0 * scale;
+
+                const rLo = rf | 0; const rHi = rLo < LUT_N - 1 ? rLo + 1 : rLo; const rt = rf - rLo;
+                const gLo = gf | 0; const gHi = gLo < LUT_N - 1 ? gLo + 1 : gLo; const gt = gf - gLo;
+                const bLo = bf | 0; const bHi = bLo < LUT_N - 1 ? bLo + 1 : bLo; const bt = bf - bLo;
+
+                const i000 = rLo * LUT_PLANE + gLo * LUT_STRIDE + bLo;
+                const i001 = rLo * LUT_PLANE + gLo * LUT_STRIDE + bHi;
+                const i010 = rLo * LUT_PLANE + gHi * LUT_STRIDE + bLo;
+                const i011 = rLo * LUT_PLANE + gHi * LUT_STRIDE + bHi;
+                const i100 = rHi * LUT_PLANE + gLo * LUT_STRIDE + bLo;
+                const i101 = rHi * LUT_PLANE + gLo * LUT_STRIDE + bHi;
+                const i110 = rHi * LUT_PLANE + gHi * LUT_STRIDE + bLo;
+                const i111 = rHi * LUT_PLANE + gHi * LUT_STRIDE + bHi;
+
+                const w000 = (1 - rt) * (1 - gt) * (1 - bt);
+                const w001 = (1 - rt) * (1 - gt) * bt;
+                const w010 = (1 - rt) * gt * (1 - bt);
+                const w011 = (1 - rt) * gt * bt;
+                const w100 = rt * (1 - gt) * (1 - bt);
+                const w101 = rt * (1 - gt) * bt;
+                const w110 = rt * gt * (1 - bt);
+                const w111 = rt * gt * bt;
+
+                const de = lutDe[i000]*w000 + lutDe[i001]*w001 + lutDe[i010]*w010 + lutDe[i011]*w011
+                         + lutDe[i100]*w100 + lutDe[i101]*w101 + lutDe[i110]*w110 + lutDe[i111]*w111;
+
+                totalDe += de;
+                const isInGamut = de <= warnThresh;
+                if (isInGamut) inGamutCount++;
+
+                if (showWarn && !isInGamut) {
+                    // Crisp diagonal warning hatch over unreachable out-of-gamut regions
+                    const x = idx % w;
+                    const y = (idx / w) | 0;
+                    const stripe = ((x + y) & 7) < 3;
+                    if (stripe) {
+                        d[p] = 255; d[p + 1] = 28; d[p + 2] = 148;
+                    } else {
+                        d[p] = Math.round(r0 * 0.45 + 140);
+                        d[p + 1] = Math.round(g0 * 0.25);
+                        d[p + 2] = Math.round(b0 * 0.45 + 85);
+                    }
+                    d[p + 3] = 255;
+                    continue;
+                }
+
+                const c000 = i000 * 3, c001 = i001 * 3, c010 = i010 * 3, c011 = i011 * 3;
+                const c100 = i100 * 3, c101 = i101 * 3, c110 = i110 * 3, c111 = i111 * 3;
+
+                const simR = lutRgb[c000]*w000 + lutRgb[c001]*w001 + lutRgb[c010]*w010 + lutRgb[c011]*w011
+                           + lutRgb[c100]*w100 + lutRgb[c101]*w101 + lutRgb[c110]*w110 + lutRgb[c111]*w111;
+                const simG = lutRgb[c000+1]*w000 + lutRgb[c001+1]*w001 + lutRgb[c010+1]*w010 + lutRgb[c011+1]*w011
+                           + lutRgb[c100+1]*w100 + lutRgb[c101+1]*w101 + lutRgb[c110+1]*w110 + lutRgb[c111+1]*w111;
+                const simB = lutRgb[c000+2]*w000 + lutRgb[c001+2]*w001 + lutRgb[c010+2]*w010 + lutRgb[c011+2]*w011
+                           + lutRgb[c100+2]*w100 + lutRgb[c101+2]*w101 + lutRgb[c110+2]*w110 + lutRgb[c111+2]*w111;
+
+                d[p]     = clamp(Math.round(r0 * invAlpha + simR * alpha), 0, 255);
+                d[p + 1] = clamp(Math.round(g0 * invAlpha + simG * alpha), 0, 255);
+                d[p + 2] = clamp(Math.round(b0 * invAlpha + simB * alpha), 0, 255);
+                d[p + 3] = 255;
+            }
+
+            octx.putImageData(imgData, 0, 0);
+            return {
+                canvas: out,
+                inGamutPct: Math.round((inGamutCount / totalPx) * 100),
+                avgDe: totalDe / totalPx
+            };
+        }
+
+        function buildScaledCanvas(imgOrCanvas, maxEdge) {
+            const sw = imgOrCanvas.naturalWidth || imgOrCanvas.width;
+            const sh = imgOrCanvas.naturalHeight || imgOrCanvas.height;
+            let dw = sw, dh = sh;
+            if (Math.max(sw, sh) > maxEdge) {
+                const s = maxEdge / Math.max(sw, sh);
+                dw = Math.max(1, Math.round(sw * s));
+                dh = Math.max(1, Math.round(sh * s));
+            }
+            const c = document.createElement('canvas');
+            c.width = dw; c.height = dh;
+            c.getContext('2d').drawImage(imgOrCanvas, 0, 0, dw, dh);
+            return c;
+        }
+
+        /* =====================================================================
+           State
+           ===================================================================== */
+        const state = {
+            preset: 'zorn',
+            customTubes: ['titWhite', 'yellowOchre', 'cadRed', 'ultramarine'],
+            valuePriority: 1.8,
+            strength: 100,
+            gamutWarning: false,
+            warnThresh: 12,
+            splitCompare: false,
+            splitPos: 0.5,
+            peekOriginal: false,
+            includePaletteBar: true,
+            sourceName: 'Mediterranean Demo Scene',
+            fullSourceCanvas: null,
+            workSourceCanvas: null,
+            workSourceCtx: null,
+            workResultCanvas: null,
+            inGamutPct: 100,
+            avgDe: 0,
+            gamutSamples: [],
+            lutObj: null,
+            sampleNorm: null // { nx, ny }
+        };
+
+        function getActiveTubes() {
+            if (state.preset === 'custom') return state.customTubes;
+            return PRESETS[state.preset].tubes;
+        }
+
+        function getActivePaletteName() {
+            if (state.preset === 'custom') return `Custom Palette (${state.customTubes.length})`;
+            return PRESETS[state.preset].name;
+        }
+
+        /* === DOM References === */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const canvasStageInner = document.getElementById('canvas-stage-inner');
+        const canvasWrapper = document.getElementById('canvas-wrapper');
+        const previewCanvas = document.getElementById('preview-canvas');
+        const pctx = previewCanvas.getContext('2d');
+        const leftBadge = document.getElementById('left-badge');
+        const rightBadge = document.getElementById('right-badge');
+        const gamutCornerBadge = document.getElementById('gamut-corner-badge');
+        const samplePin = document.getElementById('sample-pin');
+        const splitLine = document.getElementById('split-line');
+        const paletteStripBar = document.getElementById('palette-strip-bar');
+        const dropOverlay = document.getElementById('drop-overlay');
+        const footerReadout = document.getElementById('footer-readout');
+
+        const sourceDimTag = document.getElementById('source-dim-tag');
+        const splitBtn = document.getElementById('split-btn');
+        const fileInput = document.getElementById('file-input');
+
+        const presetCountTag = document.getElementById('preset-count-tag');
+        const customRackWrap = document.getElementById('custom-rack-wrap');
+        const customCountTag = document.getElementById('custom-count-tag');
+        const tubeRackGrid = document.getElementById('tube-rack-grid');
+
+        const sampleDeTag = document.getElementById('sample-de-tag');
+        const sampleOrigSw = document.getElementById('sample-orig-sw');
+        const sampleSimSw = document.getElementById('sample-sim-sw');
+        const sampleTitle = document.getElementById('sample-title');
+        const sampleSub = document.getElementById('sample-sub');
+        const sampleRecipeChips = document.getElementById('sample-recipe-chips');
+
+        const gamutWarnBtn = document.getElementById('gamut-warn-btn');
+        const statInGamut = document.getElementById('stat-ingamut');
+        const statAvgDe = document.getElementById('stat-avgde');
+        const warnThreshRow = document.getElementById('warn-thresh-row');
+        const warnDeSlider = document.getElementById('warn-de-slider');
+        const warnDeVal = document.getElementById('warn-de-val');
+        const valPrioSlider = document.getElementById('val-prio-slider');
+        const valPrioVal = document.getElementById('val-prio-val');
+        const strengthSlider = document.getElementById('strength-slider');
+        const strengthVal = document.getElementById('strength-val');
+        const barToggleBtn = document.getElementById('bar-toggle-btn');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        /* =====================================================================
+           Rebuild LUT, Reprocess Preview & Sample Pixel Recipe
+           ===================================================================== */
+        function rebuildPaletteAndRender() {
+            const tubes = getActiveTubes();
+            state.gamutSamples = generateGamutSamples(tubes);
+            state.lutObj = buildGamutLut(state.gamutSamples, state.valuePriority);
+            reprocessPreview();
+        }
+
+        function reprocessPreview() {
+            if (!state.workSourceCanvas || !state.lutObj) return;
+            const res = applyLutToCanvas(
+                state.workSourceCanvas,
+                state.lutObj,
+                state.strength,
+                state.gamutWarning,
+                state.warnThresh
+            );
+            state.workResultCanvas = res.canvas;
+            state.inGamutPct = res.inGamutPct;
+            state.avgDe = res.avgDe;
+
+            renderPaletteStrip();
+            renderInspector();
+            if (state.sampleNorm) inspectNormalizedPoint(state.sampleNorm.nx, state.sampleNorm.ny);
+            drawStage();
+        }
+
+        function inspectNormalizedPoint(nx, ny) {
+            if (!state.workSourceCanvas || !state.gamutSamples.length) return;
+            const x = clamp(Math.floor(nx * state.workSourceCanvas.width), 0, state.workSourceCanvas.width - 1);
+            const y = clamp(Math.floor(ny * state.workSourceCanvas.height), 0, state.workSourceCanvas.height - 1);
+            const px = state.workSourceCtx.getImageData(x, y, 1, 1).data;
+            const r = px[0], g = px[1], b = px[2];
+            const origHex = rgbToHex(r, g, b);
+            const lab = rgbToLab(r, g, b);
+
+            const wL2 = state.valuePriority * state.valuePriority;
+            let best = state.gamutSamples[0];
+            let bestCost = 1e12;
+            for (let i = 0; i < state.gamutSamples.length; i++) {
+                const s = state.gamutSamples[i];
+                const dL = lab[0] - s.L;
+                const da = lab[1] - s.a;
+                const db = lab[2] - s.bL;
+                const cost = wL2 * dL * dL + da * da + db * db;
+                if (cost < bestCost) { bestCost = cost; best = s; }
+            }
+
+            const simHex = rgbToHex(best.r, best.g, best.b);
+            const de = Math.hypot(lab[0] - best.L, lab[1] - best.a, lab[2] - best.bL);
+
+            sampleOrigSw.style.backgroundColor = origHex;
+            sampleSimSw.style.backgroundColor = simHex;
+            sampleDeTag.textContent = `ΔE ${de.toFixed(1)}`;
+            sampleTitle.textContent = de <= state.warnThresh ? 'In-Gamut Match' : 'Out-of-Gamut (Compressed)';
+            sampleSub.textContent = `Original ${origHex} → Mix ${simHex}`;
+
+            // Sort pigment components descending by weight
+            const parts = best.keys.map((k, i) => ({ k, pct: Math.round(best.weights[i] * 100) }))
+                .filter(item => item.pct > 0)
+                .sort((a, b) => b.pct - a.pct);
+
+            sampleRecipeChips.innerHTML = '';
+            parts.forEach(pt => {
+                const p = PIGMENTS[pt.k];
+                const el = document.createElement('span');
+                el.className = 'recipe-chip';
+                el.innerHTML = `<span class="recipe-dot" style="background-color:${p.hex};"></span>${p.short} ${pt.pct}%`;
+                sampleRecipeChips.appendChild(el);
+            });
+        }
+
+        function setSourceImage(imgOrCanvas, label) {
+            state.sourceName = label || 'Reference Photo';
+            state.fullSourceCanvas = buildScaledCanvas(imgOrCanvas, 3200);
+            state.workSourceCanvas = buildScaledCanvas(state.fullSourceCanvas, 960);
+            state.workSourceCtx = state.workSourceCanvas.getContext('2d', { willReadFrequently: true });
+            state.sampleNorm = { nx: 0.28, ny: 0.48 }; // Default sample on sunlit cottage / center-left
+            reprocessPreview();
+        }
+
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                setSourceImage(img, file.name || 'Uploaded Photo');
+                showToast(`Loaded ${img.naturalWidth}×${img.naturalHeight} reference`);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not read image file');
+            };
+            img.src = url;
+        }
+
+        /* =====================================================================
+           Live Stage Renderer
+           ===================================================================== */
+        let stageDispW = 500, stageDispH = 400;
+
+        function drawStage() {
+            if (!state.workSourceCanvas || !state.workResultCanvas) return;
+
+            const innerRect = canvasStageInner.getBoundingClientRect();
+            const availW = Math.max(180, Math.floor(innerRect.width));
+            const availH = Math.max(140, Math.floor(innerRect.height));
+            const aspect = state.workSourceCanvas.width / state.workSourceCanvas.height;
+
+            if (availW / availH > aspect) {
+                stageDispH = availH;
+                stageDispW = Math.floor(availH * aspect);
+            } else {
+                stageDispW = availW;
+                stageDispH = Math.floor(availW / aspect);
+            }
+
+            canvasWrapper.style.width = stageDispW + 'px';
+            canvasWrapper.style.height = stageDispH + 'px';
+            paletteStripBar.style.maxWidth = Math.min(availW, Math.max(stageDispW, 340)) + 'px';
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            previewCanvas.width = Math.max(2, Math.round(stageDispW * dpr));
+            previewCanvas.height = Math.max(2, Math.round(stageDispH * dpr));
+            pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (state.sampleNorm) {
+                samplePin.hidden = false;
+                samplePin.style.left = (state.sampleNorm.nx * stageDispW) + 'px';
+                samplePin.style.top = (state.sampleNorm.ny * stageDispH) + 'px';
+            } else {
+                samplePin.hidden = true;
+            }
+
+            if (state.peekOriginal) {
+                pctx.drawImage(state.workSourceCanvas, 0, 0, stageDispW, stageDispH);
+                leftBadge.textContent = 'ORIGINAL PHOTO (PEEK)';
+                rightBadge.hidden = true;
+                splitLine.hidden = true;
+                return;
+            }
+
+            const tubes = getActiveTubes();
+            leftBadge.textContent = `${getActivePaletteName().toUpperCase()} · ${tubes.length} TUBES`;
+            gamutCornerBadge.textContent = `IN-GAMUT: ${state.inGamutPct}%`;
+
+            if (state.splitCompare) {
+                const cutX = Math.round(stageDispW * state.splitPos);
+                pctx.save();
+                pctx.beginPath();
+                pctx.rect(0, 0, cutX, stageDispH);
+                pctx.clip();
+                pctx.drawImage(state.workResultCanvas, 0, 0, stageDispW, stageDispH);
+                pctx.restore();
+
+                pctx.save();
+                pctx.beginPath();
+                pctx.rect(cutX, 0, stageDispW - cutX, stageDispH);
+                pctx.clip();
+                pctx.drawImage(state.workSourceCanvas, 0, 0, stageDispW, stageDispH);
+                pctx.restore();
+
+                splitLine.hidden = false;
+                splitLine.style.left = (cutX - 1) + 'px';
+                rightBadge.hidden = false;
+            } else {
+                pctx.drawImage(state.workResultCanvas, 0, 0, stageDispW, stageDispH);
+                splitLine.hidden = true;
+                rightBadge.hidden = true;
+            }
+        }
+
+        function renderPaletteStrip() {
+            const tubes = getActiveTubes();
+            paletteStripBar.innerHTML = '';
+            tubes.forEach(k => {
+                const p = PIGMENTS[k];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tube-chip';
+                btn.style.backgroundColor = p.hex;
+                btn.style.color = getContrastText(p.hex);
+                btn.title = `Copy ${p.name} (${p.ci}) ${p.hex}`;
+                btn.innerHTML = `
+                    <span class="tube-chip-name">${p.short}</span>
+                    <span class="tube-chip-ci">${p.ci}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(`${p.name} (${p.ci}) ${p.hex}`)
+                        .then(() => showToast(`Copied ${p.name} (${p.ci})`))
+                        .catch(() => showToast(`${p.name} · ${p.ci}`));
+                });
+                paletteStripBar.appendChild(btn);
+            });
+        }
+
+        function renderCustomRack() {
+            tubeRackGrid.innerHTML = '';
+            PIGMENT_ORDER.forEach(k => {
+                const p = PIGMENTS[k];
+                const selected = state.customTubes.includes(k);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tube-toggle' + (selected ? ' is-selected' : '');
+                btn.innerHTML = `
+                    <span class="tube-toggle-dot" style="background-color:${p.hex};"></span>
+                    <span class="tube-toggle-name">${p.short}</span>
+                    <span class="tube-toggle-ci">${p.ci}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    const idx = state.customTubes.indexOf(k);
+                    if (idx >= 0) {
+                        if (state.customTubes.length <= 2) {
+                            showToast('Select at least 2 pigment tubes');
+                            return;
+                        }
+                        state.customTubes.splice(idx, 1);
+                    } else {
+                        if (state.customTubes.length >= 6) {
+                            showToast('Maximum 6 pigment tubes in Custom mode');
+                            return;
+                        }
+                        state.customTubes.push(k);
+                    }
+                    rebuildPaletteAndRender();
+                });
+                tubeRackGrid.appendChild(btn);
+            });
+        }
+
+        function renderInspector() {
+            const tubes = getActiveTubes();
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('is-active', b.dataset.preset === state.preset));
+            presetCountTag.textContent = `${tubes.length} TUBES`;
+
+            customRackWrap.hidden = state.preset !== 'custom';
+            if (state.preset === 'custom') {
+                customCountTag.textContent = `${state.customTubes.length} / 6 Selected`;
+                renderCustomRack();
+            }
+
+            splitBtn.textContent = state.splitCompare ? 'SPLIT: ON' : 'SPLIT: OFF';
+            splitBtn.classList.toggle('is-active', state.splitCompare);
+            splitBtn.setAttribute('aria-pressed', String(state.splitCompare));
+
+            gamutWarnBtn.textContent = state.gamutWarning ? 'GAMUT WARNING: ON' : 'GAMUT WARNING: OFF';
+            gamutWarnBtn.classList.toggle('is-active', state.gamutWarning);
+            gamutWarnBtn.setAttribute('aria-pressed', String(state.gamutWarning));
+            warnThreshRow.hidden = !state.gamutWarning;
+
+            statInGamut.textContent = state.inGamutPct + '%';
+            statAvgDe.textContent = state.avgDe.toFixed(1);
+
+            warnDeSlider.value = state.warnThresh;
+            warnDeVal.textContent = `ΔE > ${state.warnThresh}`;
+            valPrioSlider.value = state.valuePriority.toFixed(1);
+            valPrioVal.textContent = state.valuePriority >= 2.2 ? `Strict (${state.valuePriority.toFixed(1)}×)`
+                : (state.valuePriority >= 1.5 ? `High (${state.valuePriority.toFixed(1)}×)` : `Balanced (${state.valuePriority.toFixed(1)}×)`);
+            strengthSlider.value = state.strength;
+            strengthVal.textContent = state.strength + '%';
+
+            barToggleBtn.textContent = state.includePaletteBar ? 'PALETTE BAR: ON' : 'PALETTE BAR: OFF';
+            barToggleBtn.classList.toggle('is-active', state.includePaletteBar);
+            barToggleBtn.setAttribute('aria-pressed', String(state.includePaletteBar));
+
+            if (state.fullSourceCanvas) {
+                const fw = state.fullSourceCanvas.width;
+                const fh = state.fullSourceCanvas.height;
+                sourceDimTag.textContent = `${fw} × ${fh}`;
+                footerReadout.innerHTML = `<strong>${fw} × ${fh} px</strong> · ${getActivePaletteName()} · ${tubes.length} Tubes`;
+            }
+        }
+
+        /* =====================================================================
+           Full-Resolution Export Renderer
+           ===================================================================== */
+        function renderFullResExportCanvas() {
+            const res = applyLutToCanvas(
+                state.fullSourceCanvas,
+                state.lutObj,
+                state.strength,
+                state.gamutWarning,
+                state.warnThresh
+            );
+            const sim = res.canvas;
+            if (!state.includePaletteBar) return sim;
+
+            const tubes = getActiveTubes();
+            const barH = Math.max(66, Math.round(Math.min(sim.width, sim.height) * 0.1));
+            const out = document.createElement('canvas');
+            out.width = sim.width;
+            out.height = sim.height + barH;
+            const ectx = out.getContext('2d');
+            ectx.drawImage(sim, 0, 0);
+
+            const swW = out.width / tubes.length;
+            const fontSize = Math.max(12, Math.round(barH * 0.24));
+            ectx.textAlign = 'center';
+            ectx.textBaseline = 'middle';
+
+            tubes.forEach((k, i) => {
+                const p = PIGMENTS[k];
+                const x = Math.round(i * swW);
+                const w = Math.ceil(swW);
+                ectx.fillStyle = p.hex;
+                ectx.fillRect(x, sim.height, w, barH);
+                ectx.fillStyle = getContrastText(p.hex);
+                ectx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
+                ectx.fillText(p.name.toUpperCase(), x + w / 2, sim.height + barH * 0.38);
+                ectx.font = `500 ${Math.round(fontSize * 0.84)}px Inter, -apple-system, sans-serif`;
+                ectx.fillText(`${p.ci} · ${p.hex}`, x + w / 2, sim.height + barH * 0.68);
+            });
+            return out;
+        }
+
+        function triggerExport(mime, ext, quality) {
+            showToast('Rendering full-resolution palette simulation...');
+            setTimeout(() => {
+                const cvs = renderFullResExportCanvas();
+                const filename = `colorwheel-limited-palette-${state.preset}.${ext}`;
+                cvs.toBlob(blob => {
+                    if (!blob) { showToast('Export failed'); return; }
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showToast(`Downloaded ${ext.toUpperCase()} (${cvs.width}×${cvs.height})`);
+                }, mime, quality);
+            }, 25);
+        }
+
+        /* =====================================================================
+           Canvas Interaction: Click to Inspect Recipe & Drag Split Curtain
+           ===================================================================== */
+        let draggingSplit = false;
+
+        function updateSplitFromClientX(clientX) {
+            const rect = canvasWrapper.getBoundingClientRect();
+            state.splitPos = clamp((clientX - rect.left) / rect.width, 0.04, 0.96);
+            drawStage();
+        }
+
+        splitLine.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            draggingSplit = true;
+            splitLine.setPointerCapture(e.pointerId);
+        });
+        splitLine.addEventListener('pointermove', (e) => {
+            if (!draggingSplit) return;
+            updateSplitFromClientX(e.clientX);
+        });
+        splitLine.addEventListener('pointerup', (e) => {
+            draggingSplit = false;
+            try { splitLine.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+        splitLine.addEventListener('pointercancel', () => { draggingSplit = false; });
+
+        previewCanvas.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
+            const rect = previewCanvas.getBoundingClientRect();
+            const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+            const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+            state.sampleNorm = { nx, ny };
+            inspectNormalizedPoint(nx, ny);
+            drawStage();
+        });
+
+        /* =====================================================================
+           Controls, Drag/Drop, Paste & Shortcuts
+           ===================================================================== */
+        document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('demo-btn').addEventListener('click', () => {
+            setSourceImage(createVibrantDemoPhoto(), 'Mediterranean Demo Scene');
+            showToast('Loaded vibrant demo reference');
+        });
+
+        splitBtn.addEventListener('click', () => {
+            state.splitCompare = !state.splitCompare;
+            drawStage();
+            renderInspector();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.preset;
+                if (key === 'custom' && state.preset !== 'custom') {
+                    // Seed custom rack from currently active preset so tweaking is seamless
+                    state.customTubes = [...PRESETS[state.preset].tubes];
+                }
+                state.preset = key;
+                rebuildPaletteAndRender();
+            });
+        });
+
+        gamutWarnBtn.addEventListener('click', () => {
+            state.gamutWarning = !state.gamutWarning;
+            reprocessPreview();
+        });
+
+        let lutTimer = null;
+        valPrioSlider.addEventListener('input', () => {
+            state.valuePriority = parseFloat(valPrioSlider.value);
+            renderInspector();
+            clearTimeout(lutTimer);
+            lutTimer = setTimeout(() => {
+                state.lutObj = buildGamutLut(state.gamutSamples, state.valuePriority);
+                reprocessPreview();
+            }, 35);
+        });
+
+        let rafPrev = false;
+        function schedulePreview() {
+            if (rafPrev) return;
+            rafPrev = true;
+            requestAnimationFrame(() => {
+                rafPrev = false;
+                reprocessPreview();
+            });
+        }
+
+        warnDeSlider.addEventListener('input', () => {
+            state.warnThresh = parseInt(warnDeSlider.value, 10);
+            warnDeVal.textContent = `ΔE > ${state.warnThresh}`;
+            schedulePreview();
+        });
+
+        strengthSlider.addEventListener('input', () => {
+            state.strength = parseInt(strengthSlider.value, 10);
+            strengthVal.textContent = state.strength + '%';
+            schedulePreview();
+        });
+
+        barToggleBtn.addEventListener('click', () => {
+            state.includePaletteBar = !state.includePaletteBar;
+            renderInspector();
+        });
+
+        document.getElementById('export-png-btn').addEventListener('click', () => triggerExport('image/png', 'png', 1));
+        document.getElementById('export-jpg-btn').addEventListener('click', () => triggerExport('image/jpeg', 'jpg', 0.94));
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            const cvs = renderFullResExportCanvas();
+            cvs.toBlob(async (blob) => {
+                if (!blob) { showToast('Copy failed'); return; }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast('Copied simulated painting PNG to clipboard');
+                    } else {
+                        showToast('Clipboard copy unavailable — use Download PNG');
+                    }
+                } catch (err) {
+                    showToast('Clipboard blocked — use Download PNG');
+                }
+            }, 'image/png');
+        });
+
+        stageArea.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.hidden = false; });
+        stageArea.addEventListener('dragleave', (e) => { if (!stageArea.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stageArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.hidden = true;
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const f = items[i].getAsFile();
+                    if (f) { e.preventDefault(); loadFile(f); return; }
+                }
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.code === 'Space' && !e.repeat) {
+                e.preventDefault();
+                state.peekOriginal = true;
+                drawStage();
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space' && state.peekOriginal) {
+                state.peekOriginal = false;
+                drawStage();
+            }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => drawStage()).observe(canvasStageInner);
+        }
+        window.addEventListener('resize', drawStage);
+
+        // Initialize LUT + Vibrant Demo Reference
+        state.gamutSamples = generateGamutSamples(getActiveTubes());
+        state.lutObj = buildGamutLut(state.gamutSamples, state.valuePriority);
+        setSourceImage(createVibrantDemoPhoto(), 'Mediterranean Demo Scene');
+    })();
+    </script>
+</body>
+</html>
