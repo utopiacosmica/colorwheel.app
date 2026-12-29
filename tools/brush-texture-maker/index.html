@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Procreate &amp; Photoshop Brush Stamp &amp; Seamless Paper Grain Maker</title>
+    <meta name="description" content="Create custom digital brush tip stamps and 100% seamless paper or canvas grain textures in your browser. Generate Flat Bristle, Filbert Rake, Dry Charcoal, Sponge, Cold-Press Watercolor, and Linen Canvas textures—or clean photos of real brushstrokes—test strokes live, and export 2048px PNGs formatted for Procreate, Photoshop, Krita, and Clip Studio Paint.">
+    <link rel="canonical" href="https://colorwheel.app/tools/brush-texture-maker/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/brush-texture-maker/">
+    <meta property="og:title" content="Digital Brush Tip Stamp &amp; Seamless Paper Grain Maker">
+    <meta property="og:description" content="Generate painterly brush stamps and 100% tileable watercolor paper &amp; linen canvas grain textures for Procreate, Photoshop, Krita, and Clip Studio Paint—with a live stroke test pad.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Brush Stamp &amp; Seamless Paper Texture Maker for Digital Painters">
+    <meta name="twitter:description" content="Procedural bristle, charcoal, and sponge brush tips plus seamless cold-press paper and linen canvas grain up to 2048px PNG.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Digital Brush Tip Stamp & Seamless Paper Grain Maker",
+          "url": "https://colorwheel.app/tools/brush-texture-maker/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free in-browser digital brush shape stamp and seamless paper grain generator for Procreate, Photoshop, Krita, Affinity, and Clip Studio Paint. Includes 6 procedural brush tips (Flat Bristle, Filbert Rake, Dry Charcoal, Chalk Sponge, Ink Splatter, Stipple Cluster), real brushstroke photo cleaning, an interactive live stroke tester pad, 6 mathematically seamless paper and canvas grain textures with 3x3 seam inspection, and up to 2048px PNG export in Procreate White-on-Black, Photoshop Black-on-White, or Transparent Alpha formats."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Brush Stamp & Seamless Grain Maker",
+              "item": "https://colorwheel.app/tools/brush-texture-maker/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why does Procreate need White-on-Black brush stamps while Photoshop uses Black-on-White?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Procreate's Brush Studio reads white pixels as opaque paint and black pixels as transparent inside Shape Source and Grain Source slots. Photoshop's Define Brush Preset does the exact opposite—black pixels become paint and white becomes transparent. Use the Polarity toggle to export the exact format your app expects without inverting manually."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I turn a real painted brushstroke photo into a digital brush stamp?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Paint a dark ink, acrylic, or charcoal dab on white paper, take a photo, and drop it onto the Brush Shape stage. The cleaner automatically converts it to high-contrast luminance, knocks out the paper background with the Threshold slider, softens outer borders with Edge Vignette so no hard square box shows, and exports a clean 2048x2048 PNG."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are the generated paper and canvas textures truly seamless?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every grain generator uses integer-frequency periodic noise and trigonometric weave harmonics wrapped modulo the tile period, ensuring zero edge discontinuities. Switch to 3x3 SEAM preview with Seam Guides off to inspect tiling before downloading."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What resolution should I export for Procreate and Photoshop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Export at 2048px (2048×2048) for Procreate Brush Studio and large print-resolution Photoshop brushes, or 1024px for lightweight sketching brushes and Krita grain patterns."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Button Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Brush Stamp + Live Stroke Pad / Seamless Grain Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .stage-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stage-right-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            padding: 16px 18px;
+            gap: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Dual-Pane Stage for Brush Mode (Stamp + Live Stroke Pad) */
+        .brush-dual-grid {
+            flex: 1 1 0%;
+            min-height: 0;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 14px;
+        }
+
+        .stage-card {
+            min-height: 0;
+            min-width: 0;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .stage-card-head {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .stage-card-head strong {
+            color: var(--color-text);
+        }
+
+        .stage-card-body {
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            position: relative;
+            overflow: hidden;
+            background-color: #FCF7FA;
+        }
+
+        .checker-frame {
+            position: relative;
+            box-shadow: 0 10px 28px rgba(29, 29, 31, 0.14);
+            background-image:
+                linear-gradient(45deg, #E4E4E7 25%, transparent 25%),
+                linear-gradient(-45deg, #E4E4E7 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #E4E4E7 75%),
+                linear-gradient(-45deg, transparent 75%, #E4E4E7 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+            background-color: #FFFFFF;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .checker-frame canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Live Stroke Test Pad */
+        .pad-body {
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: #FAF6EE;
+        }
+
+        #stroke-pad-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .pad-color-dots {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pad-dot {
+            all: unset;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid rgba(29, 29, 31, 0.25);
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .pad-dot.is-active {
+            outline: 2px solid var(--color-text);
+            outline-offset: 1px;
+        }
+
+        /* Seamless Grain Single Stage */
+        .grain-stage-wrap {
+            flex: 1 1 0%;
+            min-height: 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.84);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .drop-overlay span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: #D4D4D8;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .photo-strip {
+            background-color: var(--color-surface);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1040px) {
+            .brush-dual-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 460px;
+                overflow: visible;
+            }
+            .stage-card-body {
+                min-height: 260px;
+            }
+            .pad-body {
+                min-height: 260px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Digital Brush Stamp & Seamless Paper Grain Maker -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Brush Stamp + Live Stroke Pad / Seamless Grain Seam Inspector -->
+            <section id="stage-pane" class="stage-pane" aria-label="Brush Stamp and Seamless Grain Preview">
+                <div class="stage-topbar">
+                    <div class="stage-tabs" role="tablist" aria-label="Generator Mode">
+                        <button class="tool-button mode-btn is-active" data-mode="brush" role="tab" aria-selected="true" type="button">BRUSH SHAPE STAMP</button>
+                        <button class="tool-button mode-btn" data-mode="grain" role="tab" aria-selected="false" type="button">SEAMLESS PAPER GRAIN</button>
+                    </div>
+                    <div class="stage-right-tools">
+                        <button id="seed-btn" class="tool-button sm primary" type="button">RANDOMIZE</button>
+                        <button id="grain-grid-btn" class="tool-button sm is-active" type="button" hidden>3×3 SEAM TEST</button>
+                        <button id="grain-guides-btn" class="tool-button sm" type="button" hidden>SEAM LINES: OFF</button>
+                    </div>
+                </div>
+
+                <div class="stage-canvas-area">
+
+                    <!-- View 1: Brush Stamp Preview + Live Interactive Stroke Tester -->
+                    <div id="brush-stage" class="brush-dual-grid">
+                        <div class="stage-card">
+                            <div class="stage-card-head">
+                                <span>Brush Shape Source</span>
+                                <strong id="stamp-spec-tag">PROCREATE (WHITE/BLACK)</strong>
+                            </div>
+                            <div id="stamp-stage-inner" class="stage-card-body">
+                                <div id="stamp-frame" class="checker-frame">
+                                    <canvas id="stamp-canvas" aria-label="Generated brush tip stamp"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stage-card">
+                            <div class="stage-card-head">
+                                <span>Live Stroke Test Pad (Paint Here)</span>
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <div class="pad-color-dots" role="group" aria-label="Test ink color">
+                                        <button class="pad-dot is-active" data-ink="#1D1D1F" style="background:#1D1D1F;" type="button" title="Charcoal"></button>
+                                        <button class="pad-dot" data-ink="#23457A" style="background:#23457A;" type="button" title="Ultramarine"></button>
+                                        <button class="pad-dot" data-ink="#B83B2A" style="background:#B83B2A;" type="button" title="Cadmium Red"></button>
+                                        <button class="pad-dot" data-ink="#4F7356" style="background:#4F7356;" type="button" title="Sap Green"></button>
+                                    </div>
+                                    <button id="demo-stroke-btn" class="tool-button sm" type="button">DEMO</button>
+                                    <button id="clear-pad-btn" class="tool-button sm" type="button">CLEAR</button>
+                                </div>
+                            </div>
+                            <div id="pad-body" class="pad-body">
+                                <canvas id="stroke-pad-canvas" aria-label="Interactive test painting pad"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View 2: Seamless Paper / Canvas Grain Inspector -->
+                    <div id="grain-stage" class="grain-stage-wrap" hidden>
+                        <div class="stage-card" style="flex:1 1 0%;">
+                            <div class="stage-card-head">
+                                <span id="grain-stage-title">Cold-Press Watercolor Paper · 100% Seamless Tile</span>
+                                <strong id="grain-view-tag">3×3 SEAM INSPECTOR</strong>
+                            </div>
+                            <div id="grain-stage-inner" class="stage-card-body">
+                                <div id="grain-frame" class="checker-frame">
+                                    <canvas id="grain-canvas" aria-label="Seamless paper or canvas grain preview"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="drop-overlay" class="drop-overlay" hidden>
+                        <span>Drop Real Brushstroke Photo</span>
+                        <span class="sub">Automatically cleans paper background into a Procreate / Photoshop brush tip</span>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span id="stage-hint"><strong>Draw on Test Pad</strong> to feel your brush · <strong>Drop / Paste</strong> a real painted dab photo · <strong>Space</strong> randomizes seed</span>
+                    <span id="footer-meta"><strong>Flat Bristle</strong> · 1024 × 1024 px · Procreate Format</span>
+                </div>
+            </section>
+
+            <!-- Right: Brush Tip / Seamless Grain Controls & Export -->
+            <aside class="inspector-pane" aria-label="Brush Stamp and Seamless Grain Controls">
+
+                <!-- 1A. Brush Shape Presets & Photo-to-Brush Cleaner -->
+                <div id="brush-controls-panel" class="panel-section">
+                    <div class="section-head">
+                        <span>Brush Tip Style</span>
+                        <strong id="brush-seed-tag">SEED #4208</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Brush Tip Type">
+                        <button class="tool-button sm tip-btn is-active" data-tip="bristle" type="button">FLAT BRISTLE</button>
+                        <button class="tool-button sm tip-btn" data-tip="filbert" type="button">FILBERT RAKE</button>
+                        <button class="tool-button sm tip-btn" data-tip="charcoal" type="button">DRY CHARCOAL</button>
+                        <button class="tool-button sm tip-btn" data-tip="sponge" type="button">CHALK SPONGE</button>
+                        <button class="tool-button sm tip-btn" data-tip="splatter" type="button">INK SPLATTER</button>
+                        <button class="tool-button sm tip-btn" data-tip="stipple" type="button">STIPPLE</button>
+                    </div>
+
+                    <div class="photo-strip">
+                        <div class="section-head">
+                            <span>Real Brush Dab Photo</span>
+                            <strong id="photo-status-tag">Procedural</strong>
+                        </div>
+                        <div class="btn-grid">
+                            <button id="upload-dab-btn" class="tool-button sm" type="button">UPLOAD REAL DAB PHOTO</button>
+                            <button id="clear-dab-btn" class="tool-button sm" type="button" hidden>USE PROCEDURAL</button>
+                            <input type="file" id="dab-file-input" accept="image/*" hidden>
+                        </div>
+                        <div id="photo-thresh-row" class="slider-row" hidden>
+                            <div class="slider-label-line"><span>Paper Cleanup Threshold</span><span id="dab-thresh-val">205</span></div>
+                            <input type="range" id="dab-thresh-slider" class="slider" min="80" max="248" step="1" value="205" aria-label="Real brush photo paper cleanup threshold">
+                        </div>
+                    </div>
+
+                    <div id="proc-sliders" style="display:flex;flex-direction:column;gap:6px;">
+                        <div class="slider-row">
+                            <div class="slider-label-line"><span>Bristle / Grain Density</span><span id="br-density-val">68%</span></div>
+                            <input type="range" id="br-density-slider" class="slider" min="15" max="100" step="1" value="68" aria-label="Brush density">
+                        </div>
+                        <div class="slider-row">
+                            <div class="slider-label-line"><span>Roughness / Dry Tooth</span><span id="br-rough-val">54%</span></div>
+                            <input type="range" id="br-rough-slider" class="slider" min="0" max="100" step="1" value="54" aria-label="Brush roughness">
+                        </div>
+                        <div class="slider-row">
+                            <div class="slider-label-line"><span>Shape Ratio (Flat ↔ Round)</span><span id="br-ratio-val">52%</span></div>
+                            <input type="range" id="br-ratio-slider" class="slider" min="20" max="100" step="1" value="52" aria-label="Brush aspect ratio">
+                        </div>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Edge Softness / Safe Border</span><span id="br-soft-val">22%</span></div>
+                        <input type="range" id="br-soft-slider" class="slider" min="0" max="70" step="1" value="22" aria-label="Brush edge softness">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Stamp Rotation</span><span id="br-rot-val">0°</span></div>
+                        <input type="range" id="br-rot-slider" class="slider" min="-90" max="90" step="1" value="0" aria-label="Brush stamp rotation">
+                    </div>
+                </div>
+
+                <!-- 1B. Live Stroke Tester Dynamics (Only in Brush Mode) -->
+                <div id="stroke-dynamics-panel" class="panel-section">
+                    <div class="section-head">
+                        <span>Test Pad Brush Dynamics</span>
+                        <button id="follow-dir-btn" class="tool-button sm is-active" type="button" aria-pressed="true">FOLLOW STROKE: ON</button>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Brush Size</span><span id="pad-size-val">54 px</span></div>
+                        <input type="range" id="pad-size-slider" class="slider" min="16" max="120" step="1" value="54" aria-label="Test pad brush size">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Stamp Spacing</span><span id="pad-space-val">14%</span></div>
+                        <input type="range" id="pad-space-slider" class="slider" min="4" max="65" step="1" value="14" aria-label="Test pad stamp spacing">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Rotation Jitter &amp; Scatter</span><span id="pad-jitter-val">18%</span></div>
+                        <input type="range" id="pad-jitter-slider" class="slider" min="0" max="100" step="1" value="18" aria-label="Test pad rotation jitter">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Paint Flow / Opacity</span><span id="pad-flow-val">62%</span></div>
+                        <input type="range" id="pad-flow-slider" class="slider" min="10" max="100" step="1" value="62" aria-label="Test pad paint flow">
+                    </div>
+                </div>
+
+                <!-- 2. Seamless Paper & Canvas Grain Controls -->
+                <div id="grain-controls-panel" class="panel-section" hidden>
+                    <div class="section-head">
+                        <span>Seamless Texture Type</span>
+                        <strong id="grain-seed-tag">SEED #4208</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Paper or Canvas Grain Type">
+                        <button class="tool-button sm gtype-btn is-active" data-gtype="coldpress" type="button">COLD-PRESS</button>
+                        <button class="tool-button sm gtype-btn" data-gtype="linen" type="button">LINEN CANVAS</button>
+                        <button class="tool-button sm gtype-btn" data-gtype="pastel" type="button">PASTEL TOOTH</button>
+                        <button class="tool-button sm gtype-btn" data-gtype="hotpress" type="button">HOT-PRESS</button>
+                        <button class="tool-button sm gtype-btn" data-gtype="stipple" type="button">GRANULATION</button>
+                        <button class="tool-button sm gtype-btn" data-gtype="crosshatch" type="button">CROSSHATCH</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Grain Scale (Tile Frequency)</span><span id="gr-scale-val">14</span></div>
+                        <input type="range" id="gr-scale-slider" class="slider" min="4" max="36" step="1" value="14" aria-label="Grain frequency scale">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Texture Contrast</span><span id="gr-contrast-val">65%</span></div>
+                        <input type="range" id="gr-contrast-slider" class="slider" min="15" max="100" step="1" value="65" aria-label="Grain contrast">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Paper Brightness / Midtone</span><span id="gr-bright-val">50%</span></div>
+                        <input type="range" id="gr-bright-slider" class="slider" min="15" max="85" step="1" value="50" aria-label="Grain brightness bias">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Fine Tooth Detail</span><span id="gr-detail-val">55%</span></div>
+                        <input type="range" id="gr-detail-slider" class="slider" min="0" max="100" step="1" value="55" aria-label="Fine grain detail">
+                    </div>
+
+                    <div class="btn-grid">
+                        <button id="gr-invert-btn" class="tool-button sm" type="button" aria-pressed="false">INVERT GRAIN: OFF</button>
+                    </div>
+                </div>
+
+                <!-- 3. App Polarity Format & Export Resolution -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Target App Format &amp; Size</span>
+                        <strong id="export-dim-tag">1024 × 1024 px</strong>
+                    </div>
+
+                    <div id="polarity-row" class="btn-grid" role="group" aria-label="Brush Stamp Polarity">
+                        <button class="tool-button sm pol-btn is-active" data-pol="procreate" type="button">PROCREATE (W/B)</button>
+                        <button class="tool-button sm pol-btn" data-pol="photoshop" type="button">PHOTOSHOP (B/W)</button>
+                        <button class="tool-button sm pol-btn" data-pol="alpha" type="button">ALPHA PNG</button>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Export Resolution">
+                        <button class="tool-button sm res-btn" data-res="512" type="button">512px</button>
+                        <button class="tool-button sm res-btn is-active" data-res="1024" type="button">1024px</button>
+                        <button class="tool-button sm res-btn" data-res="2048" type="button">2048px (PROCREATE)</button>
+                    </div>
+
+                    <div class="export-grid">
+                        <button id="download-png-btn" class="tool-button primary" type="button">DOWNLOAD PNG (1024px)</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                        <button id="download-both-btn" class="tool-button" type="button">TEST PAD PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Exported</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Digital Brush Tip Stamp &amp; Seamless Paper Grain Maker for Procreate, Photoshop &amp; Krita</h1>
+            <p>
+                Stop hunting through sketchy ZIP packs for basic painterly brush textures. Generate crisp, 100% original <strong>brush shape stamps</strong> (Flat Bristle, Filbert Rake, Dry Charcoal, Chalk Sponge, Ink Splatter, Stipple) or clean a phone photo of your own real paintbrush dab—test how it paints immediately on the <strong>Live Stroke Pad</strong>, or switch to <strong>Seamless Paper Grain</strong> to build zero-seam <strong>Cold-Press Watercolor, Rough Linen Canvas, and Pastel Tooth</strong> tiles up to <code>2048×2048 px</code>.
+            </p>
+
+            <h2>How to Import Brush Shapes &amp; Paper Grain Into Each Painting App</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Painting App</th>
+                            <th>Recommended Polarity</th>
+                            <th>Best Size</th>
+                            <th>Import Steps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Procreate (iPad)</strong></td>
+                            <td><code>PROCREATE (W/B)</code> (White paint on Black)</td>
+                            <td><code>2048px</code></td>
+                            <td>Brush Studio → <strong>Shape → Edit → Import</strong> (or <strong>Grain → Edit → Import</strong>) → tap Done.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adobe Photoshop</strong></td>
+                            <td><code>PHOTOSHOP (B/W)</code> (Black paint on White)</td>
+                            <td><code>1024px</code> / <code>2048px</code></td>
+                            <td>Open PNG → <strong>Edit → Define Brush Preset</strong> (or <strong>Define Pattern</strong> for seamless paper grain).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Krita</strong></td>
+                            <td><code>PHOTOSHOP (B/W)</code> or <code>ALPHA PNG</code></td>
+                            <td><code>1024px</code></td>
+                            <td>Brush Editor → <strong>Brush Tip → Predefined → Import</strong> (or <strong>Pattern → Import</strong> for grain).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clip Studio Paint</strong></td>
+                            <td><code>ALPHA PNG</code> or <code>PHOTOSHOP (B/W)</code></td>
+                            <td><code>1024px</code></td>
+                            <td>Register PNG as <strong>Image Material</strong> (enable "Use for brush tip shape" or "Tiling" for grain).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Pro Tips for Making Natural Painterly Brushes</h2>
+            <ul>
+                <li><strong>Keep a Safe Edge Margin:</strong> Always keep <strong>Edge Softness / Safe Border</strong> above <code>10–15%</code> when turning a real painted dab photo into a brush stamp—if any dark/white pixels touch the square boundary, your strokes will show crisp rectangular edges.</li>
+                <li><strong>Match Brush Spacing to Tip Type:</strong> Flat bristle and filbert brushes paint smooth, creamy oil streaks at low spacing (<code>6–14%</code>) with <strong>Follow Stroke</strong> turned on, while stipple clusters and splatters work best at higher spacing (<code>30–60%</code>) with heavy rotation jitter.</li>
+                <li><strong>Verify Paper Tiling at 3×3:</strong> In <strong>Seamless Paper Grain</strong> mode, leave the preview on <strong>3×3 SEAM TEST</strong> with <strong>SEAM LINES: OFF</strong> and adjust <strong>Grain Scale</strong> until no repeating diagonal rhythm catches your eye.</li>
+            </ul>
+
+            <h2>Explore More Free Digital &amp; Traditional Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/swatch-file-converter/" class="link-button">Procreate &amp; Photoshop Swatch Converter</a>
+                <a href="/tools/seamless-pattern-maker/" class="link-button">Seamless Pattern Maker</a>
+                <a href="/tools/underpainting-generator/" class="link-button">Classical Underpainting Planner</a>
+                <a href="/tools/limited-palette-preview/" class="link-button">Limited Palette Simulator</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Pigment Brand Converter</a>
+                <a href="/tools/color-matching-game/" class="link-button">Color &amp; Value Game</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           Deterministic PRNG & Periodic Tileable Noise Primitives
+           ===================================================================== */
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a |= 0; a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function hash2D(ix, iy, seed) {
+            let h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+            h = (h ^ (h >>> 13)) >>> 0;
+            h = Math.imul(h, 1274126177) >>> 0;
+            return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+        }
+
+        /* 100% Mathematically Seamless Periodic Value Noise on [0, 1)^2 with integer period P */
+        function periodicNoise(u, v, P, seed) {
+            const x = u * P;
+            const y = v * P;
+            const x0 = Math.floor(x);
+            const y0 = Math.floor(y);
+            const fx = x - x0;
+            const fy = y - y0;
+            const sx = fx * fx * (3 - 2 * fx);
+            const sy = fy * fy * (3 - 2 * fy);
+
+            const xi0 = ((x0 % P) + P) % P;
+            const yi0 = ((y0 % P) + P) % P;
+            const xi1 = (xi0 + 1) % P;
+            const yi1 = (yi0 + 1) % P;
+
+            const n00 = hash2D(xi0, yi0, seed);
+            const n10 = hash2D(xi1, yi0, seed);
+            const n01 = hash2D(xi0, yi1, seed);
+            const n11 = hash2D(xi1, yi1, seed);
+
+            const nx0 = n00 + (n10 - n00) * sx;
+            const nx1 = n01 + (n11 - n01) * sx;
+            return nx0 + (nx1 - nx0) * sy;
+        }
+
+        function periodicFbm(u, v, baseP, octaves, seed) {
+            let sum = 0, amp = 0.5, norm = 0, p = baseP;
+            for (let o = 0; o < octaves; o++) {
+                sum += periodicNoise(u, v, p, seed + o * 97) * amp;
+                norm += amp;
+                amp *= 0.5;
+                p *= 2;
+            }
+            return sum / norm;
+        }
+
+        /* =====================================================================
+           Brush Stamp Renderer (Outputs White Mask on Black Canvas -> Polarity)
+           ===================================================================== */
+        function renderRawBrushAlphaMask(size) {
+            const cvs = document.createElement('canvas');
+            cvs.width = size; cvs.height = size;
+            const ctx = cvs.getContext('2d', { willReadFrequently: true });
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, size, size);
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const rad = (state.brRot * Math.PI) / 180;
+
+            if (state.uploadedDabImg) {
+                // Clean real photo of a dark dab on white paper -> white mask on black
+                const img = state.uploadedDabImg;
+                const scale = (size * 0.86) / Math.max(img.naturalWidth, img.naturalHeight);
+                const dw = img.naturalWidth * scale;
+                const dh = img.naturalHeight * scale;
+
+                const tmp = document.createElement('canvas');
+                tmp.width = size; tmp.height = size;
+                const tctx = tmp.getContext('2d', { willReadFrequently: true });
+                tctx.fillStyle = '#FFFFFF';
+                tctx.fillRect(0, 0, size, size);
+                tctx.translate(cx, cy);
+                tctx.rotate(rad);
+                tctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+
+                const id = tctx.getImageData(0, 0, size, size);
+                const d = id.data;
+                const thresh = state.dabThreshold;
+                const softEdge = state.brSoft / 100;
+                const rMax = size * 0.48;
+
+                for (let y = 0; y < size; y++) {
+                    for (let x = 0; x < size; x++) {
+                        const i = (y * size + x) * 4;
+                        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        let mask = clamp((thresh - lum) / Math.max(18, thresh * 0.55), 0, 1);
+
+                        // Safe radial vignette so square borders never bleed into strokes
+                        const dist = Math.hypot(x - cx, y - cy) / rMax;
+                        const inner = Math.max(0.25, 1 - softEdge * 0.85);
+                        if (dist > inner) {
+                            const fade = clamp(1 - (dist - inner) / Math.max(0.05, 1 - inner), 0, 1);
+                            mask *= fade * fade;
+                        }
+
+                        const val = Math.round(mask * 255);
+                        d[i] = d[i + 1] = d[i + 2] = val;
+                        d[i + 3] = 255;
+                    }
+                }
+                ctx.putImageData(id, 0, 0);
+                return cvs;
+            }
+
+            // Procedural Painterly Brush Tip Generator
+            const rng = mulberry32(state.seed);
+            const dens = state.brDensity / 100;
+            const rough = state.brRough / 100;
+            const ratio = state.brRatio / 100; // 0.20 (flat) .. 1.0 (round)
+            const halfW = size * 0.40;
+            const halfH = halfW * ratio;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rad);
+
+            if (state.tipType === 'bristle' || state.tipType === 'filbert') {
+                const isFilbert = state.tipType === 'filbert';
+                const count = Math.round(35 + dens * 165);
+                for (let i = 0; i < count; i++) {
+                    const u = (rng() * 2 - 1); // -1..1 across brush width
+                    const arch = isFilbert ? Math.sqrt(Math.max(0, 1 - u * u * 0.88)) : 1;
+                    const x = u * halfW * (0.92 + rng() * 0.12);
+                    const maxY = halfH * arch;
+                    const y = (rng() * 2 - 1) * maxY * 0.78;
+                    const rx = size * (0.012 + rng() * 0.036) * (1.2 - rough * 0.55);
+                    const ry = maxY * (0.32 + rng() * 0.65) * (isFilbert ? 0.85 : 1.0);
+                    const alpha = clamp(0.18 + rng() * 0.68 - rough * 0.15, 0.08, 0.95);
+
+                    const grad = ctx.createRadialGradient(x, y, rx * 0.1, x, y, Math.max(rx, ry));
+                    grad.addColorStop(0, `rgba(255,255,255,${alpha.toFixed(2)})`);
+                    grad.addColorStop(0.75, `rgba(255,255,255,${(alpha * 0.65).toFixed(2)})`);
+                    grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, Math.max(rx, ry), 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Carve crisp bristle rake grooves using dark composite lines
+                const grooves = Math.round(6 + rough * 28);
+                ctx.strokeStyle = `rgba(0,0,0,${(0.28 + rough * 0.58).toFixed(2)})`;
+                for (let g = 0; g < grooves; g++) {
+                    const gx = (rng() * 2 - 1) * halfW * 0.92;
+                    ctx.lineWidth = size * (0.005 + rng() * 0.014);
+                    ctx.beginPath();
+                    ctx.moveTo(gx + (rng() - 0.5) * size * 0.03, -halfH * 1.15);
+                    ctx.lineTo(gx + (rng() - 0.5) * size * 0.03, halfH * 1.15);
+                    ctx.stroke();
+                }
+            } else if (state.tipType === 'charcoal' || state.tipType === 'sponge') {
+                const isSponge = state.tipType === 'sponge';
+                const blobs = Math.round(70 + dens * 240);
+                for (let i = 0; i < blobs; i++) {
+                    const a = rng() * Math.PI * 2;
+                    const rr = Math.pow(rng(), isSponge ? 0.58 : 0.72);
+                    const x = Math.cos(a) * halfW * rr;
+                    const y = Math.sin(a) * halfH * rr;
+                    const r = size * (isSponge ? (0.025 + rng() * 0.065) : (0.012 + rng() * 0.048));
+                    const alpha = clamp((1 - rr * 0.45) * (0.25 + rng() * 0.65), 0.08, 0.92);
+
+                    ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(x, y, r, r * (0.55 + rng() * 0.7), rng() * Math.PI, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Punch porous tooth holes
+                const pores = Math.round(40 + rough * 220);
+                for (let p = 0; p < pores; p++) {
+                    const a = rng() * Math.PI * 2;
+                    const rr = Math.pow(rng(), 0.65);
+                    const x = Math.cos(a) * halfW * rr;
+                    const y = Math.sin(a) * halfH * rr;
+                    const r = size * (isSponge ? (0.012 + rng() * 0.042) : (0.006 + rng() * 0.022));
+                    ctx.fillStyle = `rgba(0,0,0,${(0.35 + rough * 0.6).toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(x, y, r, r * (0.5 + rng() * 0.8), rng() * Math.PI, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (state.tipType === 'splatter') {
+                // Central organic ink blot + satellite droplets
+                const coreDrops = Math.round(14 + dens * 24);
+                for (let i = 0; i < coreDrops; i++) {
+                    const a = rng() * Math.PI * 2;
+                    const rr = Math.pow(rng(), 1.2) * halfW * 0.55;
+                    const r = size * (0.04 + rng() * 0.11);
+                    ctx.fillStyle = `rgba(255,255,255,${(0.65 + rng() * 0.35).toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(Math.cos(a) * rr, Math.sin(a) * rr * ratio, r, r * (0.7 + rng() * 0.5), rng() * Math.PI, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                const satellites = Math.round(25 + dens * 120 + rough * 60);
+                for (let i = 0; i < satellites; i++) {
+                    const a = rng() * Math.PI * 2;
+                    const rr = (0.32 + Math.pow(rng(), 0.75) * 0.74) * halfW;
+                    const r = size * (0.004 + Math.pow(rng(), 2.2) * 0.042);
+                    ctx.fillStyle = `rgba(255,255,255,${(0.45 + rng() * 0.55).toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(Math.cos(a) * rr, Math.sin(a) * rr * (0.4 + ratio * 0.6), r * (1 + rough * 0.6), r * 0.78, a, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (state.tipType === 'stipple') {
+                const dots = Math.round(45 + dens * 240);
+                for (let i = 0; i < dots; i++) {
+                    const a = rng() * Math.PI * 2;
+                    const rr = Math.pow(rng(), 0.62);
+                    const x = Math.cos(a) * halfW * rr;
+                    const y = Math.sin(a) * halfH * rr;
+                    const r = size * (0.007 + Math.pow(rng(), 1.6) * 0.032) * (1.2 - rough * 0.4);
+                    const alpha = clamp((1 - rr * 0.45) * (0.45 + rng() * 0.55), 0.12, 1);
+                    ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(x, y, r, r * (0.65 + rng() * 0.5), rng() * Math.PI, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            ctx.restore();
+
+            // Apply Edge Softness / Safe Border Vignette + Organic Grain Tooth
+            const id = ctx.getImageData(0, 0, size, size);
+            const d = id.data;
+            const soft = state.brSoft / 100;
+            const rMax = size * 0.485;
+            const inner = Math.max(0.28, 0.96 - soft * 0.78);
+
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const idx = (y * size + x) * 4;
+                    let v = d[idx] / 255;
+                    if (v <= 0.002) continue;
+
+                    // Subtle fine dry-paper breakup proportional to roughness
+                    if (rough > 0.05) {
+                        const n = periodicNoise(x / size, y / size, 28, state.seed + 11);
+                        v = clamp(v - (1 - n) * rough * 0.32, 0, 1);
+                    }
+
+                    // Smooth radial edge safety border
+                    const dist = Math.hypot(x - cx, y - cy) / rMax;
+                    if (dist > inner) {
+                        const fade = clamp(1 - (dist - inner) / Math.max(0.04, 1 - inner), 0, 1);
+                        v *= fade * fade;
+                    }
+
+                    const outV = Math.round(clamp(v, 0, 1) * 255);
+                    d[idx] = d[idx + 1] = d[idx + 2] = outV;
+                    d[idx + 3] = 255;
+                }
+            }
+            ctx.putImageData(id, 0, 0);
+            return cvs;
+        }
+
+        function formatBrushMaskForPolarity(maskCanvas, polarity) {
+            const size = maskCanvas.width;
+            const out = document.createElement('canvas');
+            out.width = size; out.height = size;
+            const octx = out.getContext('2d', { willReadFrequently: true });
+            octx.drawImage(maskCanvas, 0, 0);
+
+            if (polarity === 'procreate') return out; // Already crisp White-on-Black
+
+            const id = octx.getImageData(0, 0, size, size);
+            const d = id.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const m = d[i];
+                if (polarity === 'photoshop') {
+                    const inv = 255 - m;
+                    d[i] = d[i + 1] = d[i + 2] = inv;
+                    d[i + 3] = 255;
+                } else {
+                    // Transparent Alpha PNG (dark ink with alpha = mask)
+                    d[i] = 29; d[i + 1] = 29; d[i + 2] = 31;
+                    d[i + 3] = m;
+                }
+            }
+            octx.putImageData(id, 0, 0);
+            return out;
+        }
+
+        /* Build Colored Alpha Stamp for Live Interactive Stroke Test Pad */
+        function buildTintedStamp(maskCanvas, hexColor) {
+            const size = maskCanvas.width;
+            const out = document.createElement('canvas');
+            out.width = size; out.height = size;
+            const octx = out.getContext('2d', { willReadFrequently: true });
+            octx.drawImage(maskCanvas, 0, 0);
+
+            const c = hexColor.replace('#', '');
+            const tr = parseInt(c.slice(0, 2), 16);
+            const tg = parseInt(c.slice(2, 4), 16);
+            const tb = parseInt(c.slice(4, 6), 16);
+
+            const id = octx.getImageData(0, 0, size, size);
+            const d = id.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const a = d[i];
+                d[i] = tr; d[i + 1] = tg; d[i + 2] = tb;
+                d[i + 3] = a;
+            }
+            octx.putImageData(id, 0, 0);
+            return out;
+        }
+
+        /* =====================================================================
+           100% Mathematically Seamless Paper & Canvas Grain Renderer
+           ===================================================================== */
+        function renderSeamlessGrainCanvas(size) {
+            const cvs = document.createElement('canvas');
+            cvs.width = size; cvs.height = size;
+            const ctx = cvs.getContext('2d', { willReadFrequently: true });
+            const id = ctx.createImageData(size, size);
+            const d = id.data;
+
+            const type = state.grainType;
+            const P = Math.max(4, Math.round(state.grainScale));
+            const contrast = 0.35 + (state.grainContrast / 100) * 2.1;
+            const brightShift = (state.grainBright - 50) / 100;
+            const detail = state.grainDetail / 100;
+            const seed = state.seed;
+            const inv = state.grainInvert;
+            const TAU = Math.PI * 2;
+
+            for (let y = 0; y < size; y++) {
+                const v = y / size;
+                for (let x = 0; x < size; x++) {
+                    const u = x / size;
+                    let val = 0.5;
+
+                    if (type === 'coldpress') {
+                        // Multi-octave organic cotton paper dimples + subtle ridged tooth
+                        const n1 = periodicFbm(u, v, P, 3, seed);
+                        const n2 = periodicNoise(u, v, P * 3, seed + 313);
+                        const ridge = 1 - Math.abs(2 * n2 - 1);
+                        const fine = periodicNoise(u, v, P * 6, seed + 701);
+                        val = n1 * 0.62 + ridge * 0.24 + fine * 0.14 * detail;
+                    } else if (type === 'linen') {
+                        // True periodic warp & weft woven linen threads with organic slub
+                        const freq = P * 2;
+                        const slubX = periodicNoise(u, v, Math.max(4, Math.round(P / 2)), seed + 17) * 0.35;
+                        const slubY = periodicNoise(u, v, Math.max(4, Math.round(P / 2)), seed + 83) * 0.35;
+                        const warp = 0.5 + 0.5 * Math.cos(TAU * freq * u + slubY * 1.4);
+                        const weft = 0.5 + 0.5 * Math.cos(TAU * freq * v + slubX * 1.4);
+                        const cellPhase = Math.sin(TAU * freq * 0.5 * u) * Math.sin(TAU * freq * 0.5 * v);
+                        const weave = cellPhase >= 0 ? (warp * 0.72 + weft * 0.28) : (weft * 0.72 + warp * 0.28);
+                        const fiber = periodicNoise(u, v, P * 5, seed + 521);
+                        val = weave * (0.78 - detail * 0.18) + fiber * (0.22 + detail * 0.18);
+                    } else if (type === 'pastel') {
+                        // High-frequency sanded mineral tooth
+                        const base = periodicFbm(u, v, P * 2, 2, seed + 41);
+                        const grit = periodicNoise(u, v, P * 5, seed + 199);
+                        const micro = periodicNoise(u, v, P * 9, seed + 449);
+                        val = base * 0.35 + grit * 0.40 + micro * 0.25 * (0.4 + detail * 0.6);
+                    } else if (type === 'hotpress') {
+                        // Smooth velvety cotton rag paper with delicate tonal clouds
+                        const cloud = periodicFbm(u, v, Math.max(4, Math.round(P * 0.75)), 3, seed + 77);
+                        const silk = periodicNoise(u, v, P * 4, seed + 223);
+                        val = 0.5 + (cloud - 0.5) * 0.62 + (silk - 0.5) * 0.28 * detail;
+                    } else if (type === 'stipple') {
+                        // Organic watercolor pigment granulation speckles
+                        const pool = periodicFbm(u, v, P, 3, seed + 131);
+                        const speck = periodicNoise(u, v, P * 6, seed + 617);
+                        const gran = speck > (0.56 - detail * 0.2) ? speck : speck * 0.45;
+                        val = pool * 0.55 + gran * 0.45;
+                    } else if (type === 'crosshatch') {
+                        // Periodic diagonal graphite weave along integer wave vectors
+                        const k = P * 2;
+                        const wobble = (periodicNoise(u, v, P, seed + 29) - 0.5) * 0.55;
+                        const diag1 = 0.5 + 0.5 * Math.sin(TAU * (k * u + k * v) + wobble * 2.5);
+                        const diag2 = 0.5 + 0.5 * Math.sin(TAU * (k * u - k * v) - wobble * 2.5);
+                        const tooth = periodicNoise(u, v, P * 4, seed + 389);
+                        val = (diag1 * 0.42 + diag2 * 0.42) + (tooth - 0.5) * 0.32 * detail;
+                    }
+
+                    val = clamp((val - 0.5) * contrast + 0.5 + brightShift, 0, 1);
+                    if (inv) val = 1 - val;
+
+                    const px = Math.round(val * 255);
+                    const idx = (y * size + x) * 4;
+                    d[idx] = d[idx + 1] = d[idx + 2] = px;
+                    d[idx + 3] = 255;
+                }
+            }
+            ctx.putImageData(id, 0, 0);
+            return cvs;
+        }
+
+        /* =====================================================================
+           State
+           ===================================================================== */
+        const state = {
+            mode: 'brush',        // 'brush' | 'grain'
+            seed: 4208,
+            exportRes: 1024,
+
+            // Brush Stamp settings
+            tipType: 'bristle',   // 'bristle' | 'filbert' | 'charcoal' | 'sponge' | 'splatter' | 'stipple'
+            uploadedDabImg: null,
+            dabThreshold: 205,
+            brDensity: 68,
+            brRough: 54,
+            brRatio: 52,
+            brSoft: 22,
+            brRot: 0,
+            polarity: 'procreate',// 'procreate' | 'photoshop' | 'alpha'
+
+            // Live Stroke Pad settings
+            padInk: '#1D1D1F',
+            padSize: 54,
+            padSpace: 14,
+            padJitter: 18,
+            padFlow: 62,
+            padFollowDir: true,
+
+            // Seamless Grain settings
+            grainType: 'coldpress', // 'coldpress' | 'linen' | 'pastel' | 'hotpress' | 'stipple' | 'crosshatch'
+            grainScale: 14,
+            grainContrast: 65,
+            grainBright: 50,
+            grainDetail: 55,
+            grainInvert: false,
+            grainGrid3x3: true,
+            grainGuides: false,
+
+            // Working offscreen canvases
+            workBrushMask: null,
+            workTintedStamp: null,
+            workGrainTile: null
+        };
+
+        /* === DOM References === */
+        const stagePane = document.getElementById('stage-pane');
+        const brushStage = document.getElementById('brush-stage');
+        const grainStage = document.getElementById('grain-stage');
+        const grainGridBtn = document.getElementById('grain-grid-btn');
+        const grainGuidesBtn = document.getElementById('grain-guides-btn');
+
+        const stampSpecTag = document.getElementById('stamp-spec-tag');
+        const stampStageInner = document.getElementById('stamp-stage-inner');
+        const stampFrame = document.getElementById('stamp-frame');
+        const stampCanvas = document.getElementById('stamp-canvas');
+        const sctx = stampCanvas.getContext('2d');
+
+        const padBody = document.getElementById('pad-body');
+        const strokePadCanvas = document.getElementById('stroke-pad-canvas');
+        const pctx = strokePadCanvas.getContext('2d');
+
+        const grainStageTitle = document.getElementById('grain-stage-title');
+        const grainViewTag = document.getElementById('grain-view-tag');
+        const grainStageInner = document.getElementById('grain-stage-inner');
+        const grainFrame = document.getElementById('grain-frame');
+        const grainCanvas = document.getElementById('grain-canvas');
+        const gctx = grainCanvas.getContext('2d');
+
+        const dropOverlay = document.getElementById('drop-overlay');
+        const stageHint = document.getElementById('stage-hint');
+        const footerMeta = document.getElementById('footer-meta');
+
+        const brushControlsPanel = document.getElementById('brush-controls-panel');
+        const strokeDynamicsPanel = document.getElementById('stroke-dynamics-panel');
+        const grainControlsPanel = document.getElementById('grain-controls-panel');
+
+        const brushSeedTag = document.getElementById('brush-seed-tag');
+        const photoStatusTag = document.getElementById('photo-status-tag');
+        const clearDabBtn = document.getElementById('clear-dab-btn');
+        const dabFileInput = document.getElementById('dab-file-input');
+        const photoThreshRow = document.getElementById('photo-thresh-row');
+        const dabThreshSlider = document.getElementById('dab-thresh-slider');
+        const dabThreshVal = document.getElementById('dab-thresh-val');
+        const procSliders = document.getElementById('proc-sliders');
+
+        const brDensitySlider = document.getElementById('br-density-slider');
+        const brDensityVal = document.getElementById('br-density-val');
+        const brRoughSlider = document.getElementById('br-rough-slider');
+        const brRoughVal = document.getElementById('br-rough-val');
+        const brRatioSlider = document.getElementById('br-ratio-slider');
+        const brRatioVal = document.getElementById('br-ratio-val');
+        const brSoftSlider = document.getElementById('br-soft-slider');
+        const brSoftVal = document.getElementById('br-soft-val');
+        const brRotSlider = document.getElementById('br-rot-slider');
+        const brRotVal = document.getElementById('br-rot-val');
+
+        const followDirBtn = document.getElementById('follow-dir-btn');
+        const padSizeSlider = document.getElementById('pad-size-slider');
+        const padSizeVal = document.getElementById('pad-size-val');
+        const padSpaceSlider = document.getElementById('pad-space-slider');
+        const padSpaceVal = document.getElementById('pad-space-val');
+        const padJitterSlider = document.getElementById('pad-jitter-slider');
+        const padJitterVal = document.getElementById('pad-jitter-val');
+        const padFlowSlider = document.getElementById('pad-flow-slider');
+        const padFlowVal = document.getElementById('pad-flow-val');
+
+        const grainSeedTag = document.getElementById('grain-seed-tag');
+        const grScaleSlider = document.getElementById('gr-scale-slider');
+        const grScaleVal = document.getElementById('gr-scale-val');
+        const grContrastSlider = document.getElementById('gr-contrast-slider');
+        const grContrastVal = document.getElementById('gr-contrast-val');
+        const grBrightSlider = document.getElementById('gr-bright-slider');
+        const grBrightVal = document.getElementById('gr-bright-val');
+        const grDetailSlider = document.getElementById('gr-detail-slider');
+        const grDetailVal = document.getElementById('gr-detail-val');
+        const grInvertBtn = document.getElementById('gr-invert-btn');
+
+        const polarityRow = document.getElementById('polarity-row');
+        const exportDimTag = document.getElementById('export-dim-tag');
+        const downloadPngBtn = document.getElementById('download-png-btn');
+        const downloadBothBtn = document.getElementById('download-both-btn');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        /* =====================================================================
+           Live Interactive Stroke Test Pad Engine
+           ===================================================================== */
+        let padW = 400, padH = 400, padDpr = 1;
+
+        function resizePadCanvas(redrawDemo) {
+            const rect = padBody.getBoundingClientRect();
+            const nw = Math.max(180, Math.floor(rect.width));
+            const nh = Math.max(180, Math.floor(rect.height));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            if (nw !== padW || nh !== padH || dpr !== padDpr || redrawDemo) {
+                padW = nw; padH = nh; padDpr = dpr;
+                strokePadCanvas.width = Math.round(padW * dpr);
+                strokePadCanvas.height = Math.round(padH * dpr);
+                pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                clearStrokePad();
+                drawDemoStroke();
+            }
+        }
+
+        function clearStrokePad() {
+            pctx.save();
+            pctx.setTransform(padDpr, 0, 0, padDpr, 0, 0);
+            pctx.fillStyle = '#FAF6EE';
+            pctx.fillRect(0, 0, padW, padH);
+            // Subtle studio crosshair guide
+            pctx.strokeStyle = 'rgba(29, 29, 31, 0.05)';
+            pctx.lineWidth = 1;
+            pctx.beginPath();
+            pctx.moveTo(0, padH / 2); pctx.lineTo(padW, padH / 2);
+            pctx.moveTo(padW / 2, 0); pctx.lineTo(padW / 2, padH);
+            pctx.stroke();
+            pctx.restore();
+        }
+
+        function stampOnce(x, y, angleRad, pressureScale) {
+            if (!state.workTintedStamp) return;
+            const jit = state.padJitter / 100;
+            const sz = state.padSize * pressureScale * (1 + (Math.random() - 0.5) * jit * 0.25);
+            const scatter = state.padSize * jit * 0.45;
+            const sx = x + (Math.random() - 0.5) * scatter;
+            const sy = y + (Math.random() - 0.5) * scatter;
+            const rot = (state.padFollowDir ? angleRad : 0) + (Math.random() - 0.5) * Math.PI * 2 * jit;
+
+            pctx.save();
+            pctx.globalAlpha = clamp((state.padFlow / 100) * (0.65 + pressureScale * 0.35), 0.06, 1);
+            pctx.translate(sx, sy);
+            pctx.rotate(rot);
+            pctx.drawImage(state.workTintedStamp, -sz / 2, -sz / 2, sz, sz);
+            pctx.restore();
+        }
+
+        function drawInterpolatedStroke(points) {
+            if (points.length < 2) return;
+            const stepPx = Math.max(2, (state.padSize * state.padSpace) / 100);
+            let carry = 0;
+
+            for (let i = 1; i < points.length; i++) {
+                const a = points[i - 1];
+                const b = points[i];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 0.01) continue;
+                const angle = Math.atan2(dy, dx);
+                let d = carry;
+                while (d <= dist) {
+                    const t = d / dist;
+                    const px = a.x + dx * t;
+                    const py = a.y + dy * t;
+                    const pr = a.p + (b.p - a.p) * t;
+                    stampOnce(px, py, angle, pr);
+                    d += stepPx;
+                }
+                carry = d - dist;
+            }
+        }
+
+        function drawDemoStroke() {
+            if (!state.workTintedStamp || padW < 100) return;
+            // Elegant S-curve calligraphic test stroke + pressure taper
+            const pts = [];
+            const N = 64;
+            for (let i = 0; i <= N; i++) {
+                const t = i / N;
+                const x = padW * (0.14 + t * 0.72);
+                const y = padH * (0.52 - Math.sin(t * Math.PI * 2) * 0.24);
+                const pressure = Math.sin(t * Math.PI); // Smooth tapered start & end
+                pts.push({ x, y, p: 0.35 + pressure * 0.75 });
+            }
+            drawInterpolatedStroke(pts);
+        }
+
+        let padDrawing = false;
+        let lastPadPt = null;
+
+        strokePadCanvas.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
+            const rect = strokePadCanvas.getBoundingClientRect();
+            const pt = { x: e.clientX - rect.left, y: e.clientY - rect.top, p: e.pressure && e.pressure > 0 ? clamp(e.pressure * 1.2, 0.35, 1.2) : 0.9 };
+            padDrawing = true;
+            lastPadPt = pt;
+            stampOnce(pt.x, pt.y, 0, pt.p);
+            strokePadCanvas.setPointerCapture(e.pointerId);
+        });
+
+        strokePadCanvas.addEventListener('pointermove', (e) => {
+            if (!padDrawing || !lastPadPt) return;
+            const rect = strokePadCanvas.getBoundingClientRect();
+            const pt = { x: e.clientX - rect.left, y: e.clientY - rect.top, p: e.pressure && e.pressure > 0 ? clamp(e.pressure * 1.2, 0.35, 1.2) : 0.9 };
+            drawInterpolatedStroke([lastPadPt, pt]);
+            lastPadPt = pt;
+        });
+
+        function stopPadDraw(e) {
+            padDrawing = false;
+            lastPadPt = null;
+            try { strokePadCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        strokePadCanvas.addEventListener('pointerup', stopPadDraw);
+        strokePadCanvas.addEventListener('pointercancel', stopPadDraw);
+
+        /* =====================================================================
+           Stage Layout & Rendering
+           ===================================================================== */
+        function rebuildBrushPreview(refreshDemoStroke) {
+            state.workBrushMask = renderRawBrushAlphaMask(420);
+            state.workTintedStamp = buildTintedStamp(state.workBrushMask, state.padInk);
+            drawStampStage();
+            if (refreshDemoStroke) {
+                clearStrokePad();
+                drawDemoStroke();
+            }
+        }
+
+        function drawStampStage() {
+            if (!state.workBrushMask) return;
+            const rect = stampStageInner.getBoundingClientRect();
+            const side = Math.max(160, Math.floor(Math.min(rect.width - 24, rect.height - 24)));
+            stampFrame.style.width = side + 'px';
+            stampFrame.style.height = side + 'px';
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            stampCanvas.width = Math.round(side * dpr);
+            stampCanvas.height = Math.round(side * dpr);
+            sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sctx.clearRect(0, 0, side, side);
+
+            const formatted = formatBrushMaskForPolarity(state.workBrushMask, state.polarity);
+            sctx.drawImage(formatted, 0, 0, side, side);
+        }
+
+        function rebuildGrainPreview() {
+            state.workGrainTile = renderSeamlessGrainCanvas(320);
+            drawGrainStage();
+        }
+
+        function drawGrainStage() {
+            if (!state.workGrainTile) return;
+            const rect = grainStageInner.getBoundingClientRect();
+            const side = Math.max(200, Math.floor(Math.min(rect.width - 28, rect.height - 28)));
+            grainFrame.style.width = side + 'px';
+            grainFrame.style.height = side + 'px';
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            grainCanvas.width = Math.round(side * dpr);
+            grainCanvas.height = Math.round(side * dpr);
+            gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            gctx.clearRect(0, 0, side, side);
+
+            const reps = state.grainGrid3x3 ? 3 : 1;
+            const cell = side / reps;
+            for (let r = 0; r < reps; r++) {
+                for (let c = 0; c < reps; c++) {
+                    gctx.drawImage(state.workGrainTile, c * cell, r * cell, Math.ceil(cell), Math.ceil(cell));
+                }
+            }
+
+            if (state.grainGrid3x3 && state.grainGuides) {
+                gctx.save();
+                gctx.strokeStyle = 'rgba(200, 46, 107, 0.75)';
+                gctx.lineWidth = 1.25;
+                gctx.setLineDash([5, 4]);
+                for (let i = 1; i < 3; i++) {
+                    const pos = Math.round(i * cell) + 0.5;
+                    gctx.beginPath(); gctx.moveTo(pos, 0); gctx.lineTo(pos, side); gctx.stroke();
+                    gctx.beginPath(); gctx.moveTo(0, pos); gctx.lineTo(side, pos); gctx.stroke();
+                }
+                gctx.restore();
+            }
+        }
+
+        function syncInspector() {
+            const isBrush = state.mode === 'brush';
+
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                const active = b.dataset.mode === state.mode;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
+
+            brushStage.hidden = !isBrush;
+            grainStage.hidden = isBrush;
+            brushControlsPanel.hidden = !isBrush;
+            strokeDynamicsPanel.hidden = !isBrush;
+            grainControlsPanel.hidden = isBrush;
+            polarityRow.hidden = !isBrush;
+            grainGridBtn.hidden = isBrush;
+            grainGuidesBtn.hidden = isBrush;
+            downloadBothBtn.hidden = !isBrush;
+
+            // Brush controls sync
+            document.querySelectorAll('.tip-btn').forEach(b => b.classList.toggle('is-active', !state.uploadedDabImg && b.dataset.tip === state.tipType));
+            brushSeedTag.textContent = `SEED #${state.seed}`;
+            photoStatusTag.textContent = state.uploadedDabImg ? 'Custom Photo' : 'Procedural';
+            clearDabBtn.hidden = !state.uploadedDabImg;
+            photoThreshRow.hidden = !state.uploadedDabImg;
+            procSliders.hidden = Boolean(state.uploadedDabImg);
+
+            dabThreshSlider.value = state.dabThreshold; dabThreshVal.textContent = state.dabThreshold;
+            brDensitySlider.value = state.brDensity; brDensityVal.textContent = state.brDensity + '%';
+            brRoughSlider.value = state.brRough; brRoughVal.textContent = state.brRough + '%';
+            brRatioSlider.value = state.brRatio; brRatioVal.textContent = state.brRatio + '%';
+            brSoftSlider.value = state.brSoft; brSoftVal.textContent = state.brSoft + '%';
+            brRotSlider.value = state.brRot; brRotVal.textContent = state.brRot + '°';
+
+            followDirBtn.textContent = state.padFollowDir ? 'FOLLOW STROKE: ON' : 'FOLLOW STROKE: OFF';
+            followDirBtn.classList.toggle('is-active', state.padFollowDir);
+            followDirBtn.setAttribute('aria-pressed', String(state.padFollowDir));
+            padSizeSlider.value = state.padSize; padSizeVal.textContent = state.padSize + ' px';
+            padSpaceSlider.value = state.padSpace; padSpaceVal.textContent = state.padSpace + '%';
+            padJitterSlider.value = state.padJitter; padJitterVal.textContent = state.padJitter + '%';
+            padFlowSlider.value = state.padFlow; padFlowVal.textContent = state.padFlow + '%';
+
+            // Grain controls sync
+            const grainNames = {
+                coldpress: 'Cold-Press Watercolor Paper',
+                linen: 'Rough Linen Canvas Weave',
+                pastel: 'Pastel & Charcoal Tooth',
+                hotpress: 'Fine Hot-Press Cotton Paper',
+                stipple: 'Watercolor Granulation Grain',
+                crosshatch: 'Diagonal Graphite Crosshatch'
+            };
+            document.querySelectorAll('.gtype-btn').forEach(b => b.classList.toggle('is-active', b.dataset.gtype === state.grainType));
+            grainSeedTag.textContent = `SEED #${state.seed}`;
+            grScaleSlider.value = state.grainScale; grScaleVal.textContent = state.grainScale;
+            grContrastSlider.value = state.grainContrast; grContrastVal.textContent = state.grainContrast + '%';
+            grBrightSlider.value = state.grainBright; grBrightVal.textContent = state.grainBright + '%';
+            grDetailSlider.value = state.grainDetail; grDetailVal.textContent = state.grainDetail + '%';
+            grInvertBtn.textContent = state.grainInvert ? 'INVERT GRAIN: ON' : 'INVERT GRAIN: OFF';
+            grInvertBtn.classList.toggle('is-active', state.grainInvert);
+            grInvertBtn.setAttribute('aria-pressed', String(state.grainInvert));
+
+            grainGridBtn.textContent = state.grainGrid3x3 ? '3×3 SEAM TEST' : '1×1 SINGLE TILE';
+            grainGridBtn.classList.toggle('is-active', state.grainGrid3x3);
+            grainGuidesBtn.textContent = state.grainGuides ? 'SEAM LINES: ON' : 'SEAM LINES: OFF';
+            grainGuidesBtn.classList.toggle('is-active', state.grainGuides);
+            grainGuidesBtn.disabled = !state.grainGrid3x3;
+            grainStageTitle.textContent = `${grainNames[state.grainType]} · 100% Seamless Tile`;
+            grainViewTag.textContent = state.grainGrid3x3 ? '3×3 SEAM INSPECTOR' : '1×1 BASE TILE';
+
+            // Polarity & Export
+            const polNames = { procreate: 'PROCREATE (WHITE/BLACK)', photoshop: 'PHOTOSHOP (BLACK/WHITE)', alpha: 'TRANSPARENT ALPHA' };
+            stampSpecTag.textContent = polNames[state.polarity];
+            document.querySelectorAll('.pol-btn').forEach(b => b.classList.toggle('is-active', b.dataset.pol === state.polarity));
+            document.querySelectorAll('.res-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.res) === state.exportRes));
+            exportDimTag.textContent = `${state.exportRes} × ${state.exportRes} px`;
+            downloadPngBtn.textContent = isBrush
+                ? `DOWNLOAD BRUSH STAMP (${state.exportRes}px)`
+                : `DOWNLOAD SEAMLESS GRAIN (${state.exportRes}px)`;
+
+            if (isBrush) {
+                const tipLabel = state.uploadedDabImg ? 'Cleaned Photo Dab' : state.tipType.toUpperCase();
+                stageHint.innerHTML = '<strong>Draw on Test Pad</strong> to feel your brush · <strong>Drop / Paste</strong> a real painted dab photo · <strong>Space</strong> randomizes seed';
+                footerMeta.innerHTML = `<strong>${tipLabel}</strong> · ${state.exportRes} × ${state.exportRes} px · ${polNames[state.polarity]}`;
+            } else {
+                stageHint.innerHTML = '<strong>100% Seamless Toroidal Grain</strong> — Toggle 3×3 Seam Test &amp; Seam Lines to verify zero tiling seams · <strong>Space</strong> randomizes';
+                footerMeta.innerHTML = `<strong>${grainNames[state.grainType]}</strong> · ${state.exportRes} × ${state.exportRes} px Tile`;
+            }
+        }
+
+        let rafId = null;
+        function scheduleUpdate(refreshDemo) {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                syncInspector();
+                if (state.mode === 'brush') rebuildBrushPreview(refreshDemo);
+                else rebuildGrainPreview();
+            });
+        }
+
+        /* =====================================================================
+           Upload / Drop Real Brushstroke Dab Photo
+           ===================================================================== */
+        function loadDabPhotoFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                state.uploadedDabImg = img;
+                state.mode = 'brush';
+                syncInspector();
+                rebuildBrushPreview(true);
+                showToast('Cleaned photo into brush stamp — adjust Paper Threshold if needed');
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Could not decode image file');
+            };
+            img.src = url;
+        }
+
+        /* =====================================================================
+           Full-Resolution Export (512 / 1024 / 2048 px)
+           ===================================================================== */
+        function buildFullResExportCanvas() {
+            const sz = state.exportRes;
+            if (state.mode === 'brush') {
+                const mask = renderRawBrushAlphaMask(sz);
+                return formatBrushMaskForPolarity(mask, state.polarity);
+            }
+            return renderSeamlessGrainCanvas(sz);
+        }
+
+        function exportFullPng() {
+            showToast(`Rendering ${state.exportRes}×${state.exportRes} PNG...`);
+            setTimeout(() => {
+                const cvs = buildFullResExportCanvas();
+                const name = state.mode === 'brush'
+                    ? `colorwheel-brush-${state.uploadedDabImg ? 'photo' : state.tipType}-${state.polarity}-${state.exportRes}px.png`
+                    : `colorwheel-grain-${state.grainType}-seamless-${state.exportRes}px.png`;
+                cvs.toBlob(blob => {
+                    if (!blob) { showToast('Export failed'); return; }
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = name;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showToast(`Downloaded ${name}`);
+                }, 'image/png');
+            }, 20);
+        }
+
+        /* =====================================================================
+           Event Listeners
+           ===================================================================== */
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.mode = btn.dataset.mode;
+                syncInspector();
+                if (state.mode === 'brush') {
+                    rebuildBrushPreview(false);
+                    resizePadCanvas(false);
+                } else {
+                    rebuildGrainPreview();
+                }
+            });
+        });
+
+        document.getElementById('seed-btn').addEventListener('click', () => {
+            state.seed = 1000 + Math.floor(Math.random() * 8999);
+            scheduleUpdate(true);
+        });
+
+        grainGridBtn.addEventListener('click', () => { state.grainGrid3x3 = !state.grainGrid3x3; syncInspector(); drawGrainStage(); });
+        grainGuidesBtn.addEventListener('click', () => { state.grainGuides = !state.grainGuides; syncInspector(); drawGrainStage(); });
+
+        document.querySelectorAll('.tip-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.uploadedDabImg = null;
+                state.tipType = btn.dataset.tip;
+                // Apply sensible default dynamics for each painterly tip
+                if (state.tipType === 'bristle' || state.tipType === 'filbert') {
+                    state.padSpace = 10; state.padJitter = 8; state.padFollowDir = true; state.brRatio = 48;
+                } else if (state.tipType === 'charcoal' || state.tipType === 'sponge') {
+                    state.padSpace = 16; state.padJitter = 35; state.padFollowDir = false; state.brRatio = 78;
+                } else {
+                    state.padSpace = 38; state.padJitter = 80; state.padFollowDir = false; state.brRatio = 88;
+                }
+                scheduleUpdate(true);
+            });
+        });
+
+        document.getElementById('upload-dab-btn').addEventListener('click', () => dabFileInput.click());
+        dabFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadDabPhotoFile(e.target.files[0]);
+            dabFileInput.value = '';
+        });
+
+        clearDabBtn.addEventListener('click', () => {
+            state.uploadedDabImg = null;
+            scheduleUpdate(true);
+        });
+
+        dabThreshSlider.addEventListener('input', () => { state.dabThreshold = parseInt(dabThreshSlider.value, 10); scheduleUpdate(true); });
+        brDensitySlider.addEventListener('input', () => { state.brDensity = parseInt(brDensitySlider.value, 10); scheduleUpdate(true); });
+        brRoughSlider.addEventListener('input', () => { state.brRough = parseInt(brRoughSlider.value, 10); scheduleUpdate(true); });
+        brRatioSlider.addEventListener('input', () => { state.brRatio = parseInt(brRatioSlider.value, 10); scheduleUpdate(true); });
+        brSoftSlider.addEventListener('input', () => { state.brSoft = parseInt(brSoftSlider.value, 10); scheduleUpdate(true); });
+        brRotSlider.addEventListener('input', () => { state.brRot = parseInt(brRotSlider.value, 10); scheduleUpdate(true); });
+
+        // Test Pad Dynamics
+        document.querySelectorAll('.pad-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                state.padInk = dot.dataset.ink;
+                document.querySelectorAll('.pad-dot').forEach(d => d.classList.toggle('is-active', d === dot));
+                if (state.workBrushMask) {
+                    state.workTintedStamp = buildTintedStamp(state.workBrushMask, state.padInk);
+                }
+            });
+        });
+
+        document.getElementById('clear-pad-btn').addEventListener('click', clearStrokePad);
+        document.getElementById('demo-stroke-btn').addEventListener('click', () => { clearStrokePad(); drawDemoStroke(); });
+
+        followDirBtn.addEventListener('click', () => { state.padFollowDir = !state.padFollowDir; syncInspector(); clearStrokePad(); drawDemoStroke(); });
+        padSizeSlider.addEventListener('input', () => { state.padSize = parseInt(padSizeSlider.value, 10); syncInspector(); clearStrokePad(); drawDemoStroke(); });
+        padSpaceSlider.addEventListener('input', () => { state.padSpace = parseInt(padSpaceSlider.value, 10); syncInspector(); clearStrokePad(); drawDemoStroke(); });
+        padJitterSlider.addEventListener('input', () => { state.padJitter = parseInt(padJitterSlider.value, 10); syncInspector(); clearStrokePad(); drawDemoStroke(); });
+        padFlowSlider.addEventListener('input', () => { state.padFlow = parseInt(padFlowSlider.value, 10); syncInspector(); clearStrokePad(); drawDemoStroke(); });
+
+        // Seamless Grain Controls
+        document.querySelectorAll('.gtype-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.grainType = btn.dataset.gtype; scheduleUpdate(false); });
+        });
+        grScaleSlider.addEventListener('input', () => { state.grainScale = parseInt(grScaleSlider.value, 10); scheduleUpdate(false); });
+        grContrastSlider.addEventListener('input', () => { state.grainContrast = parseInt(grContrastSlider.value, 10); scheduleUpdate(false); });
+        grBrightSlider.addEventListener('input', () => { state.grainBright = parseInt(grBrightSlider.value, 10); scheduleUpdate(false); });
+        grDetailSlider.addEventListener('input', () => { state.grainDetail = parseInt(grDetailSlider.value, 10); scheduleUpdate(false); });
+        grInvertBtn.addEventListener('click', () => { state.grainInvert = !state.grainInvert; scheduleUpdate(false); });
+
+        // Polarity & Export Controls
+        document.querySelectorAll('.pol-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.polarity = btn.dataset.pol; syncInspector(); drawStampStage(); });
+        });
+        document.querySelectorAll('.res-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.exportRes = Number(btn.dataset.res); syncInspector(); });
+        });
+
+        downloadPngBtn.addEventListener('click', exportFullPng);
+
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            const cvs = buildFullResExportCanvas();
+            cvs.toBlob(async (blob) => {
+                if (!blob) { showToast('Copy failed'); return; }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast(`Copied ${state.exportRes}×${state.exportRes} PNG to clipboard`);
+                    } else {
+                        showToast('Clipboard PNG copy unavailable — use Download PNG');
+                    }
+                } catch (err) {
+                    showToast('Clipboard blocked — use Download PNG');
+                }
+            }, 'image/png');
+        });
+
+        downloadBothBtn.addEventListener('click', () => {
+            strokePadCanvas.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `colorwheel-brush-stroke-test.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded Test Pad PNG');
+            }, 'image/png');
+        });
+
+        // Drag & Drop + Paste Real Brushstroke Photo
+        stagePane.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.hidden = false; });
+        stagePane.addEventListener('dragleave', (e) => { if (!stagePane.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stagePane.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.hidden = true;
+            const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f) loadDabPhotoFile(f);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const f = items[i].getAsFile();
+                    if (f) { e.preventDefault(); loadDabPhotoFile(f); return; }
+                }
+            }
+        });
+
+        // Spacebar Randomizes Seed
+        window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                state.seed = 1000 + Math.floor(Math.random() * 8999);
+                scheduleUpdate(true);
+            }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => {
+                if (state.mode === 'brush') { drawStampStage(); resizePadCanvas(false); }
+                else { drawGrainStage(); }
+            }).observe(stagePane);
+        }
+        window.addEventListener('resize', () => {
+            if (state.mode === 'brush') { drawStampStage(); resizePadCanvas(false); }
+            else { drawGrainStage(); }
+        });
+
+        syncInspector();
+        rebuildBrushPreview(false);
+        resizePadCanvas(true);
+    })();
+    </script>
+</body>
+</html>

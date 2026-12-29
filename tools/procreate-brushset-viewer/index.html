@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Procreate .brushset Viewer &amp; Contact Sheet Maker – Preview Brushes Online</title>
+    <meta name="description" content="Open and preview Procreate .brushset and .brush files on Windows, Mac, or phone 100% privately in your browser. View every brush stroke thumbnail in Procreate's exact order, inspect and download Shape.png and Grain.png bitmaps, copy the brush name list, and export clean PNG/JPG contact sheets in Dark, Light, or Warm Paper themes.">
+    <link rel="canonical" href="https://colorwheel.app/tools/procreate-brushset-viewer/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/procreate-brushset-viewer/">
+    <meta property="og:title" content="Procreate .brushset Viewer &amp; Contact Sheet Maker">
+    <meta property="og:description" content="Preview Procreate .brushset packs without an iPad, inspect Shape.png &amp; Grain.png textures, and export high-res PNG contact sheets with zero watermarks.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Procreate .brushset Viewer &amp; Contact Sheet Maker">
+    <meta name="twitter:description" content="Open .brushset and .brush files locally in your browser, inspect Shape &amp; Grain PNGs, and generate Dark, Light, or Warm Paper contact sheets.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Procreate .brushset Viewer & Contact Sheet Maker",
+          "url": "https://colorwheel.app/tools/procreate-brushset-viewer/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free client-side Procreate .brushset and .brush archive viewer and contact sheet generator. Unpacks Procreate ZIP archives locally in your browser, parses brushset.plist and NSKeyedArchiver Brush.archive metadata, displays stroke previews in exact Procreate order, inspects and downloads Shape.png and Grain.png files, and exports watermark-free PNG and JPG contact sheets."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Procreate .brushset Viewer & Contact Sheet Maker",
+              "item": "https://colorwheel.app/tools/procreate-brushset-viewer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I open a Procreate .brushset file on Windows or Mac without an iPad?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Drop any .brushset or .brush file directly onto this viewer. Because Procreate brush sets are standard ZIP archives containing brushset.plist, QuickLook/Thumbnail.png stroke previews, and Shape/Grain bitmaps, the viewer unpacks and displays every brush in Procreate's exact display order locally in your browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do some brushes show a Built-In badge instead of a Shape.png or Grain.png?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Procreate only bundles a Shape.png or Grain.png file when a brush uses a custom imported texture. Brushes that rely on Procreate's default circle tip or built-in source library store only an internal reference name, though you can still view their full rendered stroke thumbnail."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use the exported PNG contact sheets for my Etsy or Gumroad brush listings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Exported contact sheets have zero forced watermarks. You can customize the pack title, add your own artist or shop credit line, hide specific brushes, switch between Dark, Light, and Warm Paper themes, and export up to 3600px wide PNG or JPG sheets."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my .brushset files uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. ZIP extraction, binary plist parsing, stroke re-inking, and high-resolution contact sheet rendering all run 100% locally inside your browser so paid or unreleased brush packs stay completely private."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Button Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible,
+        .tool-text-field:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 12px;
+            font-weight: 500;
+            font-size: 12.5px;
+            line-height: 1.25;
+            width: 100%;
+            min-width: 0;
+            text-align: left;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field::placeholder {
+            color: #8E8E93;
+            font-weight: 400;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Contact Sheet Preview & Brush Asset Inspector Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .stage-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stage-right-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-scroll {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Live Contact Sheet Canvas Card */
+        .sheet-board {
+            border: 1px solid var(--color-border);
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.10);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .sheet-board.theme-dark {
+            background-color: #161618;
+            color: #F4F4F5;
+            border-color: #27272A;
+        }
+
+        .sheet-board.theme-light {
+            background-color: #FFFFFF;
+            color: #1D1D1F;
+        }
+
+        .sheet-board.theme-paper {
+            background-color: #F5EFE4;
+            color: #231F1B;
+            border-color: #E2D7C5;
+        }
+
+        .sheet-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid currentColor;
+            border-bottom-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .sheet-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .sheet-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .sheet-subtitle {
+            font-size: 11.5px;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        .sheet-credit {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            opacity: 0.75;
+        }
+
+        /* Responsive Contact Sheet Brush Grid */
+        .brush-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .brush-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .brush-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .brush-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+        .brush-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 11px 12px;
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            cursor: pointer;
+            transition: border-color 0.14s, opacity 0.14s, transform 0.12s;
+            min-width: 0;
+        }
+
+        .sheet-board.theme-dark .brush-card {
+            background-color: #202024;
+        }
+
+        .sheet-board.theme-light .brush-card {
+            background-color: #FAFAFA;
+        }
+
+        .sheet-board.theme-paper .brush-card {
+            background-color: #FAF6EE;
+        }
+
+        .brush-card:hover {
+            border-color: currentColor;
+        }
+
+        .brush-card.is-inspected {
+            outline: 2px solid currentColor;
+            outline-offset: -2px;
+        }
+
+        .brush-card.is-excluded {
+            opacity: 0.34;
+        }
+
+        .brush-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brush-name-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .brush-num {
+            font-size: 10px;
+            font-weight: 600;
+            opacity: 0.6;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            flex-shrink: 0;
+        }
+
+        .brush-name {
+            font-size: 12px;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .brush-check-btn {
+            all: unset;
+            box-sizing: border-box;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(128, 128, 128, 0.45);
+            flex-shrink: 0;
+        }
+
+        .brush-check-btn.is-on {
+            background-color: currentColor;
+        }
+
+        .brush-check-btn.is-on span {
+            color: #FFFFFF;
+        }
+
+        .sheet-board.theme-dark .brush-check-btn.is-on span {
+            color: #161618;
+        }
+
+        .brush-stroke-wrap {
+            width: 100%;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .brush-stroke-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+
+        .brush-card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            opacity: 0.68;
+        }
+
+        .asset-pills {
+            display: flex;
+            gap: 4px;
+        }
+
+        .asset-pill {
+            padding: 2px 6px;
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            border: 1px solid rgba(128, 128, 128, 0.35);
+            line-height: 1.2;
+        }
+
+        /* Tab 2: Detailed Brush Shape & Grain Inspector */
+        .inspector-detail-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .detail-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 12px;
+        }
+
+        .detail-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .detail-sub {
+            font-size: 11.5px;
+            color: var(--color-muted);
+            margin-top: 3px;
+        }
+
+        .detail-assets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .asset-box {
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .asset-box-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .asset-preview-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #161618;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        .asset-preview-frame.is-builtin {
+            background-color: #FFFFFF;
+            color: var(--color-muted);
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.45;
+            padding: 16px;
+        }
+
+        .asset-preview-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .meta-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .meta-cell {
+            background-color: var(--color-bg);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .meta-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.85);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .drop-overlay span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: #D4D4D8;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .field-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            margin-bottom: -3px;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1120px) {
+            .brush-grid.cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .detail-assets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .meta-specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column-reverse;
+                overflow: visible;
+            }
+            .stage-pane,
+            .stage-scroll {
+                overflow: visible;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-bottom: 1px solid var(--color-border);
+                overflow: visible;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .brush-grid.cols-3,
+            .brush-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .detail-assets-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Procreate .brushset Viewer & Contact Sheet Maker -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Live Contact Sheet & Shape/Grain Inspector Stage -->
+            <section id="stage-pane" class="stage-pane" aria-label="Procreate Brushset Preview Stage">
+                <div class="stage-topbar">
+                    <div class="stage-tabs" role="tablist" aria-label="Viewer Tabs">
+                        <button id="tab-sheet" class="tool-button is-active" role="tab" aria-selected="true" type="button">CONTACT SHEET (<span id="selected-count-badge">9</span>)</button>
+                        <button id="tab-inspector" class="tool-button" role="tab" aria-selected="false" type="button">SHAPE &amp; GRAIN INSPECTOR</button>
+                    </div>
+                    <div class="stage-right-tools">
+                        <button id="select-all-btn" class="tool-button sm" type="button">SELECT ALL</button>
+                        <button id="deselect-all-btn" class="tool-button sm" type="button">NONE</button>
+                    </div>
+                </div>
+
+                <!-- View 1: Live Contact Sheet Board -->
+                <div id="view-sheet" class="stage-scroll">
+                    <div id="sheet-board" class="sheet-board theme-paper">
+                        <div class="sheet-header">
+                            <div class="sheet-title-wrap">
+                                <h2 id="sheet-title-disp" class="sheet-title">Studio Painter Starter Set</h2>
+                                <span id="sheet-sub-disp" class="sheet-subtitle">9 Procreate Brushes · Demo Pack (Drop your .brushset file anywhere)</span>
+                            </div>
+                            <span id="sheet-credit-disp" class="sheet-credit"></span>
+                        </div>
+                        <div id="brush-grid" class="brush-grid cols-3" aria-label="Brushes in contact sheet"></div>
+                    </div>
+                </div>
+
+                <!-- View 2: Selected Brush Shape & Grain Asset Inspector -->
+                <div id="view-inspector" class="stage-scroll" hidden>
+                    <article id="inspector-detail-card" class="inspector-detail-card"></article>
+                </div>
+
+                <div id="drop-overlay" class="drop-overlay" hidden>
+                    <span>Drop Procreate .brushset or .brush File</span>
+                    <span class="sub">100% private local browser unpacking — supports .brushset, .brush, or .zip bundles</span>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Drop</strong> any <code>.brushset</code> or <code>.brush</code> file · Click card to inspect Shape/Grain · Click <strong>✓</strong> to include/exclude from sheet</span>
+                    <span id="footer-status"><strong>Demo Pack</strong> · 9 Brushes Selected · Warm Paper Theme</span>
+                </div>
+            </section>
+
+            <!-- Right: Upload, Contact Sheet Styling, Branding & Export -->
+            <aside class="inspector-pane" aria-label="Brushset Viewer and Export Controls">
+
+                <!-- 1. Open .brushset / .brush File -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Open Procreate Pack</span>
+                        <strong id="pack-source-tag">DEMO PACK</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="open-file-btn" class="tool-button primary" type="button">OPEN .BRUSHSET / .BRUSH</button>
+                        <button id="load-demo-btn" class="tool-button" type="button">DEMO</button>
+                        <input type="file" id="file-input" accept=".brushset,.brush,.zip" multiple hidden>
+                    </div>
+                </div>
+
+                <!-- 2. Contact Sheet Theme & Grid Layout -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Contact Sheet Theme</span>
+                        <strong id="theme-tag">WARM PAPER</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Contact Sheet Color Theme">
+                        <button class="tool-button sm theme-btn" data-theme="dark" type="button">DARK</button>
+                        <button class="tool-button sm theme-btn" data-theme="light" type="button">LIGHT</button>
+                        <button class="tool-button sm theme-btn is-active" data-theme="paper" type="button">WARM PAPER</button>
+                    </div>
+
+                    <div class="section-head" style="margin-top:4px;">
+                        <span>Grid Columns &amp; Width</span>
+                        <strong id="res-tag">2400 px</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Columns">
+                        <button class="tool-button sm col-btn" data-cols="2" type="button">2 COL</button>
+                        <button class="tool-button sm col-btn is-active" data-cols="3" type="button">3 COL</button>
+                        <button class="tool-button sm col-btn" data-cols="4" type="button">4 COL</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Export Width">
+                        <button class="tool-button sm width-btn" data-w="1600" type="button">1600px</button>
+                        <button class="tool-button sm width-btn is-active" data-w="2400" type="button">2400px (HD)</button>
+                        <button class="tool-button sm width-btn" data-w="3600" type="button">3600px (PRINT)</button>
+                    </div>
+
+                    <div class="btn-grid">
+                        <button id="toggle-nums-btn" class="tool-button sm is-active" type="button" aria-pressed="true">NUMBERS: ON</button>
+                        <button id="toggle-badges-btn" class="tool-button sm is-active" type="button" aria-pressed="true">TAGS: ON</button>
+                    </div>
+                </div>
+
+                <!-- 3. Pack Title & Artist / Shop Credit -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Header &amp; Shop Credit</span>
+                        <span>Zero Watermarks</span>
+                    </div>
+                    <div class="field-stack">
+                        <span class="field-label">Pack Title</span>
+                        <input type="text" id="pack-title-input" class="tool-text-field" value="Studio Painter Starter Set" placeholder="Enter brush pack title" aria-label="Brush pack title">
+                        <span class="field-label" style="margin-top:2px;">Artist / Shop Credit (Optional)</span>
+                        <input type="text" id="pack-credit-input" class="tool-text-field" value="" placeholder="e.g. @yourstudio · Etsy / Gumroad" aria-label="Artist or shop credit line">
+                        <span class="field-label" style="margin-top:2px;">Filter Brushes</span>
+                        <input type="search" id="brush-search-input" class="tool-text-field" placeholder="Search brush name..." autocomplete="off" aria-label="Search brushes in pack">
+                    </div>
+                </div>
+
+                <!-- 4. Export Contact Sheet & Brush List -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Showcase</span>
+                        <strong id="export-count-tag">9 Selected</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-png-btn" class="tool-button primary" type="button">DOWNLOAD CONTACT SHEET (PNG)</button>
+                        <button id="export-jpg-btn" class="tool-button" type="button">JPG (94%)</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                        <button id="copy-list-btn" class="tool-button" type="button">COPY BRUSH LIST</button>
+                        <button id="inspect-cur-btn" class="tool-button" type="button">INSPECT ASSETS</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Procreate <code>.brushset</code> Viewer &amp; Contact Sheet Maker</h1>
+            <p>
+                Preview any Procreate <code>.brushset</code> or <code>.brush</code> file on <strong>Windows, Mac, Linux, or iPhone</strong> without needing an iPad—and turn your pack into a clean, gallery-grade <strong>PNG contact sheet</strong> in one click. Everything unpacks <strong>100% locally in your browser</strong>: zero uploads, zero file size traps, and zero watermarks on exported sheets.
+            </p>
+
+            <h2>What Is Inside a Procreate <code>.brushset</code> File?</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Internal File</th>
+                            <th>Format</th>
+                            <th>What It Stores</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>brushset.plist</code></td>
+                            <td>XML or Binary Plist</td>
+                            <td>Brush set title and the exact UUID display order shown in Procreate's Brush Library.</td>
+                        </tr>
+                        <tr>
+                            <td><code>QuickLook/Thumbnail.png</code></td>
+                            <td>White-on-Alpha PNG</td>
+                            <td>Procreate's native rendered stroke preview (automatically re-inked to charcoal on Light &amp; Warm Paper sheets).</td>
+                        </tr>
+                        <tr>
+                            <td><code>Brush.archive</code></td>
+                            <td>Apple NSKeyedArchiver</td>
+                            <td>Brush name, author metadata, spacing, size limits, grain settings, and pressure dynamics.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Shape.png</code> &amp; <code>Grain.png</code></td>
+                            <td>Grayscale PNG</td>
+                            <td>Custom brush tip and repeating texture bitmaps (omitted when a brush uses Procreate's built-in defaults).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Built for Brush Buyers &amp; Etsy / Gumroad Sellers</h2>
+            <ul>
+                <li><strong>Inspect Before Importing:</strong> Quickly preview downloaded packs on desktop to check stroke quality and brush count before AirDropping them to your iPad.</li>
+                <li><strong>Instant Listing Contact Sheets:</strong> Instead of hand-drawing 30 test strokes for every brush pack listing, drop your exported <code>.brushset</code>, choose <strong>Dark</strong>, <strong>Light</strong>, or <strong>Warm Paper</strong>, type your shop credit, and export a crisp <strong>2400px or 3600px PNG</strong>.</li>
+                <li><strong>Extract Custom Shapes &amp; Grains:</strong> Click any brush card to open the <strong>Shape &amp; Grain Inspector</strong> and download its embedded <code>Shape.png</code> or <code>Grain.png</code> bitmap individually for editing or backup.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What if my downloaded pack is wrapped inside a <code>.zip</code> file?</h3>
+            <p>
+                Drop the <code>.zip</code> file directly onto the viewer—if it contains a <code>.brushset</code> or <code>.brush</code> archive inside, this tool automatically detects and opens it for you in your browser.
+            </p>
+
+            <h3>Can I open multiple individual <code>.brush</code> files into one contact sheet?</h3>
+            <p>
+                Yes. Click <strong>OPEN .BRUSHSET / .BRUSH</strong> and select multiple <code>.brush</code> files at once (or drag and drop them together) to assemble them into a single unified contact sheet.
+            </p>
+
+            <h2>Explore More Free Procreate &amp; Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/procreate-layer-calculator/" class="link-button">Procreate Layer Calculator</a>
+                <a href="/tools/swatch-file-converter/" class="link-button">Procreate Swatch Converter</a>
+                <a href="/tools/brush-texture-maker/" class="link-button">Brush Stamp &amp; Paper Grain Maker</a>
+                <a href="/tools/seamless-pattern-maker/" class="link-button">Seamless Pattern Maker</a>
+                <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Pigment Brand Converter</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           Pure-JS ZIP Unpacker (Supports STORE + DEFLATE via DecompressionStream)
+           ===================================================================== */
+        async function inflateRaw(bytes) {
+            if (typeof DecompressionStream === 'undefined') {
+                throw new Error('This browser does not support native deflate-raw decompression');
+            }
+            const ds = new DecompressionStream('deflate-raw');
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        }
+
+        async function unzipEntries(arrayBuffer) {
+            const dv = new DataView(arrayBuffer);
+            const u8 = new Uint8Array(arrayBuffer);
+            const dec = new TextDecoder('utf-8');
+
+            // Scan backward for End of Central Directory (0x06054b50)
+            let eocdPos = -1;
+            const minPos = Math.max(0, u8.length - 65558);
+            for (let i = u8.length - 22; i >= minPos; i--) {
+                if (dv.getUint32(i, true) === 0x06054B50) { eocdPos = i; break; }
+            }
+            if (eocdPos < 0) throw new Error('Not a valid ZIP / .brushset archive');
+
+            const cdEntries = dv.getUint16(eocdPos + 10, true);
+            let cdPos = dv.getUint32(eocdPos + 16, true);
+            const entries = [];
+
+            for (let i = 0; i < cdEntries; i++) {
+                if (cdPos + 46 > u8.length || dv.getUint32(cdPos, true) !== 0x02014B50) break;
+                const method = dv.getUint16(cdPos + 10, true);
+                const compSize = dv.getUint32(cdPos + 20, true);
+                const nameLen = dv.getUint16(cdPos + 28, true);
+                const extraLen = dv.getUint16(cdPos + 30, true);
+                const commentLen = dv.getUint16(cdPos + 32, true);
+                const localOff = dv.getUint32(cdPos + 42, true);
+                const name = dec.decode(u8.subarray(cdPos + 46, cdPos + 46 + nameLen));
+                cdPos += 46 + nameLen + extraLen + commentLen;
+
+                if (name.endsWith('/') || name.includes('__MACOSX/') || name.split('/').pop().startsWith('._')) continue;
+
+                const lhNameLen = dv.getUint16(localOff + 26, true);
+                const lhExtraLen = dv.getUint16(localOff + 28, true);
+                const dataStart = localOff + 30 + lhNameLen + lhExtraLen;
+                const compData = u8.subarray(dataStart, dataStart + compSize);
+
+                entries.push({
+                    name,
+                    method,
+                    compData,
+                    async readBytes() {
+                        if (this._raw) return this._raw;
+                        if (method === 0) this._raw = compData;
+                        else if (method === 8) this._raw = await inflateRaw(compData);
+                        else throw new Error(`Unsupported ZIP method ${method}`);
+                        return this._raw;
+                    }
+                });
+            }
+            return entries;
+        }
+
+        /* =====================================================================
+           Pure-JS Apple Binary Plist (bplist00) & XML Plist Parser
+           ===================================================================== */
+        function readUIntBE(u8, off, len) {
+            let v = 0;
+            for (let i = 0; i < len; i++) v = v * 256 + u8[off + i];
+            return v;
+        }
+
+        function parseBinaryPlist(u8) {
+            if (u8.length < 40) return null;
+            const magic = String.fromCharCode(...u8.subarray(0, 6));
+            if (magic !== 'bplist') return null;
+
+            const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+            const trailer = u8.length - 32;
+            const offsetSize = u8[trailer + 6];
+            const objRefSize = u8[trailer + 7];
+            const numObjects = readUIntBE(u8, trailer + 8, 8);
+            const topObject = readUIntBE(u8, trailer + 16, 8);
+            const offsetTableOff = readUIntBE(u8, trailer + 24, 8);
+
+            const offsets = new Array(numObjects);
+            for (let i = 0; i < numObjects; i++) {
+                offsets[i] = readUIntBE(u8, offsetTableOff + i * offsetSize, offsetSize);
+            }
+
+            const cache = new Map();
+            function readLength(pos, info) {
+                if (info !== 0x0F) return { len: info, next: pos };
+                const marker = u8[pos];
+                const intBytes = 1 << (marker & 0x0F);
+                return { len: readUIntBE(u8, pos + 1, intBytes), next: pos + 1 + intBytes };
+            }
+
+            function parseObj(idx) {
+                if (cache.has(idx)) return cache.get(idx);
+                if (idx < 0 || idx >= numObjects) return null;
+                const pos = offsets[idx];
+                const marker = u8[pos];
+                const type = (marker & 0xF0) >> 4;
+                const info = marker & 0x0F;
+
+                let val = null;
+                if (type === 0x0) {
+                    if (info === 0x8) val = false;
+                    else if (info === 0x9) val = true;
+                    else val = null;
+                } else if (type === 0x1) {
+                    const byteLen = 1 << info;
+                    val = readUIntBE(u8, pos + 1, byteLen);
+                } else if (type === 0x2) {
+                    const byteLen = 1 << info;
+                    if (byteLen === 4) val = dv.getFloat32(pos + 1, false);
+                    else if (byteLen === 8) val = dv.getFloat64(pos + 1, false);
+                } else if (type === 0x4) {
+                    const { len, next } = readLength(pos + 1, info);
+                    val = u8.subarray(next, next + len);
+                } else if (type === 0x5) {
+                    const { len, next } = readLength(pos + 1, info);
+                    val = new TextDecoder('latin1').decode(u8.subarray(next, next + len));
+                } else if (type === 0x6) {
+                    const { len, next } = readLength(pos + 1, info);
+                    let str = '';
+                    for (let i = 0; i < len; i++) str += String.fromCharCode(dv.getUint16(next + i * 2, false));
+                    val = str;
+                } else if (type === 0x8) {
+                    val = { $uid: readUIntBE(u8, pos + 1, info + 1) };
+                } else if (type === 0xA) {
+                    const { len, next } = readLength(pos + 1, info);
+                    const arr = [];
+                    cache.set(idx, arr);
+                    for (let i = 0; i < len; i++) {
+                        arr.push(parseObj(readUIntBE(u8, next + i * objRefSize, objRefSize)));
+                    }
+                    return arr;
+                } else if (type === 0xD) {
+                    const { len, next } = readLength(pos + 1, info);
+                    const obj = {};
+                    cache.set(idx, obj);
+                    const valsStart = next + len * objRefSize;
+                    for (let i = 0; i < len; i++) {
+                        const k = parseObj(readUIntBE(u8, next + i * objRefSize, objRefSize));
+                        const v = parseObj(readUIntBE(u8, valsStart + i * objRefSize, objRefSize));
+                        if (typeof k === 'string') obj[k] = v;
+                    }
+                    return obj;
+                }
+                cache.set(idx, val);
+                return val;
+            }
+
+            return parseObj(topObject);
+        }
+
+        function parseXmlPlist(text) {
+            const doc = new DOMParser().parseFromString(text, 'application/xml');
+            function walk(node) {
+                const tag = node.tagName;
+                if (tag === 'string') return node.textContent || '';
+                if (tag === 'integer') return parseInt(node.textContent || '0', 10);
+                if (tag === 'real') return parseFloat(node.textContent || '0');
+                if (tag === 'true') return true;
+                if (tag === 'false') return false;
+                if (tag === 'array') return Array.from(node.children).map(walk);
+                if (tag === 'dict') {
+                    const out = {};
+                    const kids = Array.from(node.children);
+                    for (let i = 0; i < kids.length - 1; i += 2) {
+                        if (kids[i].tagName === 'key') out[kids[i].textContent] = walk(kids[i + 1]);
+                    }
+                    return out;
+                }
+                return null;
+            }
+            const root = doc.querySelector('plist > *');
+            return root ? walk(root) : null;
+        }
+
+        function parseAnyPlist(u8) {
+            if (!u8 || !u8.length) return null;
+            if (u8.length >= 6 && String.fromCharCode(...u8.subarray(0, 6)) === 'bplist') {
+                return parseBinaryPlist(u8);
+            }
+            const text = new TextDecoder('utf-8').decode(u8);
+            return parseXmlPlist(text);
+        }
+
+        /* Extract human-readable brush metadata from NSKeyedArchiver Brush.archive */
+        function extractBrushArchiveMeta(u8) {
+            try {
+                const plist = parseAnyPlist(u8);
+                if (!plist || !Array.isArray(plist.$objects)) return {};
+                const objs = plist.$objects;
+                const resolve = (val) => {
+                    if (val && typeof val === 'object' && typeof val.$uid === 'number') {
+                        return objs[val.$uid];
+                    }
+                    return val;
+                };
+                const topUid = plist.$top && plist.$top.root ? plist.$top.root.$uid : 1;
+                const root = objs[topUid];
+                if (!root || typeof root !== 'object') return {};
+
+                const name = typeof resolve(root.name) === 'string' ? resolve(root.name).trim() : '';
+                const author = typeof resolve(root.authorName) === 'string' ? resolve(root.authorName).trim() : '';
+                const spacing = typeof root.plotSpacing === 'number' ? Math.round(root.plotSpacing * 100) + '%' : '—';
+                const maxSize = typeof root.maxSize === 'number' ? Math.round(root.maxSize * 100) + '%' : '—';
+                const bundledShape = typeof resolve(root.bundledShapePath) === 'string' ? resolve(root.bundledShapePath) : '';
+                const bundledGrain = typeof resolve(root.bundledGrainPath) === 'string' ? resolve(root.bundledGrainPath) : '';
+
+                return { name, author, spacing, maxSize, bundledShape, bundledGrain };
+            } catch (e) {
+                return {};
+            }
+        }
+
+        /* =====================================================================
+           Image Helpers: Load PNG Blob & Re-Ink White Strokes for Light Themes
+           ===================================================================== */
+        function loadImageFromBlob(blob) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => resolve({ img, url });
+                img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+                img.src = url;
+            });
+        }
+
+        /* Tint Procreate's native white-on-alpha stroke PNG into crisp charcoal or warm ink */
+        function buildTintedStrokeUrl(img, hexColor) {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            ctx.globalCompositeOperation = 'source-in';
+            ctx.fillStyle = hexColor;
+            ctx.fillRect(0, 0, w, h);
+            return c.toDataURL('image/png');
+        }
+
+        /* =====================================================================
+           Built-In 9-Brush Procedural Demo Pack (Works Immediately on Load)
+           ===================================================================== */
+        function createDemoStrokeCanvas(styleIdx) {
+            const w = 520, h = 140;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+
+            // Draw expressive white-on-transparent calligraphic strokes mimicking Procreate thumbnails
+            const N = 84;
+            for (let i = 0; i <= N; i++) {
+                const t = i / N;
+                const x = 42 + t * (w - 84);
+                const y = h * 0.52 - Math.sin(t * Math.PI * 1.9) * 32;
+                const taper = Math.sin(t * Math.PI);
+
+                if (styleIdx === 0) { // Dry Flat Bristle
+                    const r = 6 + taper * 22;
+                    for (let b = -3; b <= 3; b++) {
+                        ctx.fillStyle = `rgba(255,255,255,${(0.35 + ((i + b * 7) % 5) * 0.12).toFixed(2)})`;
+                        ctx.fillRect(x - 4, y + b * (r * 0.28), 8, Math.max(2, r * 0.22));
+                    }
+                } else if (styleIdx === 1) { // Smooth Ink Liner
+                    const r = 2 + taper * 10;
+                    ctx.fillStyle = 'rgba(255,255,255,0.96)';
+                    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                } else if (styleIdx === 2) { // Soft Gouache Wash
+                    const r = 8 + taper * 24;
+                    const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+                    g.addColorStop(0, 'rgba(255,255,255,0.52)');
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+                } else if (styleIdx === 3) { // Rough Charcoal Stick
+                    const r = 5 + taper * 18;
+                    for (let k = 0; k < 10; k++) {
+                        const a = (i * 13 + k * 71) % 360;
+                        const rr = (((i * 29 + k * 43) % 100) / 100) * r;
+                        ctx.fillStyle = `rgba(255,255,255,${(0.28 + (k % 4) * 0.18).toFixed(2)})`;
+                        ctx.fillRect(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 3.5, 3.5);
+                    }
+                } else if (styleIdx === 4) { // 6B Sketch Pencil
+                    const r = 2 + taper * 7;
+                    for (let k = 0; k < 6; k++) {
+                        const ox = (((i * 17 + k * 31) % 100) / 100 - 0.5) * r * 1.4;
+                        const oy = (((i * 23 + k * 53) % 100) / 100 - 0.5) * r * 1.4;
+                        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+                        ctx.fillRect(x + ox, y + oy, 2.5, 2.5);
+                    }
+                } else if (styleIdx === 5) { // Calligraphy Flat Nib
+                    const r = 6 + taper * 16;
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(-0.62);
+                    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                    ctx.fillRect(-r, -3, r * 2, 6);
+                    ctx.restore();
+                } else if (styleIdx === 6) { // Oil Palette Knife
+                    const r = 8 + taper * 22;
+                    ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.42)';
+                    ctx.fillRect(x - 6, y - r * 0.65, 12, r * 1.3);
+                } else if (styleIdx === 7) { // Ink Splatter & Grain
+                    if (i % 3 === 0) {
+                        for (let k = 0; k < 7; k++) {
+                            const ang = ((i * 37 + k * 89) % 360) * Math.PI / 180;
+                            const dist = (((i * 19 + k * 41) % 100) / 100) * (10 + taper * 26);
+                            const dr = 1.5 + ((k * 7 + i) % 5);
+                            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                            ctx.beginPath(); ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, dr, 0, Math.PI * 2); ctx.fill();
+                        }
+                    }
+                } else { // Stipple Shader
+                    const r = 7 + taper * 20;
+                    for (let k = 0; k < 9; k++) {
+                        const ang = ((i * 53 + k * 97) % 360) * Math.PI / 180;
+                        const dist = (((i * 11 + k * 67) % 100) / 100) * r;
+                        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+                        ctx.beginPath(); ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, 1.8, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+            }
+            return c;
+        }
+
+        function createDemoBitmapUrl(kind, idx) {
+            const c = document.createElement('canvas');
+            c.width = 256; c.height = 256;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, 256, 256);
+            if (kind === 'shape') {
+                ctx.translate(128, 128);
+                for (let i = 0; i < 65; i++) {
+                    const a = (i * 137.5 * Math.PI) / 180;
+                    const r = Math.sqrt(i / 65) * 86;
+                    const sz = 10 + ((i * 13 + idx * 7) % 24);
+                    ctx.fillStyle = `rgba(255,255,255,${(0.32 + (i % 5) * 0.14).toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(Math.cos(a) * r, Math.sin(a) * r * (idx % 2 === 0 ? 0.55 : 0.9), sz, sz * 0.55, a, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else {
+                for (let y = 0; y < 256; y += 4) {
+                    for (let x = 0; x < 256; x += 4) {
+                        const v = Math.round(90 + 130 * (0.5 + 0.5 * Math.sin(x * 0.18 + idx) * Math.cos(y * 0.18 + idx * 2)));
+                        ctx.fillStyle = `rgb(${v},${v},${v})`;
+                        ctx.fillRect(x, y, 4, 4);
+                    }
+                }
+            }
+            return c.toDataURL('image/png');
+        }
+
+        function loadDemoPack() {
+            revokeCurrentUrls();
+            const demoDefs = [
+                { name: 'Dry Flat Bristle',   hasShape: true,  hasGrain: true,  spacing: '8%',  maxSize: '280%' },
+                { name: 'Crisp Ink Liner',    hasShape: false, hasGrain: false, spacing: '4%',  maxSize: '120%' },
+                { name: 'Soft Gouache Wash',  hasShape: true,  hasGrain: true,  spacing: '12%', maxSize: '400%' },
+                { name: 'Rough Charcoal',     hasShape: true,  hasGrain: true,  spacing: '14%', maxSize: '220%' },
+                { name: '6B Sketch Pencil',   hasShape: true,  hasGrain: true,  spacing: '6%',  maxSize: '95%'  },
+                { name: 'Flat Calligraphy',   hasShape: true,  hasGrain: false, spacing: '3%',  maxSize: '160%' },
+                { name: 'Oil Palette Knife',  hasShape: true,  hasGrain: true,  spacing: '10%', maxSize: '340%' },
+                { name: 'Ink Splatter',       hasShape: true,  hasGrain: false, spacing: '45%', maxSize: '300%' },
+                { name: 'Stipple Shader',     hasShape: true,  hasGrain: false, spacing: '28%', maxSize: '240%' }
+            ];
+
+            state.packTitle = 'Studio Painter Starter Set';
+            state.sourceTag = 'DEMO PACK';
+            state.brushes = demoDefs.map((d, i) => {
+                const sc = createDemoStrokeCanvas(i);
+                const whiteUrl = sc.toDataURL('image/png');
+                const darkInkUrl = buildTintedStrokeUrl(sc, '#1D1D1F');
+                const warmInkUrl = buildTintedStrokeUrl(sc, '#2A231E');
+                return {
+                    id: `demo-${i}`,
+                    name: d.name,
+                    included: true,
+                    thumbImg: sc,
+                    thumbWhiteUrl: whiteUrl,
+                    thumbDarkUrl: darkInkUrl,
+                    thumbWarmUrl: warmInkUrl,
+                    shapeUrl: d.hasShape ? createDemoBitmapUrl('shape', i) : '',
+                    grainUrl: d.hasGrain ? createDemoBitmapUrl('grain', i) : '',
+                    author: 'Demo Brush Pack',
+                    spacing: d.spacing,
+                    maxSize: d.maxSize,
+                    bundledShape: d.hasShape ? '' : 'Procreate Built-In Circle',
+                    bundledGrain: d.hasGrain ? '' : 'Procreate Default Blank'
+                };
+            });
+            state.inspectedIdx = 0;
+            state.activeTab = 'sheet';
+            renderAll();
+        }
+
+        /* =====================================================================
+           Real Procreate .brushset & .brush File Loader
+           ===================================================================== */
+        const activeObjectUrls = [];
+        function revokeCurrentUrls() {
+            while (activeObjectUrls.length) {
+                try { URL.revokeObjectURL(activeObjectUrls.pop()); } catch (e) {}
+            }
+        }
+
+        async function parseSingleBrushEntries(entries, folderPrefix, fallbackName) {
+            const getEntry = (suffix) => entries.find(e => {
+                const rel = folderPrefix ? (e.name.startsWith(folderPrefix) ? e.name.slice(folderPrefix.length) : null) : e.name;
+                return rel && rel.toLowerCase() === suffix.toLowerCase();
+            });
+
+            const archiveEntry = getEntry('Brush.archive');
+            const thumbEntry = getEntry('QuickLook/Thumbnail.png') || getEntry('Thumbnail.png');
+            const shapeEntry = getEntry('Shape.png');
+            const grainEntry = getEntry('Grain.png');
+
+            if (!archiveEntry && !thumbEntry && !shapeEntry && !grainEntry) return null;
+
+            const meta = archiveEntry ? extractBrushArchiveMeta(await archiveEntry.readBytes()) : {};
+            const name = meta.name || fallbackName || 'Untitled Brush';
+
+            let thumbImg = null, thumbWhiteUrl = '', thumbDarkUrl = '', thumbWarmUrl = '';
+            if (thumbEntry) {
+                const blob = new Blob([await thumbEntry.readBytes()], { type: 'image/png' });
+                const loaded = await loadImageFromBlob(blob);
+                activeObjectUrls.push(loaded.url);
+                thumbImg = loaded.img;
+                thumbWhiteUrl = loaded.url;
+                thumbDarkUrl = buildTintedStrokeUrl(loaded.img, '#1D1D1F');
+                thumbWarmUrl = buildTintedStrokeUrl(loaded.img, '#2A231E');
+            }
+
+            let shapeUrl = '';
+            if (shapeEntry) {
+                const blob = new Blob([await shapeEntry.readBytes()], { type: 'image/png' });
+                shapeUrl = URL.createObjectURL(blob);
+                activeObjectUrls.push(shapeUrl);
+            }
+
+            let grainUrl = '';
+            if (grainEntry) {
+                const blob = new Blob([await grainEntry.readBytes()], { type: 'image/png' });
+                grainUrl = URL.createObjectURL(blob);
+                activeObjectUrls.push(grainUrl);
+            }
+
+            return {
+                id: folderPrefix || fallbackName,
+                name,
+                included: true,
+                thumbImg,
+                thumbWhiteUrl,
+                thumbDarkUrl,
+                thumbWarmUrl,
+                shapeUrl,
+                grainUrl,
+                author: meta.author || '—',
+                spacing: meta.spacing || '—',
+                maxSize: meta.maxSize || '—',
+                bundledShape: meta.bundledShape || '',
+                bundledGrain: meta.bundledGrain || ''
+            };
+        }
+
+        async function loadBrushFiles(fileList) {
+            const files = Array.from(fileList || []);
+            if (!files.length) return;
+
+            showToast('Unpacking Procreate archive locally...');
+            try {
+                const collectedBrushes = [];
+                let detectedTitle = '';
+                let sourceTag = 'PROCREATE .BRUSHSET';
+
+                for (const file of files) {
+                    const ext = (file.name.split('.').pop() || '').toLowerCase();
+                    const baseName = file.name.replace(/\.[^.]+$/, '');
+                    let entries = await unzipEntries(await file.arrayBuffer());
+
+                    // If user dropped an outer .zip bundle containing a .brushset or .brush, unpack it automatically
+                    const innerBrushset = entries.find(e => /\.brushset$/i.test(e.name));
+                    const innerBrushes = entries.filter(e => /\.brush$/i.test(e.name));
+                    if (ext === 'zip' && innerBrushset && !entries.some(e => /brushset\.plist$/i.test(e.name))) {
+                        const innerBytes = await innerBrushset.readBytes();
+                        entries = await unzipEntries(innerBytes.buffer.slice(innerBytes.byteOffset, innerBytes.byteOffset + innerBytes.byteLength));
+                        detectedTitle = innerBrushset.name.split('/').pop().replace(/\.brushset$/i, '');
+                    } else if (ext === 'zip' && innerBrushes.length && !entries.some(e => /brush\.archive$/i.test(e.name))) {
+                        for (const ib of innerBrushes) {
+                            const ibBytes = await ib.readBytes();
+                            const subEntries = await unzipEntries(ibBytes.buffer.slice(ibBytes.byteOffset, ibBytes.byteOffset + ibBytes.byteLength));
+                            const b = await parseSingleBrushEntries(subEntries, '', ib.name.split('/').pop().replace(/\.brush$/i, ''));
+                            if (b) collectedBrushes.push(b);
+                        }
+                        if (!detectedTitle) detectedTitle = baseName;
+                        sourceTag = `${collectedBrushes.length} .BRUSH FILES`;
+                        continue;
+                    }
+
+                    // Check for brushset.plist (Procreate .brushset pack)
+                    const plistEntry = entries.find(e => e.name.toLowerCase().endsWith('brushset.plist'));
+                    if (plistEntry) {
+                        const plist = parseAnyPlist(await plistEntry.readBytes());
+                        const rootDir = plistEntry.name.includes('/') ? plistEntry.name.slice(0, plistEntry.name.lastIndexOf('/') + 1) : '';
+                        if (plist && typeof plist.name === 'string' && plist.name.trim()) detectedTitle = plist.name.trim();
+                        else if (!detectedTitle) detectedTitle = baseName;
+
+                        // Determine ordered brush UUID folders
+                        const orderedIds = Array.isArray(plist?.brushes) ? plist.brushes : [];
+                        const folderSet = new Set();
+                        entries.forEach(e => {
+                            if (!e.name.startsWith(rootDir)) return;
+                            const rel = e.name.slice(rootDir.length);
+                            const slash = rel.indexOf('/');
+                            if (slash > 0) folderSet.add(rel.slice(0, slash));
+                        });
+
+                        const finalOrder = [
+                            ...orderedIds.filter(id => folderSet.has(id)),
+                            ...Array.from(folderSet).filter(id => !orderedIds.includes(id))
+                        ];
+
+                        for (let i = 0; i < finalOrder.length; i++) {
+                            const folderId = finalOrder[i];
+                            const b = await parseSingleBrushEntries(entries, `${rootDir}${folderId}/`, `Brush ${i + 1}`);
+                            if (b) collectedBrushes.push(b);
+                        }
+                    } else {
+                        // Single .brush archive
+                        const archiveEntry = entries.find(e => e.name.toLowerCase().endsWith('brush.archive'));
+                        const prefix = archiveEntry && archiveEntry.name.includes('/')
+                            ? archiveEntry.name.slice(0, archiveEntry.name.lastIndexOf('/') + 1)
+                            : '';
+                        const b = await parseSingleBrushEntries(entries, prefix, baseName);
+                        if (b) collectedBrushes.push(b);
+                        if (!detectedTitle) detectedTitle = files.length === 1 ? baseName : `${files.length} Procreate Brushes`;
+                        sourceTag = files.length === 1 ? 'SINGLE .BRUSH' : `${files.length} .BRUSH FILES`;
+                    }
+                }
+
+                if (!collectedBrushes.length) {
+                    showToast('No Procreate brushes found in that archive');
+                    return;
+                }
+
+                revokeCurrentUrls();
+                state.packTitle = detectedTitle || 'Procreate Brush Set';
+                state.sourceTag = sourceTag;
+                state.brushes = collectedBrushes;
+                state.inspectedIdx = 0;
+                state.search = '';
+                brushSearchInput.value = '';
+                renderAll();
+                showToast(`Loaded ${collectedBrushes.length} Procreate brush${collectedBrushes.length === 1 ? '' : 'es'}`);
+            } catch (err) {
+                showToast(`Could not unpack file: ${err.message || 'Invalid archive'}`);
+            }
+        }
+
+        /* =====================================================================
+           State
+           ===================================================================== */
+        const state = {
+            activeTab: 'sheet', // 'sheet' | 'inspector'
+            packTitle: 'Studio Painter Starter Set',
+            packCredit: '',
+            sourceTag: 'DEMO PACK',
+            theme: 'paper',     // 'dark' | 'light' | 'paper'
+            cols: 3,
+            exportWidth: 2400,
+            showNums: true,
+            showTags: true,
+            search: '',
+            brushes: [],
+            inspectedIdx: 0
+        };
+
+        /* === DOM References === */
+        const stagePane = document.getElementById('stage-pane');
+        const tabSheet = document.getElementById('tab-sheet');
+        const tabInspector = document.getElementById('tab-inspector');
+        const selectedCountBadge = document.getElementById('selected-count-badge');
+        const viewSheet = document.getElementById('view-sheet');
+        const viewInspector = document.getElementById('view-inspector');
+
+        const sheetBoard = document.getElementById('sheet-board');
+        const sheetTitleDisp = document.getElementById('sheet-title-disp');
+        const sheetSubDisp = document.getElementById('sheet-sub-disp');
+        const sheetCreditDisp = document.getElementById('sheet-credit-disp');
+        const brushGrid = document.getElementById('brush-grid');
+        const inspectorDetailCard = document.getElementById('inspector-detail-card');
+        const dropOverlay = document.getElementById('drop-overlay');
+        const footerStatus = document.getElementById('footer-status');
+
+        const packSourceTag = document.getElementById('pack-source-tag');
+        const fileInput = document.getElementById('file-input');
+        const themeTag = document.getElementById('theme-tag');
+        const resTag = document.getElementById('res-tag');
+        const toggleNumsBtn = document.getElementById('toggle-nums-btn');
+        const toggleBadgesBtn = document.getElementById('toggle-badges-btn');
+        const packTitleInput = document.getElementById('pack-title-input');
+        const packCreditInput = document.getElementById('pack-credit-input');
+        const brushSearchInput = document.getElementById('brush-search-input');
+        const exportCountTag = document.getElementById('export-count-tag');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2000);
+        }
+
+        function getThemeStrokeUrl(brush) {
+            if (state.theme === 'dark') return brush.thumbWhiteUrl;
+            if (state.theme === 'paper') return brush.thumbWarmUrl || brush.thumbDarkUrl;
+            return brush.thumbDarkUrl;
+        }
+
+        function safeSlug(str) {
+            return (str || 'procreate-brushes').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brushset';
+        }
+
+        /* =====================================================================
+           Render Contact Sheet & Asset Inspector
+           ===================================================================== */
+        function renderAll() {
+            const total = state.brushes.length;
+            const includedCount = state.brushes.filter(b => b.included).length;
+            if (state.inspectedIdx >= total) state.inspectedIdx = Math.max(0, total - 1);
+
+            const isSheet = state.activeTab === 'sheet';
+            tabSheet.classList.toggle('is-active', isSheet);
+            tabSheet.setAttribute('aria-selected', String(isSheet));
+            tabInspector.classList.toggle('is-active', !isSheet);
+            tabInspector.setAttribute('aria-selected', String(!isSheet));
+            viewSheet.hidden = !isSheet;
+            viewInspector.hidden = isSheet;
+
+            selectedCountBadge.textContent = includedCount;
+            exportCountTag.textContent = `${includedCount} Selected`;
+            packSourceTag.textContent = state.sourceTag;
+
+            const themeNames = { dark: 'DARK', light: 'LIGHT', paper: 'WARM PAPER' };
+            themeTag.textContent = themeNames[state.theme];
+            resTag.textContent = `${state.exportWidth} px`;
+
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('is-active', b.dataset.theme === state.theme));
+            document.querySelectorAll('.col-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.cols) === state.cols));
+            document.querySelectorAll('.width-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.w) === state.exportWidth));
+
+            toggleNumsBtn.textContent = state.showNums ? 'NUMBERS: ON' : 'NUMBERS: OFF';
+            toggleNumsBtn.classList.toggle('is-active', state.showNums);
+            toggleNumsBtn.setAttribute('aria-pressed', String(state.showNums));
+
+            toggleBadgesBtn.textContent = state.showTags ? 'TAGS: ON' : 'TAGS: OFF';
+            toggleBadgesBtn.classList.toggle('is-active', state.showTags);
+            toggleBadgesBtn.setAttribute('aria-pressed', String(state.showTags));
+
+            if (document.activeElement !== packTitleInput) packTitleInput.value = state.packTitle;
+            if (document.activeElement !== packCreditInput) packCreditInput.value = state.packCredit;
+
+            // Update Contact Sheet Board
+            sheetBoard.className = `sheet-board theme-${state.theme}`;
+            sheetTitleDisp.textContent = state.packTitle || 'Procreate Brush Set';
+            sheetSubDisp.textContent = `${includedCount} of ${total} Brushes Included · ${state.sourceTag === 'DEMO PACK' ? 'Demo Pack (Drop your .brushset anywhere)' : 'Procreate Brush Set'}`;
+            sheetCreditDisp.textContent = state.packCredit.trim();
+
+            brushGrid.className = `brush-grid cols-${state.cols}`;
+            brushGrid.innerHTML = '';
+
+            const q = state.search.trim().toLowerCase();
+            state.brushes.forEach((b, idx) => {
+                if (q && !b.name.toLowerCase().includes(q)) return;
+
+                const card = document.createElement('div');
+                card.className = 'brush-card'
+                    + (idx === state.inspectedIdx ? ' is-inspected' : '')
+                    + (!b.included ? ' is-excluded' : '');
+
+                const strokeUrl = getThemeStrokeUrl(b);
+                const tagsHtml = state.showTags
+                    ? `<div class="asset-pills">
+                        <span class="asset-pill">${b.shapeUrl ? 'Shape' : 'Default'}</span>
+                        ${b.grainUrl ? '<span class="asset-pill">Grain</span>' : ''}
+                       </div>`
+                    : '';
+
+                card.innerHTML = `
+                    <div class="brush-card-top">
+                        <div class="brush-name-row">
+                            ${state.showNums ? `<span class="brush-num">${String(idx + 1).padStart(2, '0')}</span>` : ''}
+                            <span class="brush-name" title="${b.name}">${b.name}</span>
+                        </div>
+                        <button type="button" class="brush-check-btn ${b.included ? 'is-on' : ''}" title="${b.included ? 'Exclude from export' : 'Include in export'}" aria-label="Toggle ${b.name}">
+                            <span>${b.included ? '✓' : ''}</span>
+                        </button>
+                    </div>
+                    <div class="brush-stroke-wrap">
+                        ${strokeUrl ? `<img src="${strokeUrl}" alt="${b.name} stroke preview">` : '<span style="font-size:11px;opacity:0.5;">No Thumbnail.png</span>'}
+                    </div>
+                    <div class="brush-card-foot">
+                        <span>Click to inspect</span>
+                        ${tagsHtml}
+                    </div>
+                `;
+
+                card.querySelector('.brush-check-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    b.included = !b.included;
+                    renderAll();
+                });
+
+                card.addEventListener('click', () => {
+                    state.inspectedIdx = idx;
+                    state.activeTab = 'inspector';
+                    renderAll();
+                });
+
+                brushGrid.appendChild(card);
+            });
+
+            renderAssetInspector();
+            footerStatus.innerHTML = `<strong>${state.packTitle || 'Brush Set'}</strong> · ${includedCount} Selected · ${themeNames[state.theme]} Theme`;
+        }
+
+        function renderAssetInspector() {
+            const b = state.brushes[state.inspectedIdx];
+            if (!b) {
+                inspectorDetailCard.innerHTML = '<div style="padding:24px;text-align:center;color:var(--color-muted);">No brush selected.</div>';
+                return;
+            }
+
+            inspectorDetailCard.innerHTML = `
+                <div class="detail-head">
+                    <div>
+                        <h2 class="detail-title">${String(state.inspectedIdx + 1).padStart(2, '0')}. ${b.name}</h2>
+                        <div class="detail-sub">Inspecting embedded Procreate archive assets · Toggle inclusion or download individual PNGs</div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        <button id="prev-br-btn" class="tool-button sm" type="button" ${state.inspectedIdx <= 0 ? 'disabled' : ''}>← PREV</button>
+                        <button id="next-br-btn" class="tool-button sm" type="button" ${state.inspectedIdx >= state.brushes.length - 1 ? 'disabled' : ''}>NEXT →</button>
+                        <button id="back-sheet-btn" class="tool-button sm primary" type="button">BACK TO SHEET</button>
+                    </div>
+                </div>
+
+                <div class="detail-assets-grid">
+                    <div class="asset-box">
+                        <div class="asset-box-head">
+                            <span>QuickLook/Thumbnail.png</span>
+                            <strong>Stroke</strong>
+                        </div>
+                        <div class="asset-preview-frame">
+                            ${b.thumbWhiteUrl ? `<img src="${b.thumbWhiteUrl}" alt="Stroke Thumbnail">` : '<span style="color:#A1A1AA;font-size:12px;">Not embedded</span>'}
+                        </div>
+                        <button id="dl-thumb-btn" class="tool-button sm" type="button" ${b.thumbWhiteUrl ? '' : 'disabled'}>DOWNLOAD THUMBNAIL PNG</button>
+                    </div>
+
+                    <div class="asset-box">
+                        <div class="asset-box-head">
+                            <span>Shape.png</span>
+                            <strong>${b.shapeUrl ? 'Custom Tip' : 'Built-In'}</strong>
+                        </div>
+                        <div class="asset-preview-frame ${b.shapeUrl ? '' : 'is-builtin'}">
+                            ${b.shapeUrl ? `<img src="${b.shapeUrl}" alt="Brush Shape Source">` : `Uses Procreate built-in shape${b.bundledShape ? `<br><small>${b.bundledShape}</small>` : ''}`}
+                        </div>
+                        <button id="dl-shape-btn" class="tool-button sm" type="button" ${b.shapeUrl ? '' : 'disabled'}>DOWNLOAD SHAPE.PNG</button>
+                    </div>
+
+                    <div class="asset-box">
+                        <div class="asset-box-head">
+                            <span>Grain.png</span>
+                            <strong>${b.grainUrl ? 'Custom Grain' : 'Built-In'}</strong>
+                        </div>
+                        <div class="asset-preview-frame ${b.grainUrl ? '' : 'is-builtin'}">
+                            ${b.grainUrl ? `<img src="${b.grainUrl}" alt="Brush Grain Source">` : `Uses Procreate built-in grain${b.bundledGrain ? `<br><small>${b.bundledGrain}</small>` : ''}`}
+                        </div>
+                        <button id="dl-grain-btn" class="tool-button sm" type="button" ${b.grainUrl ? '' : 'disabled'}>DOWNLOAD GRAIN.PNG</button>
+                    </div>
+                </div>
+
+                <div class="meta-specs-grid">
+                    <div class="meta-cell">
+                        <span class="meta-label">Brush Author</span>
+                        <span class="meta-val">${b.author || '—'}</span>
+                    </div>
+                    <div class="meta-cell">
+                        <span class="meta-label">Plot Spacing</span>
+                        <span class="meta-val">${b.spacing}</span>
+                    </div>
+                    <div class="meta-cell">
+                        <span class="meta-label">Max Size Setting</span>
+                        <span class="meta-val">${b.maxSize}</span>
+                    </div>
+                    <div class="meta-cell">
+                        <span class="meta-label">In Contact Sheet</span>
+                        <span class="meta-val">${b.included ? 'Included ✓' : 'Excluded'}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('prev-br-btn').addEventListener('click', () => { if (state.inspectedIdx > 0) { state.inspectedIdx--; renderAll(); } });
+            document.getElementById('next-br-btn').addEventListener('click', () => { if (state.inspectedIdx < state.brushes.length - 1) { state.inspectedIdx++; renderAll(); } });
+            document.getElementById('back-sheet-btn').addEventListener('click', () => { state.activeTab = 'sheet'; renderAll(); });
+
+            const downloadUrl = (url, fname) => {
+                if (!url) return;
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fname;
+                a.click();
+                showToast(`Downloaded ${fname}`);
+            };
+            document.getElementById('dl-thumb-btn').addEventListener('click', () => downloadUrl(b.thumbWhiteUrl, `${safeSlug(b.name)}-thumbnail.png`));
+            document.getElementById('dl-shape-btn').addEventListener('click', () => downloadUrl(b.shapeUrl, `${safeSlug(b.name)}-shape.png`));
+            document.getElementById('dl-grain-btn').addEventListener('click', () => downloadUrl(b.grainUrl, `${safeSlug(b.name)}-grain.png`));
+        }
+
+        /* =====================================================================
+           High-Resolution Contact Sheet Canvas Renderer (Zero Watermarks)
+           ===================================================================== */
+        function renderContactSheetCanvas() {
+            const active = state.brushes.filter(b => b.included);
+            if (!active.length) return null;
+
+            const themes = {
+                dark:  { bg: '#161618', card: '#202024', border: '#323238', text: '#F4F4F5', muted: '#A1A1AA', ink: '#FFFFFF' },
+                light: { bg: '#FFFFFF', card: '#FAFAFA', border: '#E4E4E7', text: '#1D1D1F', muted: '#52525B', ink: '#1D1D1F' },
+                paper: { bg: '#F5EFE4', card: '#FAF6EE', border: '#E0D5C1', text: '#231F1B', muted: '#6D6256', ink: '#2A231E' }
+            };
+            const th = themes[state.theme];
+
+            const W = state.exportWidth;
+            const scale = W / 2400;
+            const pad = Math.round(88 * scale);
+            const gap = Math.round(28 * scale);
+            const cols = state.cols;
+            const rows = Math.ceil(active.length / cols);
+            const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
+            const cardH = Math.round(cardW * (cols === 2 ? 0.34 : (cols === 3 ? 0.44 : 0.52)));
+            const headerH = Math.round(145 * scale);
+            const footerH = state.packCredit.trim() ? Math.round(64 * scale) : Math.round(36 * scale);
+            const H = pad + headerH + rows * cardH + Math.max(0, rows - 1) * gap + footerH + pad * 0.5;
+
+            const cvs = document.createElement('canvas');
+            cvs.width = W;
+            cvs.height = Math.round(H);
+            const ctx = cvs.getContext('2d');
+
+            // Background
+            ctx.fillStyle = th.bg;
+            ctx.fillRect(0, 0, W, cvs.height);
+
+            // Header Title & Count
+            ctx.fillStyle = th.text;
+            ctx.font = `600 ${Math.round(52 * scale)}px Inter, -apple-system, sans-serif`;
+            ctx.fillText(state.packTitle || 'Procreate Brush Set', pad, pad + Math.round(48 * scale));
+
+            ctx.fillStyle = th.muted;
+            ctx.font = `400 ${Math.round(24 * scale)}px Inter, -apple-system, sans-serif`;
+            ctx.fillText(`${active.length} Procreate Brush${active.length === 1 ? '' : 'es'}`, pad, pad + Math.round(88 * scale));
+
+            if (state.packCredit.trim()) {
+                ctx.textAlign = 'right';
+                ctx.fillStyle = th.muted;
+                ctx.font = `600 ${Math.round(24 * scale)}px Inter, -apple-system, sans-serif`;
+                ctx.fillText(state.packCredit.trim(), W - pad, pad + Math.round(88 * scale));
+                ctx.textAlign = 'left';
+            }
+
+            // Header Divider Rule
+            ctx.strokeStyle = th.border;
+            ctx.lineWidth = Math.max(1, Math.round(2 * scale));
+            ctx.beginPath();
+            ctx.moveTo(pad, pad + Math.round(114 * scale));
+            ctx.lineTo(W - pad, pad + Math.round(114 * scale));
+            ctx.stroke();
+
+            // Pre-tinted temp canvas for re-inking strokes cleanly
+            const tintCvs = document.createElement('canvas');
+            const tctx = tintCvs.getContext('2d');
+
+            // Draw Brush Cards
+            const startY = pad + headerH;
+            active.forEach((b, i) => {
+                const c = i % cols;
+                const r = Math.floor(i / cols);
+                const x = pad + c * (cardW + gap);
+                const y = startY + r * (cardH + gap);
+
+                ctx.fillStyle = th.card;
+                ctx.fillRect(x, y, cardW, cardH);
+                ctx.strokeStyle = th.border;
+                ctx.lineWidth = Math.max(1, Math.round(1.5 * scale));
+                ctx.strokeRect(x, y, cardW, cardH);
+
+                const innerPad = Math.round(24 * scale);
+                const titleFont = Math.round((cols === 4 ? 22 : 26) * scale);
+                const labelPrefix = state.showNums ? `${String(i + 1).padStart(2, '0')}  ` : '';
+                ctx.fillStyle = th.text;
+                ctx.font = `600 ${titleFont}px Inter, -apple-system, sans-serif`;
+                let label = labelPrefix + b.name;
+                while (ctx.measureText(label).width > cardW - innerPad * 2 && label.length > 6) {
+                    label = label.slice(0, -2) + '…';
+                }
+                ctx.fillText(label, x + innerPad, y + innerPad + titleFont * 0.85);
+
+                // Draw Re-Inked Stroke Thumbnail
+                if (b.thumbImg) {
+                    const img = b.thumbImg;
+                    const iw = img.naturalWidth || img.width;
+                    const ih = img.naturalHeight || img.height;
+                    tintCvs.width = iw;
+                    tintCvs.height = ih;
+                    tctx.clearRect(0, 0, iw, ih);
+                    tctx.globalCompositeOperation = 'source-over';
+                    tctx.drawImage(img, 0, 0);
+                    tctx.globalCompositeOperation = 'source-in';
+                    tctx.fillStyle = th.ink;
+                    tctx.fillRect(0, 0, iw, ih);
+
+                    const areaX = x + innerPad;
+                    const areaY = y + innerPad + titleFont + Math.round(18 * scale);
+                    const areaW = cardW - innerPad * 2;
+                    const areaH = cardH - (areaY - y) - innerPad;
+
+                    const fit = Math.min(areaW / iw, areaH / ih);
+                    const dw = iw * fit;
+                    const dh = ih * fit;
+                    ctx.drawImage(tintCvs, areaX + (areaW - dw) / 2, areaY + (areaH - dh) / 2, dw, dh);
+                }
+            });
+
+            return cvs;
+        }
+
+        function exportSheet(mime, ext, quality) {
+            const cvs = renderContactSheetCanvas();
+            if (!cvs) { showToast('Select at least one brush to export'); return; }
+            cvs.toBlob(blob => {
+                if (!blob) { showToast('Export failed'); return; }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeSlug(state.packTitle)}-contact-sheet.${ext}`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`Downloaded ${ext.toUpperCase()} (${cvs.width}×${cvs.height})`);
+            }, mime, quality);
+        }
+
+        /* =====================================================================
+           Event Listeners
+           ===================================================================== */
+        tabSheet.addEventListener('click', () => { state.activeTab = 'sheet'; renderAll(); });
+        tabInspector.addEventListener('click', () => { state.activeTab = 'inspector'; renderAll(); });
+
+        document.getElementById('select-all-btn').addEventListener('click', () => {
+            state.brushes.forEach(b => { b.included = true; });
+            renderAll();
+        });
+        document.getElementById('deselect-all-btn').addEventListener('click', () => {
+            state.brushes.forEach(b => { b.included = false; });
+            renderAll();
+        });
+
+        document.getElementById('open-file-btn').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) loadBrushFiles(e.target.files);
+            fileInput.value = '';
+        });
+
+        document.getElementById('load-demo-btn').addEventListener('click', () => {
+            loadDemoPack();
+            showToast('Loaded 9-brush demo pack');
+        });
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.theme = btn.dataset.theme; renderAll(); });
+        });
+        document.querySelectorAll('.col-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.cols = Number(btn.dataset.cols); renderAll(); });
+        });
+        document.querySelectorAll('.width-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.exportWidth = Number(btn.dataset.w); renderAll(); });
+        });
+
+        toggleNumsBtn.addEventListener('click', () => { state.showNums = !state.showNums; renderAll(); });
+        toggleBadgesBtn.addEventListener('click', () => { state.showTags = !state.showTags; renderAll(); });
+
+        packTitleInput.addEventListener('input', () => { state.packTitle = packTitleInput.value; sheetTitleDisp.textContent = state.packTitle || 'Procreate Brush Set'; });
+        packCreditInput.addEventListener('input', () => { state.packCredit = packCreditInput.value; sheetCreditDisp.textContent = state.packCredit.trim(); });
+        brushSearchInput.addEventListener('input', () => { state.search = brushSearchInput.value; renderAll(); });
+
+        document.getElementById('export-png-btn').addEventListener('click', () => exportSheet('image/png', 'png', 1));
+        document.getElementById('export-jpg-btn').addEventListener('click', () => exportSheet('image/jpeg', 'jpg', 0.94));
+
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            const cvs = renderContactSheetCanvas();
+            if (!cvs) { showToast('Select at least one brush first'); return; }
+            cvs.toBlob(async (blob) => {
+                if (!blob) { showToast('Copy failed'); return; }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast('Copied contact sheet PNG to clipboard');
+                    } else {
+                        showToast('Clipboard PNG copy unavailable — use Download PNG');
+                    }
+                } catch (err) {
+                    showToast('Clipboard blocked — use Download PNG');
+                }
+            }, 'image/png');
+        });
+
+        document.getElementById('copy-list-btn').addEventListener('click', () => {
+            const active = state.brushes.filter(b => b.included);
+            if (!active.length) { showToast('No brushes selected'); return; }
+            const text = [
+                `${state.packTitle || 'Procreate Brush Set'} (${active.length} Brushes)`,
+                ...active.map((b, i) => `${i + 1}. ${b.name}`)
+            ].join('\n');
+            navigator.clipboard.writeText(text)
+                .then(() => showToast(`Copied ${active.length} brush names in Procreate order`))
+                .catch(() => showToast('Clipboard unavailable'));
+        });
+
+        document.getElementById('inspect-cur-btn').addEventListener('click', () => {
+            state.activeTab = state.activeTab === 'sheet' ? 'inspector' : 'sheet';
+            renderAll();
+        });
+
+        // Drag & Drop .brushset / .brush / .zip anywhere on stage
+        stagePane.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.hidden = false; });
+        stagePane.addEventListener('dragleave', (e) => { if (!stagePane.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stagePane.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.hidden = true;
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                loadBrushFiles(e.dataTransfer.files);
+            }
+        });
+
+        loadDemoPack();
+    })();
+    </script>
+</body>
+</html>
