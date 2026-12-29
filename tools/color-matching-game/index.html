@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painter's Color &amp; Value Matching Game – Paint Mixing &amp; Eye Training Test</title>
+    <meta name="description" content="Train your painter's eye with a free daily color matching game. Mix realistic subtractive pigments (RYB, CMY, Zorn Palette), pass the True Value Eye Test, judge subtle warm vs. cool color temperatures, and share your studio score card.">
+    <link rel="canonical" href="https://colorwheel.app/tools/color-matching-game/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/color-matching-game/">
+    <meta property="og:title" content="Painter's Color &amp; Value Matching Game – Free Daily Artist Eye Test">
+    <meta property="og:description" content="Test your artist eye with subtractive paint mixing (RYB, CMY, Zorn), grayscale value matching, and warm vs. cool temperature challenges. Track daily streaks and export your PNG score card.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Painter's Color &amp; Value Matching Game">
+    <meta name="twitter:description" content="Daily 5-round paint mixing, value matching, and color temperature challenge built for traditional and digital painters.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Painter's Color & Value Matching Game",
+          "url": "https://colorwheel.app/tools/color-matching-game/",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based color perception and paint mixing game for artists. Includes realistic Kubelka-Munk subtractive pigment mixing (RYB Classic, CMY Process, and Zorn Palette), True Value Eye Test for judging luminance independently of chroma, Warm vs. Cool temperature training, and a 5-round Daily Challenge with shareable PNG score cards."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Painter's Color & Value Matching Game",
+              "item": "https://colorwheel.app/tools/color-matching-game/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is paint mixing simulated in the Color Matching Game?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Instead of digital RGB averaging—where yellow and blue turn gray—this game uses a 7-band spectral Kubelka-Munk subtractive reflectance model. Yellow and blue mix into natural greens, and Yellow Ochre plus Ivory Black in the Zorn Palette mixes into realistic olive greens."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is the True Value Eye Test so important for painters?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "High chroma tricks the human eye into misjudging brightness (the Helmholtz-Kohlrausch effect). Matching a neutral gray to a saturated hue trains you to see true perceptual lightness (CIELAB L*) independently of color, which is the foundation of strong light, shadow, and form."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is my color matching accuracy score calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your mix is converted into perceptual CIELAB space and compared against the target using CIE94 Delta-E color difference. A Delta-E near 1.0—virtually indistinguishable to the human eye—scores 100%, and every submission breaks down whether your value, warmth, or saturation was off."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does everyone get the same Daily Challenge?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The 5-round Daily Challenge (2 Pigment Mixes, 2 Value Eye Tests, and 1 Warm vs. Cool Test) is generated deterministically from today's date so painters can compare scores and maintain daily streaks locally in their browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Button Padding) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 11px 18px;
+            font-size: 13px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 10px 0 4px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Game Swatch Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            overflow: hidden;
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .stage-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stage-meta-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .stage-main {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 20px;
+            gap: 14px;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Active Game Board */
+        .game-board {
+            width: 100%;
+            max-width: 720px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.09);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .board-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .board-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .board-kicker {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .board-prompt {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin: 0;
+        }
+
+        .board-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        /* Swatch Arena */
+        .swatch-arena {
+            padding: 16px;
+            background-color: #FFFFFF;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            transition: gap 0.18s ease, padding 0.18s ease;
+        }
+
+        .swatch-arena.is-touching {
+            gap: 0;
+            padding: 0;
+        }
+
+        .swatch-box {
+            position: relative;
+            min-height: 240px;
+            height: 34vh;
+            max-height: 330px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px;
+            transition: background-color 0.06s linear;
+            border: 1px solid rgba(29, 29, 31, 0.12);
+        }
+
+        .swatch-arena.is-touching .swatch-box {
+            border: none;
+        }
+
+        .swatch-box.is-empty {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #F8F4F7,
+                #F8F4F7 10px,
+                #EFE6ED 10px,
+                #EFE6ED 20px
+            );
+        }
+
+        .swatch-top-row,
+        .swatch-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .swatch-pill {
+            display: inline-block;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background-color: rgba(255, 255, 255, 0.88);
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        .swatch-pill.dark {
+            background-color: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+        }
+
+        /* True Grayscale Reveal Overlay for Value Eye Mode */
+        .value-reveal-band {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 46%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 12px 16px;
+            z-index: 1;
+            border-top: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* Warm vs Cool Direct Choice Bar */
+        .choice-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 0 16px 16px;
+        }
+
+        .choice-btn {
+            all: unset;
+            box-sizing: border-box;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            padding: 13px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            border-color: var(--color-text);
+        }
+
+        .choice-btn.is-correct {
+            background-color: #166534;
+            color: #FFFFFF;
+            border-color: #166534;
+        }
+
+        .choice-btn.is-wrong {
+            background-color: #991B1B;
+            color: #FFFFFF;
+            border-color: #991B1B;
+        }
+
+        .choice-btn:disabled {
+            cursor: default;
+        }
+
+        /* Post-Submit Diagnostic Feedback Panel */
+        .feedback-panel {
+            padding: 14px 16px;
+            border-top: 1px solid var(--color-border);
+            background-color: #FCF7FA;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feedback-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-cluster {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-big {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1;
+        }
+
+        .rank-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+
+        .rank-tag.great { background-color: #166534; }
+        .rank-tag.good { background-color: #1D4ED8; }
+        .rank-tag.mid { background-color: #92400E; }
+        .rank-tag.low { background-color: #991B1B; }
+
+        .critique-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .critique-cell {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 9px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .critique-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .critique-val {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.3;
+        }
+
+        .recipe-reveal {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--color-text);
+        }
+
+        .recipe-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            font-size: 11.5px;
+            font-weight: 500;
+        }
+
+        .recipe-dot {
+            width: 11px;
+            height: 11px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        /* Summary Card (After 5-Round Session / Daily Complete) */
+        .summary-card {
+            width: 100%;
+            max-width: 720px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.09);
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .summary-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 14px;
+        }
+
+        .summary-score {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1;
+            color: var(--color-text);
+        }
+
+        .summary-rounds {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .sum-round-box {
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sum-swatch-pair {
+            display: flex;
+            height: 62px;
+            width: 100%;
+        }
+
+        .sum-swatch-pair span {
+            flex: 1 1 0%;
+            height: 100%;
+        }
+
+        .sum-round-info {
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sum-round-type {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--color-muted);
+        }
+
+        .sum-round-pts {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 385px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        /* Stats Strip (Roomy 3-column grid) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .stat-box {
+            background-color: var(--color-surface);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .stat-val {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* Round Progress Pills */
+        .round-pills {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .round-pill {
+            background-color: var(--color-surface);
+            color: var(--color-muted);
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+
+        .round-pill.is-current {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+        }
+
+        .round-pill.is-done {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        /* Pigment Mixing Sliders */
+        .pigment-sliders {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pigment-slider-row {
+            background-color: var(--color-surface);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .pigment-slider-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pigment-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .pigment-dot {
+            width: 14px;
+            height: 14px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        .pigment-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pigment-ci {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--color-muted);
+            letter-spacing: 0.03em;
+        }
+
+        .pigment-pct {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            flex-shrink: 0;
+            min-width: 36px;
+            text-align: right;
+        }
+
+        /* Value Munsell Quick Steps */
+        .munsell-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .munsell-btn {
+            all: unset;
+            box-sizing: border-box;
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(29, 29, 31, 0.16);
+        }
+
+        .munsell-btn:hover {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .info-card {
+            background-color: var(--color-surface);
+            padding: 11px 13px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--color-text);
+            border-left: 3px solid var(--color-text);
+        }
+
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-pane {
+                overflow: visible;
+            }
+            .stage-main {
+                overflow: visible;
+                justify-content: flex-start;
+                padding: 14px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow: visible;
+            }
+            .swatch-box {
+                min-height: 185px;
+                height: 26vh;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .critique-row {
+                grid-template-columns: 1fr;
+            }
+            .summary-rounds {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .choice-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Painter's Color & Value Matching Game -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Live Interactive Swatch Comparison Stage -->
+            <section class="stage-pane" aria-label="Color and Value Matching Game Stage">
+                <div class="stage-topbar">
+                    <div class="stage-tabs" role="tablist" aria-label="Game Modes">
+                        <button class="tool-button mode-btn is-active" data-mode="daily" role="tab" aria-selected="true" type="button">DAILY 5</button>
+                        <button class="tool-button mode-btn" data-mode="mix" role="tab" aria-selected="false" type="button">MIX PIGMENT</button>
+                        <button class="tool-button mode-btn" data-mode="value" role="tab" aria-selected="false" type="button">VALUE EYE</button>
+                        <button class="tool-button mode-btn" data-mode="temp" role="tab" aria-selected="false" type="button">WARM vs COOL</button>
+                    </div>
+                    <span id="stage-date-tag" class="stage-meta-tag">DAILY CHALLENGE</span>
+                </div>
+
+                <div class="stage-main">
+
+                    <!-- Active Round Board -->
+                    <article id="game-board" class="game-board" aria-live="polite">
+                        <div class="board-header">
+                            <div class="board-title-wrap">
+                                <span id="board-kicker" class="board-kicker">ROUND 1 OF 5 · MIX PIGMENT (RYB CLASSIC)</span>
+                                <h2 id="board-prompt" class="board-prompt">Mix pigments on the right to match the target swatch</h2>
+                            </div>
+                            <div class="board-tools">
+                                <button id="edge-touch-btn" class="tool-button sm" type="button" aria-pressed="false">EDGE TOUCH: OFF</button>
+                                <button id="squint-btn" class="tool-button sm" type="button" aria-pressed="false" hidden>SQUINT B&amp;W: OFF</button>
+                            </div>
+                        </div>
+
+                        <div id="swatch-arena" class="swatch-arena">
+                            <div id="swatch-left" class="swatch-box">
+                                <div class="swatch-top-row">
+                                    <span id="left-label" class="swatch-pill">TARGET</span>
+                                    <span id="left-code" class="swatch-pill" hidden></span>
+                                </div>
+                                <div class="swatch-bottom-row">
+                                    <span id="left-sub" class="swatch-pill" hidden></span>
+                                </div>
+                                <div id="value-reveal-band" class="value-reveal-band" hidden>
+                                    <span class="swatch-pill dark">TRUE GRAYSCALE VALUE</span>
+                                    <span id="true-val-pill" class="swatch-pill dark">L* 50</span>
+                                </div>
+                            </div>
+
+                            <div id="swatch-right" class="swatch-box">
+                                <div class="swatch-top-row">
+                                    <span id="right-label" class="swatch-pill">YOUR MIX</span>
+                                    <span id="right-code" class="swatch-pill" hidden></span>
+                                </div>
+                                <div class="swatch-bottom-row">
+                                    <span id="right-sub" class="swatch-pill" hidden></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Warm vs Cool Direct Decision Buttons -->
+                        <div id="temp-choice-bar" class="choice-bar" hidden>
+                            <button id="choose-a-btn" class="choice-btn" type="button">SWATCH A IS WARMER (Key: A)</button>
+                            <button id="choose-b-btn" class="choice-btn" type="button">SWATCH B IS WARMER (Key: B)</button>
+                        </div>
+
+                        <!-- Post-Submit Feedback Panel -->
+                        <div id="feedback-panel" class="feedback-panel" hidden>
+                            <div class="feedback-head">
+                                <div class="score-cluster">
+                                    <span id="round-score-big" class="score-big">94%</span>
+                                    <span id="round-rank-tag" class="rank-tag great">MASTER EYE</span>
+                                </div>
+                                <button id="inline-next-btn" class="tool-button primary" type="button">NEXT ROUND →</button>
+                            </div>
+                            <div id="critique-row" class="critique-row"></div>
+                            <div id="recipe-reveal" class="recipe-reveal" hidden></div>
+                        </div>
+                    </article>
+
+                    <!-- End-of-Session Summary Card -->
+                    <article id="summary-card" class="summary-card" hidden>
+                        <div class="summary-top">
+                            <div>
+                                <div id="summary-kicker" class="board-kicker">DAILY CHALLENGE COMPLETE</div>
+                                <div id="summary-score" class="summary-score">89%</div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                                <span id="summary-rank" class="rank-tag great">STUDIO COLORIST</span>
+                                <span id="summary-streak-line" class="board-kicker">DAILY STREAK: 1 DAY</span>
+                            </div>
+                        </div>
+
+                        <div id="summary-rounds" class="summary-rounds"></div>
+
+                        <div class="btn-grid">
+                            <button id="download-card-btn" class="tool-button primary" type="button">DOWNLOAD PNG SCORE CARD</button>
+                            <button id="copy-share-btn" class="tool-button" type="button">COPY SHARE TEXT</button>
+                            <button id="play-again-btn" class="tool-button" type="button">PLAY AGAIN</button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Enter</strong> Submit / Next · <strong>Space</strong> Edge Touch · <strong>A / B</strong> Warm vs Cool</span>
+                    <span id="footer-status"><strong>Daily 5</strong> · Round 1 of 5</span>
+                </div>
+            </section>
+
+            <!-- Right: Scoreboard, Mode Options & Mixing Controls -->
+            <aside class="inspector-pane" aria-label="Mixing Controls and Scoreboard">
+
+                <!-- 1. Scoreboard & Round Progress -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Studio Eye Stats</span>
+                        <strong id="session-label-tag">5-Round Set</strong>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Streak</span>
+                            <span id="stat-streak" class="stat-val">0d</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Set Avg</span>
+                            <span id="stat-avg" class="stat-val">—</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Best</span>
+                            <span id="stat-best" class="stat-val">—</span>
+                        </div>
+                    </div>
+                    <div id="round-pills" class="round-pills" aria-label="Round Progress"></div>
+                </div>
+
+                <!-- 2. Mode Options (Palette / Difficulty) -->
+                <div id="options-section" class="panel-section">
+                    <div class="section-head">
+                        <span id="options-title">Mixing Palette</span>
+                        <strong id="options-tag">RYB CLASSIC</strong>
+                    </div>
+                    <div id="palette-btn-grid" class="btn-grid" role="group" aria-label="Pigment Palette">
+                        <button class="tool-button pal-btn is-active" data-palette="ryb" type="button">RYB CLASSIC</button>
+                        <button class="tool-button pal-btn" data-palette="cmy" type="button">CMY PROCESS</button>
+                        <button class="tool-button pal-btn" data-palette="zorn" type="button">ZORN PALETTE</button>
+                    </div>
+                    <div id="difficulty-btn-grid" class="btn-grid" role="group" aria-label="Challenge Difficulty" hidden>
+                        <button class="tool-button diff-btn is-active" data-diff="studio" type="button">STUDIO</button>
+                        <button class="tool-button diff-btn" data-diff="master" type="button">MASTER</button>
+                    </div>
+                    <div id="daily-schedule-info" class="info-card" hidden>
+                        <strong>Today's 5-Round Circuit:</strong><br>
+                        R1 RYB Mix · R2 Zorn Mix · R3–R4 True Value Eye · R5 Warm vs Cool
+                    </div>
+                </div>
+
+                <!-- 3A. Pigment Mixing Sliders -->
+                <div id="mix-controls-section" class="panel-section">
+                    <div class="section-head">
+                        <span>Pigment Proportions</span>
+                        <button id="reset-mix-btn" class="tool-button sm" type="button">RESET MIX</button>
+                    </div>
+                    <div id="pigment-sliders" class="pigment-sliders"></div>
+                </div>
+
+                <!-- 3B. True Value Eye Slider -->
+                <div id="value-controls-section" class="panel-section" hidden>
+                    <div class="section-head">
+                        <span>Match Perceptual Value</span>
+                        <strong id="value-readout-tag">L* 50 · Munsell V5.0</strong>
+                    </div>
+                    <div class="pigment-slider-row">
+                        <div class="pigment-slider-top">
+                            <span class="pigment-label">Neutral Gray Lightness</span>
+                            <span id="value-pct-num" class="pigment-pct">50%</span>
+                        </div>
+                        <input type="range" id="value-slider" class="slider" min="5" max="95" step="0.5" value="50" aria-label="Neutral Gray Value Match Slider">
+                    </div>
+                    <div class="section-head" style="margin-top:4px;">
+                        <span>Quick Munsell Steps</span>
+                        <span>Dark → Light</span>
+                    </div>
+                    <div id="munsell-grid" class="munsell-grid"></div>
+                </div>
+
+                <!-- 3C. Warm vs Cool Context -->
+                <div id="temp-controls-section" class="panel-section" hidden>
+                    <div class="section-head">
+                        <span>Temperature Study</span>
+                        <strong id="temp-family-tag">MUTED EARTHS</strong>
+                    </div>
+                    <div id="temp-tip-card" class="info-card">
+                        Compare Swatch A and Swatch B directly. Ask which swatch leans closer to <strong>red-orange</strong> (warmer) vs. <strong>cyan-blue</strong> (cooler) within the same hue family.
+                    </div>
+                </div>
+
+                <!-- 4. Primary Action Buttons -->
+                <div class="panel-section">
+                    <div class="action-stack">
+                        <button id="submit-btn" class="tool-button primary" type="button">SUBMIT MATCH</button>
+                        <div class="btn-grid">
+                            <button id="new-round-btn" class="tool-button" type="button">SKIP / NEW</button>
+                            <button id="restart-set-btn" class="tool-button" type="button">RESTART SET</button>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Painter's Color &amp; Value Matching Game – Train Your Artist Eye Daily</h1>
+            <p>
+                Strong painting relies on three trainable visual skills: <strong>judging value independently of color</strong>, <strong>predicting subtractive pigment mixtures</strong>, and <strong>reading relative warm-versus-cool temperature shifts</strong>. This free artist eye-training game combines all three into a 5-round <strong>Daily Challenge</strong> and unlimited studio practice modes—powered by a real 7-band <strong>Kubelka-Munk subtractive pigment engine</strong> and perceptual <strong>CIELAB scoring</strong>.
+            </p>
+
+            <h2>Three Painter Skills You Train Here</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Game Mode</th>
+                            <th>Core Artist Skill</th>
+                            <th>How It Works</th>
+                            <th>Studio Payoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mix the Pigment</strong></td>
+                            <td>Subtractive Color Mixing</td>
+                            <td>Match target swatches using RYB Classic, CMY Process, or the 4-tube Zorn Palette with spectral reflectance physics.</td>
+                            <td>Predict greens, muted earths, and skin tones before wasting tube paint on the palette.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>True Value Eye Test</strong></td>
+                            <td>Value vs. Chroma Separation</td>
+                            <td>Slide a neutral gray to match the true perceptual lightness (<code>L*</code>) of a saturated hue, then inspect the grayscale reveal.</td>
+                            <td>Stops bright yellows from being painted too dark and vivid blues from looking washed out.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Warm vs. Cool Test</strong></td>
+                            <td>Relative Color Temperature</td>
+                            <td>Compare two close colors of matched value and identify which leans warmer toward red-orange vs. cooler toward cyan-blue.</td>
+                            <td>Creates believable light-versus-shadow temperature contrast in portraits and plein air landscapes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Why Subtractive Pigment Mixing Beats RGB Sliders</h2>
+            <p>
+                Standard digital color pickers average RGB light channels, which causes yellow and blue to mix into flat gray. Real artist paints absorb light wavelengths subtractively. Using a <strong>Kubelka-Munk reflectance model</strong>, mixing <strong>Cadmium Yellow (PY35)</strong> with <strong>Ultramarine Blue (PB29)</strong> produces authentic natural greens, and mixing <strong>Yellow Ochre (PY43)</strong> with <strong>Ivory Black (PBk9)</strong> in the <strong>Zorn Palette</strong> yields the classic muted olive greens used by Anders Zorn and Sargent.
+            </p>
+
+            <h2>Pro Tips to Score 95%+ Every Round</h2>
+            <ul>
+                <li><strong>Judge Value First, Hue Second, Chroma Last:</strong> Set your Titanium White / Ivory Black balance first to lock down lightness, then steer hue and saturation.</li>
+                <li><strong>Use Edge Touch Like a Palette Knife:</strong> Toggle <code>EDGE TOUCH: ON</code> (or press <code>Space</code>) to eliminate the white border between swatches—painters hold a loaded knife directly against a reference because adjacent edges expose tiny value and temperature errors immediately.</li>
+                <li><strong>Watch Out for the Helmholtz–Kohlrausch Effect:</strong> Highly saturated reds, violets, and blues appear lighter to the human eye than their actual grayscale luminance. In the Value Eye Test, trust squinting over first impression.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What is a good Delta-E score in color matching?</h3>
+            <p>
+                In color science, a <code>ΔE</code> below <code>2.0</code> is barely noticeable even when two swatches touch side by side. Scoring <strong>90%+</strong> corresponds to a studio-grade match that reads seamlessly in a painting, while <strong>97%+</strong> indicates master-level color perception.
+            </p>
+
+            <h3>Why is the Zorn Palette included?</h3>
+            <p>
+                The traditional 4-color <strong>Zorn Palette</strong> (Titanium White, Yellow Ochre, Cadmium Red, Ivory Black) has no blue tube—Ivory Black acts as a cool blue substitute. Practicing Zorn mixing teaches you how dramatically color relationships shift inside a limited gamut.
+            </p>
+
+            <h3>Are my scores and streaks saved privately?</h3>
+            <p>
+                Yes. Everything runs 100% locally in your browser using <code>localStorage</code>—zero sign-up, zero accounts, and instant PNG score card downloads.
+            </p>
+
+            <h2>Explore More Free Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/temperature-checker/" class="link-button">Temperature Checker</a>
+                <a href="/tools/zorn-palette-mixer/" class="link-button">Zorn Palette Mixer</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Pigment Brand Converter</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           7-Band Kubelka-Munk Subtractive Pigment Mixing Engine
+           Bands: 420nm, 460nm, 500nm, 540nm, 580nm, 620nm, 660nm (D65 Normalized)
+           ===================================================================== */
+        const WX = [0.0442, 0.1260, 0.0021, 0.1139, 0.3335, 0.2825, 0.0483];
+        const WY = [0.0014, 0.0263, 0.1328, 0.3761, 0.3179, 0.1273, 0.0183];
+        const WZ = [0.2257, 0.7409, 0.1135, 0.0080, 0.0007, 0.0000, 0.0000];
+
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function rToKS(R) {
+            const r = clamp(R, 0.008, 0.995);
+            return ((1 - r) * (1 - r)) / (2 * r);
+        }
+
+        function ksToR(ks) {
+            return clamp(1 + ks - Math.sqrt(ks * ks + 2 * ks), 0, 1);
+        }
+
+        function linearToSrgb(c) {
+            const v = clamp(c, 0, 1);
+            return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+        }
+
+        function srgbToLinear(c) {
+            const v = clamp(c, 0, 1);
+            return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        }
+
+        function spectrumToRgb(spec) {
+            let X = 0, Y = 0, Z = 0;
+            for (let i = 0; i < 7; i++) {
+                X += spec[i] * WX[i];
+                Y += spec[i] * WY[i];
+                Z += spec[i] * WZ[i];
+            }
+            const rLin =  3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z;
+            const gLin = -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z;
+            const bLin =  0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
+            return [
+                Math.round(linearToSrgb(rLin) * 255),
+                Math.round(linearToSrgb(gLin) * 255),
+                Math.round(linearToSrgb(bLin) * 255)
+            ];
+        }
+
+        function rgbToHex(rgb) {
+            return '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToLab(rgb) {
+            const r = srgbToLinear(rgb[0] / 255);
+            const g = srgbToLinear(rgb[1] / 255);
+            const b = srgbToLinear(rgb[2] / 255);
+            let X = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047;
+            let Y = (0.2126729 * r + 0.7151522 * g + 0.0721750 * b) / 1.00000;
+            let Z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + 16 / 116;
+            const fx = f(X), fy = f(Y), fz = f(Z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        function labToGrayRgb(L) {
+            const fy = (clamp(L, 0, 100) + 16) / 116;
+            const Y = fy > 0.20689655 ? fy * fy * fy : (fy - 16 / 116) / 7.787;
+            const g = Math.round(linearToSrgb(Y) * 255);
+            return [g, g, g];
+        }
+
+        function hslToRgb(h, s, l) {
+            h = ((h % 360) + 360) % 360;
+            s = clamp(s, 0, 100) / 100;
+            l = clamp(l, 0, 100) / 100;
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = l - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (h < 60)      { r = c; g = x; b = 0; }
+            else if (h < 120){ r = x; g = c; b = 0; }
+            else if (h < 180){ r = 0; g = c; b = x; }
+            else if (h < 240){ r = 0; g = x; b = c; }
+            else if (h < 300){ r = x; g = 0; b = c; }
+            else             { r = c; g = 0; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        /* CIE94 Perceptual Color Difference */
+        function deltaE94(lab1, lab2) {
+            const dL = lab1[0] - lab2[0];
+            const da = lab1[1] - lab2[1];
+            const db = lab1[2] - lab2[2];
+            const C1 = Math.sqrt(lab1[1] * lab1[1] + lab1[2] * lab1[2]);
+            const C2 = Math.sqrt(lab2[1] * lab2[1] + lab2[2] * lab2[2]);
+            const dC = C1 - C2;
+            const dH2 = Math.max(0, da * da + db * db - dC * dC);
+            const sC = 1 + 0.045 * C1;
+            const sH = 1 + 0.015 * C1;
+            return Math.sqrt(dL * dL + (dC / sC) * (dC / sC) + dH2 / (sH * sH));
+        }
+
+        /* =====================================================================
+           Pigment Definitions & Palettes
+           ===================================================================== */
+        const PIGMENT_DEFS = {
+            cadRed:      { name: 'Cadmium Red',     ci: 'PR108', strength: 1.15, spec: [0.03, 0.02, 0.02, 0.03, 0.14, 0.68, 0.76] },
+            cadYellow:   { name: 'Cadmium Yellow',  ci: 'PY35',  strength: 0.90, spec: [0.03, 0.03, 0.18, 0.74, 0.94, 0.92, 0.88] },
+            ultramarine: { name: 'Ultramarine Blue',ci: 'PB29',  strength: 1.25, spec: [0.72, 0.56, 0.18, 0.04, 0.02, 0.03, 0.12] },
+            quinMagenta: { name: 'Quin. Magenta',   ci: 'PR122', strength: 1.20, spec: [0.44, 0.34, 0.06, 0.03, 0.08, 0.48, 0.66] },
+            hansaYellow: { name: 'Lemon Yellow',    ci: 'PY175', strength: 0.88, spec: [0.03, 0.04, 0.32, 0.84, 0.95, 0.86, 0.80] },
+            phthaloCyan: { name: 'Phthalo Blue GS', ci: 'PB15:3',strength: 1.35, spec: [0.18, 0.48, 0.56, 0.18, 0.03, 0.02, 0.02] },
+            yellowOchre: { name: 'Yellow Ochre',    ci: 'PY43',  strength: 0.85, spec: [0.06, 0.08, 0.16, 0.34, 0.54, 0.58, 0.54] },
+            titWhite:    { name: 'Titanium White',  ci: 'PW6',   strength: 0.72, spec: [0.96, 0.96, 0.96, 0.96, 0.96, 0.96, 0.96] },
+            ivoryBlack:  { name: 'Ivory Black',     ci: 'PBk9',  strength: 1.40, spec: [0.048,0.050,0.046,0.040,0.034,0.032,0.032] }
+        };
+
+        Object.values(PIGMENT_DEFS).forEach(p => {
+            p.ks = p.spec.map(rToKS);
+            p.hex = rgbToHex(spectrumToRgb(p.spec));
+        });
+
+        const PALETTES = {
+            ryb:  { name: 'RYB CLASSIC',  pigments: ['cadRed', 'cadYellow', 'ultramarine', 'titWhite', 'ivoryBlack'] },
+            cmy:  { name: 'CMY PROCESS',  pigments: ['quinMagenta', 'hansaYellow', 'phthaloCyan', 'titWhite', 'ivoryBlack'] },
+            zorn: { name: 'ZORN PALETTE', pigments: ['cadRed', 'yellowOchre', 'ivoryBlack', 'titWhite'] }
+        };
+
+        function mixPigments(paletteKey, weights) {
+            const keys = PALETTES[paletteKey].pigments;
+            let totalW = 0;
+            const effective = keys.map((k, i) => {
+                const w = Math.max(0, weights[i] || 0) * PIGMENT_DEFS[k].strength;
+                totalW += w;
+                return w;
+            });
+            if (totalW <= 0.0001) return null;
+            const spec = new Array(7);
+            for (let b = 0; b < 7; b++) {
+                let ks = 0;
+                for (let i = 0; i < keys.length; i++) {
+                    ks += (effective[i] / totalW) * PIGMENT_DEFS[keys[i]].ks[b];
+                }
+                spec[b] = ksToR(ks);
+            }
+            return spectrumToRgb(spec);
+        }
+
+        /* =====================================================================
+           Seeded PRNG for Deterministic Daily Challenge
+           ===================================================================== */
+        function getTodayKey() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a |= 0; a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        /* =====================================================================
+           Round Generators (100% Solvable Targets)
+           ===================================================================== */
+        function generateMixRound(paletteKey, rng) {
+            const keys = PALETTES[paletteKey].pigments;
+            const n = keys.length;
+            const weights = new Array(n).fill(0);
+
+            // Pick 2 to 4 pigments with clean 5%-stepped weights for natural, achievable mixes
+            const activeCount = Math.min(n, 2 + Math.floor(rng() * 3));
+            const indices = keys.map((_, i) => i);
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+
+            // Ensure at least one chromatic pigment is included (not just white + black)
+            const chosen = indices.slice(0, activeCount);
+            const chromaIdx = keys.findIndex(k => k !== 'titWhite' && k !== 'ivoryBlack');
+            if (!chosen.some(i => keys[i] !== 'titWhite' && keys[i] !== 'ivoryBlack')) {
+                chosen[0] = chromaIdx;
+            }
+
+            chosen.forEach(idx => {
+                const k = keys[idx];
+                // Keep black moderate so targets aren't near-black mud
+                const maxStep = k === 'ivoryBlack' ? 6 : 18;
+                weights[idx] = (1 + Math.floor(rng() * maxStep)) * 5;
+            });
+
+            // Normalize to neat display percentages summing to 100
+            const sum = weights.reduce((a, b) => a + b, 0);
+            const pcts = weights.map(w => Math.round((w / sum) * 100));
+            const targetRgb = mixPigments(paletteKey, weights);
+
+            return {
+                type: 'mix',
+                paletteKey,
+                targetWeights: weights,
+                targetPcts: pcts,
+                targetRgb,
+                targetHex: rgbToHex(targetRgb),
+                targetLab: rgbToLab(targetRgb)
+            };
+        }
+
+        function generateValueRound(difficulty, rng) {
+            const h = Math.floor(rng() * 360);
+            let s, l;
+            if (difficulty === 'master') {
+                // High-chroma tricky hues (yellows, violets, blues, reds) where HK effect fools the eye
+                s = 68 + Math.floor(rng() * 30);
+                l = 24 + Math.floor(rng() * 52);
+            } else {
+                s = 45 + Math.floor(rng() * 50);
+                l = 22 + Math.floor(rng() * 56);
+            }
+            const targetRgb = hslToRgb(h, s, l);
+            const targetLab = rgbToLab(targetRgb);
+            return {
+                type: 'value',
+                targetRgb,
+                targetHex: rgbToHex(targetRgb),
+                targetLab,
+                trueL: targetLab[0]
+            };
+        }
+
+        /* Curated hue families where warm vs cool direction is unambiguous in painter theory */
+        const TEMP_FAMILIES = [
+            { name: 'BLUES',        coolHue: 196, warmHue: 244, minS: 40, maxS: 80, minL: 34, maxL: 58, explain: 'Ultramarine-leaning blues (toward violet/red) are warmer than cyan/green-leaning blues.' },
+            { name: 'REDS',         coolHue: 338, warmHue: 14,  minS: 50, maxS: 85, minL: 38, maxL: 56, explain: 'Scarlet/orange-leaning reds are warmer than crimson/magenta-leaning reds.' },
+            { name: 'YELLOWS',      coolHue: 66,  warmHue: 38,  minS: 60, maxS: 90, minL: 48, maxL: 64, explain: 'Golden/orange-leaning yellows are warmer than lemon/green-leaning yellows.' },
+            { name: 'GREENS',       coolHue: 162, warmHue: 96,  minS: 32, maxS: 68, minL: 32, maxL: 54, explain: 'Yellow-olive greens are warmer than blue-emerald/viridian greens.' },
+            { name: 'VIOLETS',      coolHue: 262, warmHue: 308, minS: 34, maxS: 68, minL: 34, maxL: 56, explain: 'Red-violets (plum/magenta) are warmer than blue-violets (ultramarine/indigo).' },
+            { name: 'MUTED GRAYS',  coolHue: 205, warmHue: 28,  minS: 8,  maxS: 20, minL: 38, maxL: 68, explain: 'Even near-neutrals lean warm (ochre/umber bias) or cool (slate/blue bias).' },
+            { name: 'SKIN & EARTH', coolHue: 350, warmHue: 28,  minS: 26, maxS: 52, minL: 42, maxL: 68, explain: 'Ochre/peach earth tones read warmer than rosy/pink-leaning tones.' }
+        ];
+
+        function circularLerpHue(h1, h2, t) {
+            let diff = ((h2 - h1 + 540) % 360) - 180;
+            return (h1 + diff * t + 360) % 360;
+        }
+
+        function generateTempRound(difficulty, rng) {
+            const fam = TEMP_FAMILIES[Math.floor(rng() * TEMP_FAMILIES.length)];
+            const gap = difficulty === 'master' ? (0.28 + rng() * 0.16) : (0.48 + rng() * 0.28);
+            const tCool = rng() * (1 - gap);
+            const tWarm = Math.min(1, tCool + gap);
+
+            const hCool = circularLerpHue(fam.coolHue, fam.warmHue, tCool);
+            const hWarm = circularLerpHue(fam.coolHue, fam.warmHue, tWarm);
+            const baseS = fam.minS + rng() * (fam.maxS - fam.minS);
+            const baseL = fam.minL + rng() * (fam.maxL - fam.minL);
+
+            const coolRgb = hslToRgb(hCool, baseS, baseL);
+            // Adjust warm swatch lightness slightly so both swatches match closely in perceptual L*
+            const coolL = rgbToLab(coolRgb)[0];
+            let bestWarmRgb = hslToRgb(hWarm, baseS, baseL);
+            let bestDiff = 999;
+            for (let dl = -12; dl <= 12; dl += 1) {
+                const cand = hslToRgb(hWarm, baseS, clamp(baseL + dl, 18, 82));
+                const diff = Math.abs(rgbToLab(cand)[0] - coolL);
+                if (diff < bestDiff) { bestDiff = diff; bestWarmRgb = cand; }
+            }
+
+            const warmIsA = rng() < 0.5;
+            return {
+                type: 'temp',
+                familyName: fam.name,
+                explain: fam.explain,
+                swatchA: warmIsA ? bestWarmRgb : coolRgb,
+                swatchB: warmIsA ? coolRgb : bestWarmRgb,
+                warmerSide: warmIsA ? 'A' : 'B'
+            };
+        }
+
+        function buildSessionRounds(mode, paletteKey, difficulty) {
+            const rng = mode === 'daily'
+                ? mulberry32(hashString('CW-DAILY-' + getTodayKey()))
+                : Math.random;
+
+            if (mode === 'daily') {
+                return [
+                    generateMixRound('ryb', rng),
+                    generateMixRound('zorn', rng),
+                    generateValueRound('studio', rng),
+                    generateValueRound('master', rng),
+                    generateTempRound('studio', rng)
+                ];
+            }
+            if (mode === 'mix') {
+                return Array.from({ length: 5 }, () => generateMixRound(paletteKey, rng));
+            }
+            if (mode === 'value') {
+                return Array.from({ length: 5 }, () => generateValueRound(difficulty, rng));
+            }
+            return Array.from({ length: 5 }, () => generateTempRound(difficulty, rng));
+        }
+
+        /* =====================================================================
+           Local Storage Persistence (Streak & Personal Bests)
+           ===================================================================== */
+        const STORAGE_KEY = 'cw-color-game-v1';
+
+        function loadStats() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { streak: 0, lastDailyDate: '', bestByMode: {} };
+                const parsed = JSON.parse(raw);
+                return {
+                    streak: Number(parsed.streak) || 0,
+                    lastDailyDate: String(parsed.lastDailyDate || ''),
+                    bestByMode: parsed.bestByMode && typeof parsed.bestByMode === 'object' ? parsed.bestByMode : {}
+                };
+            } catch (e) {
+                return { streak: 0, lastDailyDate: '', bestByMode: {} };
+            }
+        }
+
+        function saveStats(stats) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
+        }
+
+        function recordSessionCompletion(mode, avgScore) {
+            const prevBest = state.stats.bestByMode[mode] || 0;
+            if (avgScore > prevBest) state.stats.bestByMode[mode] = avgScore;
+
+            if (mode === 'daily') {
+                const today = getTodayKey();
+                if (state.stats.lastDailyDate !== today) {
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+                    state.stats.streak = state.stats.lastDailyDate === yKey ? state.stats.streak + 1 : 1;
+                    state.stats.lastDailyDate = today;
+                }
+            }
+            saveStats(state.stats);
+        }
+
+        /* =====================================================================
+           Game State
+           ===================================================================== */
+        const state = {
+            mode: 'daily',         // 'daily' | 'mix' | 'value' | 'temp'
+            paletteKey: 'ryb',
+            difficulty: 'studio',
+            edgeTouch: false,
+            squintBW: false,
+            rounds: [],
+            roundIdx: 0,
+            results: [],
+            submitted: false,
+            complete: false,
+            userMixWeights: [0, 0, 0, 0, 0],
+            userValueL: 50,
+            userTempPick: null,
+            stats: loadStats()
+        };
+
+        /* === DOM References === */
+        const stageDateTag = document.getElementById('stage-date-tag');
+        const gameBoardEl = document.getElementById('game-board');
+        const summaryCardEl = document.getElementById('summary-card');
+        const boardKickerEl = document.getElementById('board-kicker');
+        const boardPromptEl = document.getElementById('board-prompt');
+        const edgeTouchBtn = document.getElementById('edge-touch-btn');
+        const squintBtn = document.getElementById('squint-btn');
+        const swatchArenaEl = document.getElementById('swatch-arena');
+        const swatchLeftEl = document.getElementById('swatch-left');
+        const swatchRightEl = document.getElementById('swatch-right');
+        const leftLabelEl = document.getElementById('left-label');
+        const leftCodeEl = document.getElementById('left-code');
+        const leftSubEl = document.getElementById('left-sub');
+        const rightLabelEl = document.getElementById('right-label');
+        const rightCodeEl = document.getElementById('right-code');
+        const rightSubEl = document.getElementById('right-sub');
+        const valueRevealBand = document.getElementById('value-reveal-band');
+        const trueValPill = document.getElementById('true-val-pill');
+        const tempChoiceBar = document.getElementById('temp-choice-bar');
+        const chooseABtn = document.getElementById('choose-a-btn');
+        const chooseBBtn = document.getElementById('choose-b-btn');
+
+        const feedbackPanel = document.getElementById('feedback-panel');
+        const roundScoreBig = document.getElementById('round-score-big');
+        const roundRankTag = document.getElementById('round-rank-tag');
+        const inlineNextBtn = document.getElementById('inline-next-btn');
+        const critiqueRow = document.getElementById('critique-row');
+        const recipeReveal = document.getElementById('recipe-reveal');
+
+        const summaryKicker = document.getElementById('summary-kicker');
+        const summaryScore = document.getElementById('summary-score');
+        const summaryRank = document.getElementById('summary-rank');
+        const summaryStreakLine = document.getElementById('summary-streak-line');
+        const summaryRoundsEl = document.getElementById('summary-rounds');
+
+        const footerStatus = document.getElementById('footer-status');
+        const statStreak = document.getElementById('stat-streak');
+        const statAvg = document.getElementById('stat-avg');
+        const statBest = document.getElementById('stat-best');
+        const roundPillsEl = document.getElementById('round-pills');
+
+        const optionsTitle = document.getElementById('options-title');
+        const optionsTag = document.getElementById('options-tag');
+        const paletteBtnGrid = document.getElementById('palette-btn-grid');
+        const difficultyBtnGrid = document.getElementById('difficulty-btn-grid');
+        const dailyScheduleInfo = document.getElementById('daily-schedule-info');
+
+        const mixControlsSection = document.getElementById('mix-controls-section');
+        const pigmentSlidersEl = document.getElementById('pigment-sliders');
+        const valueControlsSection = document.getElementById('value-controls-section');
+        const valueSlider = document.getElementById('value-slider');
+        const valuePctNum = document.getElementById('value-pct-num');
+        const valueReadoutTag = document.getElementById('value-readout-tag');
+        const munsellGridEl = document.getElementById('munsell-grid');
+        const tempControlsSection = document.getElementById('temp-controls-section');
+        const tempFamilyTag = document.getElementById('temp-family-tag');
+        const tempTipCard = document.getElementById('temp-tip-card');
+
+        const submitBtn = document.getElementById('submit-btn');
+        const newRoundBtn = document.getElementById('new-round-btn');
+        const restartSetBtn = document.getElementById('restart-set-btn');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        function getRankInfo(score) {
+            if (score >= 95) return { label: 'MASTER COLORIST', cls: 'great' };
+            if (score >= 85) return { label: 'STUDIO PAINTER',  cls: 'great' };
+            if (score >= 70) return { label: 'SHARP EYE',       cls: 'good' };
+            if (score >= 50) return { label: 'DEVELOPING EYE',  cls: 'mid' };
+            return { label: 'KEEP PRACTICING', cls: 'low' };
+        }
+
+        function getCurrentRound() {
+            return state.rounds[state.roundIdx];
+        }
+
+        /* === Start / Reset Session === */
+        function startSession() {
+            state.rounds = buildSessionRounds(state.mode, state.paletteKey, state.difficulty);
+            state.roundIdx = 0;
+            state.results = [];
+            state.complete = false;
+            prepareRoundInputs();
+            renderAll();
+        }
+
+        function prepareRoundInputs() {
+            const round = getCurrentRound();
+            state.submitted = false;
+            state.squintBW = false;
+            state.userTempPick = null;
+            if (round.type === 'mix') {
+                const count = PALETTES[round.paletteKey].pigments.length;
+                state.userMixWeights = new Array(count).fill(0);
+            } else if (round.type === 'value') {
+                state.userValueL = 50;
+                valueSlider.value = 50;
+            }
+            buildPigmentSlidersUI();
+        }
+
+        /* === Build Pigment Sliders for Current Round === */
+        function buildPigmentSlidersUI() {
+            const round = getCurrentRound();
+            if (!round || round.type !== 'mix') return;
+            const keys = PALETTES[round.paletteKey].pigments;
+            pigmentSlidersEl.innerHTML = '';
+
+            keys.forEach((k, idx) => {
+                const def = PIGMENT_DEFS[k];
+                const row = document.createElement('div');
+                row.className = 'pigment-slider-row';
+                row.innerHTML = `
+                    <div class="pigment-slider-top">
+                        <div class="pigment-name-wrap">
+                            <span class="pigment-dot" style="background-color:${def.hex};"></span>
+                            <span class="pigment-label">${def.name}</span>
+                            <span class="pigment-ci">${def.ci}</span>
+                        </div>
+                        <span class="pigment-pct" id="pig-pct-${idx}">0%</span>
+                    </div>
+                    <input type="range" class="slider" id="pig-rng-${idx}" min="0" max="100" step="1" value="${state.userMixWeights[idx]}" aria-label="${def.name} amount">
+                `;
+                const rng = row.querySelector('input');
+                rng.addEventListener('input', () => {
+                    if (state.submitted) return;
+                    state.userMixWeights[idx] = parseInt(rng.value, 10);
+                    updateMixPreview();
+                });
+                pigmentSlidersEl.appendChild(row);
+            });
+            updateMixPreview();
+        }
+
+        function updateMixPreview() {
+            const round = getCurrentRound();
+            if (!round || round.type !== 'mix') return;
+            const sum = state.userMixWeights.reduce((a, b) => a + b, 0);
+            state.userMixWeights.forEach((w, idx) => {
+                const pctEl = document.getElementById(`pig-pct-${idx}`);
+                if (pctEl) pctEl.textContent = sum > 0 ? Math.round((w / sum) * 100) + '%' : '0%';
+            });
+
+            const mixRgb = mixPigments(round.paletteKey, state.userMixWeights);
+            if (!mixRgb) {
+                swatchRightEl.classList.add('is-empty');
+                swatchRightEl.style.backgroundColor = '';
+                rightCodeEl.hidden = true;
+                submitBtn.disabled = !state.submitted;
+            } else {
+                swatchRightEl.classList.remove('is-empty');
+                const dispRgb = state.squintBW ? labToGrayRgb(rgbToLab(mixRgb)[0]) : mixRgb;
+                swatchRightEl.style.backgroundColor = rgbToHex(dispRgb);
+                submitBtn.disabled = false;
+            }
+        }
+
+        /* === Build Quick Munsell Buttons === */
+        function initMunsellButtons() {
+            munsellGridEl.innerHTML = '';
+            const steps = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
+            steps.forEach((L, i) => {
+                const gray = rgbToHex(labToGrayRgb(L));
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'munsell-btn';
+                btn.style.backgroundColor = gray;
+                btn.style.color = L > 55 ? '#1D1D1F' : '#FFFFFF';
+                btn.textContent = i === 9 ? 'V9.5' : `V${i + 1}`;
+                btn.addEventListener('click', () => {
+                    if (state.submitted) return;
+                    state.userValueL = L;
+                    valueSlider.value = L;
+                    updateValuePreview();
+                });
+                munsellGridEl.appendChild(btn);
+            });
+        }
+
+        function updateValuePreview() {
+            const L = state.userValueL;
+            const grayRgb = labToGrayRgb(L);
+            swatchRightEl.classList.remove('is-empty');
+            swatchRightEl.style.backgroundColor = rgbToHex(grayRgb);
+            valuePctNum.textContent = Math.round(L) + '%';
+            valueReadoutTag.textContent = `L* ${L.toFixed(1)} · Munsell V${(L / 10).toFixed(1)}`;
+        }
+
+        /* === Submit Current Round === */
+        function submitCurrentRound(tempChoice) {
+            if (state.submitted || state.complete) return;
+            const round = getCurrentRound();
+            let result = null;
+
+            if (round.type === 'mix') {
+                const mixRgb = mixPigments(round.paletteKey, state.userMixWeights);
+                if (!mixRgb) { showToast('Add pigments using the sliders first'); return; }
+                const mixLab = rgbToLab(mixRgb);
+                const dE = deltaE94(round.targetLab, mixLab);
+                const score = clamp(Math.round(100 * Math.exp(-Math.max(0, dE - 1.0) / 20)), 0, 100);
+
+                // Painter Diagnostic Critique
+                const dL = mixLab[0] - round.targetLab[0];
+                const valMsg = Math.abs(dL) < 2.2 ? 'Spot On' : (dL > 0 ? `+${Math.round(dL)} Too Light` : `${Math.round(dL)} Too Dark`);
+
+                const tWarm = 0.7 * round.targetLab[1] + 0.7 * round.targetLab[2];
+                const uWarm = 0.7 * mixLab[1] + 0.7 * mixLab[2];
+                const dW = uWarm - tWarm;
+                const warmMsg = Math.abs(dW) < 4.5 ? 'Balanced' : (dW > 0 ? 'Too Warm' : 'Too Cool');
+
+                const tC = Math.hypot(round.targetLab[1], round.targetLab[2]);
+                const uC = Math.hypot(mixLab[1], mixLab[2]);
+                const dC = uC - tC;
+                const chromaMsg = Math.abs(dC) < 5 ? 'Spot On' : (dC > 0 ? 'Too Vivid' : 'Too Muted');
+
+                result = {
+                    type: 'mix',
+                    label: PALETTES[round.paletteKey].name.split(' ')[0] + ' MIX',
+                    score,
+                    dE: dE.toFixed(1),
+                    targetHex: round.targetHex,
+                    userHex: rgbToHex(mixRgb),
+                    critiques: [
+                        { label: 'Value (Lightness)', val: valMsg },
+                        { label: 'Temperature',       val: warmMsg },
+                        { label: 'Chroma (ΔE ' + dE.toFixed(1) + ')', val: chromaMsg }
+                    ]
+                };
+            } else if (round.type === 'value') {
+                const err = Math.abs(state.userValueL - round.trueL);
+                const score = clamp(Math.round(100 - Math.max(0, err - 0.8) * 3.1), 0, 100);
+                const diff = state.userValueL - round.trueL;
+                const dirMsg = Math.abs(diff) < 1.5 ? 'Dead On!' : (diff > 0 ? `+${diff.toFixed(1)} L* Too Light` : `${diff.toFixed(1)} L* Too Dark`);
+
+                result = {
+                    type: 'value',
+                    label: 'VALUE EYE',
+                    score,
+                    targetHex: rgbToHex(labToGrayRgb(round.trueL)),
+                    userHex: rgbToHex(labToGrayRgb(state.userValueL)),
+                    critiques: [
+                        { label: 'True Target Value', val: `L* ${round.trueL.toFixed(1)} (V${(round.trueL / 10).toFixed(1)})` },
+                        { label: 'Your Gray Guess',   val: `L* ${state.userValueL.toFixed(1)} (V${(state.userValueL / 10).toFixed(1)})` },
+                        { label: 'Eye Error',         val: dirMsg }
+                    ]
+                };
+            } else if (round.type === 'temp') {
+                if (!tempChoice) return;
+                state.userTempPick = tempChoice;
+                const correct = tempChoice === round.warmerSide;
+                const score = correct ? 100 : 0;
+                result = {
+                    type: 'temp',
+                    label: 'WARM/COOL',
+                    score,
+                    correct,
+                    targetHex: rgbToHex(round.warmerSide === 'A' ? round.swatchA : round.swatchB),
+                    userHex: rgbToHex(tempChoice === 'A' ? round.swatchA : round.swatchB),
+                    critiques: [
+                        { label: 'Result',       val: correct ? 'Correct Read' : 'Flipped Temp' },
+                        { label: 'Warmer Swatch',val: `Swatch ${round.warmerSide}` },
+                        { label: 'Hue Family',   val: round.familyName }
+                    ],
+                    explain: round.explain
+                };
+            }
+
+            state.submitted = true;
+            state.results[state.roundIdx] = result;
+            renderAll();
+        }
+
+        function advanceRound() {
+            if (!state.submitted) return;
+            if (state.roundIdx < state.rounds.length - 1) {
+                state.roundIdx++;
+                prepareRoundInputs();
+                renderAll();
+            } else {
+                state.complete = true;
+                const avg = Math.round(state.results.reduce((s, r) => s + r.score, 0) / state.results.length);
+                recordSessionCompletion(state.mode, avg);
+                renderAll();
+            }
+        }
+
+        /* === Render Everything === */
+        function renderAll() {
+            // Top Mode Tabs
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                const active = b.dataset.mode === state.mode;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
+
+            stageDateTag.textContent = state.mode === 'daily'
+                ? `DAILY · ${getTodayKey()}`
+                : `${state.mode.toUpperCase()} PRACTICE`;
+
+            // Stats
+            statStreak.textContent = `${state.stats.streak}d`;
+            const done = state.results.filter(Boolean);
+            statAvg.textContent = done.length ? Math.round(done.reduce((s, r) => s + r.score, 0) / done.length) + '%' : '—';
+            const best = state.stats.bestByMode[state.mode];
+            statBest.textContent = best != null ? best + '%' : '—';
+
+            // Round Pills
+            roundPillsEl.innerHTML = '';
+            state.rounds.forEach((_, i) => {
+                const pill = document.createElement('div');
+                const res = state.results[i];
+                pill.className = 'round-pill' + (res ? ' is-done' : (i === state.roundIdx && !state.complete ? ' is-current' : ''));
+                pill.textContent = res ? res.score + '%' : `R${i + 1}`;
+                roundPillsEl.appendChild(pill);
+            });
+
+            // Mode Options Panel
+            const isDaily = state.mode === 'daily';
+            const isMixMode = state.mode === 'mix';
+            paletteBtnGrid.hidden = !isMixMode;
+            difficultyBtnGrid.hidden = isDaily || isMixMode;
+            dailyScheduleInfo.hidden = !isDaily;
+
+            if (isDaily) {
+                optionsTitle.textContent = 'Daily Circuit';
+                optionsTag.textContent = getTodayKey();
+            } else if (isMixMode) {
+                optionsTitle.textContent = 'Mixing Palette';
+                optionsTag.textContent = PALETTES[state.paletteKey].name;
+            } else {
+                optionsTitle.textContent = 'Difficulty';
+                optionsTag.textContent = state.difficulty.toUpperCase();
+            }
+
+            document.querySelectorAll('.pal-btn').forEach(b => b.classList.toggle('is-active', b.dataset.palette === state.paletteKey));
+            document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('is-active', b.dataset.diff === state.difficulty));
+
+            newRoundBtn.disabled = isDaily;
+
+            // Summary vs Active Round
+            gameBoardEl.hidden = state.complete;
+            summaryCardEl.hidden = !state.complete;
+
+            if (state.complete) {
+                renderSummary();
+                mixControlsSection.hidden = true;
+                valueControlsSection.hidden = true;
+                tempControlsSection.hidden = true;
+                submitBtn.textContent = 'PLAY AGAIN';
+                submitBtn.disabled = false;
+                footerStatus.innerHTML = `<strong>${state.mode.toUpperCase()}</strong> · Set Complete`;
+                return;
+            }
+
+            const round = getCurrentRound();
+            const res = state.results[state.roundIdx];
+
+            // Edge touch & Squint toggles
+            swatchArenaEl.classList.toggle('is-touching', state.edgeTouch);
+            edgeTouchBtn.textContent = state.edgeTouch ? 'EDGE TOUCH: ON' : 'EDGE TOUCH: OFF';
+            edgeTouchBtn.classList.toggle('is-active', state.edgeTouch);
+            edgeTouchBtn.setAttribute('aria-pressed', String(state.edgeTouch));
+
+            const canSquint = round.type === 'mix' && (state.submitted || state.mode !== 'daily');
+            squintBtn.hidden = !canSquint;
+            squintBtn.textContent = state.squintBW ? 'SQUINT B&W: ON' : 'SQUINT B&W: OFF';
+            squintBtn.classList.toggle('is-active', state.squintBW);
+            squintBtn.setAttribute('aria-pressed', String(state.squintBW));
+
+            // Control Panels Visibility
+            mixControlsSection.hidden = round.type !== 'mix';
+            valueControlsSection.hidden = round.type !== 'value';
+            tempControlsSection.hidden = round.type !== 'temp';
+            tempChoiceBar.hidden = round.type !== 'temp';
+            valueRevealBand.hidden = !(round.type === 'value' && state.submitted);
+
+            footerStatus.innerHTML = `<strong>${state.mode === 'daily' ? 'Daily 5' : state.mode.toUpperCase()}</strong> · Round ${state.roundIdx + 1} of ${state.rounds.length}`;
+
+            // Render Round Type Specifics
+            if (round.type === 'mix') {
+                boardKickerEl.textContent = `ROUND ${state.roundIdx + 1} OF ${state.rounds.length} · MIX PIGMENT (${PALETTES[round.paletteKey].name})`;
+                boardPromptEl.textContent = 'Mix the pigments on the right to match the target swatch';
+                leftLabelEl.textContent = 'TARGET';
+                rightLabelEl.textContent = 'YOUR MIX';
+
+                const dispTarget = state.squintBW ? labToGrayRgb(round.targetLab[0]) : round.targetRgb;
+                swatchLeftEl.classList.remove('is-empty');
+                swatchLeftEl.style.backgroundColor = rgbToHex(dispTarget);
+
+                leftCodeEl.hidden = !state.submitted;
+                leftCodeEl.textContent = round.targetHex;
+                leftSubEl.hidden = true;
+
+                rightCodeEl.hidden = !state.submitted;
+                if (state.submitted && res) rightCodeEl.textContent = res.userHex;
+                rightSubEl.hidden = true;
+
+                updateMixPreview();
+                // Disable sliders after submit
+                pigmentSlidersEl.querySelectorAll('input').forEach(inp => { inp.disabled = state.submitted; });
+                document.getElementById('reset-mix-btn').disabled = state.submitted;
+
+                submitBtn.hidden = false;
+                submitBtn.textContent = state.submitted
+                    ? (state.roundIdx < state.rounds.length - 1 ? 'NEXT ROUND →' : 'VIEW FINAL SCORE →')
+                    : 'SUBMIT MATCH';
+            } else if (round.type === 'value') {
+                boardKickerEl.textContent = `ROUND ${state.roundIdx + 1} OF ${state.rounds.length} · TRUE VALUE EYE TEST`;
+                boardPromptEl.textContent = 'Slide the neutral gray to match the true perceptual brightness of this color';
+                leftLabelEl.textContent = 'TARGET COLOR';
+                rightLabelEl.textContent = 'YOUR GRAY MATCH';
+
+                swatchLeftEl.classList.remove('is-empty');
+                swatchLeftEl.style.backgroundColor = round.targetHex;
+                leftCodeEl.hidden = !state.submitted;
+                leftCodeEl.textContent = round.targetHex;
+                leftSubEl.hidden = true;
+
+                rightCodeEl.hidden = false;
+                rightCodeEl.textContent = `L* ${Math.round(state.userValueL)}`;
+                rightSubEl.hidden = true;
+
+                if (state.submitted) {
+                    const trueGrayHex = rgbToHex(labToGrayRgb(round.trueL));
+                    valueRevealBand.style.backgroundColor = trueGrayHex;
+                    trueValPill.textContent = `L* ${round.trueL.toFixed(1)}`;
+                }
+
+                updateValuePreview();
+                valueSlider.disabled = state.submitted;
+
+                submitBtn.hidden = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = state.submitted
+                    ? (state.roundIdx < state.rounds.length - 1 ? 'NEXT ROUND →' : 'VIEW FINAL SCORE →')
+                    : 'SUBMIT VALUE';
+            } else if (round.type === 'temp') {
+                boardKickerEl.textContent = `ROUND ${state.roundIdx + 1} OF ${state.rounds.length} · WARM vs COOL (${round.familyName})`;
+                boardPromptEl.textContent = 'Which swatch reads WARMER relative to the other?';
+                leftLabelEl.textContent = 'SWATCH A';
+                rightLabelEl.textContent = 'SWATCH B';
+
+                swatchLeftEl.classList.remove('is-empty');
+                swatchRightEl.classList.remove('is-empty');
+                swatchLeftEl.style.backgroundColor = rgbToHex(round.swatchA);
+                swatchRightEl.style.backgroundColor = rgbToHex(round.swatchB);
+
+                leftCodeEl.hidden = !state.submitted;
+                rightCodeEl.hidden = !state.submitted;
+                leftCodeEl.textContent = round.warmerSide === 'A' ? 'WARMER' : 'COOLER';
+                rightCodeEl.textContent = round.warmerSide === 'B' ? 'WARMER' : 'COOLER';
+                leftSubEl.hidden = true;
+                rightSubEl.hidden = true;
+
+                tempFamilyTag.textContent = round.familyName;
+                tempTipCard.innerHTML = state.submitted
+                    ? `<strong>Studio Note:</strong> ${round.explain}`
+                    : `Compare Swatch A and Swatch B directly. Ask which leans closer to <strong>red-orange</strong> (warmer) vs. <strong>cyan-blue</strong> (cooler).`;
+
+                chooseABtn.disabled = state.submitted;
+                chooseBBtn.disabled = state.submitted;
+                chooseABtn.className = 'choice-btn';
+                chooseBBtn.className = 'choice-btn';
+
+                if (state.submitted) {
+                    if (round.warmerSide === 'A') chooseABtn.classList.add('is-correct');
+                    else chooseBBtn.classList.add('is-correct');
+                    if (state.userTempPick === 'A' && round.warmerSide !== 'A') chooseABtn.classList.add('is-wrong');
+                    if (state.userTempPick === 'B' && round.warmerSide !== 'B') chooseBBtn.classList.add('is-wrong');
+                }
+
+                submitBtn.hidden = !state.submitted;
+                submitBtn.disabled = false;
+                submitBtn.textContent = state.roundIdx < state.rounds.length - 1 ? 'NEXT ROUND →' : 'VIEW FINAL SCORE →';
+            }
+
+            // Post-Submit Feedback Panel
+            feedbackPanel.hidden = !state.submitted;
+            if (state.submitted && res) {
+                roundScoreBig.textContent = res.score + '%';
+                const rk = getRankInfo(res.score);
+                roundRankTag.textContent = rk.label;
+                roundRankTag.className = 'rank-tag ' + rk.cls;
+                inlineNextBtn.textContent = state.roundIdx < state.rounds.length - 1 ? 'NEXT ROUND →' : 'VIEW FINAL SCORE →';
+
+                critiqueRow.innerHTML = '';
+                res.critiques.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'critique-cell';
+                    div.innerHTML = `<span class="critique-label">${c.label}</span><span class="critique-val">${c.val}</span>`;
+                    critiqueRow.appendChild(div);
+                });
+
+                if (round.type === 'mix') {
+                    recipeReveal.hidden = false;
+                    const keys = PALETTES[round.paletteKey].pigments;
+                    let chips = '<strong>Target Recipe:</strong>';
+                    keys.forEach((k, i) => {
+                        if (round.targetPcts[i] > 0) {
+                            const def = PIGMENT_DEFS[k];
+                            chips += `<span class="recipe-chip"><span class="recipe-dot" style="background-color:${def.hex};"></span>${def.name} ${round.targetPcts[i]}%</span>`;
+                        }
+                    });
+                    recipeReveal.innerHTML = chips;
+                } else {
+                    recipeReveal.hidden = true;
+                }
+            }
+        }
+
+        function renderSummary() {
+            const avg = Math.round(state.results.reduce((s, r) => s + r.score, 0) / state.results.length);
+            const rk = getRankInfo(avg);
+            summaryKicker.textContent = state.mode === 'daily'
+                ? `DAILY CHALLENGE COMPLETE · ${getTodayKey()}`
+                : `${state.mode.toUpperCase()} 5-ROUND SESSION COMPLETE`;
+            summaryScore.textContent = avg + '%';
+            summaryRank.textContent = rk.label;
+            summaryRank.className = 'rank-tag ' + rk.cls;
+            summaryStreakLine.textContent = `DAILY STREAK: ${state.stats.streak} DAY${state.stats.streak === 1 ? '' : 'S'}`;
+
+            summaryRoundsEl.innerHTML = '';
+            state.results.forEach((r, i) => {
+                const box = document.createElement('div');
+                box.className = 'sum-round-box';
+                box.innerHTML = `
+                    <div class="sum-swatch-pair" title="Target vs Your Match">
+                        <span style="background-color:${r.targetHex};"></span>
+                        <span style="background-color:${r.userHex};"></span>
+                    </div>
+                    <div class="sum-round-info">
+                        <span class="sum-round-type">R${i + 1} · ${r.label}</span>
+                        <span class="sum-round-pts">${r.score}%</span>
+                    </div>
+                `;
+                summaryRoundsEl.appendChild(box);
+            });
+        }
+
+        /* === Export PNG Score Card === */
+        function downloadScoreCardPng() {
+            const avg = Math.round(state.results.reduce((s, r) => s + r.score, 0) / state.results.length);
+            const rk = getRankInfo(avg);
+            const W = 1080, H = 620;
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+
+            ctx.fillStyle = '#FAECF6';
+            ctx.fillRect(0, 0, W, H);
+
+            // Header
+            ctx.fillStyle = '#1D1D1F';
+            ctx.fillRect(0, 0, W, 118);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 32px Inter, -apple-system, sans-serif';
+            ctx.fillText("PAINTER'S COLOR & VALUE CHALLENGE", 48, 56);
+            ctx.fillStyle = '#D4D4D8';
+            ctx.font = '400 18px Inter, -apple-system, sans-serif';
+            const sub = state.mode === 'daily' ? `Daily Challenge · ${getTodayKey()} · Streak: ${state.stats.streak}d` : `${state.mode.toUpperCase()} Studio Session`;
+            ctx.fillText(sub, 48, 90);
+
+            // Big Score & Rank
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = '600 72px Inter, -apple-system, sans-serif';
+            ctx.fillText(avg + '%', 48, 224);
+
+            ctx.fillStyle = '#1D1D1F';
+            ctx.fillRect(256, 174, 260, 44);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 18px Inter, -apple-system, sans-serif';
+            ctx.fillText(rk.label, 276, 203);
+
+            // 5 Round Cards
+            const cardW = 180, gap = 21, startX = 48, startY = 274;
+            state.results.forEach((r, i) => {
+                const x = startX + i * (cardW + gap);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(x, startY, cardW, 240);
+                ctx.strokeStyle = 'rgba(29,29,31,0.16)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, startY, cardW, 240);
+
+                // Target & User Swatches
+                ctx.fillStyle = r.targetHex;
+                ctx.fillRect(x, startY, cardW / 2, 138);
+                ctx.fillStyle = r.userHex;
+                ctx.fillRect(x + cardW / 2, startY, cardW / 2, 138);
+
+                ctx.fillStyle = '#52525B';
+                ctx.font = '600 13px Inter, -apple-system, sans-serif';
+                ctx.fillText(`R${i + 1} · ${r.label}`, x + 14, startY + 170);
+
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 32px Inter, -apple-system, sans-serif';
+                ctx.fillText(r.score + '%', x + 14, startY + 214);
+            });
+
+            ctx.fillStyle = '#52525B';
+            ctx.font = '500 17px Inter, -apple-system, sans-serif';
+            ctx.fillText('Left half = Target · Right half = Your Match   |   Play free at ColorWheel.app/tools/color-matching-game/', 48, 574);
+
+            cvs.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `colorwheel-eye-score-${avg}pct.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded PNG Score Card');
+            }, 'image/png');
+        }
+
+        function copyShareText() {
+            const avg = Math.round(state.results.reduce((s, r) => s + r.score, 0) / state.results.length);
+            const rk = getRankInfo(avg);
+            const squares = state.results.map(r => r.score >= 90 ? '🟩' : (r.score >= 70 ? '🟨' : '🟥')).join('');
+            const title = state.mode === 'daily' ? `ColorWheel Daily Eye Test (${getTodayKey()})` : `ColorWheel ${state.mode.toUpperCase()} Test`;
+            const lines = [
+                `${title}`,
+                `Score: ${avg}% — ${rk.label}`,
+                `${squares} (${state.results.map(r => r.score + '%').join(' · ')})`,
+                `https://colorwheel.app/tools/color-matching-game/`
+            ].join('\n');
+            navigator.clipboard.writeText(lines)
+                .then(() => showToast('Copied shareable score to clipboard'))
+                .catch(() => showToast('Copy unavailable'));
+        }
+
+        /* === Event Listeners === */
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.mode = btn.dataset.mode;
+                startSession();
+            });
+        });
+
+        document.querySelectorAll('.pal-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.paletteKey = btn.dataset.palette;
+                startSession();
+            });
+        });
+
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.difficulty = btn.dataset.diff;
+                startSession();
+            });
+        });
+
+        edgeTouchBtn.addEventListener('click', () => {
+            state.edgeTouch = !state.edgeTouch;
+            renderAll();
+        });
+
+        squintBtn.addEventListener('click', () => {
+            state.squintBW = !state.squintBW;
+            renderAll();
+        });
+
+        document.getElementById('reset-mix-btn').addEventListener('click', () => {
+            if (state.submitted) return;
+            state.userMixWeights = state.userMixWeights.map(() => 0);
+            pigmentSlidersEl.querySelectorAll('input').forEach(inp => { inp.value = 0; });
+            updateMixPreview();
+        });
+
+        valueSlider.addEventListener('input', () => {
+            if (state.submitted) return;
+            state.userValueL = parseFloat(valueSlider.value);
+            updateValuePreview();
+            rightCodeEl.textContent = `L* ${Math.round(state.userValueL)}`;
+        });
+
+        chooseABtn.addEventListener('click', () => submitCurrentRound('A'));
+        chooseBBtn.addEventListener('click', () => submitCurrentRound('B'));
+
+        submitBtn.addEventListener('click', () => {
+            if (state.complete) { startSession(); return; }
+            if (state.submitted) advanceRound();
+            else submitCurrentRound();
+        });
+
+        inlineNextBtn.addEventListener('click', advanceRound);
+
+        newRoundBtn.addEventListener('click', () => {
+            if (state.mode === 'daily') return;
+            const round = getCurrentRound();
+            state.rounds[state.roundIdx] = round.type === 'mix'
+                ? generateMixRound(state.paletteKey, Math.random)
+                : (round.type === 'value' ? generateValueRound(state.difficulty, Math.random) : generateTempRound(state.difficulty, Math.random));
+            state.results[state.roundIdx] = null;
+            prepareRoundInputs();
+            renderAll();
+        });
+
+        restartSetBtn.addEventListener('click', startSession);
+        document.getElementById('play-again-btn').addEventListener('click', startSession);
+        document.getElementById('download-card-btn').addEventListener('click', downloadScoreCardPng);
+        document.getElementById('copy-share-btn').addEventListener('click', copyShareText);
+
+        /* Keyboard Shortcuts */
+        window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+                if (e.key !== 'Enter') return;
+            }
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (state.complete) startSession();
+                else if (state.submitted) advanceRound();
+                else if (getCurrentRound().type !== 'temp') submitCurrentRound();
+            } else if (e.code === 'Space') {
+                e.preventDefault();
+                state.edgeTouch = !state.edgeTouch;
+                renderAll();
+            } else if (!state.complete && !state.submitted && getCurrentRound().type === 'temp') {
+                if (e.key.toLowerCase() === 'a') submitCurrentRound('A');
+                if (e.key.toLowerCase() === 'b') submitCurrentRound('B');
+            }
+        });
+
+        initMunsellButtons();
+        startSession();
+    })();
+    </script>
+</body>
+</html>
