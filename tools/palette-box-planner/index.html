@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Watercolor &amp; Oil Palette Box Planner – Live Gamut Wheel &amp; Printable Lid Map</title>
+    <meta name="description" content="Plan your custom 6, 12, 14, 18, 24, or 36-pan watercolor tin or oil studio palette. Assign real Color Index pigments (PB29, PY150, PR101), inspect your live RYB gamut wheel for duplicates and mixing gaps, and export a 1:1 printable lid map or blank swatch card.">
+    <link rel="canonical" href="https://colorwheel.app/tools/palette-box-planner/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/palette-box-planner/">
+    <meta property="og:title" content="Custom Watercolor &amp; Oil Palette Box Planner with Live Gamut Wheel">
+    <meta property="og:description" content="Design your ideal watercolor tin or oil palette with 65+ real pigments, live color-wheel gamut coverage, duplicate pigment warnings, and printable 300 DPI lid maps.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Custom Watercolor &amp; Oil Palette Box Planner">
+    <meta name="twitter:description" content="Build a balanced paint palette with real pigment codes, live gamut wheel coverage analysis, and printable lid swatch maps—100% free in your browser.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Custom Watercolor & Oil Palette Box Planner",
+          "url": "https://colorwheel.app/tools/palette-box-planner/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free online watercolor tin and oil palette planner for painters. Choose 6 to 36 half-pan tins or oil palettes, load 65+ real Color Index pigments (PB29, PY150, PV19, PBr7), inspect live RYB color wheel gamut coverage and duplicate warnings, drag to reorder pans, and download printable lid reference maps or blank swatch sheets."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Custom Palette Box Planner",
+              "item": "https://colorwheel.app/tools/palette-box-planner/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the live gamut wheel help me build a better watercolor or oil palette?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every pigment in your box is plotted by hue and chroma onto a classical artist RYB color wheel. The shaded polygon shows the range of colors you can physically mix from those pigments, instantly revealing duplicate pigments or missing hue sectors before you buy tubes or pour half-pans."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is a split-primary palette and how many pans do I need?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A split-primary palette uses a warm and cool version of each primary—such as Hansa Yellow Light (PY3) and New Gamboge (PY110), Quinacridone Rose (PV19) and Pyrrol Scarlet (PR255), plus Phthalo Blue GS (PB15:3) and French Ultramarine (PB29). Six core pigments can mix nearly the entire wheel; a 12-pan or 14-pan tin adds convenient earth tones and greens."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I print a blank swatch sheet to paint with my real paints?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click BLANK SWATCH SHEET (PNG) to download a crisp high-resolution chart matching your exact tin grid with pigment names, Color Index codes, and empty white boxes ready to print onto watercolor paper and swatch by hand."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I share my custom palette layout with students or friends?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click COPY SHARE LINK to copy a URL that encodes your exact box size, pigment order, and custom colors—no account required."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Internal Padding) */
+        .tool-button {
+            all: unset;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover {
+            background-color: #efefef;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .tool-button.is-compact {
+            padding: 6px 11px;
+            min-height: 28px;
+            font-size: 11px;
+        }
+
+        .tool-button.primary {
+            font-weight: 600;
+            padding: 10px 14px;
+            font-size: 12px;
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-text-field {
+            all: unset;
+            box-sizing: border-box;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            min-height: 32px;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
+            width: 100%;
+            text-align: left;
+            cursor: text;
+        }
+
+        .tool-text-field::placeholder {
+            color: #8E8E93;
+            font-weight: 400;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .tool-text-field.is-centered {
+            text-align: center;
+            padding: 8px 6px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border-color: var(--color-text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Stage: Full-Width Paint Box on Top + Gamut Wheel Row Below */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            overflow: hidden;
+        }
+
+        .stage-header-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .palette-title-wrap {
+            display: flex;
+            align-items: center;
+            flex: 1 1 200px;
+            max-width: 340px;
+        }
+
+        .palette-title-input {
+            all: unset;
+            box-sizing: border-box;
+            background-color: white;
+            color: var(--color-text);
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            width: 100%;
+            cursor: text;
+        }
+
+        .palette-title-input:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .stage-metrics-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .metric-chip {
+            background-color: white;
+            color: var(--color-text);
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .metric-chip strong {
+            font-weight: 600;
+        }
+
+        .metric-chip.is-warn {
+            background-color: #1D1D1F;
+            color: white;
+        }
+
+        .stage-main-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px 16px;
+            overflow-y: auto;
+        }
+
+        /* Full-Width Paint Box / Tin Card */
+        .tin-stage-card {
+            background-color: white;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(29, 29, 31, 0.08);
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .tin-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tin-card-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .tin-card-label strong {
+            color: var(--color-text);
+        }
+
+        .tin-shell {
+            background-color: #1D1D1F;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .tin-shell.is-oil-palette {
+            background-color: #F4EFE6;
+            border: 2px solid #1D1D1F;
+        }
+
+        .pan-grid {
+            display: grid;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .pan-slot {
+            position: relative;
+            background-color: #2B2B2E;
+            min-height: 108px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            user-select: none;
+            transition: box-shadow 0.12s ease;
+            overflow: hidden;
+        }
+
+        .tin-shell.is-oil-palette .pan-slot {
+            background-color: #E7E0D4;
+            min-height: 104px;
+        }
+
+        .pan-slot:hover {
+            z-index: 2;
+        }
+
+        .pan-slot.is-selected {
+            z-index: 4;
+            box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #1D1D1F;
+        }
+
+        .tin-shell.is-oil-palette .pan-slot.is-selected {
+            box-shadow: 0 0 0 3px #1D1D1F;
+        }
+
+        .pan-slot.is-dragover {
+            outline: 2px dashed white;
+            outline-offset: -3px;
+        }
+
+        .pan-swatch-fill {
+            flex: 1 1 auto;
+            min-height: 46px;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 6px;
+        }
+
+        .pan-swatch-wash {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 36%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.44) 100%);
+            pointer-events: none;
+        }
+
+        .pan-num-badge {
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 3px 6px;
+            background: rgba(29, 29, 31, 0.78);
+            color: white;
+            z-index: 1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pan-props-badge {
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1;
+            padding: 3px 6px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1D1D1F;
+            z-index: 1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pan-meta {
+            background-color: white;
+            color: var(--color-text);
+            padding: 6px 8px 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border-top: 1px solid rgba(29, 29, 31, 0.1);
+            min-height: 54px;
+        }
+
+        .pan-code {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-muted);
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+
+        .pan-name {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .pan-empty-inner {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 6px;
+            color: #A1A1AA;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .tin-shell.is-oil-palette .pan-empty-inner {
+            color: #6E6A63;
+        }
+
+        .pan-dup-dot {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 9px;
+            height: 9px;
+            background-color: #DC2626;
+            border: 1.5px solid white;
+            z-index: 2;
+        }
+
+        .tin-mixing-wells {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .mixing-well {
+            height: 22px;
+            background-color: #FFFFFF;
+            opacity: 0.92;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 500;
+            color: #71717A;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .tin-shell.is-oil-palette .mixing-well {
+            height: 30px;
+            border: 1px dashed rgba(29, 29, 31, 0.25);
+            background-color: #FAF7F2;
+        }
+
+        /* Compact Horizontal Bottom Card: Live Gamut Wheel + Palette Health */
+        .wheel-stage-card {
+            background-color: white;
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: 224px minmax(0, 1fr);
+            gap: 18px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(29, 29, 31, 0.08);
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .wheel-left-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wheel-canvas-wrap {
+            width: 220px;
+            height: 220px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        #gamut-wheel-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+        }
+
+        .wheel-right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+            align-self: stretch;
+            justify-content: center;
+        }
+
+        .wheel-card-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .coverage-bar-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .coverage-bar-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .coverage-bar-head strong {
+            font-weight: 700;
+        }
+
+        .coverage-track {
+            width: 100%;
+            height: 6px;
+            background-color: #EFEFEF;
+            overflow: hidden;
+        }
+
+        .coverage-fill {
+            height: 100%;
+            background-color: var(--color-text);
+            transition: width 0.2s ease;
+        }
+
+        .diagnostics-box {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .diag-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--color-text);
+            padding: 7px 10px;
+            background-color: #FAECF6;
+        }
+
+        .diag-row.is-good {
+            background-color: #F4F4F5;
+        }
+
+        .diag-row.is-warn {
+            background-color: #1D1D1F;
+            color: white;
+        }
+
+        .diag-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            padding-top: 1px;
+        }
+
+        .wheel-legend-line {
+            font-size: 11px;
+            color: var(--color-muted);
+            line-height: 1.4;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 385px;
+            min-width: 340px;
+            max-width: 410px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .box-size-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        .box-size-grid .tool-button {
+            padding: 8px 6px;
+        }
+
+        /* Selected Slot Summary Card */
+        .selected-slot-card {
+            background-color: white;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .selected-swatch-box {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border: 1px solid rgba(29, 29, 31, 0.16);
+            background-color: #E4E4E7;
+        }
+
+        .selected-slot-info {
+            min-width: 0;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .selected-slot-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .selected-slot-sub {
+            font-size: 11px;
+            color: var(--color-muted);
+            line-height: 1.3;
+        }
+
+        .custom-edit-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 74px 92px;
+            gap: 5px;
+        }
+
+        /* Pigment Library List */
+        .hue-filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .hue-filter-grid .tool-button {
+            padding: 6px 9px;
+            min-height: 28px;
+            font-size: 11px;
+            flex: 1 1 auto;
+        }
+
+        .pigment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 230px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .pigment-row {
+            all: unset;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 10px;
+            background-color: white;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: background-color 0.12s;
+            width: 100%;
+        }
+
+        .pigment-row:hover {
+            background-color: #EFEFEF;
+        }
+
+        .pigment-row.is-current {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .pigment-row.is-current .pigment-row-code,
+        .pigment-row.is-current .pigment-row-meta {
+            color: #D4D4D8;
+        }
+
+        .pigment-dot {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            border: 1px solid rgba(29, 29, 31, 0.2);
+        }
+
+        .pigment-row-main {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .pigment-row-name {
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pigment-row-meta {
+            font-size: 10px;
+            color: var(--color-muted);
+        }
+
+        .pigment-row-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .pigment-row-code {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-muted);
+        }
+
+        .in-box-pill {
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 6px;
+            background-color: #1D1D1F;
+            color: white;
+            letter-spacing: 0.04em;
+        }
+
+        .pigment-row.is-current .in-box-pill {
+            background-color: white;
+            color: #1D1D1F;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.full-span {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 1040px) {
+            .wheel-stage-card {
+                grid-template-columns: 190px minmax(0, 1fr);
+                gap: 14px;
+            }
+            .wheel-canvas-wrap {
+                width: 186px;
+                height: 186px;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-main-area {
+                overflow: visible;
+                padding: 12px;
+            }
+            .wheel-stage-card {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .wheel-canvas-wrap {
+                width: 230px;
+                height: 230px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Palette Box Planner -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left Stage: Full-Width Paint Box Grid + Compact Live Gamut Wheel Panel -->
+            <section class="stage-pane" aria-label="Palette Box and Live Gamut Wheel">
+                <div class="stage-header-bar">
+                    <div class="palette-title-wrap">
+                        <input type="text" id="palette-title-input" class="palette-title-input" value="Classic 12-Pan Travel Tin" maxlength="48" aria-label="Palette Name">
+                    </div>
+                    <div class="stage-metrics-strip">
+                        <span class="metric-chip" id="metric-gamut">Gamut: <strong>0%</strong></span>
+                        <span class="metric-chip" id="metric-temp">Warm / Cool: <strong>0 / 0</strong></span>
+                        <span class="metric-chip" id="metric-opacity">Transparent: <strong>0</strong></span>
+                        <span class="metric-chip" id="metric-dups">Duplicates: <strong>0</strong></span>
+                    </div>
+                </div>
+
+                <div class="stage-main-area">
+                    <!-- Full-Width Paint Box / Tin Visual -->
+                    <div class="tin-stage-card">
+                        <div class="tin-card-top">
+                            <span class="tin-card-label">Paint Box Layout · <strong id="tin-format-label">12 Half-Pans (2×6)</strong></span>
+                            <button type="button" id="sort-hue-btn" class="tool-button is-compact">SORT BY HUE</button>
+                        </div>
+
+                        <div id="tin-shell" class="tin-shell">
+                            <div id="pan-grid" class="pan-grid" role="grid" aria-label="Palette Pans"></div>
+                            <div id="tin-mixing-wells" class="tin-mixing-wells" aria-hidden="true">
+                                <div class="mixing-well">Well 1</div>
+                                <div class="mixing-well">Well 2</div>
+                                <div class="mixing-well">Well 3</div>
+                                <div class="mixing-well">Well 4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Live RYB Gamut Wheel & Palette Health Panel -->
+                    <div class="wheel-stage-card">
+                        <div class="wheel-left-col">
+                            <div class="wheel-canvas-wrap">
+                                <canvas id="gamut-wheel-canvas" width="640" height="640" aria-label="Interactive Pigment Gamut Color Wheel"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="wheel-right-col">
+                            <div class="wheel-card-top">
+                                <span class="tin-card-label">Live RYB Gamut Wheel &amp; Balance</span>
+                                <button type="button" id="toggle-labels-btn" class="tool-button is-compact is-active">CODES: ON</button>
+                            </div>
+
+                            <div class="coverage-bar-wrap">
+                                <div class="coverage-bar-head">
+                                    <span>Mixable Color Wheel Reach</span>
+                                    <strong id="coverage-bar-label">0%</strong>
+                                </div>
+                                <div class="coverage-track">
+                                    <div id="coverage-bar-fill" class="coverage-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div id="diagnostics-box" class="diagnostics-box" aria-live="polite"></div>
+
+                            <div class="wheel-legend-line">
+                                Opacity: <strong>○</strong> Transparent · <strong>◐</strong> Semi-Transparent · <strong>◑</strong> Semi-Opaque · <strong>●</strong> Opaque · <strong>G</strong> Granulating
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Click pan</strong> to edit · <strong>Drag pan onto another</strong> to swap · <strong>Click wheel dot</strong> to locate slot</span>
+                    <span id="footer-status-readout"><strong>12-Pan Tin</strong> · 12 / 12 Filled · Watercolor</span>
+                </div>
+            </section>
+
+            <!-- Right Sidebar: Box Setup, Selected Slot, Pigment Library & Export -->
+            <aside class="inspector-pane" aria-label="Palette Planner Controls">
+
+                <!-- 1. Medium, Tin Size & Presets -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Medium &amp; Box Layout</span>
+                        <strong id="medium-tag">WATERCOLOR</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Paint Medium">
+                        <button type="button" class="tool-button medium-btn is-active" data-medium="Watercolor">WATERCOLOR</button>
+                        <button type="button" class="tool-button medium-btn" data-medium="Oil">OIL</button>
+                        <button type="button" class="tool-button medium-btn" data-medium="Gouache">GOUACHE</button>
+                    </div>
+                    <div class="box-size-grid" role="group" aria-label="Palette Box Capacity">
+                        <button type="button" class="tool-button layout-btn" data-layout="6">6 Pan</button>
+                        <button type="button" class="tool-button layout-btn is-active" data-layout="12">12 Pan</button>
+                        <button type="button" class="tool-button layout-btn" data-layout="14">14 Pan</button>
+                        <button type="button" class="tool-button layout-btn" data-layout="18">18 Pan</button>
+                        <button type="button" class="tool-button layout-btn" data-layout="24">24 Pan</button>
+                        <button type="button" class="tool-button layout-btn" data-layout="36">36 Pan</button>
+                        <button type="button" class="tool-button layout-btn" data-layout="oil10">Oil 10</button>
+                        <button type="button" class="tool-button layout-btn" data-layout="oil12">Oil 12</button>
+                    </div>
+                    <div class="section-head" style="margin-top:4px;">
+                        <span>Starter Presets</span>
+                        <button type="button" id="clear-box-btn" class="tool-button is-compact">EMPTY ALL</button>
+                    </div>
+                    <div class="btn-grid">
+                        <button type="button" class="tool-button is-compact preset-btn" data-preset="split6">Split Primary 6</button>
+                        <button type="button" class="tool-button is-compact preset-btn" data-preset="travel12">Classic Travel 12</button>
+                        <button type="button" class="tool-button is-compact preset-btn" data-preset="urban14">Urban Sketch 14</button>
+                        <button type="button" class="tool-button is-compact preset-btn" data-preset="botanical12">Botanical 12</button>
+                        <button type="button" class="tool-button is-compact preset-btn" data-preset="zorn6">Zorn + Earth 6</button>
+                        <button type="button" class="tool-button is-compact preset-btn" data-preset="oilLandscape12">Oil Landscape 12</button>
+                    </div>
+                </div>
+
+                <!-- 2. Selected Slot Details & Custom Override -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="selected-slot-title">Selected Slot #1</span>
+                        <strong id="selected-slot-code">PY3</strong>
+                    </div>
+
+                    <div class="selected-slot-card">
+                        <div id="selected-swatch-box" class="selected-swatch-box"></div>
+                        <div class="selected-slot-info">
+                            <div id="selected-slot-name" class="selected-slot-name">Hansa Yellow Light</div>
+                            <div id="selected-slot-sub" class="selected-slot-sub">Semi-Transparent · Cool · ASTM II</div>
+                        </div>
+                    </div>
+
+                    <div class="custom-edit-row">
+                        <input type="text" id="custom-name-input" class="tool-text-field" placeholder="Custom name..." aria-label="Custom Pigment Name">
+                        <input type="text" id="custom-code-input" class="tool-text-field is-centered" placeholder="PB29" aria-label="Custom Pigment Code">
+                        <input type="text" id="custom-hex-input" class="tool-text-field is-centered" placeholder="#1D4ED8" aria-label="Custom Pigment HEX">
+                    </div>
+
+                    <div class="btn-grid">
+                        <button type="button" id="slot-prev-btn" class="tool-button is-compact">SWAP PREV</button>
+                        <button type="button" id="slot-next-btn" class="tool-button is-compact">SWAP NEXT</button>
+                        <button type="button" id="slot-clear-btn" class="tool-button is-compact">CLEAR SLOT</button>
+                    </div>
+                </div>
+
+                <!-- 3. Real Artist Pigment Library -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Pigment Library (<span id="pigment-count-tag">68</span>)</span>
+                        <button type="button" id="auto-advance-btn" class="tool-button is-compact is-active">AUTO-NEXT: ON</button>
+                    </div>
+
+                    <input type="search" id="pigment-search-input" class="tool-text-field" placeholder="Search PB29, Ultramarine, Quinacridone, Ochre..." autocomplete="off" aria-label="Search Pigments">
+
+                    <div class="hue-filter-grid" role="group" aria-label="Filter by Hue Family">
+                        <button type="button" class="tool-button hue-btn is-active" data-hue="ALL">ALL</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Yellow">YEL</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Orange">ORN</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Red">RED</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Violet">VIO</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Blue">BLU</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Green">GRN</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Earth">EARTH</button>
+                        <button type="button" class="tool-button hue-btn" data-hue="Neutral">NEUT</button>
+                    </div>
+
+                    <div id="pigment-list" class="pigment-list" role="listbox" aria-label="Available Pigments"></div>
+                </div>
+
+                <!-- 4. Print Scale & Export -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Print Lid Map &amp; Export</span>
+                        <strong id="print-size-tag">125 × 70 mm</strong>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Lid Map Print Width (300 DPI)</span>
+                            <span id="print-width-val">125 mm</span>
+                        </div>
+                        <input type="range" class="slider" id="print-width-slider" min="70" max="260" step="5" value="125" aria-label="Printable Lid Width in Millimeters">
+                    </div>
+
+                    <div class="export-grid">
+                        <button type="button" id="export-lid-btn" class="tool-button primary full-span">DOWNLOAD LID MAP (PNG)</button>
+                        <button type="button" id="export-blank-btn" class="tool-button full-span">BLANK SWATCH SHEET (PNG)</button>
+                        <button type="button" id="export-wheel-btn" class="tool-button">GAMUT WHEEL PNG</button>
+                        <button type="button" id="share-link-btn" class="tool-button">COPY SHARE LINK</button>
+                        <button type="button" id="export-json-btn" class="tool-button">SAVE JSON</button>
+                        <button type="button" id="import-json-btn" class="tool-button">LOAD JSON</button>
+                        <input type="file" id="json-file-input" accept="application/json,.json" hidden>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Custom Watercolor &amp; Oil Palette Box Planner – Live Gamut Wheel &amp; Printable Swatch Map</h1>
+            <p>
+                Stop guessing which tubes or half-pans belong in your metal tin or studio palette. The <strong>Custom Palette Box Planner</strong> lets watercolor, oil, and gouache painters organize <strong>6, 12, 14, 18, 24, or 36-pan tins</strong> and studio palettes with <strong>65+ real Color Index pigments</strong>, visualize exact mixing reach on a live <strong>classical RYB gamut wheel</strong>, catch redundant pigment duplicates before buying paint, and download a <strong>300 DPI printable lid map or blank watercolor swatch sheet</strong>.
+            </p>
+
+            <h2>How to Design a Balanced Paint Palette</h2>
+            <ul>
+                <li><strong>Start with a Split-Primary Core:</strong> Pair one warm and one cool version of Yellow, Red, and Blue (for example, <code>PY3</code> + <code>PY110</code>, <code>PV19</code> + <code>PR254</code>, and <code>PB15:3</code> + <code>PB29</code>). Watch the gamut polygon expand to cover almost the entire color wheel with just six pans.</li>
+                <li><strong>Check for Hidden Pigment Duplicates:</strong> Many commercial paint names use the exact same pigment under different labels (such as Venetian Red, Burnt Sienna PR101, and Indian Red). Our planner flags identical Color Index codes and overlapping hue positions automatically.</li>
+                <li><strong>Add Strategic Earths &amp; Neutrals:</strong> Earth pigments like <code>PY43</code> (Yellow Ochre), <code>PBr7</code> (Burnt Sienna / Raw Umber), and <code>PBk11</code> (Lunar Black) sit toward the center of the wheel—giving you effortless foliage greens, skin tones, and luminous grays without over-mixing.</li>
+                <li><strong>Print a 1:1 Lid Reference or Blank Swatch Card:</strong> Adjust the physical millimeter slider to match your pocket tin lid, export the filled map as a quick guide, or download the <strong>Blank Swatch Sheet</strong> to print onto cotton paper and swatch with your real paints.</li>
+            </ul>
+
+            <h2>Popular Palette Sizes &amp; Classic Layouts</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Box Size</th>
+                        <th>Grid</th>
+                        <th>Best For</th>
+                        <th>Recommended Setup</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>6 Half-Pans</strong></td><td><code>2 × 3</code></td><td>Pocket sketching &amp; color-mixing mastery</td><td>Split-primary 6 or Zorn + Ultramarine</td></tr>
+                    <tr><td><strong>12 Half-Pans</strong></td><td><code>2 × 6</code></td><td>Plein air &amp; everyday travel watercolor</td><td>6 primaries + 4 earths + 2 convenience greens/neutrals</td></tr>
+                    <tr><td><strong>14 Half-Pans</strong></td><td><code>2 × 7</code></td><td>Urban sketching &amp; architectural washes</td><td>12 travel core + Buff Titanium (<code>PW6:1</code>) + Cobalt Teal (<code>PG50</code>)</td></tr>
+                    <tr><td><strong>18–24 Half-Pans</strong></td><td><code>3 × 6 / 3 × 8</code></td><td>Studio watercolor &amp; botanical painting</td><td>Full split primaries + granulating blues + glazing reds</td></tr>
+                    <tr><td><strong>Oil 10–12</strong></td><td><code>2 × 5 / 2 × 6</code></td><td>Alla prima &amp; traditional oil painting</td><td>Titanium White, Cadmium/Hansa Yellows, Alizarin/Quin, Ultramarine, Viridian, Earths</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Opacity &amp; Pigment Code Symbols Explained</h2>
+            <p>
+                Every pan displays its official <strong>Color Index (CI) code</strong> alongside standard studio opacity indicators: <code>○</code> <strong>Transparent</strong> (ideal for glazing and clean watercolor washes), <code>◐</code> <strong>Semi-Transparent</strong>, <code>◑</code> <strong>Semi-Opaque</strong>, and <code>●</code> <strong>Opaque</strong> (high covering power for highlights, gouache, and direct oil brushwork). Granulating watercolor pigments are marked with <code>G</code>.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why use an artist RYB gamut wheel instead of a digital RGB wheel?</h3>
+            <p>
+                In digital RGB wheels, blue and yellow are opposites—implying they mix to gray. In real subtractive paint mixing, yellow and blue mix to green while yellow and violet neutralize each other. Our live gamut wheel maps pigments onto a painter's RYB wheel so complementary pairs (Yellow–Violet, Orange–Blue, Red–Green) sit directly opposite each other.
+            </p>
+
+            <h3>Can I add my own custom paint brand shades or convenience mixes?</h3>
+            <p>
+                Yes. Click any pan in your box and edit the <strong>Custom Name</strong>, <strong>Pigment Code</strong>, and <strong>HEX Color</strong> fields in the inspector—the pan, gamut wheel dot, and printable lid map update immediately.
+            </p>
+
+            <h2>Explore More Free Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Paint Brand &amp; Pigment Code Converter</a>
+                <a href="/tools/paint-swatch-chart-maker/" class="link-button">Printable Paint Swatch Chart Maker</a>
+                <a href="/tools/limited-palette-preview/" class="link-button">Limited Palette Photo Simulator</a>
+                <a href="/tools/gamut-mask-generator/" class="link-button">Gamut Masking Studio</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* === Authentic Artist Pigment Database (68 Widely Used Watercolor, Oil & Gouache Pigments) === */
+        const PIGMENTS = [
+            // YELLOWS
+            { id: 'py3',    name: 'Hansa Yellow Light',       code: 'PY3',     hex: '#F6EA32', hue: 'Yellow',  temp: 'Cool',    op: 'ST', lf: 'II', gran: false },
+            { id: 'py175',  name: 'Benzimidazolone Yellow',   code: 'PY175',   hex: '#F5E628', hue: 'Yellow',  temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'py35l',  name: 'Cadmium Lemon',            code: 'PY35',    hex: '#F9E823', hue: 'Yellow',  temp: 'Cool',    op: 'O',  lf: 'I',  gran: false },
+            { id: 'py154',  name: 'Azo Yellow (Medium)',      code: 'PY154',   hex: '#F4C914', hue: 'Yellow',  temp: 'Neutral', op: 'T',  lf: 'I',  gran: false },
+            { id: 'py97',   name: 'Hansa Yellow Medium',      code: 'PY97',    hex: '#F8CA12', hue: 'Yellow',  temp: 'Neutral', op: 'ST', lf: 'I',  gran: false },
+            { id: 'py150',  name: 'Nickel Azo Yellow',        code: 'PY150',   hex: '#D49B0B', hue: 'Yellow',  temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'py110',  name: 'New Gamboge (PY110)',      code: 'PY110',   hex: '#F0A40B', hue: 'Yellow',  temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'py35d',  name: 'Cadmium Yellow Deep',      code: 'PY35',    hex: '#F5A500', hue: 'Yellow',  temp: 'Warm',    op: 'O',  lf: 'I',  gran: false },
+            { id: 'py53',   name: 'Nickel Titanate Yellow',   code: 'PY53',    hex: '#EFE88B', hue: 'Yellow',  temp: 'Cool',    op: 'O',  lf: 'I',  gran: true  },
+            { id: 'py129',  name: 'Green Gold',               code: 'PY129',   hex: '#A7A61A', hue: 'Yellow',  temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+
+            // ORANGES
+            { id: 'po48',   name: 'Quinacridone Gold',        code: 'PO48',    hex: '#CE7A0A', hue: 'Orange',  temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'po43',   name: 'Perinone Orange',          code: 'PO43',    hex: '#E65A16', hue: 'Orange',  temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'po73',   name: 'Pyrrol Orange',            code: 'PO73',    hex: '#F25614', hue: 'Orange',  temp: 'Warm',    op: 'SO', lf: 'I',  gran: false },
+            { id: 'po20',   name: 'Cadmium Orange',           code: 'PO20',    hex: '#F26B12', hue: 'Orange',  temp: 'Warm',    op: 'O',  lf: 'I',  gran: false },
+            { id: 'po62',   name: 'Benzimidazolone Orange',   code: 'PO62',    hex: '#EC6A10', hue: 'Orange',  temp: 'Warm',    op: 'ST', lf: 'I',  gran: false },
+
+            // REDS
+            { id: 'pr255',  name: 'Pyrrol Scarlet',           code: 'PR255',   hex: '#E43322', hue: 'Red',     temp: 'Warm',    op: 'SO', lf: 'I',  gran: false },
+            { id: 'pr108',  name: 'Cadmium Red Medium',       code: 'PR108',   hex: '#D92620', hue: 'Red',     temp: 'Warm',    op: 'O',  lf: 'I',  gran: false },
+            { id: 'pr254',  name: 'Pyrrol Red',               code: 'PR254',   hex: '#D7232A', hue: 'Red',     temp: 'Neutral', op: 'SO', lf: 'I',  gran: false },
+            { id: 'pr209',  name: 'Quinacridone Coral',       code: 'PR209',   hex: '#E64642', hue: 'Red',     temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pr177',  name: 'Perm. Alizarin Crimson',   code: 'PR177',   hex: '#A5192F', hue: 'Red',     temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pr179',  name: 'Perylene Maroon',          code: 'PR179',   hex: '#7C2024', hue: 'Red',     temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pv19r',  name: 'Quinacridone Rose',        code: 'PV19',    hex: '#C8225B', hue: 'Red',     temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pr122',  name: 'Quinacridone Magenta',     code: 'PR122',   hex: '#B71D67', hue: 'Red',     temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pr202',  name: 'Quin. Deep Magenta',       code: 'PR202',   hex: '#8C174E', hue: 'Red',     temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pr101v', name: 'Venetian Red',             code: 'PR101',   hex: '#A73828', hue: 'Red',     temp: 'Warm',    op: 'O',  lf: 'I',  gran: true  },
+            { id: 'pr233',  name: 'Potter\'s Pink',           code: 'PR233',   hex: '#C6827F', hue: 'Red',     temp: 'Warm',    op: 'SO', lf: 'I',  gran: true  },
+
+            // VIOLETS
+            { id: 'pv19v',  name: 'Quinacridone Violet',      code: 'PV19',    hex: '#8D2468', hue: 'Violet',  temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pv23',   name: 'Dioxazine Purple',         code: 'PV23',    hex: '#4A1F6E', hue: 'Violet',  temp: 'Cool',    op: 'T',  lf: 'II', gran: false },
+            { id: 'pv15',   name: 'Ultramarine Violet',       code: 'PV15',    hex: '#6B5298', hue: 'Violet',  temp: 'Cool',    op: 'ST', lf: 'I',  gran: true  },
+            { id: 'pv14',   name: 'Cobalt Violet',            code: 'PV14',    hex: '#944F8C', hue: 'Violet',  temp: 'Warm',    op: 'ST', lf: 'I',  gran: true  },
+            { id: 'pv16',   name: 'Manganese Violet',         code: 'PV16',    hex: '#77437B', hue: 'Violet',  temp: 'Warm',    op: 'SO', lf: 'I',  gran: true  },
+            { id: 'moon',   name: 'Moonglow (Mix)',           code: 'PG18+PB29', hex: '#4B415A', hue: 'Violet', temp: 'Cool',   op: 'T',  lf: 'I',  gran: true  },
+
+            // BLUES
+            { id: 'pb29',   name: 'French Ultramarine',       code: 'PB29',    hex: '#1F3DA8', hue: 'Blue',    temp: 'Warm',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pb60',   name: 'Indanthrone Blue',         code: 'PB60',    hex: '#1B2A63', hue: 'Blue',    temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pb28',   name: 'Cobalt Blue',              code: 'PB28',    hex: '#1E5AC2', hue: 'Blue',    temp: 'Neutral', op: 'ST', lf: 'I',  gran: true  },
+            { id: 'pb151',  name: 'Phthalo Blue (RS)',        code: 'PB15:1',  hex: '#14449F', hue: 'Blue',    temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pb153',  name: 'Phthalo Blue (GS)',        code: 'PB15:3',  hex: '#0A5FA8', hue: 'Blue',    temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pb27',   name: 'Prussian Blue',            code: 'PB27',    hex: '#0F3B5C', hue: 'Blue',    temp: 'Cool',    op: 'T',  lf: 'II', gran: false },
+            { id: 'pb35',   name: 'Cerulean Blue',            code: 'PB35',    hex: '#2283B8', hue: 'Blue',    temp: 'Cool',    op: 'O',  lf: 'I',  gran: true  },
+            { id: 'pb36',   name: 'Cerulean Chromium',        code: 'PB36',    hex: '#1E7FA3', hue: 'Blue',    temp: 'Cool',    op: 'SO', lf: 'I',  gran: true  },
+            { id: 'pb16',   name: 'Phthalo Turquoise',        code: 'PB16',    hex: '#0D7D8C', hue: 'Blue',    temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pg50',   name: 'Cobalt Teal Blue',         code: 'PG50',    hex: '#2AB5B8', hue: 'Blue',    temp: 'Cool',    op: 'SO', lf: 'I',  gran: true  },
+            { id: 'indigo', name: 'Indigo (PB60+PBk6)',       code: 'PB60+PBk6', hex: '#1E2D45', hue: 'Blue',  temp: 'Cool',    op: 'SO', lf: 'I',  gran: false },
+
+            // GREENS
+            { id: 'pg7',    name: 'Phthalo Green (BS)',       code: 'PG7',     hex: '#0B7B58', hue: 'Green',   temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pg36',   name: 'Phthalo Green (YS)',       code: 'PG36',    hex: '#1C8E46', hue: 'Green',   temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pg18',   name: 'Viridian',                 code: 'PG18',    hex: '#1E7D63', hue: 'Green',   temp: 'Cool',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pg17',   name: 'Chromium Oxide Green',     code: 'PG17',    hex: '#577847', hue: 'Green',   temp: 'Warm',    op: 'O',  lf: 'I',  gran: true  },
+            { id: 'pg23',   name: 'Terre Verte',              code: 'PG23',    hex: '#6A8064', hue: 'Green',   temp: 'Cool',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pbk31',  name: 'Perylene Green',           code: 'PBk31',   hex: '#1E342A', hue: 'Green',   temp: 'Cool',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'sap',    name: 'Sap Green',                code: 'PG7+PY110', hex: '#557A25', hue: 'Green', temp: 'Warm',    op: 'T',  lf: 'I',  gran: false },
+            { id: 'pg50g',  name: 'Cobalt Green',             code: 'PG50',    hex: '#4CA287', hue: 'Green',   temp: 'Cool',    op: 'SO', lf: 'I',  gran: true  },
+
+            // EARTHS
+            { id: 'py43',   name: 'Yellow Ochre',             code: 'PY43',    hex: '#C99535', hue: 'Earth',   temp: 'Warm',    op: 'SO', lf: 'I',  gran: true  },
+            { id: 'py42',   name: 'Raw Sienna (Synth.)',      code: 'PY42',    hex: '#C88E2B', hue: 'Earth',   temp: 'Warm',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pbr7rs', name: 'Raw Sienna',               code: 'PBr7',    hex: '#BE822C', hue: 'Earth',   temp: 'Warm',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pbr7bs', name: 'Burnt Sienna',             code: 'PBr7',    hex: '#A84824', hue: 'Earth',   temp: 'Warm',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pr101bs',name: 'Trans. Red Oxide',         code: 'PR101',   hex: '#9E3E22', hue: 'Earth',   temp: 'Warm',    op: 'T',  lf: 'I',  gran: true  },
+            { id: 'pbr7ru', name: 'Raw Umber',                code: 'PBr7',    hex: '#6D573B', hue: 'Earth',   temp: 'Cool',    op: 'ST', lf: 'I',  gran: true  },
+            { id: 'pbr7bu', name: 'Burnt Umber',              code: 'PBr7',    hex: '#593622', hue: 'Earth',   temp: 'Warm',    op: 'ST', lf: 'I',  gran: true  },
+            { id: 'pbr11',  name: 'Lunar Earth',              code: 'PBr11',   hex: '#835638', hue: 'Earth',   temp: 'Warm',    op: 'SO', lf: 'I',  gran: true  },
+            { id: 'pr102',  name: 'Indian Red',               code: 'PR101',   hex: '#833330', hue: 'Earth',   temp: 'Cool',    op: 'O',  lf: 'I',  gran: true  },
+            { id: 'naples', name: 'Naples Yellow',            code: 'PW6+PBr24', hex: '#E8C97F', hue: 'Earth', temp: 'Warm',    op: 'O',  lf: 'I',  gran: false },
+
+            // NEUTRALS / WHITES / BLACKS
+            { id: 'pw61',   name: 'Buff Titanium',            code: 'PW6:1',   hex: '#E4DAC3', hue: 'Neutral', temp: 'Warm',    op: 'O',  lf: 'I',  gran: true  },
+            { id: 'pw6',    name: 'Titanium White',           code: 'PW6',     hex: '#F6F6F2', hue: 'Neutral', temp: 'Neutral', op: 'O',  lf: 'I',  gran: false },
+            { id: 'pw4',    name: 'Chinese / Zinc White',     code: 'PW4',     hex: '#EFF1F5', hue: 'Neutral', temp: 'Cool',    op: 'ST', lf: 'I',  gran: false },
+            { id: 'payne',  name: 'Payne\'s Gray',            code: 'PB29+PBk9', hex: '#394654', hue: 'Neutral', temp: 'Cool',  op: 'ST', lf: 'I',  gran: false },
+            { id: 'ntint',  name: 'Neutral Tint',             code: 'PBk6+PV19', hex: '#323238', hue: 'Neutral', temp: 'Neutral', op: 'T', lf: 'I', gran: false },
+            { id: 'pbk9',   name: 'Ivory Black',              code: 'PBk9',    hex: '#242426', hue: 'Neutral', temp: 'Warm',    op: 'SO', lf: 'I',  gran: false },
+            { id: 'pbk11',  name: 'Lunar Black (Mars)',       code: 'PBk11',   hex: '#282626', hue: 'Neutral', temp: 'Neutral', op: 'O',  lf: 'I',  gran: true  }
+        ];
+
+        const PIGMENT_MAP = new Map(PIGMENTS.map(p => [p.id, p]));
+
+        /* === Box Layout Definitions (With Minimum Readable Pan Widths) === */
+        const BOX_LAYOUTS = {
+            '6':     { label: '6 Half-Pans (2×3)',       cols: 3, rows: 2, count: 6,  minColPx: 110, isOil: false, defaultMm: 95 },
+            '12':    { label: '12 Half-Pans (2×6)',      cols: 6, rows: 2, count: 12, minColPx: 96,  isOil: false, defaultMm: 125 },
+            '14':    { label: '14 Half-Pans (2×7)',      cols: 7, rows: 2, count: 14, minColPx: 92,  isOil: false, defaultMm: 145 },
+            '18':    { label: '18 Half-Pans (3×6)',      cols: 6, rows: 3, count: 18, minColPx: 96,  isOil: false, defaultMm: 165 },
+            '24':    { label: '24 Half-Pans (3×8)',      cols: 8, rows: 3, count: 24, minColPx: 88,  isOil: false, defaultMm: 215 },
+            '36':    { label: '36 Half-Pans (4×9)',      cols: 9, rows: 4, count: 36, minColPx: 86,  isOil: false, defaultMm: 245 },
+            'oil10': { label: 'Oil Studio Palette (10)', cols: 5, rows: 2, count: 10, minColPx: 104, isOil: true,  defaultMm: 200 },
+            'oil12': { label: 'Oil Studio Palette (12)', cols: 6, rows: 2, count: 12, minColPx: 96,  isOil: true,  defaultMm: 220 }
+        };
+
+        /* === Curated Artist Starter Presets === */
+        const PRESETS = {
+            split6: {
+                title: 'Split-Primary 6-Pan Pocket Tin',
+                medium: 'Watercolor',
+                layout: '6',
+                ids: ['py3', 'py110', 'pr255', 'pv19r', 'pb29', 'pb153']
+            },
+            travel12: {
+                title: 'Classic 12-Pan Travel Tin',
+                medium: 'Watercolor',
+                layout: '12',
+                ids: ['py3', 'py110', 'pr255', 'pv19r', 'pb29', 'pb153', 'pb35', 'pg7', 'py43', 'pbr7bs', 'pbr7ru', 'payne']
+            },
+            urban14: {
+                title: 'Urban Sketcher 14-Pan Tin',
+                medium: 'Watercolor',
+                layout: '14',
+                ids: ['py175', 'po48', 'pr255', 'pv19r', 'pb29', 'pb28', 'pb36', 'pg50', 'pg7', 'py43', 'pbr7bs', 'pbr7bu', 'pw61', 'payne']
+            },
+            botanical12: {
+                title: 'Botanical 12-Pan Glazing Tin',
+                medium: 'Watercolor',
+                layout: '12',
+                ids: ['py175', 'py150', 'po43', 'pr209', 'pv19r', 'pr122', 'pv19v', 'pb29', 'pb153', 'pg7', 'py129', 'pbr7bs']
+            },
+            zorn6: {
+                title: 'Extended Zorn + Earth 6-Pan',
+                medium: 'Oil',
+                layout: '6',
+                ids: ['pw6', 'py43', 'pr108', 'pbr7bs', 'pb29', 'pbk9']
+            },
+            oilLandscape12: {
+                title: 'Plein Air Oil Landscape (12)',
+                medium: 'Oil',
+                layout: 'oil12',
+                ids: ['pw6', 'py35l', 'py35d', 'py43', 'pr108', 'pr177', 'pb29', 'pb35', 'pg18', 'pbr7bs', 'pbr7ru', 'pbk9']
+            }
+        };
+
+        const OPACITY_GLYPH = { T: '○', ST: '◐', SO: '◑', O: '●' };
+        const OPACITY_FULL = { T: 'Transparent', ST: 'Semi-Transparent', SO: 'Semi-Opaque', O: 'Opaque' };
+
+        /* === Color Math & Painter's RYB Color Wheel Mapping === */
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return '#' + (c[0]+c[0]+c[1]+c[1]+c[2]+c[2]).toUpperCase();
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return '#' + c.toUpperCase();
+            return null;
+        }
+
+        function hexToRgb(hex) {
+            const clean = (parseHex(hex) || '#888888').slice(1);
+            return [
+                parseInt(clean.slice(0, 2), 16),
+                parseInt(clean.slice(2, 4), 16),
+                parseInt(clean.slice(4, 6), 16)
+            ];
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            const l = (max + min) / 2;
+            let h = 0, s = 0;
+            if (max !== min) {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = ((g - b) / d + (g < b ? 6 : 0)); break;
+                    case g: h = ((b - r) / d + 2); break;
+                    case b: h = ((r - g) / d + 4); break;
+                }
+                h *= 60;
+            }
+            const chroma = (max - min);
+            return { h, s, l, chroma };
+        }
+
+        function hslToRgb(h, s, l) {
+            h = ((h % 360) + 360) % 360;
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = l - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (h < 60)      { r = c; g = x; b = 0; }
+            else if (h < 120){ r = x; g = c; b = 0; }
+            else if (h < 180){ r = 0; g = c; b = x; }
+            else if (h < 240){ r = 0; g = x; b = c; }
+            else if (h < 300){ r = x; g = 0; b = c; }
+            else             { r = c; g = 0; b = x; }
+            return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+        }
+
+        const RYB_STOPS = [
+            { ryb: 0,   hsl: 60  },   // Yellow
+            { ryb: 60,  hsl: 30  },   // Orange
+            { ryb: 120, hsl: 0   },   // Red
+            { ryb: 155, hsl: -35 },   // Magenta / Rose
+            { ryb: 185, hsl: -80 },   // Violet
+            { ryb: 225, hsl: -125},   // Ultramarine Blue
+            { ryb: 250, hsl: -155},   // Phthalo / Cerulean Blue
+            { ryb: 275, hsl: -185},   // Turquoise
+            { ryb: 305, hsl: -235},   // Green
+            { ryb: 332, hsl: -270},   // Yellow-Green
+            { ryb: 360, hsl: -300}    // Yellow
+        ];
+
+        function hslToRybAngle(hslHue) {
+            let h = ((hslHue % 360) + 360) % 360;
+            if (h > 60) h -= 360;
+            for (let i = 0; i < RYB_STOPS.length - 1; i++) {
+                const a = RYB_STOPS[i], b = RYB_STOPS[i + 1];
+                if (h <= a.hsl && h >= b.hsl) {
+                    const t = (a.hsl - h) / (a.hsl - b.hsl);
+                    return a.ryb + t * (b.ryb - a.ryb);
+                }
+            }
+            return 0;
+        }
+
+        function rybAngleToHsl(rybDeg) {
+            const a = ((rybDeg % 360) + 360) % 360;
+            for (let i = 0; i < RYB_STOPS.length - 1; i++) {
+                const p = RYB_STOPS[i], q = RYB_STOPS[i + 1];
+                if (a >= p.ryb && a <= q.ryb) {
+                    const t = (a - p.ryb) / (q.ryb - p.ryb);
+                    const hsl = p.hsl + t * (q.hsl - p.hsl);
+                    return ((hsl % 360) + 360) % 360;
+                }
+            }
+            return 60;
+        }
+
+        function hexToWheelPoint(hex) {
+            const [r, g, b] = hexToRgb(hex);
+            const { h, s, l, chroma } = rgbToHsl(r, g, b);
+            const rybDeg = hslToRybAngle(h);
+            const radius = clamp(Math.pow(chroma, 0.72) * 0.72 + s * (1 - Math.abs(2 * l - 1)) * 0.24, 0, 0.94);
+            const rad = ((rybDeg - 90) * Math.PI) / 180;
+            return {
+                rybDeg,
+                radius,
+                nx: Math.cos(rad) * radius,
+                ny: Math.sin(rad) * radius
+            };
+        }
+
+        /* === 2D Convex Hull === */
+        function computeConvexHull(pts) {
+            if (pts.length <= 2) return pts.slice();
+            const sorted = pts.slice().sort((a, b) => a.nx !== b.nx ? a.nx - b.nx : a.ny - b.ny);
+            const cross = (o, a, b) => (a.nx - o.nx) * (b.ny - o.ny) - (a.ny - o.ny) * (b.nx - o.nx);
+            const lower = [];
+            for (const p of sorted) {
+                while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+                lower.push(p);
+            }
+            const upper = [];
+            for (let i = sorted.length - 1; i >= 0; i--) {
+                const p = sorted[i];
+                while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+                upper.push(p);
+            }
+            upper.pop(); lower.pop();
+            return lower.concat(upper);
+        }
+
+        function polygonArea(hull) {
+            if (hull.length < 3) return 0;
+            let sum = 0;
+            for (let i = 0; i < hull.length; i++) {
+                const j = (i + 1) % hull.length;
+                sum += hull[i].nx * hull[j].ny - hull[j].nx * hull[i].ny;
+            }
+            return Math.abs(sum) / 2;
+        }
+
+        /* === Application State === */
+        const STORAGE_KEY = 'cw-palette-box-planner-v1';
+
+        const state = {
+            title: 'Classic 12-Pan Travel Tin',
+            medium: 'Watercolor',
+            layoutKey: '12',
+            selectedSlot: 0,
+            hueFilter: 'ALL',
+            searchQuery: '',
+            autoAdvance: true,
+            showWheelCodes: true,
+            printWidthMm: 125,
+            slots: []
+        };
+
+        function clonePigment(p) { return p ? { ...p } : null; }
+
+        function resizeSlots(newCount) {
+            const next = [];
+            for (let i = 0; i < newCount; i++) {
+                next.push(state.slots[i] ? { ...state.slots[i] } : null);
+            }
+            state.slots = next;
+            if (state.selectedSlot >= newCount) state.selectedSlot = Math.max(0, newCount - 1);
+        }
+
+        function applyPreset(key) {
+            const preset = PRESETS[key];
+            if (!preset) return;
+            state.title = preset.title;
+            state.medium = preset.medium;
+            state.layoutKey = preset.layout;
+            const cfg = BOX_LAYOUTS[preset.layout];
+            state.printWidthMm = cfg.defaultMm;
+            state.slots = Array.from({ length: cfg.count }, (_, i) => {
+                const pid = preset.ids[i];
+                return pid && PIGMENT_MAP.has(pid) ? clonePigment(PIGMENT_MAP.get(pid)) : null;
+            });
+            state.selectedSlot = 0;
+            saveToStorage();
+            renderAll();
+        }
+
+        /* === Persistence & URL Hash Sharing === */
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    title: state.title,
+                    medium: state.medium,
+                    layoutKey: state.layoutKey,
+                    printWidthMm: state.printWidthMm,
+                    slots: state.slots
+                }));
+            } catch (e) {}
+        }
+
+        function loadFromHashOrStorage() {
+            if (window.location.hash && window.location.hash.length > 4) {
+                try {
+                    const json = decodeURIComponent(atob(window.location.hash.slice(1)));
+                    const data = JSON.parse(json);
+                    if (data && BOX_LAYOUTS[data.l] && Array.isArray(data.s)) {
+                        state.title = String(data.t || 'Shared Palette').slice(0, 48);
+                        state.medium = ['Watercolor', 'Oil', 'Gouache'].includes(data.m) ? data.m : 'Watercolor';
+                        state.layoutKey = data.l;
+                        state.printWidthMm = BOX_LAYOUTS[data.l].defaultMm;
+                        const count = BOX_LAYOUTS[data.l].count;
+                        state.slots = Array.from({ length: count }, (_, i) => {
+                            const entry = data.s[i];
+                            if (!entry) return null;
+                            if (typeof entry === 'string' && PIGMENT_MAP.has(entry)) return clonePigment(PIGMENT_MAP.get(entry));
+                            if (typeof entry === 'object' && entry.hex) {
+                                return {
+                                    id: entry.id || 'custom-' + i,
+                                    name: String(entry.name || 'Custom Paint').slice(0, 40),
+                                    code: String(entry.code || 'CUSTOM').slice(0, 18),
+                                    hex: parseHex(entry.hex) || '#888888',
+                                    hue: entry.hue || 'Neutral',
+                                    temp: entry.temp || 'Neutral',
+                                    op: entry.op || 'ST',
+                                    lf: entry.lf || 'I',
+                                    gran: Boolean(entry.gran)
+                                };
+                            }
+                            return null;
+                        });
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (data && BOX_LAYOUTS[data.layoutKey] && Array.isArray(data.slots)) {
+                        state.title = data.title || 'My Paint Palette';
+                        state.medium = data.medium || 'Watercolor';
+                        state.layoutKey = data.layoutKey;
+                        state.printWidthMm = data.printWidthMm || BOX_LAYOUTS[data.layoutKey].defaultMm;
+                        state.slots = data.slots.slice(0, BOX_LAYOUTS[data.layoutKey].count);
+                        while (state.slots.length < BOX_LAYOUTS[data.layoutKey].count) state.slots.push(null);
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            applyPreset('travel12');
+        }
+
+        /* === Diagnostics === */
+        function analyzePalette() {
+            const filled = [];
+            state.slots.forEach((p, idx) => {
+                if (p) {
+                    const pt = hexToWheelPoint(p.hex);
+                    filled.push({ slotIdx: idx, p, ...pt });
+                }
+            });
+
+            const hull = computeConvexHull(filled);
+            const area = polygonArea(hull);
+            const coveragePct = filled.length >= 3 ? clamp(Math.round((area / 2.15) * 100), 1, 99) : (filled.length > 0 ? filled.length * 6 : 0);
+
+            const codeGroups = new Map();
+            filled.forEach(item => {
+                const code = (item.p.code || '').trim().toUpperCase();
+                if (!code || code === 'CUSTOM') return;
+                if (!codeGroups.has(code)) codeGroups.set(code, []);
+                codeGroups.get(code).push(item.slotIdx);
+            });
+
+            const dupSlots = new Set();
+            const dupMessages = [];
+            codeGroups.forEach((indices, code) => {
+                if (indices.length > 1) {
+                    indices.forEach(i => dupSlots.add(i));
+                    dupMessages.push(`${code} in slots ${indices.map(i => '#' + (i + 1)).join(', ')}`);
+                }
+            });
+
+            const nearDupPairs = [];
+            for (let i = 0; i < filled.length; i++) {
+                for (let j = i + 1; j < filled.length; j++) {
+                    const a = filled[i], b = filled[j];
+                    if (a.p.code === b.p.code) continue;
+                    const dist = Math.hypot(a.nx - b.nx, a.ny - b.ny);
+                    if (dist < 0.095 && a.radius > 0.25 && b.radius > 0.25) {
+                        nearDupPairs.push(`#${a.slotIdx + 1} (${a.p.code}) & #${b.slotIdx + 1} (${b.p.code})`);
+                    }
+                }
+            }
+
+            const zones = [
+                { name: 'Yellow',         min: 340, max: 35,  minR: 0.45 },
+                { name: 'Warm Red',       min: 80,  max: 140, minR: 0.45 },
+                { name: 'Cool Red/Rose',  min: 140, max: 200, minR: 0.40 },
+                { name: 'Warm Blue',      min: 205, max: 245, minR: 0.40 },
+                { name: 'Cool Blue/Cyan', min: 245, max: 290, minR: 0.40 }
+            ];
+            const missingZones = zones.filter(z => !filled.some(f => {
+                if (f.radius < z.minR) return false;
+                if (z.min > z.max) return f.rybDeg >= z.min || f.rybDeg <= z.max;
+                return f.rybDeg >= z.min && f.rybDeg <= z.max;
+            })).map(z => z.name);
+
+            let warm = 0, cool = 0, neutral = 0, trans = 0, semi = 0, opaque = 0;
+            filled.forEach(({ p }) => {
+                if (p.temp === 'Warm') warm++;
+                else if (p.temp === 'Cool') cool++;
+                else neutral++;
+                if (p.op === 'T') trans++;
+                else if (p.op === 'O') opaque++;
+                else semi++;
+            });
+
+            return {
+                filled, hull, coveragePct, dupSlots, dupMessages, nearDupPairs, missingZones,
+                warm, cool, neutral, trans, semi, opaque
+            };
+        }
+
+        /* === DOM References === */
+        const titleInput = document.getElementById('palette-title-input');
+        const metricGamut = document.getElementById('metric-gamut');
+        const metricTemp = document.getElementById('metric-temp');
+        const metricOpacity = document.getElementById('metric-opacity');
+        const metricDups = document.getElementById('metric-dups');
+        const tinFormatLabel = document.getElementById('tin-format-label');
+        const tinShell = document.getElementById('tin-shell');
+        const panGrid = document.getElementById('pan-grid');
+        const mixingWells = document.getElementById('tin-mixing-wells');
+        const wheelCanvas = document.getElementById('gamut-wheel-canvas');
+        const coverageBarLabel = document.getElementById('coverage-bar-label');
+        const coverageBarFill = document.getElementById('coverage-bar-fill');
+        const diagnosticsBox = document.getElementById('diagnostics-box');
+        const footerStatus = document.getElementById('footer-status-readout');
+
+        const mediumTag = document.getElementById('medium-tag');
+        const selectedSlotTitle = document.getElementById('selected-slot-title');
+        const selectedSlotCode = document.getElementById('selected-slot-code');
+        const selectedSwatchBox = document.getElementById('selected-swatch-box');
+        const selectedSlotName = document.getElementById('selected-slot-name');
+        const selectedSlotSub = document.getElementById('selected-slot-sub');
+
+        const customNameInput = document.getElementById('custom-name-input');
+        const customCodeInput = document.getElementById('custom-code-input');
+        const customHexInput = document.getElementById('custom-hex-input');
+
+        const pigmentSearchInput = document.getElementById('pigment-search-input');
+        const pigmentListEl = document.getElementById('pigment-list');
+        const pigmentCountTag = document.getElementById('pigment-count-tag');
+        const autoAdvanceBtn = document.getElementById('auto-advance-btn');
+        const toggleLabelsBtn = document.getElementById('toggle-labels-btn');
+
+        const printWidthSlider = document.getElementById('print-width-slider');
+        const printWidthVal = document.getElementById('print-width-val');
+        const printSizeTag = document.getElementById('print-size-tag');
+        const jsonFileInput = document.getElementById('json-file-input');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1900);
+        }
+
+        /* === Cached RYB Color Wheel Background === */
+        let cachedWheelBg = null;
+        function getWheelBackgroundCanvas(size) {
+            if (cachedWheelBg && cachedWheelBg.width === size) return cachedWheelBg;
+            const c = document.createElement('canvas');
+            c.width = size; c.height = size;
+            const ctx = c.getContext('2d');
+            const img = ctx.createImageData(size, size);
+            const data = img.data;
+            const cx = size / 2, cy = size / 2;
+            const maxR = size * 0.42;
+
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const dx = x - cx, dy = y - cy;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > maxR) continue;
+                    const normR = dist / maxR;
+                    const deg = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360) % 360;
+                    const hslH = rybAngleToHsl(deg);
+                    const sat = clamp(normR * 0.92, 0, 0.92);
+                    const light = 0.91 - normR * 0.38;
+                    const [r, g, b] = hslToRgb(hslH, sat, light);
+                    const idx = (y * size + x) * 4;
+                    data[idx] = r;
+                    data[idx + 1] = g;
+                    data[idx + 2] = b;
+                    const alpha = dist > maxR - 1.5 ? clamp((maxR - dist) / 1.5, 0, 1) * 255 : 255;
+                    data[idx + 3] = Math.round(alpha);
+                }
+            }
+            ctx.putImageData(img, 0, 0);
+            cachedWheelBg = c;
+            return c;
+        }
+
+        /* === Render Interactive RYB Gamut Wheel (With Label Collision Avoidance) === */
+        let renderedWheelDots = [];
+
+        function drawGamutWheel(ctx, size, analysis, showLabels, selectedIdx) {
+            ctx.clearRect(0, 0, size, size);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, size, size);
+
+            const cx = size / 2, cy = size / 2;
+            const maxR = size * 0.42;
+
+            ctx.drawImage(getWheelBackgroundCanvas(size), 0, 0);
+
+            // Subtle Rings & Spokes
+            ctx.save();
+            ctx.strokeStyle = 'rgba(29, 29, 31, 0.14)';
+            ctx.lineWidth = Math.max(1, size * 0.0022);
+            [0.33, 0.66, 1.0].forEach(frac => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, maxR * frac, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            for (let deg = 0; deg < 360; deg += 60) {
+                const rad = ((deg - 90) * Math.PI) / 180;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + Math.cos(rad) * maxR, cy + Math.sin(rad) * maxR);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Outer Hue Letters
+            const sectorLabels = [
+                { deg: 0,   txt: 'Y' },
+                { deg: 60,  txt: 'O' },
+                { deg: 120, txt: 'R' },
+                { deg: 180, txt: 'V' },
+                { deg: 240, txt: 'B' },
+                { deg: 300, txt: 'G' }
+            ];
+            ctx.save();
+            ctx.font = `700 ${Math.round(size * 0.036)}px Inter, sans-serif`;
+            ctx.fillStyle = '#52525B';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            sectorLabels.forEach(s => {
+                const rad = ((s.deg - 90) * Math.PI) / 180;
+                const lr = maxR + size * 0.046;
+                ctx.fillText(s.txt, cx + Math.cos(rad) * lr, cy + Math.sin(rad) * lr);
+            });
+            ctx.restore();
+
+            // Convex Hull Polygon
+            if (analysis.hull.length >= 3) {
+                ctx.save();
+                ctx.beginPath();
+                analysis.hull.forEach((pt, idx) => {
+                    const px = cx + pt.nx * maxR;
+                    const py = cy + pt.ny * maxR;
+                    if (idx === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                });
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(29, 29, 31, 0.14)';
+                ctx.fill();
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = Math.max(2.5, size * 0.0055);
+                ctx.stroke();
+                ctx.restore();
+            } else if (analysis.hull.length === 2) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cx + analysis.hull[0].nx * maxR, cy + analysis.hull[0].ny * maxR);
+                ctx.lineTo(cx + analysis.hull[1].nx * maxR, cy + analysis.hull[1].ny * maxR);
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = Math.max(2.5, size * 0.0055);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Plot Dots & Collect Label Boxes
+            const dots = [];
+            const labelBoxes = [];
+            const labelFontPx = Math.round(size * 0.027);
+            const boxH = Math.round(size * 0.038);
+
+            ctx.font = `700 ${labelFontPx}px Inter, sans-serif`;
+
+            analysis.filled.forEach(item => {
+                const px = cx + item.nx * maxR;
+                const py = cy + item.ny * maxR;
+                const isSel = item.slotIdx === selectedIdx;
+                const dotR = isSel ? size * 0.026 : size * 0.019;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(px, py, dotR, 0, Math.PI * 2);
+                ctx.fillStyle = item.p.hex;
+                ctx.fill();
+                ctx.lineWidth = isSel ? Math.max(3.5, size * 0.007) : Math.max(2.2, size * 0.0045);
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(px, py, dotR + (isSel ? 2.8 : 1.4), 0, Math.PI * 2);
+                ctx.lineWidth = isSel ? Math.max(2.2, size * 0.005) : Math.max(1.4, size * 0.003);
+                ctx.strokeStyle = analysis.dupSlots.has(item.slotIdx) ? '#DC2626' : '#1D1D1F';
+                ctx.stroke();
+                ctx.restore();
+
+                dots.push({ slotIdx: item.slotIdx, px, py, r: dotR + 10 });
+
+                if (showLabels) {
+                    const text = (item.p.code || '').split('+')[0];
+                    const tw = ctx.measureText(text).width;
+                    const bw = tw + size * 0.018;
+                    const bx = clamp(px - bw / 2, 4, size - bw - 4);
+                    const by = clamp(py - dotR - boxH - 4, 4, size - boxH - 4);
+                    labelBoxes.push({ text, bx, by, bw, bh: boxH, isSel });
+                }
+            });
+
+            // Simple vertical nudging so nearby pigment labels do not overlap
+            if (showLabels && labelBoxes.length > 0) {
+                for (let iter = 0; iter < 4; iter++) {
+                    for (let i = 0; i < labelBoxes.length; i++) {
+                        for (let j = i + 1; j < labelBoxes.length; j++) {
+                            const a = labelBoxes[i], b = labelBoxes[j];
+                            const overlapX = a.bx < b.bx + b.bw + 2 && a.bx + a.bw + 2 > b.bx;
+                            const overlapY = a.by < b.by + b.bh + 2 && a.by + a.bh + 2 > b.by;
+                            if (overlapX && overlapY) {
+                                const push = (a.bh + 3 - Math.abs(a.by - b.by)) * 0.55;
+                                if (a.by <= b.by) {
+                                    a.by = clamp(a.by - push, 4, size - a.bh - 4);
+                                    b.by = clamp(b.by + push, 4, size - b.bh - 4);
+                                } else {
+                                    b.by = clamp(b.by - push, 4, size - b.bh - 4);
+                                    a.by = clamp(a.by + push, 4, size - a.bh - 4);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Draw non-selected first, selected on top
+                labelBoxes.sort((a, b) => Number(a.isSel) - Number(b.isSel));
+                ctx.save();
+                ctx.font = `700 ${labelFontPx}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                labelBoxes.forEach(lb => {
+                    ctx.fillStyle = lb.isSel ? '#1D1D1F' : 'rgba(255,255,255,0.94)';
+                    ctx.fillRect(lb.bx, lb.by, lb.bw, lb.bh);
+                    ctx.strokeStyle = lb.isSel ? '#1D1D1F' : 'rgba(29,29,31,0.22)';
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeRect(lb.bx, lb.by, lb.bw, lb.bh);
+                    ctx.fillStyle = lb.isSel ? '#FFFFFF' : '#1D1D1F';
+                    ctx.fillText(lb.text, lb.bx + lb.bw / 2, lb.by + lb.bh / 2 + 0.5);
+                });
+                ctx.restore();
+            }
+
+            return dots;
+        }
+
+        /* === Render Full-Width Paint Box Grid === */
+        let draggedSlotIdx = null;
+
+        function renderTin(analysis) {
+            const cfg = BOX_LAYOUTS[state.layoutKey];
+            tinFormatLabel.textContent = cfg.label;
+            tinShell.classList.toggle('is-oil-palette', cfg.isOil);
+            panGrid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(${cfg.minColPx}px, 1fr))`;
+            panGrid.innerHTML = '';
+
+            mixingWells.innerHTML = cfg.isOil
+                ? '<div class="mixing-well" style="grid-column: span 4;">Central Oil Mixing Surface</div>'
+                : '<div class="mixing-well">Well 1</div><div class="mixing-well">Well 2</div><div class="mixing-well">Well 3</div><div class="mixing-well">Well 4</div>';
+
+            state.slots.forEach((p, idx) => {
+                const el = document.createElement('div');
+                el.className = 'pan-slot' + (idx === state.selectedSlot ? ' is-selected' : '');
+                el.draggable = true;
+                el.setAttribute('role', 'gridcell');
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('aria-label', p ? `Slot ${idx + 1}: ${p.name} (${p.code})` : `Slot ${idx + 1}: Empty`);
+                if (p) el.title = `${p.name} (${p.code}) — ${OPACITY_FULL[p.op] || ''} · ${p.temp}`;
+
+                if (p) {
+                    const opSym = OPACITY_GLYPH[p.op] || '◐';
+                    const granTag = (state.medium === 'Watercolor' && p.gran) ? ' G' : '';
+                    const isDup = analysis.dupSlots.has(idx);
+                    el.innerHTML = `
+                        <div class="pan-swatch-fill" style="background-color:${p.hex};">
+                            ${state.medium === 'Watercolor' ? '<div class="pan-swatch-wash"></div>' : ''}
+                            <span class="pan-num-badge">${idx + 1}</span>
+                            <span class="pan-props-badge" title="${OPACITY_FULL[p.op] || ''}${granTag ? ' · Granulating' : ''}">${opSym}${granTag}</span>
+                            ${isDup ? '<span class="pan-dup-dot" title="Duplicate Pigment Code in Box"></span>' : ''}
+                        </div>
+                        <div class="pan-meta">
+                            <span class="pan-code">${p.code}</span>
+                            <span class="pan-name">${p.name}</span>
+                        </div>
+                    `;
+                } else {
+                    el.innerHTML = `
+                        <div class="pan-empty-inner">
+                            <span class="pan-num-badge">${idx + 1}</span>
+                            <span>Empty</span>
+                        </div>
+                    `;
+                }
+
+                el.addEventListener('click', () => {
+                    state.selectedSlot = idx;
+                    renderAll();
+                });
+
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        state.selectedSlot = idx;
+                        renderAll();
+                    }
+                });
+
+                // Drag & Drop Pan Reordering
+                el.addEventListener('dragstart', (e) => {
+                    draggedSlotIdx = idx;
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', String(idx));
+                });
+
+                el.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    if (draggedSlotIdx !== null && draggedSlotIdx !== idx) {
+                        el.classList.add('is-dragover');
+                    }
+                });
+
+                el.addEventListener('dragleave', () => el.classList.remove('is-dragover'));
+
+                el.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    el.classList.remove('is-dragover');
+                    if (draggedSlotIdx === null || draggedSlotIdx === idx) return;
+                    const tmp = state.slots[draggedSlotIdx];
+                    state.slots[draggedSlotIdx] = state.slots[idx];
+                    state.slots[idx] = tmp;
+                    state.selectedSlot = idx;
+                    draggedSlotIdx = null;
+                    saveToStorage();
+                    renderAll();
+                    showToast(`Swapped Slot #${idx + 1}`);
+                });
+
+                el.addEventListener('dragend', () => { draggedSlotIdx = null; });
+
+                panGrid.appendChild(el);
+            });
+        }
+
+        /* === Render Diagnostics === */
+        function renderDiagnostics(analysis) {
+            metricGamut.innerHTML = `Gamut: <strong>${analysis.coveragePct}%</strong>`;
+            metricTemp.innerHTML = `Warm / Cool: <strong>${analysis.warm} / ${analysis.cool}</strong>`;
+            metricOpacity.innerHTML = `Transparent: <strong>${analysis.trans}</strong>`;
+            metricDups.innerHTML = `Duplicates: <strong>${analysis.dupMessages.length}</strong>`;
+            metricDups.classList.toggle('is-warn', analysis.dupMessages.length > 0);
+
+            coverageBarLabel.textContent = `${analysis.coveragePct}%`;
+            coverageBarFill.style.width = `${analysis.coveragePct}%`;
+
+            const rows = [];
+            if (analysis.filled.length === 0) {
+                rows.push({ cls: '', tag: 'EMPTY', msg: 'Pick pigments from the library on the right or load a starter preset.' });
+            } else {
+                if (analysis.dupMessages.length > 0) {
+                    rows.push({ cls: 'is-warn', tag: 'DUPLICATE', msg: analysis.dupMessages.join(' · ') });
+                }
+                if (analysis.nearDupPairs.length > 0) {
+                    rows.push({ cls: '', tag: 'OVERLAP', msg: `Very close hues: ${analysis.nearDupPairs.slice(0, 2).join(', ')}` });
+                }
+                if (analysis.missingZones.length > 0) {
+                    rows.push({ cls: '', tag: 'GAP', msg: `Missing mixing sector: ${analysis.missingZones.join(', ')}` });
+                } else if (analysis.dupMessages.length === 0) {
+                    rows.push({ cls: 'is-good', tag: 'BALANCED', msg: `All 5 primary gamut zones covered (${analysis.coveragePct}% reach) with zero duplicate pigments.` });
+                }
+            }
+
+            diagnosticsBox.innerHTML = rows.slice(0, 3).map(r =>
+                `<div class="diag-row ${r.cls}"><span class="diag-tag">${r.tag}</span><span>${r.msg}</span></div>`
+            ).join('');
+        }
+
+        /* === Render Inspector & Pigment Library === */
+        function renderInspector(analysis) {
+            const cfg = BOX_LAYOUTS[state.layoutKey];
+            if (document.activeElement !== titleInput) titleInput.value = state.title;
+            mediumTag.textContent = state.medium.toUpperCase();
+
+            document.querySelectorAll('.medium-btn').forEach(b => b.classList.toggle('is-active', b.dataset.medium === state.medium));
+            document.querySelectorAll('.layout-btn').forEach(b => b.classList.toggle('is-active', b.dataset.layout === state.layoutKey));
+            document.querySelectorAll('.hue-btn').forEach(b => b.classList.toggle('is-active', b.dataset.hue === state.hueFilter));
+
+            autoAdvanceBtn.textContent = state.autoAdvance ? 'AUTO-NEXT: ON' : 'AUTO-NEXT: OFF';
+            autoAdvanceBtn.classList.toggle('is-active', state.autoAdvance);
+            toggleLabelsBtn.textContent = state.showWheelCodes ? 'CODES: ON' : 'CODES: OFF';
+            toggleLabelsBtn.classList.toggle('is-active', state.showWheelCodes);
+
+            const cur = state.slots[state.selectedSlot];
+            selectedSlotTitle.textContent = `Selected Slot #${state.selectedSlot + 1}`;
+            selectedSlotCode.textContent = cur ? cur.code : 'EMPTY';
+            selectedSwatchBox.style.backgroundColor = cur ? cur.hex : '#E4E4E7';
+            selectedSlotName.textContent = cur ? cur.name : 'Empty Pan — Click a Pigment Below';
+            selectedSlotSub.textContent = cur
+                ? `${OPACITY_FULL[cur.op] || 'Semi-Transparent'} (${OPACITY_GLYPH[cur.op] || '◐'}) · ${cur.temp} · ASTM ${cur.lf}${cur.gran ? ' · Granulating' : ''}`
+                : 'Select any real pigment from the library or type custom details.';
+
+            if (document.activeElement !== customNameInput) customNameInput.value = cur ? cur.name : '';
+            if (document.activeElement !== customCodeInput) customCodeInput.value = cur ? cur.code : '';
+            if (document.activeElement !== customHexInput) customHexInput.value = cur ? cur.hex : '';
+
+            const aspect = cfg.rows / cfg.cols;
+            const printH = Math.round(state.printWidthMm * Math.max(0.45, aspect) + 18);
+            printWidthSlider.value = state.printWidthMm;
+            printWidthVal.textContent = `${state.printWidthMm} mm`;
+            printSizeTag.textContent = `${state.printWidthMm} × ${printH} mm`;
+
+            footerStatus.innerHTML = `<strong>${cfg.label}</strong> · ${analysis.filled.length} / ${cfg.count} Filled · ${state.medium}`;
+
+            const q = state.searchQuery.trim().toLowerCase();
+            const inBoxIds = new Set(state.slots.filter(Boolean).map(p => p.id));
+            const curId = cur ? cur.id : null;
+
+            const filtered = PIGMENTS.filter(p => {
+                if (state.hueFilter !== 'ALL' && p.hue !== state.hueFilter) return false;
+                if (!q) return true;
+                return `${p.name} ${p.code} ${p.hue} ${p.temp}`.toLowerCase().includes(q);
+            });
+
+            pigmentCountTag.textContent = filtered.length;
+            pigmentListEl.innerHTML = '';
+
+            const frag = document.createDocumentFragment();
+            filtered.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pigment-row' + (p.id === curId ? ' is-current' : '');
+                btn.setAttribute('role', 'option');
+                btn.setAttribute('aria-selected', String(p.id === curId));
+                btn.innerHTML = `
+                    <span class="pigment-dot" style="background-color:${p.hex};"></span>
+                    <span class="pigment-row-main">
+                        <span class="pigment-row-name">${p.name}</span>
+                        <span class="pigment-row-meta">${OPACITY_GLYPH[p.op]} ${OPACITY_FULL[p.op]} · ${p.temp}${p.gran ? ' · Granulating' : ''}</span>
+                    </span>
+                    <span class="pigment-row-right">
+                        <span class="pigment-row-code">${p.code}</span>
+                        ${inBoxIds.has(p.id) ? '<span class="in-box-pill">IN BOX</span>' : ''}
+                    </span>
+                `;
+                btn.addEventListener('click', () => {
+                    state.slots[state.selectedSlot] = clonePigment(p);
+                    if (state.autoAdvance) {
+                        const nextEmpty = state.slots.findIndex((s, i) => i > state.selectedSlot && !s);
+                        if (nextEmpty >= 0) {
+                            state.selectedSlot = nextEmpty;
+                        } else if (state.selectedSlot < state.slots.length - 1) {
+                            state.selectedSlot++;
+                        }
+                    }
+                    saveToStorage();
+                    renderAll();
+                });
+                frag.appendChild(btn);
+            });
+            pigmentListEl.appendChild(frag);
+        }
+
+        function renderAll() {
+            const analysis = analyzePalette();
+            renderTin(analysis);
+            const ctx = wheelCanvas.getContext('2d');
+            renderedWheelDots = drawGamutWheel(ctx, wheelCanvas.width, analysis, state.showWheelCodes, state.selectedSlot);
+            renderDiagnostics(analysis);
+            renderInspector(analysis);
+        }
+
+        /* === High-Res 300 DPI Printable Lid Map & Blank Swatch Sheet Generator === */
+        function exportPrintableSheet(isBlank) {
+            const cfg = BOX_LAYOUTS[state.layoutKey];
+            const analysis = analyzePalette();
+
+            const dpiScale = 300 / 25.4;
+            const targetW = Math.max(1800, Math.round(state.printWidthMm * dpiScale));
+            const margin = Math.round(targetW * 0.05);
+            const headerH = Math.round(targetW * 0.085);
+            const gap = Math.round(targetW * 0.012);
+            const gridW = targetW - margin * 2;
+            const cellW = (gridW - gap * (cfg.cols - 1)) / cfg.cols;
+            const cellH = Math.round(Math.max(cellW * 1.15, targetW * 0.135));
+            const gridH = cfg.rows * cellH + (cfg.rows - 1) * gap;
+            const footerH = Math.round(targetW * 0.24);
+            const totalH = margin + headerH + gridH + margin * 0.6 + footerH + margin;
+
+            const cvs = document.createElement('canvas');
+            cvs.width = targetW;
+            cvs.height = Math.round(totalH);
+            const ctx = cvs.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+
+            ctx.save();
+            ctx.strokeStyle = '#A1A1AA';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([12, 10]);
+            ctx.strokeRect(margin * 0.45, margin * 0.45, cvs.width - margin * 0.9, cvs.height - margin * 0.9);
+            ctx.restore();
+
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = `600 ${Math.round(targetW * 0.026)}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(state.title || 'Custom Paint Palette', margin, margin);
+
+            ctx.fillStyle = '#52525B';
+            ctx.font = `400 ${Math.round(targetW * 0.014)}px Inter, sans-serif`;
+            const subline = `${state.medium} · ${cfg.label} · ${isBlank ? 'Blank Hand-Swatch Sheet' : 'Lid Reference Map'} · Cut Width: ${state.printWidthMm} mm (300 DPI)`;
+            ctx.fillText(subline, margin, margin + Math.round(targetW * 0.036));
+
+            ctx.textAlign = 'right';
+            ctx.fillText('colorwheel.app', cvs.width - margin, margin + Math.round(targetW * 0.008));
+
+            const gridTop = margin + headerH;
+            state.slots.forEach((p, idx) => {
+                const col = idx % cfg.cols;
+                const row = Math.floor(idx / cfg.cols);
+                const x = margin + col * (cellW + gap);
+                const y = gridTop + row * (cellH + gap);
+                const swatchH = Math.round(cellH * 0.62);
+
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = Math.max(2, targetW * 0.0014);
+                ctx.strokeRect(x, y, cellW, cellH);
+
+                ctx.fillStyle = (p && !isBlank) ? p.hex : '#FFFFFF';
+                ctx.fillRect(x + 1, y + 1, cellW - 2, swatchH - 1);
+
+                ctx.beginPath();
+                ctx.moveTo(x, y + swatchH);
+                ctx.lineTo(x + cellW, y + swatchH);
+                ctx.strokeStyle = '#D4D4D8';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                const numFont = Math.round(Math.min(cellW * 0.12, targetW * 0.013));
+                if (p && !isBlank) {
+                    ctx.fillStyle = 'rgba(29,29,31,0.72)';
+                    ctx.fillRect(x + 6, y + 6, numFont * 1.9, numFont * 1.5);
+                    ctx.fillStyle = '#FFFFFF';
+                } else {
+                    ctx.fillStyle = '#71717A';
+                }
+                ctx.font = `600 ${numFont}px Inter, sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                ctx.fillText(String(idx + 1), x + 10, y + 9);
+
+                const padX = Math.round(cellW * 0.06);
+                const codeFont = Math.round(Math.min(cellW * 0.115, targetW * 0.0125));
+                const nameFont = Math.round(Math.min(cellW * 0.105, targetW * 0.0115));
+
+                if (p) {
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.font = `600 ${codeFont}px Inter, sans-serif`;
+                    ctx.fillText(`${p.code}  ${OPACITY_GLYPH[p.op] || ''}${p.gran && state.medium === 'Watercolor' ? ' G' : ''}`, x + padX, y + swatchH + Math.round(cellH * 0.06));
+
+                    ctx.fillStyle = '#3F3F46';
+                    ctx.font = `400 ${nameFont}px Inter, sans-serif`;
+                    let nameTxt = p.name;
+                    const maxW = cellW - padX * 2;
+                    while (nameTxt.length > 3 && ctx.measureText(nameTxt).width > maxW) {
+                        nameTxt = nameTxt.slice(0, -1);
+                    }
+                    if (nameTxt !== p.name) nameTxt = nameTxt.slice(0, -1) + '…';
+                    ctx.fillText(nameTxt, x + padX, y + swatchH + Math.round(cellH * 0.20));
+                } else {
+                    ctx.fillStyle = '#A1A1AA';
+                    ctx.font = `400 ${nameFont}px Inter, sans-serif`;
+                    ctx.fillText('Empty Slot', x + padX, y + swatchH + Math.round(cellH * 0.12));
+                }
+            });
+
+            const footY = gridTop + gridH + Math.round(margin * 0.6);
+            const miniSize = Math.round(footerH * 0.95);
+            const miniCvs = document.createElement('canvas');
+            miniCvs.width = miniSize;
+            miniCvs.height = miniSize;
+            drawGamutWheel(miniCvs.getContext('2d'), miniSize, analysis, false, -1);
+            ctx.drawImage(miniCvs, margin, footY);
+
+            const infoX = margin + miniSize + Math.round(targetW * 0.03);
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = `600 ${Math.round(targetW * 0.016)}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(`Gamut Coverage: ${analysis.coveragePct}%  ·  Warm: ${analysis.warm}  ·  Cool: ${analysis.cool}  ·  Neutral: ${analysis.neutral}`, infoX, footY + Math.round(miniSize * 0.14));
+
+            ctx.fillStyle = '#52525B';
+            ctx.font = `400 ${Math.round(targetW * 0.013)}px Inter, sans-serif`;
+            ctx.fillText(`Opacity Legend:  ○ Transparent (${analysis.trans})   ◐ Semi (${analysis.semi})   ● Opaque (${analysis.opaque})   G Granulating`, infoX, footY + Math.round(miniSize * 0.36));
+            ctx.fillText(isBlank
+                ? 'Print at 100% scale on 140lb/300gsm watercolor paper and paint a gradient wash into each cell.'
+                : 'Cut along dashed border and tape inside your palette tin lid for instant pigment lookup.',
+                infoX, footY + Math.round(miniSize * 0.58)
+            );
+
+            const slug = (state.title || 'palette').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'palette';
+            cvs.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${slug}-${isBlank ? 'blank-swatch-sheet' : 'lid-map'}.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(isBlank ? 'Downloaded Blank Swatch Sheet (PNG)' : 'Downloaded Printable Lid Map (PNG)');
+            }, 'image/png');
+        }
+
+        /* === Event Listeners === */
+        titleInput.addEventListener('input', () => {
+            state.title = titleInput.value;
+            saveToStorage();
+        });
+
+        document.querySelectorAll('.medium-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.medium = btn.dataset.medium;
+                saveToStorage();
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.layout-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.layoutKey = btn.dataset.layout;
+                const cfg = BOX_LAYOUTS[state.layoutKey];
+                state.printWidthMm = cfg.defaultMm;
+                resizeSlots(cfg.count);
+                saveToStorage();
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyPreset(btn.dataset.preset);
+                showToast(`Loaded ${PRESETS[btn.dataset.preset].title}`);
+            });
+        });
+
+        document.getElementById('clear-box-btn').addEventListener('click', () => {
+            state.slots = state.slots.map(() => null);
+            state.selectedSlot = 0;
+            saveToStorage();
+            renderAll();
+            showToast('Emptied all slots');
+        });
+
+        document.getElementById('sort-hue-btn').addEventListener('click', () => {
+            const filled = state.slots.filter(Boolean);
+            filled.sort((a, b) => {
+                const pa = hexToWheelPoint(a.hex);
+                const pb = hexToWheelPoint(b.hex);
+                const aLow = pa.radius < 0.22 ? 1 : 0;
+                const bLow = pb.radius < 0.22 ? 1 : 0;
+                if (aLow !== bLow) return aLow - bLow;
+                return pa.rybDeg - pb.rybDeg;
+            });
+            state.slots = Array.from({ length: state.slots.length }, (_, i) => filled[i] || null);
+            saveToStorage();
+            renderAll();
+            showToast('Sorted pans in RYB color wheel order');
+        });
+
+        toggleLabelsBtn.addEventListener('click', () => {
+            state.showWheelCodes = !state.showWheelCodes;
+            renderAll();
+        });
+
+        autoAdvanceBtn.addEventListener('click', () => {
+            state.autoAdvance = !state.autoAdvance;
+            renderAll();
+        });
+
+        wheelCanvas.addEventListener('click', (e) => {
+            const rect = wheelCanvas.getBoundingClientRect();
+            const scaleX = wheelCanvas.width / rect.width;
+            const scaleY = wheelCanvas.height / rect.height;
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+
+            let closest = null, bestD = 36;
+            renderedWheelDots.forEach(d => {
+                const dist = Math.hypot(d.px - x, d.py - y);
+                if (dist < bestD) { bestD = dist; closest = d; }
+            });
+            if (closest) {
+                state.selectedSlot = closest.slotIdx;
+                renderAll();
+            }
+        });
+
+        function applyCustomEdit() {
+            const cur = state.slots[state.selectedSlot] || {
+                id: 'custom-' + Date.now(),
+                name: 'Custom Pigment',
+                code: 'CUSTOM',
+                hex: '#4A6FA5',
+                hue: 'Neutral',
+                temp: 'Neutral',
+                op: 'ST',
+                lf: 'I',
+                gran: false
+            };
+            const nameVal = customNameInput.value.trim();
+            const codeVal = customCodeInput.value.trim();
+            const hexParsed = parseHex(customHexInput.value);
+
+            cur.name = nameVal || 'Custom Pigment';
+            cur.code = codeVal || 'CUSTOM';
+            if (hexParsed) cur.hex = hexParsed;
+            cur.id = 'custom-' + state.selectedSlot;
+
+            state.slots[state.selectedSlot] = cur;
+            saveToStorage();
+            renderAll();
+        }
+
+        customNameInput.addEventListener('change', applyCustomEdit);
+        customCodeInput.addEventListener('change', applyCustomEdit);
+        customHexInput.addEventListener('input', () => {
+            if (parseHex(customHexInput.value)) applyCustomEdit();
+        });
+
+        document.getElementById('slot-prev-btn').addEventListener('click', () => {
+            const prev = (state.selectedSlot - 1 + state.slots.length) % state.slots.length;
+            [state.slots[state.selectedSlot], state.slots[prev]] = [state.slots[prev], state.slots[state.selectedSlot]];
+            state.selectedSlot = prev;
+            saveToStorage();
+            renderAll();
+        });
+
+        document.getElementById('slot-next-btn').addEventListener('click', () => {
+            const next = (state.selectedSlot + 1) % state.slots.length;
+            [state.slots[state.selectedSlot], state.slots[next]] = [state.slots[next], state.slots[state.selectedSlot]];
+            state.selectedSlot = next;
+            saveToStorage();
+            renderAll();
+        });
+
+        document.getElementById('slot-clear-btn').addEventListener('click', () => {
+            state.slots[state.selectedSlot] = null;
+            saveToStorage();
+            renderAll();
+        });
+
+        pigmentSearchInput.addEventListener('input', () => {
+            state.searchQuery = pigmentSearchInput.value;
+            renderAll();
+        });
+
+        document.querySelectorAll('.hue-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.hueFilter = btn.dataset.hue;
+                renderAll();
+            });
+        });
+
+        printWidthSlider.addEventListener('input', () => {
+            state.printWidthMm = parseInt(printWidthSlider.value, 10);
+            saveToStorage();
+            renderAll();
+        });
+
+        document.getElementById('export-lid-btn').addEventListener('click', () => exportPrintableSheet(false));
+        document.getElementById('export-blank-btn').addEventListener('click', () => exportPrintableSheet(true));
+
+        document.getElementById('export-wheel-btn').addEventListener('click', () => {
+            const analysis = analyzePalette();
+            const cvs = document.createElement('canvas');
+            cvs.width = 1400; cvs.height = 1400;
+            drawGamutWheel(cvs.getContext('2d'), 1400, analysis, true, -1);
+            cvs.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'palette-gamut-wheel.png';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded Gamut Wheel (PNG)');
+            }, 'image/png');
+        });
+
+        document.getElementById('share-link-btn').addEventListener('click', async () => {
+            const compact = {
+                t: state.title,
+                m: state.medium,
+                l: state.layoutKey,
+                s: state.slots.map(p => {
+                    if (!p) return null;
+                    return PIGMENT_MAP.has(p.id) ? p.id : { name: p.name, code: p.code, hex: p.hex, temp: p.temp, op: p.op };
+                })
+            };
+            const hash = btoa(encodeURIComponent(JSON.stringify(compact)));
+            const url = `${window.location.origin}${window.location.pathname}#${hash}`;
+            history.replaceState(null, '', '#' + hash);
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast('Palette share link copied to clipboard!');
+            } catch (err) {
+                showToast('Share link updated in browser URL bar');
+            }
+        });
+
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+            const data = {
+                title: state.title,
+                medium: state.medium,
+                layoutKey: state.layoutKey,
+                printWidthMm: state.printWidthMm,
+                slots: state.slots
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'custom-paint-palette.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Saved palette JSON');
+        });
+
+        document.getElementById('import-json-btn').addEventListener('click', () => jsonFileInput.click());
+        jsonFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (!data || !BOX_LAYOUTS[data.layoutKey] || !Array.isArray(data.slots)) {
+                        showToast('Invalid palette JSON file');
+                        return;
+                    }
+                    state.title = String(data.title || 'Imported Palette').slice(0, 48);
+                    state.medium = ['Watercolor', 'Oil', 'Gouache'].includes(data.medium) ? data.medium : 'Watercolor';
+                    state.layoutKey = data.layoutKey;
+                    state.printWidthMm = data.printWidthMm || BOX_LAYOUTS[data.layoutKey].defaultMm;
+                    state.slots = data.slots.slice(0, BOX_LAYOUTS[data.layoutKey].count);
+                    while (state.slots.length < BOX_LAYOUTS[data.layoutKey].count) state.slots.push(null);
+                    state.selectedSlot = 0;
+                    saveToStorage();
+                    renderAll();
+                    showToast('Loaded palette JSON');
+                } catch (err) {
+                    showToast('Could not parse JSON file');
+                }
+            };
+            reader.readAsText(file);
+            jsonFileInput.value = '';
+        });
+
+        /* === Boot === */
+        loadFromHashOrStorage();
+        renderAll();
+    })();
+    </script>
+</body>
+</html>
