@@ -13,14 +13,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free Procreate to SVG &amp; Cricut Cut File Converter – Raster to Vector Online</title>
-    <meta name="description" content="Convert Procreate drawings, hand lettering, logos, and flat illustrations into clean vector SVG cut files 100% privately in your browser. Trace 1-color vinyl lettering or 2–8 color layered SVGs with smooth Bezier curves, automatic hole cutouts, paper background removal, Cricut cut-line preview, and zero watermarks.">
+    <meta name="description" content="Convert native .procreate files or Procreate PNG, JPG, and WebP drawings, hand lettering, logos, and flat illustrations into clean vector SVG cut files 100% privately in your browser. Trace 1-color vinyl lettering or 2–8 color layered SVGs with smooth Bezier curves, automatic hole cutouts, paper background removal, Cricut cut-line preview, and zero watermarks.">
     <link rel="canonical" href="https://colorwheel.app/tools/procreate-to-svg-converter/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://colorwheel.app/tools/procreate-to-svg-converter/">
     <meta property="og:title" content="Procreate Art to Vector SVG &amp; Cricut Cut File Converter">
-    <meta property="og:description" content="Turn Procreate PNG/JPG drawings and lettering into smooth, scalable SVG files for Cricut Design Space, Figma, and Illustrator—100% local with zero uploads.">
+    <meta property="og:description" content="Turn .procreate files or PNG/JPG/WebP drawings and lettering into smooth, scalable SVG files for Cricut Design Space, Figma, and Illustrator—100% local with zero uploads.">
     <meta property="og:site_name" content="Color Wheel">
 
     <!-- Twitter Card -->
@@ -44,7 +44,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free client-side raster-to-vector SVG tracer designed for Procreate artists, hand-letterers, logo designers, and Cricut crafters. Converts PNG, JPG, and WebP artwork exported from Procreate into smooth 1-color ink silhouettes or 2 to 8 color grouped vector SVG layers with automatic white paper removal, speckle cleanup, corner-preserving Bezier curve fitting, Cricut cut-line wireframe preview, and direct SVG/PNG export."
+          "description": "Free client-side raster-to-vector SVG tracer designed for Procreate artists, hand-letterers, logo designers, and Cricut crafters. Converts native .procreate files as well as PNG, JPG, and WebP artwork exported from Procreate into smooth 1-color ink silhouettes or 2 to 8 color grouped vector SVG layers with automatic white paper removal, speckle cleanup, corner-preserving Bezier curve fitting, Cricut cut-line wireframe preview, and direct SVG/PNG export."
         },
         {
           "@type": "BreadcrumbList",
@@ -77,7 +77,7 @@
               "name": "How do I convert a Procreate drawing into a Cricut-ready SVG cut file?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Export your artwork from Procreate as a PNG (transparent background or dark ink on pure white), drop it onto this converter, choose 1-Color Ink (for single-color vinyl) or Multi-Color 2–8 Layers (for layered vinyl mats), check your cut paths with CUT LINES: ON, and click DOWNLOAD CLEAN SVG. Upload the SVG directly into Cricut Design Space."
+                "text": "Drop your native .procreate file directly—or export your artwork from Procreate as a PNG, JPG, or WebP (transparent background or dark ink on pure white)—choose 1-Color Ink (for single-color vinyl) or Multi-Color 2–8 Layers (for layered vinyl mats), check your cut paths with CUT LINES: ON, and click DOWNLOAD CLEAN SVG. Upload the SVG directly into Cricut Design Space."
               }
             },
             {
@@ -396,6 +396,15 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            cursor: default;
+        }
+
+        .canvas-stage-inner.can-pan {
+            cursor: grab;
+        }
+
+        .canvas-stage-inner.is-panning {
+            cursor: grabbing;
         }
 
         .artboard-wrapper {
@@ -497,8 +506,9 @@
         .layer-strip-bar {
             flex: 0 0 auto;
             width: 100%;
-            max-width: 740px;
+            max-width: 760px;
             display: flex;
+            flex-wrap: wrap;
             background-color: var(--color-surface);
             border: 1px solid var(--color-border);
         }
@@ -506,14 +516,15 @@
         .layer-swatch-btn {
             all: unset;
             box-sizing: border-box;
-            flex: 1 1 0%;
-            min-width: 0;
-            padding: 9px 8px;
+            flex: 1 1 88px;
+            min-width: 88px;
+            padding: 9px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
+            gap: 3px;
+            overflow: hidden;
             cursor: pointer;
             text-align: center;
             transition: opacity 0.14s, filter 0.12s;
@@ -534,6 +545,7 @@
             letter-spacing: 0.04em;
             text-transform: uppercase;
             line-height: 1.25;
+            white-space: nowrap;
         }
 
         .layer-swatch-hex {
@@ -541,6 +553,7 @@
             font-weight: 500;
             opacity: 0.88;
             line-height: 1.25;
+            white-space: nowrap;
         }
 
         .drop-overlay {
@@ -859,10 +872,13 @@
             <section id="stage-pane" class="stage-pane" aria-label="Interactive Vector SVG Trace Preview">
                 <div class="stage-topbar">
                     <div class="stage-tabs" role="tablist" aria-label="Vector Trace Mode">
-                        <button class="tool-button mode-btn is-active" data-mode="mono" role="tab" aria-selected="true" type="button">1-COLOR INK / CRICUT</button>
-                        <button class="tool-button mode-btn" data-mode="color" role="tab" aria-selected="false" type="button">MULTI-COLOR SVG (2–8)</button>
+                        <button class="tool-button mode-btn" data-mode="mono" role="tab" aria-selected="false" type="button">1-COLOR INK / CRICUT</button>
+                        <button class="tool-button mode-btn is-active" data-mode="color" role="tab" aria-selected="true" type="button">MULTI-COLOR SVG (2–8)</button>
                     </div>
                     <div class="stage-right-tools">
+                        <button id="zoom-out-btn" class="tool-button sm" type="button" title="Zoom out (-)">−</button>
+                        <button id="zoom-reset-btn" class="tool-button sm" type="button" title="Reset zoom (0)">100%</button>
+                        <button id="zoom-in-btn" class="tool-button sm" type="button" title="Zoom in (+)">+</button>
                         <button id="cutlines-btn" class="tool-button sm" type="button" aria-pressed="false">CUT LINES: OFF</button>
                         <button id="split-btn" class="tool-button sm" type="button" aria-pressed="false">SPLIT: OFF</button>
                         <button id="bg-cycle-btn" class="tool-button sm" type="button">BG: CHECKER</button>
@@ -876,7 +892,7 @@
                                 <canvas id="raster-canvas" aria-label="Original raster artwork"></canvas>
                             </div>
                             <div id="layer-svg-wrap" class="layer-svg-wrap" aria-label="Traced vector SVG output"></div>
-                            <span id="left-badge" class="canvas-badge">VECTOR SVG · 1-COLOR INK</span>
+                            <span id="left-badge" class="canvas-badge">VECTOR SVG · MULTI-COLOR</span>
                             <span id="right-badge" class="canvas-badge right" hidden>ORIGINAL RASTER</span>
                             <div id="split-line" class="split-line" hidden>
                                 <div class="split-handle" aria-hidden="true">◀▶</div>
@@ -887,13 +903,13 @@
                     <div id="layer-strip-bar" class="layer-strip-bar" aria-label="SVG Color Layers (Click any swatch to hide or show layer)"></div>
 
                     <div id="drop-overlay" class="drop-overlay" hidden>
-                        <span>Drop Procreate PNG, JPG, or WebP</span>
+                        <span>Drop .procreate, PNG, JPG, or WebP</span>
                         <span class="sub">Traces smoothly into vector SVG locally in your browser — zero uploads</span>
                     </div>
                 </div>
 
                 <div class="stage-footer">
-                    <span><strong>Drop / Paste</strong> Procreate PNG · Hold <strong>Space</strong> to peek original · Click any bottom swatch to toggle that SVG layer</span>
+                    <span><strong>Drop / Paste</strong> .procreate or PNG/JPG · <strong>Scroll</strong> to zoom · Hold <strong>Space</strong> to peek original · Click any bottom swatch to toggle that SVG layer</span>
                     <span id="footer-meta"><strong>1-Color Ink SVG</strong> · 18 Paths · 4.2 KB</span>
                 </div>
             </section>
@@ -908,15 +924,15 @@
                         <strong id="src-dim-tag">1000 × 800 px</strong>
                     </div>
                     <div class="btn-grid">
-                        <button id="upload-btn" class="tool-button primary" type="button">UPLOAD PNG / JPG</button>
+                        <button id="upload-btn" class="tool-button primary" type="button">UPLOAD .PROCREATE / PNG / JPG</button>
                         <button id="demo-ink-btn" class="tool-button sm" type="button">LETTERING DEMO</button>
                         <button id="demo-color-btn" class="tool-button sm" type="button">COLOR DEMO</button>
-                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <input type="file" id="file-input" accept=".procreate,.zip,image/*" hidden>
                     </div>
                 </div>
 
                 <!-- 2A. 1-Color Ink / Vinyl Controls -->
-                <div id="mono-panel" class="panel-section">
+                <div id="mono-panel" class="panel-section" hidden>
                     <div class="section-head">
                         <span>1-Color Ink &amp; Paper Knockout</span>
                         <button id="invert-btn" class="tool-button sm" type="button" aria-pressed="false">INVERT: OFF</button>
@@ -941,7 +957,7 @@
                 </div>
 
                 <!-- 2B. Multi-Color Layered SVG Controls -->
-                <div id="color-panel" class="panel-section" hidden>
+                <div id="color-panel" class="panel-section">
                     <div class="section-head">
                         <span>Multi-Color Layers (Cricut Mats)</span>
                         <strong id="color-cnt-tag">5 COLORS</strong>
@@ -986,8 +1002,8 @@
 
                     <div class="btn-grid" role="group" aria-label="Tracing Detail Resolution">
                         <button class="tool-button sm detail-btn" data-det="420" type="button">FAST (420px)</button>
-                        <button class="tool-button sm detail-btn is-active" data-det="640" type="button">BALANCED (640px)</button>
-                        <button class="tool-button sm detail-btn" data-det="880" type="button">FINE (880px)</button>
+                        <button class="tool-button sm detail-btn" data-det="640" type="button">BALANCED (640px)</button>
+                        <button class="tool-button sm detail-btn is-active" data-det="880" type="button">FINE (880px)</button>
                     </div>
                 </div>
 
@@ -1034,7 +1050,7 @@
         <div class="seo-container">
             <h1>Free Procreate to SVG &amp; Cricut Cut File Converter</h1>
             <p>
-                Because Procreate is a pixel-based painting app, it cannot export native <strong>SVG vector files</strong> directly. Drop any PNG, JPG, or WebP exported from Procreate above to trace smooth, infinitely scalable <strong>vector SVGs</strong> for <strong>Cricut Design Space, Silhouette Studio, laser cutters, Figma, and Adobe Illustrator</strong>—100% locally in your browser with automatic hole cutouts, grouped color layers, and zero watermarks.
+                Because Procreate is a pixel-based painting app, it cannot export native <strong>SVG vector files</strong> directly. Drop a native <strong>.procreate</strong> file directly—or any PNG, JPG, or WebP exported from Procreate—above to trace smooth, infinitely scalable <strong>vector SVGs</strong> for <strong>Cricut Design Space, Silhouette Studio, laser cutters, Figma, and Adobe Illustrator</strong>—100% locally in your browser with automatic hole cutouts, grouped color layers, and zero watermarks.
             </p>
 
             <h2>Best Settings for Procreate Lettering, Logos &amp; Cricut Vinyl</h2>
@@ -1697,8 +1713,8 @@
            State
            ===================================================================== */
         const state = {
-            mode: 'mono',           // 'mono' | 'color'
-            sourceName: 'procreate-lettering',
+            mode: 'color',          // 'mono' | 'color'
+            sourceName: 'procreate-botanical',
             sourceCanvas: null,
             threshold: 185,
             invert: false,
@@ -1709,7 +1725,11 @@
             smoothing: 1.6,
             speckle: 18,
             cornerSharpness: 62,
-            traceRes: 640,
+            traceRes: 880,
+
+            zoom: 1,
+            panX: 0,
+            panY: 0,
 
             cutLines: false,
             splitCompare: false,
@@ -1727,6 +1747,9 @@
 
         /* === DOM References === */
         const stagePane = document.getElementById('stage-pane');
+        const zoomOutBtn = document.getElementById('zoom-out-btn');
+        const zoomResetBtn = document.getElementById('zoom-reset-btn');
+        const zoomInBtn = document.getElementById('zoom-in-btn');
         const cutlinesBtn = document.getElementById('cutlines-btn');
         const splitBtn = document.getElementById('split-btn');
         const bgCycleBtn = document.getElementById('bg-cycle-btn');
@@ -1791,11 +1814,322 @@
             state.sourceCanvas = cvs;
             state.sourceName = slugName || 'procreate-vector';
             state.hiddenHexes.clear();
+            state.zoom = 1;
+            state.panX = 0;
+            state.panY = 0;
             runVectorTrace();
         }
 
+        /* =====================================================================
+           Client-Side .procreate Archive Reader (Lazy File.slice() ZIP + bplist00)
+           ===================================================================== */
+        async function inflateRaw(bytes) {
+            if (typeof DecompressionStream === 'undefined') {
+                throw new Error('Browser lacks native deflate-raw decompression');
+            }
+            const ds = new DecompressionStream('deflate-raw');
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        }
+
+        function readUInt64LE(dv, off) {
+            const lo = dv.getUint32(off, true);
+            const hi = dv.getUint32(off + 4, true);
+            return hi * 4294967296 + lo;
+        }
+
+        async function readZipDirectoryLazy(fileBlob) {
+            const fileSize = fileBlob.size;
+            if (fileSize < 22) throw new Error('File too small to be a .procreate archive');
+
+            const tailLen = Math.min(fileSize, 65558);
+            const tailStart = fileSize - tailLen;
+            const tailBuf = await fileBlob.slice(tailStart, fileSize).arrayBuffer();
+            const tailDv = new DataView(tailBuf);
+
+            let eocdPos = -1;
+            for (let i = tailBuf.byteLength - 22; i >= 0; i--) {
+                if (tailDv.getUint32(i, true) === 0x06054B50) {
+                    const commentLen = tailDv.getUint16(i + 20, true);
+                    if (i + 22 + commentLen === tailBuf.byteLength) { eocdPos = i; break; }
+                }
+            }
+            if (eocdPos < 0) throw new Error('Not a valid .procreate / ZIP archive');
+
+            let cdEntries = tailDv.getUint16(eocdPos + 10, true);
+            let cdSize = tailDv.getUint32(eocdPos + 12, true);
+            let cdOffset = tailDv.getUint32(eocdPos + 16, true);
+
+            // Handle ZIP64 EOCD Locator if present
+            if ((cdEntries === 0xFFFF || cdSize === 0xFFFFFFFF || cdOffset === 0xFFFFFFFF) && eocdPos >= 20) {
+                const locPos = eocdPos - 20;
+                if (tailDv.getUint32(locPos, true) === 0x07064B50) {
+                    const z64Off = readUInt64LE(tailDv, locPos + 8);
+                    const z64Buf = await fileBlob.slice(z64Off, z64Off + 56).arrayBuffer();
+                    const z64Dv = new DataView(z64Buf);
+                    if (z64Dv.getUint32(0, true) === 0x06064B50) {
+                        cdEntries = readUInt64LE(z64Dv, 32);
+                        cdSize = readUInt64LE(z64Dv, 40);
+                        cdOffset = readUInt64LE(z64Dv, 48);
+                    }
+                }
+            }
+
+            const cdBuf = await fileBlob.slice(cdOffset, cdOffset + cdSize).arrayBuffer();
+            const cdDv = new DataView(cdBuf);
+            const cdU8 = new Uint8Array(cdBuf);
+            const dec = new TextDecoder('utf-8');
+            const entries = [];
+            let pos = 0;
+
+            for (let i = 0; i < cdEntries && pos + 46 <= cdU8.length; i++) {
+                if (cdDv.getUint32(pos, true) !== 0x02014B50) break;
+                const method = cdDv.getUint16(pos + 10, true);
+                let compSize = cdDv.getUint32(pos + 20, true);
+                let uncompSize = cdDv.getUint32(pos + 24, true);
+                const nameLen = cdDv.getUint16(pos + 28, true);
+                const extraLen = cdDv.getUint16(pos + 30, true);
+                const commentLen = cdDv.getUint16(pos + 32, true);
+                let localOff = cdDv.getUint32(pos + 42, true);
+
+                const name = dec.decode(cdU8.subarray(pos + 46, pos + 46 + nameLen));
+
+                if (extraLen > 0 && (compSize === 0xFFFFFFFF || uncompSize === 0xFFFFFFFF || localOff === 0xFFFFFFFF)) {
+                    let ex = pos + 46 + nameLen;
+                    const exEnd = ex + extraLen;
+                    while (ex + 4 <= exEnd) {
+                        const hdrId = cdDv.getUint16(ex, true);
+                        const dataLen = cdDv.getUint16(ex + 2, true);
+                        ex += 4;
+                        if (hdrId === 0x0001) {
+                            let z = ex;
+                            if (uncompSize === 0xFFFFFFFF && z + 8 <= ex + dataLen) { uncompSize = readUInt64LE(cdDv, z); z += 8; }
+                            if (compSize === 0xFFFFFFFF && z + 8 <= ex + dataLen)   { compSize = readUInt64LE(cdDv, z); z += 8; }
+                            if (localOff === 0xFFFFFFFF && z + 8 <= ex + dataLen)   { localOff = readUInt64LE(cdDv, z); z += 8; }
+                            break;
+                        }
+                        ex += dataLen;
+                    }
+                }
+
+                pos += 46 + nameLen + extraLen + commentLen;
+                if (name.endsWith('/') || name.includes('__MACOSX/') || name.split('/').pop().startsWith('._')) continue;
+
+                entries.push({
+                    name,
+                    method,
+                    compSize,
+                    uncompSize,
+                    localOff,
+                    async readBytes() {
+                        const lhBuf = await fileBlob.slice(localOff, localOff + 30).arrayBuffer();
+                        const lhDv = new DataView(lhBuf);
+                        const lhNameLen = lhDv.getUint16(26, true);
+                        const lhExtraLen = lhDv.getUint16(28, true);
+                        const dataStart = localOff + 30 + lhNameLen + lhExtraLen;
+                        const compBuf = await fileBlob.slice(dataStart, dataStart + compSize).arrayBuffer();
+                        const compU8 = new Uint8Array(compBuf);
+                        if (method === 0) return compU8;
+                        if (method === 8) return await inflateRaw(compU8);
+                        throw new Error(`Unsupported ZIP compression method ${method}`);
+                    }
+                });
+            }
+            return entries;
+        }
+
+        function readUIntBE(u8, off, len) {
+            let v = 0;
+            for (let i = 0; i < len; i++) v = v * 256 + u8[off + i];
+            return v;
+        }
+
+        function parseBinaryPlist(u8) {
+            if (!u8 || u8.length < 40 || String.fromCharCode(...u8.subarray(0, 6)) !== 'bplist') return null;
+            const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+            const trailer = u8.length - 32;
+            const offsetSize = u8[trailer + 6];
+            const objRefSize = u8[trailer + 7];
+            const numObjects = readUIntBE(u8, trailer + 8, 8);
+            const topObject = readUIntBE(u8, trailer + 16, 8);
+            const offsetTableOff = readUIntBE(u8, trailer + 24, 8);
+
+            const offsets = new Array(numObjects);
+            for (let i = 0; i < numObjects; i++) {
+                offsets[i] = readUIntBE(u8, offsetTableOff + i * offsetSize, offsetSize);
+            }
+
+            const cache = new Map();
+            function readLength(pos, info) {
+                if (info !== 0x0F) return { len: info, next: pos };
+                const marker = u8[pos];
+                const intBytes = 1 << (marker & 0x0F);
+                return { len: readUIntBE(u8, pos + 1, intBytes), next: pos + 1 + intBytes };
+            }
+
+            function parseObj(idx) {
+                if (cache.has(idx)) return cache.get(idx);
+                if (idx < 0 || idx >= numObjects) return null;
+                const pos = offsets[idx];
+                const marker = u8[pos];
+                const type = (marker & 0xF0) >> 4;
+                const info = marker & 0x0F;
+
+                let val = null;
+                if (type === 0x0) {
+                    val = info === 0x8 ? false : (info === 0x9 ? true : null);
+                } else if (type === 0x1) {
+                    val = readUIntBE(u8, pos + 1, 1 << info);
+                } else if (type === 0x2) {
+                    const byteLen = 1 << info;
+                    val = byteLen === 4 ? dv.getFloat32(pos + 1, false) : dv.getFloat64(pos + 1, false);
+                } else if (type === 0x4) {
+                    const { len, next } = readLength(pos + 1, info);
+                    val = u8.subarray(next, next + len);
+                } else if (type === 0x5) {
+                    const { len, next } = readLength(pos + 1, info);
+                    val = new TextDecoder('latin1').decode(u8.subarray(next, next + len));
+                } else if (type === 0x6) {
+                    const { len, next } = readLength(pos + 1, info);
+                    let str = '';
+                    for (let i = 0; i < len; i++) str += String.fromCharCode(dv.getUint16(next + i * 2, false));
+                    val = str;
+                } else if (type === 0x8) {
+                    val = { $uid: readUIntBE(u8, pos + 1, info + 1) };
+                } else if (type === 0xA) {
+                    const { len, next } = readLength(pos + 1, info);
+                    const arr = [];
+                    cache.set(idx, arr);
+                    for (let i = 0; i < len; i++) arr.push(parseObj(readUIntBE(u8, next + i * objRefSize, objRefSize)));
+                    return arr;
+                } else if (type === 0xD) {
+                    const { len, next } = readLength(pos + 1, info);
+                    const obj = {};
+                    cache.set(idx, obj);
+                    const valsStart = next + len * objRefSize;
+                    for (let i = 0; i < len; i++) {
+                        const k = parseObj(readUIntBE(u8, next + i * objRefSize, objRefSize));
+                        const v = parseObj(readUIntBE(u8, valsStart + i * objRefSize, objRefSize));
+                        if (typeof k === 'string') obj[k] = v;
+                    }
+                    return obj;
+                }
+                cache.set(idx, val);
+                return val;
+            }
+            return parseObj(topObject);
+        }
+
+        function parseProcreateMetadata(u8) {
+            const plist = parseBinaryPlist(u8);
+            if (!plist || !Array.isArray(plist.$objects)) return null;
+            const objs = plist.$objects;
+            const res = v => (v && typeof v === 'object' && typeof v.$uid === 'number') ? objs[v.$uid] : v;
+            const topUid = plist.$top && plist.$top.root ? plist.$top.root.$uid : 1;
+            const doc = objs[topUid];
+            if (!doc || typeof doc !== 'object') return null;
+            const rawName = res(doc.name);
+            const title = (typeof rawName === 'string' && rawName.trim() && rawName !== '$null') ? rawName.trim() : '';
+            const orientation = typeof doc.orientation === 'number' ? doc.orientation : 1;
+            return { title, orientation };
+        }
+
+        function loadImageFromBlob(blob) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not decode preview image')); };
+                img.src = url;
+            });
+        }
+
+        async function loadProcreateFile(file) {
+            showToast(`Opening ${file.name} locally...`);
+            try {
+                let targetBlob = file;
+                let entries = await readZipDirectoryLazy(targetBlob);
+
+                // Auto-unwrap if user dropped an outer .zip containing a .procreate file
+                const nestedPro = entries.find(e => /\.procreate$/i.test(e.name));
+                if (nestedPro && !entries.some(e => /document\.archive$/i.test(e.name))) {
+                    const bytes = await nestedPro.readBytes();
+                    targetBlob = new Blob([bytes]);
+                    entries = await readZipDirectoryLazy(targetBlob);
+                }
+
+                const thumbEntry = entries.find(e => /quicklook\/thumbnail\.png$/i.test(e.name))
+                    || entries.find(e => /thumbnail\.png$/i.test(e.name));
+                const docEntry = entries.find(e => /document\.archive$/i.test(e.name));
+
+                if (!thumbEntry) {
+                    showToast('No embedded preview image found in this .procreate file');
+                    return;
+                }
+
+                let meta = null;
+                if (docEntry) {
+                    try {
+                        meta = parseProcreateMetadata(await docEntry.readBytes());
+                    } catch (e) {
+                        meta = null;
+                    }
+                }
+
+                const tBytes = await thumbEntry.readBytes();
+                const img = await loadImageFromBlob(new Blob([tBytes], { type: 'image/png' }));
+
+                let rotateDeg = 0;
+                if (meta) {
+                    if (meta.orientation === 2) rotateDeg = 180;
+                    else if (meta.orientation === 3) rotateDeg = 90;
+                    else if (meta.orientation === 4) rotateDeg = 270;
+                }
+
+                const rawW = img.naturalWidth;
+                const rawH = img.naturalHeight;
+                const rot90 = (rotateDeg % 180) !== 0;
+                const orientedW = rot90 ? rawH : rawW;
+                const orientedH = rot90 ? rawW : rawH;
+                const maxSide = 2200;
+                const s = Math.min(1, maxSide / Math.max(orientedW, orientedH));
+                const outW = Math.max(16, Math.round(orientedW * s));
+                const outH = Math.max(16, Math.round(orientedH * s));
+                const drawW = rot90 ? outH : outW;
+                const drawH = rot90 ? outW : outH;
+
+                const c = document.createElement('canvas');
+                c.width = outW;
+                c.height = outH;
+                const ctx = c.getContext('2d');
+                ctx.translate(outW / 2, outH / 2);
+                if (rotateDeg) ctx.rotate((rotateDeg * Math.PI) / 180);
+                ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+
+                const rawTitle = (meta && meta.title) ? meta.title : (file.name || 'procreate-art').replace(/\.(procreate|zip)$/i, '');
+                const cleanName = rawTitle.replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'procreate-art';
+                setSourceCanvas(c, cleanName);
+                showToast(`Traced ${file.name} (${c.width}×${c.height}) into SVG`);
+            } catch (err) {
+                showToast(`Could not open .procreate file: ${err.message || 'Invalid archive'}`);
+            }
+        }
+
         function loadUploadedFile(file) {
-            if (!file || !file.type.startsWith('image/')) return;
+            if (!file) return;
+            const isProcreate = /\.(procreate|zip)$/i.test(file.name || '') ||
+                file.type === 'application/zip' ||
+                file.type === 'application/x-zip-compressed';
+            if (isProcreate) {
+                loadProcreateFile(file);
+                return;
+            }
+            if (!(file.type && file.type.startsWith('image/')) && !/\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(file.name || '')) {
+                showToast('Please upload a .procreate, PNG, JPG, or WebP file');
+                return;
+            }
             const url = URL.createObjectURL(file);
             const img = new Image();
             img.onload = () => {
@@ -1814,6 +2148,8 @@
             img.src = url;
         }
 
+        let lastRenderedSvg = '';
+
         function drawStageVisuals() {
             if (!state.sourceCanvas) return;
             const innerRect = canvasStageInner.getBoundingClientRect();
@@ -1830,17 +2166,36 @@
                 dispH = Math.floor(availW / aspect);
             }
 
-            artboardWrapper.style.width = dispW + 'px';
-            artboardWrapper.style.height = dispH + 'px';
-            artboardWrapper.className = `artboard-wrapper bg-${state.bgMode}`;
-            layerStripBar.style.maxWidth = Math.min(availW, Math.max(dispW, 340)) + 'px';
+            const scaledW = Math.round(dispW * state.zoom);
+            const scaledH = Math.round(dispH * state.zoom);
+            if (state.zoom <= 1) {
+                state.panX = 0;
+                state.panY = 0;
+            } else {
+                const maxPanX = Math.max(0, (scaledW - availW) / 2) + 80;
+                const maxPanY = Math.max(0, (scaledH - availH) / 2) + 80;
+                state.panX = clamp(state.panX, -maxPanX, maxPanX);
+                state.panY = clamp(state.panY, -maxPanY, maxPanY);
+            }
 
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            rasterCanvas.width = Math.max(2, Math.round(dispW * dpr));
-            rasterCanvas.height = Math.max(2, Math.round(dispH * dpr));
-            rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            rctx.clearRect(0, 0, dispW, dispH);
-            rctx.drawImage(state.sourceCanvas, 0, 0, dispW, dispH);
+            artboardWrapper.style.width = scaledW + 'px';
+            artboardWrapper.style.height = scaledH + 'px';
+            artboardWrapper.style.transform = `translate(${Math.round(state.panX)}px, ${Math.round(state.panY)}px)`;
+            artboardWrapper.className = `artboard-wrapper bg-${state.bgMode}`;
+
+            canvasStageInner.classList.toggle('can-pan', state.zoom > 1);
+            zoomResetBtn.textContent = Math.round(state.zoom * 100) + '%';
+            zoomOutBtn.disabled = state.zoom <= 0.5;
+            zoomInBtn.disabled = state.zoom >= 8;
+
+            if (rasterCanvas._src !== state.sourceCanvas) {
+                rasterCanvas._src = state.sourceCanvas;
+                rasterCanvas.width = state.sourceCanvas.width;
+                rasterCanvas.height = state.sourceCanvas.height;
+                rctx.setTransform(1, 0, 0, 1, 0, 0);
+                rctx.clearRect(0, 0, rasterCanvas.width, rasterCanvas.height);
+                rctx.drawImage(state.sourceCanvas, 0, 0);
+            }
 
             if (state.peekOriginal) {
                 layerRasterWrap.hidden = false;
@@ -1853,7 +2208,10 @@
             }
 
             const activeSvg = state.cutLines ? state.svgCutLines : state.svgClean;
-            layerSvgWrap.innerHTML = activeSvg;
+            if (lastRenderedSvg !== activeSvg) {
+                layerSvgWrap.innerHTML = activeSvg;
+                lastRenderedSvg = activeSvg;
+            }
             layerSvgWrap.hidden = false;
 
             const modeText = state.cutLines ? 'CRICUT CUT LINES' : (state.mode === 'mono' ? '1-COLOR VECTOR SVG' : `${state.tracedLayers.filter(l => l.visible).length}-COLOR VECTOR SVG`);
@@ -2004,13 +2362,88 @@
         splitLine.addEventListener('pointercancel', () => { draggingSplit = false; });
 
         artboardWrapper.addEventListener('pointerdown', (e) => {
-            if (!state.splitCompare) return;
+            if (!state.splitCompare || state.zoom > 1) return;
             draggingSplit = true;
             updateSplitPos(e.clientX);
             artboardWrapper.setPointerCapture(e.pointerId);
         });
         artboardWrapper.addEventListener('pointermove', (e) => { if (draggingSplit) updateSplitPos(e.clientX); });
         artboardWrapper.addEventListener('pointerup', (e) => { draggingSplit = false; try { artboardWrapper.releasePointerCapture(e.pointerId); } catch (err) {} });
+
+        /* =====================================================================
+           Canvas Zoom & Pan
+           ===================================================================== */
+        function setZoom(nextZoom, clientX, clientY) {
+            const oldZoom = state.zoom;
+            const newZoom = clamp(nextZoom, 0.5, 8);
+            if (Math.abs(newZoom - oldZoom) < 0.0001) return;
+            if (clientX != null && clientY != null) {
+                const rect = canvasStageInner.getBoundingClientRect();
+                const mx = clientX - (rect.left + rect.width / 2);
+                const my = clientY - (rect.top + rect.height / 2);
+                const ratio = newZoom / oldZoom;
+                state.panX = mx - (mx - state.panX) * ratio;
+                state.panY = my - (my - state.panY) * ratio;
+            }
+            state.zoom = newZoom;
+            drawStageVisuals();
+        }
+
+        zoomInBtn.addEventListener('click', () => setZoom(state.zoom * 1.25));
+        zoomOutBtn.addEventListener('click', () => setZoom(state.zoom / 1.25));
+        zoomResetBtn.addEventListener('click', () => {
+            state.zoom = 1;
+            state.panX = 0;
+            state.panY = 0;
+            drawStageVisuals();
+        });
+
+        canvasStageInner.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const factor = clamp(Math.exp(-e.deltaY * 0.0025), 0.75, 1.35);
+            setZoom(state.zoom * factor, e.clientX, e.clientY);
+        }, { passive: false });
+
+        let isPanning = false;
+        let panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0;
+        canvasStageInner.addEventListener('pointerdown', (e) => {
+            if (state.zoom <= 1 || draggingSplit || splitLine.contains(e.target)) return;
+            isPanning = true;
+            panStartX = e.clientX;
+            panStartY = e.clientY;
+            panOriginX = state.panX;
+            panOriginY = state.panY;
+            canvasStageInner.classList.add('is-panning');
+            canvasStageInner.setPointerCapture(e.pointerId);
+        });
+        canvasStageInner.addEventListener('pointermove', (e) => {
+            if (!isPanning) return;
+            state.panX = panOriginX + (e.clientX - panStartX);
+            state.panY = panOriginY + (e.clientY - panStartY);
+            drawStageVisuals();
+        });
+        function endPan(e) {
+            if (!isPanning) return;
+            isPanning = false;
+            canvasStageInner.classList.remove('is-panning');
+            if (e && e.pointerId != null) {
+                try { canvasStageInner.releasePointerCapture(e.pointerId); } catch (err) {}
+            }
+        }
+        canvasStageInner.addEventListener('pointerup', endPan);
+        canvasStageInner.addEventListener('pointercancel', endPan);
+
+        canvasStageInner.addEventListener('dblclick', (e) => {
+            if (splitLine.contains(e.target)) return;
+            if (state.zoom > 1.01) {
+                state.zoom = 1;
+                state.panX = 0;
+                state.panY = 0;
+                drawStageVisuals();
+            } else {
+                setZoom(2, e.clientX, e.clientY);
+            }
+        });
 
         /* =====================================================================
            Exports (Clean SVG, Cut Lines SVG, Clipboard SVG, 2K Transparent PNG)
@@ -2160,7 +2593,7 @@
             state.speckle = 18;
             state.cornerSharpness = 62;
             state.threshold = 185;
-            state.traceRes = 640;
+            state.traceRes = 880;
             runVectorTrace();
             showToast('Reset tracing defaults');
         });
@@ -2197,12 +2630,24 @@
             }
         });
 
-        // Hold Space to Peek Original Raster
+        // Hold Space to Peek Original Raster + Zoom Shortcuts (+/-, 0)
         window.addEventListener('keydown', (e) => {
             if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
             if (e.code === 'Space' && !e.repeat) {
                 e.preventDefault();
                 state.peekOriginal = true;
+                drawStageVisuals();
+            } else if ((e.key === '+' || e.key === '=') && !e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                setZoom(state.zoom * 1.25);
+            } else if (e.key === '-' && !e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                setZoom(state.zoom / 1.25);
+            } else if (e.key === '0' && !e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                state.zoom = 1;
+                state.panX = 0;
+                state.panY = 0;
                 drawStageVisuals();
             }
         });
@@ -2218,8 +2663,8 @@
         }
         window.addEventListener('resize', drawStageVisuals);
 
-        // Initialize with Crisp Hand-Lettering Demo
-        setSourceCanvas(createLetteringDemoCanvas(), 'procreate-lettering');
+        // Initialize with Multi-Color Botanical Illustration Demo
+        setSourceCanvas(createMultiColorDemoCanvas(), 'procreate-botanical');
     })();
     </script>
 </body>
