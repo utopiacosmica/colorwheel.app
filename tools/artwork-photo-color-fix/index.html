@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Artwork Photo White Balance &amp; Glare Fixer – True-Color Painting Photo Editor</title>
+    <meta name="description" content="Fix yellow lamp casts, blue window shadows, dull paper margins, and oil varnish glare in photos of your paintings and drawings 100% privately in your browser. Click white paper with the 1-click white balance eyedropper, recover crisp paper whites, deepen washed-out shadows, and export full-resolution sRGB JPG or PNG with zero watermarks.">
+    <link rel="canonical" href="https://colorwheel.app/tools/artwork-photo-color-fix/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/artwork-photo-color-fix/">
+    <meta property="og:title" content="Artwork Photo White Balance &amp; Glare Fixer for Painters">
+    <meta property="og:description" content="Remove yellow indoor light casts, recover clean watercolor paper whites, tame oil glare, and restore true pigment color locally in your browser.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Artwork Photo White Balance &amp; Glare Fixer">
+    <meta name="twitter:description" content="1-click paper white balance eyedropper, oil glare tame, shadow recovery, and before/after split preview for photographing paintings and drawings.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Artwork Photo White Balance & Glare Fixer",
+          "url": "https://colorwheel.app/tools/artwork-photo-color-fix/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free client-side photo color correction tool built specifically for painters and illustrators photographing traditional artwork. Features a 1-click neutral paper white balance eyedropper, automatic white balance estimation, Paper White Recovery, Oil Glare / Highlight Tame, Deep Shadow Richness, Color Vibrance, lighting presets, draggable Before/After split comparison, and full-resolution sRGB JPG, PNG, and WebP export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Artwork Photo White Balance & Glare Fixer",
+              "item": "https://colorwheel.app/tools/artwork-photo-color-fix/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I remove the yellow cast from a photo of my watercolor painting or sketchbook?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload your painting photo, make sure WB EYEDROPPER: ON is active, and click directly on an unpainted white paper margin or neutral gray tape edge. The tool calculates exact Temperature and Tint corrections to neutralize indoor tungsten lighting, then raise Paper White Recovery slightly to brighten dull margins without washing out your paint."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Oil Glare / Highlight Tame work without making colors muddy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Specular glare on wet oil paint or glossy varnish produces bright, washed-out low-saturation highlights. Oil Glare Tame selectively compresses high-luminance, low-saturation glare zones while gently restoring local pigment saturation underneath so brushed darks and midtones look rich again."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will exporting reduce the resolution of my artwork photo for art prints?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. While the interactive preview runs at fast display resolution for smooth real-time sliders, clicking DOWNLOAD JPG (95%) or PNG (LOSSLESS) re-applies your exact color adjustments at your uploaded photo's original pixel dimensions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my artwork photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. All white balance math, glare recovery, shadow restoration, and full-resolution image exports execute 100% locally inside your browser with zero uploads and zero watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+            --color-accent: #C82E6B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Safari-Safe Visually-Hidden File Input */
+        .sr-file-input {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Padding, Zero Overflow) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            max-width: 100%;
+            white-space: normal;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Live Artwork Photo Preview & Eyedropper Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .stage-tools-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Dedicated flex box so artwork strictly fits above the WB telemetry bar */
+        .canvas-stage-inner {
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.16);
+            background-color: #161618;
+            flex-shrink: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .photo-wrapper.is-picker {
+            cursor: crosshair;
+        }
+
+        #photo-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .canvas-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .canvas-badge.right {
+            left: auto;
+            right: 10px;
+        }
+
+        /* Sampled White Balance Pin Marker */
+        .wb-pin {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1.5px #1D1D1F, inset 0 0 0 1.5px #1D1D1F;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .wb-pin::before,
+        .wb-pin::after {
+            content: '';
+            position: absolute;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 1px #1D1D1F;
+        }
+
+        .wb-pin::before {
+            left: 50%; top: -5px; bottom: -5px; width: 1.5px; transform: translateX(-50%);
+        }
+
+        .wb-pin::after {
+            top: 50%; left: -5px; right: -5px; height: 1.5px; transform: translateY(-50%);
+        }
+
+        /* Draggable Before/After Split Curtain */
+        .split-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.72);
+            cursor: ew-resize;
+            z-index: 8;
+            touch-action: none;
+        }
+
+        .split-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            cursor: ew-resize;
+        }
+
+        /* Live White Balance Telemetry Strip Below Canvas */
+        .wb-telemetry-bar {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 760px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 9px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wb-sample-pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .wb-chip-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .wb-swatch {
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        .wb-chip-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .wb-chip-label {
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            line-height: 1.2;
+        }
+
+        .wb-chip-val {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            line-height: 1.2;
+        }
+
+        .wb-arrow {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-muted);
+        }
+
+        .rgb-balance-bars {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rgb-ch {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 600;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: var(--color-text);
+        }
+
+        .rgb-dot {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.85);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .drop-overlay span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: #D4D4D8;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 320px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .slider-label-line span.val {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 600;
+        }
+
+        /* Flex-wrap Export Group — Zero Button Text Overflow */
+        .export-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .export-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .export-grid .tool-button.primary {
+            flex: 1 1 100%;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 430px;
+                padding: 14px;
+            }
+            .canvas-stage-inner {
+                min-height: 310px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Artwork Photo White Balance & Glare Fixer -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Interactive Photo Stage, Eyedropper & Split Comparison -->
+            <section id="stage-pane" class="stage-pane" aria-label="Artwork Photo Color Correction Stage">
+                <div class="stage-topbar">
+                    <div class="stage-tools-group">
+                        <button id="picker-btn" class="tool-button sm is-active" type="button" aria-pressed="true">WB EYEDROPPER: ON</button>
+                        <button id="auto-wb-btn" class="tool-button sm" type="button">AUTO WHITE BALANCE</button>
+                    </div>
+                    <div class="stage-tools-group">
+                        <button id="split-btn" class="tool-button sm is-active" type="button" aria-pressed="true">SPLIT: ON</button>
+                        <button id="peek-btn" class="tool-button sm" type="button">HOLD ORIGINAL</button>
+                        <button id="reset-all-btn" class="tool-button sm" type="button">RESET</button>
+                    </div>
+                </div>
+
+                <div class="stage-canvas-area">
+                    <div id="canvas-stage-inner" class="canvas-stage-inner">
+                        <div id="photo-wrapper" class="photo-wrapper is-picker">
+                            <canvas id="photo-canvas" aria-label="Artwork photo preview"></canvas>
+                            <span id="left-badge" class="canvas-badge">CORRECTED TRUE COLOR</span>
+                            <span id="right-badge" class="canvas-badge right">ORIGINAL PHOTO</span>
+                            <div id="wb-pin" class="wb-pin" hidden></div>
+                            <div id="split-line" class="split-line">
+                                <div class="split-handle" aria-hidden="true">◀▶</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wb-telemetry-bar" aria-live="polite">
+                        <div class="wb-sample-pair">
+                            <div class="wb-chip-wrap">
+                                <span id="wb-before-swatch" class="wb-swatch" style="background:#DFCC9F;"></span>
+                                <div class="wb-chip-text">
+                                    <span class="wb-chip-label">Sampled Paper (Raw)</span>
+                                    <span id="wb-before-val" class="wb-chip-val">#DFCC9F</span>
+                                </div>
+                            </div>
+                            <span class="wb-arrow">→</span>
+                            <div class="wb-chip-wrap">
+                                <span id="wb-after-swatch" class="wb-swatch" style="background:#F7F6F4;"></span>
+                                <div class="wb-chip-text">
+                                    <span class="wb-chip-label">Corrected Paper</span>
+                                    <span id="wb-after-val" class="wb-chip-val">#F7F6F4</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rgb-balance-bars" title="Active White Balance Channel Multipliers">
+                            <span class="rgb-ch"><span class="rgb-dot" style="background:#DC2626;"></span>R <span id="gain-r">0.88×</span></span>
+                            <span class="rgb-ch"><span class="rgb-dot" style="background:#16A34A;"></span>G <span id="gain-g">0.99×</span></span>
+                            <span class="rgb-ch"><span class="rgb-dot" style="background:#2563EB;"></span>B <span id="gain-b">1.22×</span></span>
+                        </div>
+                    </div>
+
+                    <div id="drop-overlay" class="drop-overlay" hidden>
+                        <span>Drop Painting or Sketchbook Photo</span>
+                        <span class="sub">Fixes white balance, paper dullness &amp; oil glare 100% locally at full resolution</span>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Click any white paper edge</strong> or neutral gray to neutralize light cast · Drag <strong>◀▶</strong> to compare · Hold <strong>Space</strong> to peek raw photo</span>
+                    <span id="footer-meta"><strong>Demo Watercolor Photo</strong> · 1200 × 960 px · Full-Res Local Export</span>
+                </div>
+            </section>
+
+            <!-- Right: Upload, Lighting Presets, White Balance, Glare & Full-Res Export -->
+            <aside class="inspector-pane" aria-label="White Balance and Glare Controls">
+
+                <!-- 1. Upload Artwork Photo -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Artwork Photo Input</span>
+                        <strong id="src-dim-tag">1200 × 960 px</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <label for="file-input" id="upload-btn" class="tool-button primary">UPLOAD PAINTING PHOTO</label>
+                        <button id="demo-btn" class="tool-button sm" type="button">DEMO PHOTO</button>
+                        <input type="file" id="file-input" class="sr-file-input" accept="image/jpeg,image/png,image/webp,image/*">
+                    </div>
+                </div>
+
+                <!-- 2. Studio Lighting & Medium Presets -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>One-Click Lighting &amp; Medium Fixes</span>
+                        <strong id="preset-tag">TUNGSTEN FIX</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button class="tool-button sm preset-btn is-active" data-preset="tungsten" type="button">TUNGSTEN LAMP</button>
+                        <button class="tool-button sm preset-btn" data-preset="shade" type="button">BLUE WINDOW</button>
+                        <button class="tool-button sm preset-btn" data-preset="watercolor" type="button">WATERCOLOR</button>
+                        <button class="tool-button sm preset-btn" data-preset="oilglare" type="button">OIL GLARE</button>
+                        <button class="tool-button sm preset-btn" data-preset="charcoal" type="button">CHARCOAL / INK</button>
+                    </div>
+                </div>
+
+                <!-- 3. White Balance & Exposure -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>White Balance (Cast Removal)</span>
+                        <button id="reset-wb-btn" class="tool-button sm" type="button">NEUTRAL WB</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Temperature (Cool Blue ↔ Warm)</span>
+                            <span id="temp-val" class="val">-42</span>
+                        </div>
+                        <input type="range" id="temp-slider" class="slider" min="-100" max="100" step="1" value="-42" aria-label="Color temperature">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Tint (Green ↔ Magenta)</span>
+                            <span id="tint-val" class="val">+6</span>
+                        </div>
+                        <input type="range" id="tint-slider" class="slider" min="-100" max="100" step="1" value="6" aria-label="Green magenta tint">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Exposure / Brightness</span>
+                            <span id="exp-val" class="val">+8</span>
+                        </div>
+                        <input type="range" id="exp-slider" class="slider" min="-50" max="50" step="1" value="8" aria-label="Exposure adjustment">
+                    </div>
+                </div>
+
+                <!-- 4. Painter-Specific Paper, Glare & Pigment Recovery -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Paper, Oil Glare &amp; Pigment Depth</span>
+                        <span>Non-Destructive</span>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Paper White Recovery</span>
+                            <span id="paper-val" class="val">45%</span>
+                        </div>
+                        <input type="range" id="paper-slider" class="slider" min="0" max="100" step="1" value="45" aria-label="Paper white recovery">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Oil Glare / Highlight Tame</span>
+                            <span id="glare-val" class="val">38%</span>
+                        </div>
+                        <input type="range" id="glare-slider" class="slider" min="0" max="100" step="1" value="38" aria-label="Oil glare and specular highlight tame">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Deep Shadow Richness</span>
+                            <span id="shadow-val" class="val">+26</span>
+                        </div>
+                        <input type="range" id="shadow-slider" class="slider" min="-50" max="100" step="1" value="26" aria-label="Deep shadow richness">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Pigment Vibrance</span>
+                            <span id="vib-val" class="val">+16</span>
+                        </div>
+                        <input type="range" id="vib-slider" class="slider" min="-50" max="100" step="1" value="16" aria-label="Pigment vibrance">
+                    </div>
+                </div>
+
+                <!-- 5. Full-Resolution Export -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Full-Resolution sRGB Export</span>
+                        <strong id="export-dim-tag">1200 × 960 px</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="exp-jpg-btn" class="tool-button primary" type="button">DOWNLOAD JPG (95% TRUE COLOR)</button>
+                        <button id="exp-png-btn" class="tool-button" type="button">PNG (LOSSLESS)</button>
+                        <button id="exp-webp-btn" class="tool-button" type="button">WEBP</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                        <button id="exp-ba-btn" class="tool-button" type="button">BEFORE / AFTER PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Artwork Photo White Balance &amp; Glare Fixer for Painters</h1>
+            <p>
+                Smartphone cameras automatically warp the colors of traditional art—turning crisp cotton watercolor paper murky yellow under indoor bulbs, washing velvety oil darks into milky gray, and blowing out glossy varnish highlights. Upload your painting or sketchbook photo above, click any unpainted paper edge with the <strong>1-Click White Balance Eyedropper</strong>, dial back specular glare, and export a print-ready, true-color <strong>sRGB JPG or lossless PNG</strong> at your photo's original full resolution—100% locally in your browser.
+            </p>
+
+            <h2>How to Fix Common Painting Photography Problems</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Photo Problem</th>
+                            <th>Why Cameras Cause It</th>
+                            <th>Best Fix in This Tool</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Yellow / Orange Sketchbook Paper</strong></td>
+                            <td>Warm indoor tungsten bulbs (2700K–3200K) fool auto white balance</td>
+                            <td>Click the white paper border with <strong>WB EYEDROPPER</strong>, then raise <strong>Paper White Recovery</strong> to <code>35–60%</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cold Blue / Gray Window Light</strong></td>
+                            <td>Overcast north window light or shade shifts cool (6500K–8000K)</td>
+                            <td>Click <strong>BLUE WINDOW</strong> or push <strong>Temperature</strong> to <code>+18 to +38</code> until paper looks crisp and warm.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shiny Oil or Acrylic Glare</strong></td>
+                            <td>Direct ceiling or window reflection desaturates brushed ridges</td>
+                            <td>Raise <strong>Oil Glare / Highlight Tame</strong> to <code>40–75%</code> to pull down specular sheen while reviving pigment chroma underneath.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Milky, Washed-Out Darks</strong></td>
+                            <td>Phone HDR lifts charcoal and deep umber shadows to muddy gray</td>
+                            <td>Push <strong>Deep Shadow Richness</strong> to <code>+20 to +45</code> to restore crisp dark accents without crushing midtones.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Quick Tips for Photographing Paintings Before Editing</h2>
+            <ul>
+                <li><strong>Include a Strip of White Paper or a Gray Card:</strong> Leave a small unpainted paper margin or place a scrap of white paper beside your stretched canvas when taking the photo—clicking it with the <strong>WB Eyedropper</strong> locks in accurate pigment hues in one second, and you can crop the margin afterward.</li>
+                <li><strong>Use Indirect, Even Side Light:</strong> Stand near a large north-facing window or outdoors in open shade rather than under a single overhead spotlight to minimize heavy oil glare before digital touch-up.</li>
+                <li><strong>Compare Against the Real Canvas:</strong> Toggle <strong>SPLIT: ON</strong> or hold <strong>Space</strong> while holding your physical sketchbook next to your screen so you match true pigment value and warmth without over-saturating.</li>
+            </ul>
+
+            <h2>Explore More Free Traditional &amp; Print Painter Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/art-print-size-calculator/" class="link-button">Art Print 300 DPI Calculator</a>
+                <a href="/tools/mat-frame-calculator/" class="link-button">Mat &amp; Frame Size Calculator</a>
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art Mockup</a>
+                <a href="/tools/cmyk-gamut-checker/" class="link-button">CMYK Print Gamut Checker</a>
+                <a href="/tools/oil-drying-time-calculator/" class="link-button">Oil Drying &amp; Fat-Over-Lean Planner</a>
+                <a href="/tools/limited-palette-preview/" class="link-button">Limited Palette Simulator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           Helpers & White Balance Gain Math
+           ===================================================================== */
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        function smoothstep(edge0, edge1, x) {
+            const t = clamp((x - edge0) / Math.max(1e-5, edge1 - edge0), 0, 1);
+            return t * t * (3 - 2 * t);
+        }
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+        function safeSlug(str) {
+            return (str || 'artwork-fixed').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'artwork';
+        }
+
+        /* Compute luminance-normalized RGB channel gains from Temperature & Tint (-100..100) */
+        function computeWbGains(temp, tint) {
+            const t = temp / 100;
+            const ti = tint / 100;
+            const rRaw = Math.pow(2, t * 0.48 + ti * 0.22);
+            const gRaw = Math.pow(2, -ti * 0.32);
+            const bRaw = Math.pow(2, -t * 0.48 + ti * 0.22);
+            const lumNorm = 0.299 * rRaw + 0.587 * gRaw + 0.114 * bRaw;
+            return {
+                r: rRaw / lumNorm,
+                g: gRaw / lumNorm,
+                b: bRaw / lumNorm
+            };
+        }
+
+        /* Exact analytical inverse: derive Temperature & Tint that neutralize sampled (r,g,b) */
+        function solveTempTintFromSample(r, g, b) {
+            const sr = Math.max(8, r);
+            const sg = Math.max(8, g);
+            const sb = Math.max(8, b);
+            const t = Math.log2(sb / sr) / 0.96;
+            const ti = Math.log2((sg * sg) / (sr * sb)) / 1.08;
+            return {
+                temp: Math.round(clamp(t * 100, -100, 100)),
+                tint: Math.round(clamp(ti * 100, -100, 100))
+            };
+        }
+
+        /* =====================================================================
+           Unified Pixel Correction Pipeline (Preview & Full-Res Export)
+           ===================================================================== */
+        function processArtworkPixels(srcData, dstData, params) {
+            const gains = computeWbGains(params.temp, params.tint);
+            const rG = gains.r, gG = gains.g, bG = gains.b;
+            const expMult = Math.pow(2, params.exposure / 60);
+            const paperW = params.paperWhite / 100;
+            const glareAmt = params.glare / 100;
+            const shadowAmt = params.shadows / 100;
+            const vibAmt = params.vibrance / 100;
+
+            const whitePoint = 1.0 - paperW * 0.21;
+            const invWhiteSpan = 1.0 / Math.max(0.5, whitePoint);
+            const blackPoint = shadowAmt > 0 ? shadowAmt * 0.105 : 0;
+            const invBlackSpan = 1.0 / Math.max(0.5, 1.0 - blackPoint);
+
+            const len = srcData.length;
+            for (let i = 0; i < len; i += 4) {
+                let r = srcData[i] / 255;
+                let g = srcData[i + 1] / 255;
+                let b = srcData[i + 2] / 255;
+
+                // 1. White Balance & Exposure
+                r = r * rG * expMult;
+                g = g * gG * expMult;
+                b = b * bG * expMult;
+
+                // Soft highlight rolloff above 1.0 so pigments don't harsh-clip
+                if (r > 1) r = 1 - Math.exp(-(r - 1) * 1.4) * 0.08 + 0.08;
+                if (g > 1) g = 1 - Math.exp(-(g - 1) * 1.4) * 0.08 + 0.08;
+                if (b > 1) b = 1 - Math.exp(-(b - 1) * 1.4) * 0.08 + 0.08;
+                r = clamp(r, 0, 1);
+                g = clamp(g, 0, 1);
+                b = clamp(b, 0, 1);
+
+                // 2. Oil Glare / Specular Highlight Tame
+                if (glareAmt > 0.001) {
+                    const maxC = Math.max(r, g, b);
+                    const minC = Math.min(r, g, b);
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const sat = maxC > 0.001 ? (maxC - minC) / maxC : 0;
+                    // Targets bright, desaturated specular reflection sheen
+                    const gw = smoothstep(0.54, 0.96, lum) * (1 - sat * 0.58) * glareAmt;
+                    if (gw > 0.001) {
+                        const pull = 1 - gw * 0.22;
+                        const newLum = lum * pull;
+                        const satBoost = 1 + gw * 0.52;
+                        r = clamp(newLum + (r - lum) * satBoost, 0, 1);
+                        g = clamp(newLum + (g - lum) * satBoost, 0, 1);
+                        b = clamp(newLum + (b - lum) * satBoost, 0, 1);
+                    }
+                }
+
+                // 3. Paper White Recovery (Lifts bright paper margins cleanly)
+                if (paperW > 0.001) {
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const maxC = Math.max(r, g, b);
+                    const minC = Math.min(r, g, b);
+                    const sat = maxC > 0.001 ? (maxC - minC) / maxC : 0;
+                    const highlightMask = smoothstep(0.42, 0.90, lum);
+                    const liftR = clamp(r * invWhiteSpan, 0, 1);
+                    const liftG = clamp(g * invWhiteSpan, 0, 1);
+                    const liftB = clamp(b * invWhiteSpan, 0, 1);
+                    r = r + (liftR - r) * highlightMask;
+                    g = g + (liftG - g) * highlightMask;
+                    b = b + (liftB - b) * highlightMask;
+
+                    // Gently neutralize residual tint on nearly-white unpainted paper margins
+                    const paperNeutralMask = smoothstep(0.76, 0.95, lum) * (1 - smoothstep(0.06, 0.24, sat)) * paperW * 0.55;
+                    if (paperNeutralMask > 0.001) {
+                        const nLum = 0.299 * r + 0.587 * g + 0.114 * b;
+                        r += (nLum - r) * paperNeutralMask;
+                        g += (nLum - g) * paperNeutralMask;
+                        b += (nLum - b) * paperNeutralMask;
+                    }
+                }
+
+                // 4. Deep Shadow Richness (Restores velvety darks or lifts crushed darks)
+                if (shadowAmt > 0.001) {
+                    r = clamp((r - blackPoint) * invBlackSpan, 0, 1);
+                    g = clamp((g - blackPoint) * invBlackSpan, 0, 1);
+                    b = clamp((b - blackPoint) * invBlackSpan, 0, 1);
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const darkMask = 1 - smoothstep(0.08, 0.52, lum);
+                    const deepen = 1 - darkMask * shadowAmt * 0.22;
+                    r *= deepen; g *= deepen; b *= deepen;
+                } else if (shadowAmt < -0.001) {
+                    const liftAmt = -shadowAmt;
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const darkMask = 1 - smoothstep(0.05, 0.55, lum);
+                    const boost = darkMask * liftAmt * 0.22;
+                    r = clamp(r + boost * (1 - r), 0, 1);
+                    g = clamp(g + boost * (1 - g), 0, 1);
+                    b = clamp(b + boost * (1 - b), 0, 1);
+                }
+
+                // 5. Smart Pigment Vibrance (Revives muted washes without neon clipping)
+                if (Math.abs(vibAmt) > 0.001) {
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const maxC = Math.max(r, g, b);
+                    const minC = Math.min(r, g, b);
+                    const sat = maxC - minC;
+                    const mult = 1 + (vibAmt >= 0 ? vibAmt * (1 - sat * 0.65) : vibAmt * 0.85);
+                    r = clamp(lum + (r - lum) * mult, 0, 1);
+                    g = clamp(lum + (g - lum) * mult, 0, 1);
+                    b = clamp(lum + (b - lum) * mult, 0, 1);
+                }
+
+                dstData[i]     = Math.round(r * 255);
+                dstData[i + 1] = Math.round(g * 255);
+                dstData[i + 2] = Math.round(b * 255);
+                dstData[i + 3] = srcData[i + 3];
+            }
+        }
+
+        /* =====================================================================
+           Built-In Demo: Badly Photographed Watercolor Painting Under Warm Lamp
+           (Includes dull yellow paper margin + diagonal lamp glare for instant testing)
+           ===================================================================== */
+        function createDemoBadPhotoCanvas() {
+            const w = 1200, h = 960;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d', { willReadFrequently: true });
+
+            // 1. Paint clean original watercolor sketchbook page first
+            g.fillStyle = '#FAF8F4';
+            g.fillRect(0, 0, w, h);
+
+            // Subtle cotton paper tooth across margins
+            for (let y = 0; y < h; y += 6) {
+                for (let x = 0; x < w; x += 6) {
+                    const n = ((x * 37 + y * 91) % 13) - 6;
+                    g.fillStyle = n > 0 ? 'rgba(0,0,0,0.015)' : 'rgba(255,255,255,0.02)';
+                    g.fillRect(x, y, 6, 6);
+                }
+            }
+
+            // Inner artwork window (leaves generous white paper border to click with WB Eyedropper!)
+            const bx = 110, by = 92, bw = w - 220, bh = h - 184;
+            g.save();
+            g.beginPath();
+            g.rect(bx, by, bw, bh);
+            g.clip();
+
+            // Clean Cerulean-to-Naples morning watercolor sky
+            const sky = g.createLinearGradient(0, by, 0, by + bh * 0.56);
+            sky.addColorStop(0, '#4E82B4');
+            sky.addColorStop(0.55, '#9EC4DD');
+            sky.addColorStop(1, '#F6DFB8');
+            g.fillStyle = sky;
+            g.fillRect(bx, by, bw, bh * 0.58);
+
+            // Soft cloud blooms
+            g.fillStyle = 'rgba(255,252,246,0.72)';
+            [[340, 235, 115, 38], [450, 220, 95, 34], [790, 260, 130, 40], [880, 248, 80, 28]].forEach(([cx, cy, rx, ry]) => {
+                g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+            });
+
+            // Ultramarine distant mountains
+            g.fillStyle = '#536A92';
+            g.beginPath();
+            g.moveTo(bx, by + 440); g.lineTo(bx + 210, by + 290); g.lineTo(bx + 440, by + 375);
+            g.lineTo(bx + 720, by + 260); g.lineTo(bx + bw, by + 365); g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh);
+            g.closePath();
+            g.fill();
+
+            // Viridian & olive rolling hills
+            g.fillStyle = '#4B7757';
+            g.beginPath();
+            g.moveTo(bx, by + 470); g.quadraticCurveTo(bx + 320, by + 380, bx + 620, by + 470);
+            g.quadraticCurveTo(bx + 820, by + 510, bx + bw, by + 430);
+            g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh);
+            g.closePath();
+            g.fill();
+
+            // Warm sunlit terracotta meadow & winding path
+            const field = g.createLinearGradient(0, by + 460, 0, by + bh);
+            field.addColorStop(0, '#9EB25D');
+            field.addColorStop(0.55, '#C8A555');
+            field.addColorStop(1, '#7D5C3B');
+            g.fillStyle = field;
+            g.beginPath();
+            g.moveTo(bx, by + 520); g.quadraticCurveTo(bx + 450, by + 465, bx + bw, by + 545);
+            g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh);
+            g.closePath();
+            g.fill();
+
+            // Mediterranean cottage with cadmium-red roof & dark cypress trees
+            g.fillStyle = '#F2E7D3';
+            g.fillRect(bx + 540, by + 405, 130, 92);
+            g.fillStyle = '#B8A896';
+            g.fillRect(bx + 628, by + 405, 42, 92);
+            g.fillStyle = '#C94C38';
+            g.beginPath();
+            g.moveTo(bx + 526, by + 410); g.lineTo(bx + 605, by + 355); g.lineTo(bx + 686, by + 410); g.closePath();
+            g.fill();
+            g.fillStyle = '#2B3646';
+            g.fillRect(bx + 566, by + 435, 18, 26);
+            g.fillRect(bx + 598, by + 435, 18, 26);
+
+            // Deep indigo-green cypress trees (showcase shadow depth restoration!)
+            const trees = [[bx + 492, by + 498, 22, 145], [bx + 520, by + 502, 18, 118], [bx + 706, by + 505, 24, 155]];
+            trees.forEach(([tx, ty, tw, th]) => {
+                g.fillStyle = '#1C2E24';
+                g.beginPath();
+                g.moveTo(tx, ty - th);
+                g.quadraticCurveTo(tx + tw, ty - th * 0.4, tx + tw * 0.55, ty);
+                g.lineTo(tx - tw * 0.55, ty);
+                g.quadraticCurveTo(tx - tw, ty - th * 0.4, tx, ty - th);
+                g.closePath();
+                g.fill();
+            });
+
+            // Foreground wild poppies
+            g.fillStyle = '#D93B32';
+            [[240, 740, 12], [295, 765, 14], [360, 750, 11], [420, 780, 13], [840, 745, 13], [910, 775, 15]].forEach(([px, py, pr]) => {
+                g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
+            });
+            g.restore();
+
+            // Crisp painter's masking tape border edge
+            g.strokeStyle = 'rgba(29,29,31,0.16)';
+            g.lineWidth = 2;
+            g.strokeRect(bx, by, bw, bh);
+
+            // 2. Degrade into realistic "bad indoor lamp phone photo" (yellow cast + dim paper + milky blacks + diagonal glare)
+            const id = g.getImageData(0, 0, w, h);
+            const d = id.data;
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const idx = (y * w + x) * 4;
+                    let r = d[idx] / 255;
+                    let gr = d[idx + 1] / 255;
+                    let b = d[idx + 2] / 255;
+
+                    // Lift darks (milky phone HDR haze) & underexpose paper slightly
+                    r = 0.055 + r * 0.84;
+                    gr = 0.052 + gr * 0.84;
+                    b = 0.048 + b * 0.84;
+
+                    // Warm tungsten indoor lamp cast (too yellow/orange, starved blue)
+                    r = clamp(r * 1.07, 0, 1);
+                    gr = clamp(gr * 0.96, 0, 1);
+                    b = clamp(b * 0.72, 0, 1);
+
+                    // Soft diagonal overhead lamp glare sheen across top-right painting zone
+                    const gx = (x - w * 0.68) / (w * 0.34);
+                    const gy = (y - h * 0.34) / (h * 0.34);
+                    const glare = Math.exp(-(gx * gx + gy * gy) * 1.35) * 0.24;
+                    r = clamp(r + glare * (1 - r), 0, 1);
+                    gr = clamp(gr + glare * 0.94 * (1 - gr), 0, 1);
+                    b = clamp(b + glare * 0.78 * (1 - b), 0, 1);
+
+                    d[idx]     = Math.round(r * 255);
+                    d[idx + 1] = Math.round(gr * 255);
+                    d[idx + 2] = Math.round(b * 255);
+                }
+            }
+            g.putImageData(id, 0, 0);
+            return c;
+        }
+
+        /* =====================================================================
+           Studio Presets
+           ===================================================================== */
+        const PRESETS = {
+            tungsten:   { label: 'TUNGSTEN FIX',   temp: -42, tint: 6,   exposure: 8,  paperWhite: 45, glare: 38, shadows: 26, vibrance: 16 },
+            shade:      { label: 'BLUE WINDOW',    temp: 32,  tint: 4,   exposure: 6,  paperWhite: 32, glare: 15, shadows: 18, vibrance: 14 },
+            watercolor: { label: 'WATERCOLOR',     temp: -18, tint: 2,   exposure: 10, paperWhite: 68, glare: 12, shadows: 16, vibrance: 22 },
+            oilglare:   { label: 'OIL GLARE FIX',  temp: -12, tint: 0,   exposure: -4, paperWhite: 12, glare: 72, shadows: 44, vibrance: 20 },
+            charcoal:   { label: 'CHARCOAL / INK', temp: -24, tint: 0,   exposure: 12, paperWhite: 82, glare: 20, shadows: 58, vibrance: -35 }
+        };
+
+        /* =====================================================================
+           State
+           ===================================================================== */
+        const state = {
+            isDemo: true,
+            sourceName: 'watercolor-sketchbook',
+            fullSource: null,       // Full-resolution canvas or Image
+            fullW: 1200,
+            fullH: 960,
+            previewOrigCvs: null,   // Working preview original (max 1100px)
+            previewFixedCvs: null,  // Working preview corrected
+            previewOrigData: null,
+
+            // Correction parameters
+            presetKey: 'tungsten',
+            temp: -42,
+            tint: 6,
+            exposure: 8,
+            paperWhite: 45,
+            glare: 38,
+            shadows: 26,
+            vibrance: 16,
+
+            // Interactive stage state
+            pickerActive: true,
+            splitOn: true,
+            splitPos: 0.52,
+            peekOriginal: false,
+            pinNorm: { x: 0.055, y: 0.14 }, // Sampled white margin location on demo
+            sampledRawRgb: [223, 204, 159]
+        };
+
+        /* === DOM References === */
+        const stagePane = document.getElementById('stage-pane');
+        const pickerBtn = document.getElementById('picker-btn');
+        const splitBtn = document.getElementById('split-btn');
+        const peekBtn = document.getElementById('peek-btn');
+        const canvasStageInner = document.getElementById('canvas-stage-inner');
+        const photoWrapper = document.getElementById('photo-wrapper');
+        const photoCanvas = document.getElementById('photo-canvas');
+        const pctx = photoCanvas.getContext('2d');
+        const leftBadge = document.getElementById('left-badge');
+        const rightBadge = document.getElementById('right-badge');
+        const wbPin = document.getElementById('wb-pin');
+        const splitLine = document.getElementById('split-line');
+        const dropOverlay = document.getElementById('drop-overlay');
+        const footerMeta = document.getElementById('footer-meta');
+
+        const wbBeforeSwatch = document.getElementById('wb-before-swatch');
+        const wbBeforeVal = document.getElementById('wb-before-val');
+        const wbAfterSwatch = document.getElementById('wb-after-swatch');
+        const wbAfterVal = document.getElementById('wb-after-val');
+        const gainREl = document.getElementById('gain-r');
+        const gainGEl = document.getElementById('gain-g');
+        const gainBEl = document.getElementById('gain-b');
+
+        const srcDimTag = document.getElementById('src-dim-tag');
+        const fileInput = document.getElementById('file-input');
+        const presetTag = document.getElementById('preset-tag');
+
+        const tempSlider = document.getElementById('temp-slider');
+        const tempVal = document.getElementById('temp-val');
+        const tintSlider = document.getElementById('tint-slider');
+        const tintVal = document.getElementById('tint-val');
+        const expSlider = document.getElementById('exp-slider');
+        const expVal = document.getElementById('exp-val');
+        const paperSlider = document.getElementById('paper-slider');
+        const paperVal = document.getElementById('paper-val');
+        const glareSlider = document.getElementById('glare-slider');
+        const glareVal = document.getElementById('glare-val');
+        const shadowSlider = document.getElementById('shadow-slider');
+        const shadowVal = document.getElementById('shadow-val');
+        const vibSlider = document.getElementById('vib-slider');
+        const vibVal = document.getElementById('vib-val');
+        const exportDimTag = document.getElementById('export-dim-tag');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2100);
+        }
+
+        /* =====================================================================
+           Source Setup & Fast Real-Time Preview Processing
+           ===================================================================== */
+        function setSourceArtwork(imgOrCanvas, w, h, nameSlug, isDemo) {
+            state.fullSource = imgOrCanvas;
+            state.fullW = w;
+            state.fullH = h;
+            state.sourceName = nameSlug || 'artwork';
+            state.isDemo = isDemo;
+
+            const maxPreview = 1100;
+            const scale = Math.min(1, maxPreview / Math.max(w, h));
+            const pw = Math.max(16, Math.round(w * scale));
+            const ph = Math.max(16, Math.round(h * scale));
+
+            const origCvs = document.createElement('canvas');
+            origCvs.width = pw; origCvs.height = ph;
+            const octx = origCvs.getContext('2d', { willReadFrequently: true });
+            octx.drawImage(imgOrCanvas, 0, 0, pw, ph);
+
+            state.previewOrigCvs = origCvs;
+            state.previewOrigData = octx.getImageData(0, 0, pw, ph);
+            state.previewFixedCvs = document.createElement('canvas');
+            state.previewFixedCvs.width = pw;
+            state.previewFixedCvs.height = ph;
+
+            recomputePreview();
+        }
+
+        function recomputePreview() {
+            if (!state.previewOrigData || !state.previewFixedCvs) return;
+            const fctx = state.previewFixedCvs.getContext('2d');
+            const outId = fctx.createImageData(state.previewOrigData.width, state.previewOrigData.height);
+            processArtworkPixels(state.previewOrigData.data, outId.data, state);
+            fctx.putImageData(outId, 0, 0);
+            updateTelemetryAndInspector();
+            drawStage();
+        }
+
+        let rafPending = false;
+        function schedulePreviewUpdate() {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                recomputePreview();
+            });
+        }
+
+        /* =====================================================================
+           Sample 5x5 Patch from Original Preview for 1-Click White Balance
+           ===================================================================== */
+        function sampleOriginalAtNorm(nx, ny) {
+            if (!state.previewOrigData) return [220, 220, 220];
+            const w = state.previewOrigData.width;
+            const h = state.previewOrigData.height;
+            const d = state.previewOrigData.data;
+            const cx = clamp(Math.round(nx * (w - 1)), 0, w - 1);
+            const cy = clamp(Math.round(ny * (h - 1)), 0, h - 1);
+
+            let sr = 0, sg = 0, sb = 0, cnt = 0;
+            for (let dy = -2; dy <= 2; dy++) {
+                const y = clamp(cy + dy, 0, h - 1);
+                for (let dx = -2; dx <= 2; dx++) {
+                    const x = clamp(cx + dx, 0, w - 1);
+                    const p = (y * w + x) * 4;
+                    sr += d[p]; sg += d[p + 1]; sb += d[p + 2];
+                    cnt++;
+                }
+            }
+            return [Math.round(sr / cnt), Math.round(sg / cnt), Math.round(sb / cnt)];
+        }
+
+        function sampleCorrectedAtNorm(nx, ny) {
+            if (!state.previewFixedCvs) return [245, 245, 245];
+            const w = state.previewFixedCvs.width;
+            const h = state.previewFixedCvs.height;
+            const cx = clamp(Math.round(nx * (w - 1)), 0, w - 1);
+            const cy = clamp(Math.round(ny * (h - 1)), 0, h - 1);
+            const d = state.previewFixedCvs.getContext('2d', { willReadFrequently: true }).getImageData(cx, cy, 1, 1).data;
+            return [d[0], d[1], d[2]];
+        }
+
+        function applyWhiteBalancePick(nx, ny) {
+            const rawRgb = sampleOriginalAtNorm(nx, ny);
+            const { temp, tint } = solveTempTintFromSample(rawRgb[0], rawRgb[1], rawRgb[2]);
+            state.temp = temp;
+            state.tint = tint;
+            state.pinNorm = { x: nx, y: ny };
+            state.sampledRawRgb = rawRgb;
+            state.presetKey = '';
+            recomputePreview();
+            showToast(`Neutralized cast from ${rgbToHex(...rawRgb)} (Temp ${temp > 0 ? '+' : ''}${temp}, Tint ${tint > 0 ? '+' : ''}${tint})`);
+        }
+
+        /* Auto White Balance: averages brightest low-chroma paper/highlight percentile */
+        function runAutoWhiteBalance() {
+            if (!state.previewOrigData) return;
+            const d = state.previewOrigData.data;
+            const total = state.previewOrigData.width * state.previewOrigData.height;
+            const step = Math.max(1, Math.floor(total / 8000));
+            const candidates = [];
+
+            for (let i = 0; i < total; i += step) {
+                const p = i * 4;
+                const r = d[p], g = d[p + 1], b = d[p + 2];
+                const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                // Exclude clipped pure 255 spikes and deeply saturated paint
+                if (lum > 110 && maxC < 252 && (maxC - minC) < 95) {
+                    candidates.push({ lum, r, g, b });
+                }
+            }
+            if (!candidates.length) { showToast('Could not detect bright paper area — click manually with Eyedropper'); return; }
+            candidates.sort((a, b) => b.lum - a.lum);
+            const topN = Math.max(10, Math.floor(candidates.length * 0.08));
+            let sr = 0, sg = 0, sb = 0;
+            for (let i = 0; i < topN; i++) {
+                sr += candidates[i].r; sg += candidates[i].g; sb += candidates[i].b;
+            }
+            const avg = [Math.round(sr / topN), Math.round(sg / topN), Math.round(sb / topN)];
+            const { temp, tint } = solveTempTintFromSample(avg[0], avg[1], avg[2]);
+            state.temp = temp;
+            state.tint = tint;
+            state.sampledRawRgb = avg;
+            state.pinNorm = null;
+            state.presetKey = '';
+            // Also give gentle paper & shadow boost if currently zero
+            if (state.paperWhite === 0 && avg[0] < 238) state.paperWhite = 32;
+            if (state.shadows === 0) state.shadows = 18;
+            recomputePreview();
+            showToast(`Auto White Balance applied (Temp ${temp > 0 ? '+' : ''}${temp}, Tint ${tint > 0 ? '+' : ''}${tint})`);
+        }
+
+        /* =====================================================================
+           Stage Canvas Renderer & Telemetry Sync
+           ===================================================================== */
+        function drawStage() {
+            if (!state.previewOrigCvs || !state.previewFixedCvs) return;
+            const innerRect = canvasStageInner.getBoundingClientRect();
+            const availW = Math.max(180, Math.floor(innerRect.width));
+            const availH = Math.max(140, Math.floor(innerRect.height));
+            const aspect = state.fullW / state.fullH;
+
+            let dispW, dispH;
+            if (availW / availH > aspect) {
+                dispH = availH;
+                dispW = Math.floor(availH * aspect);
+            } else {
+                dispW = availW;
+                dispH = Math.floor(availW / aspect);
+            }
+
+            photoWrapper.style.width = dispW + 'px';
+            photoWrapper.style.height = dispH + 'px';
+            photoWrapper.classList.toggle('is-picker', state.pickerActive && !state.peekOriginal);
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            photoCanvas.width = Math.max(2, Math.round(dispW * dpr));
+            photoCanvas.height = Math.max(2, Math.round(dispH * dpr));
+            pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            pctx.clearRect(0, 0, dispW, dispH);
+
+            if (state.peekOriginal) {
+                pctx.drawImage(state.previewOrigCvs, 0, 0, dispW, dispH);
+                leftBadge.textContent = 'ORIGINAL PHOTO (PEEK)';
+                rightBadge.hidden = true;
+                splitLine.hidden = true;
+                wbPin.hidden = true;
+                return;
+            }
+
+            if (state.splitOn) {
+                const splitX = Math.round(dispW * state.splitPos);
+                // Left side: Corrected True Color
+                pctx.save();
+                pctx.beginPath();
+                pctx.rect(0, 0, splitX, dispH);
+                pctx.clip();
+                pctx.drawImage(state.previewFixedCvs, 0, 0, dispW, dispH);
+                pctx.restore();
+
+                // Right side: Original Raw Photo
+                pctx.save();
+                pctx.beginPath();
+                pctx.rect(splitX, 0, dispW - splitX, dispH);
+                pctx.clip();
+                pctx.drawImage(state.previewOrigCvs, 0, 0, dispW, dispH);
+                pctx.restore();
+
+                leftBadge.textContent = 'CORRECTED TRUE COLOR';
+                rightBadge.hidden = false;
+                splitLine.hidden = false;
+                splitLine.style.left = (splitX - 1) + 'px';
+            } else {
+                pctx.drawImage(state.previewFixedCvs, 0, 0, dispW, dispH);
+                leftBadge.textContent = 'CORRECTED TRUE COLOR';
+                rightBadge.hidden = true;
+                splitLine.hidden = true;
+            }
+
+            if (state.pinNorm && state.pickerActive) {
+                wbPin.hidden = false;
+                wbPin.style.left = (state.pinNorm.x * 100).toFixed(2) + '%';
+                wbPin.style.top = (state.pinNorm.y * 100).toFixed(2) + '%';
+            } else {
+                wbPin.hidden = true;
+            }
+        }
+
+        function updateTelemetryAndInspector() {
+            pickerBtn.textContent = state.pickerActive ? 'WB EYEDROPPER: ON' : 'WB EYEDROPPER: OFF';
+            pickerBtn.classList.toggle('is-active', state.pickerActive);
+            pickerBtn.setAttribute('aria-pressed', String(state.pickerActive));
+
+            splitBtn.textContent = state.splitOn ? 'SPLIT: ON' : 'SPLIT: OFF';
+            splitBtn.classList.toggle('is-active', state.splitOn);
+            splitBtn.setAttribute('aria-pressed', String(state.splitOn));
+
+            const gains = computeWbGains(state.temp, state.tint);
+            gainREl.textContent = gains.r.toFixed(2) + '×';
+            gainGEl.textContent = gains.g.toFixed(2) + '×';
+            gainBEl.textContent = gains.b.toFixed(2) + '×';
+
+            const rawRgb = state.pinNorm ? sampleOriginalAtNorm(state.pinNorm.x, state.pinNorm.y) : state.sampledRawRgb;
+            const rawHex = rgbToHex(rawRgb[0], rawRgb[1], rawRgb[2]);
+            wbBeforeSwatch.style.backgroundColor = rawHex;
+            wbBeforeVal.textContent = rawHex;
+
+            let fixedRgb;
+            if (state.pinNorm) {
+                fixedRgb = sampleCorrectedAtNorm(state.pinNorm.x, state.pinNorm.y);
+            } else {
+                const tmpSrc = new Uint8ClampedArray([rawRgb[0], rawRgb[1], rawRgb[2], 255]);
+                const tmpDst = new Uint8ClampedArray(4);
+                processArtworkPixels(tmpSrc, tmpDst, state);
+                fixedRgb = [tmpDst[0], tmpDst[1], tmpDst[2]];
+            }
+            const fixedHex = rgbToHex(fixedRgb[0], fixedRgb[1], fixedRgb[2]);
+            wbAfterSwatch.style.backgroundColor = fixedHex;
+            wbAfterVal.textContent = fixedHex;
+
+            // Sidebar sync
+            srcDimTag.textContent = `${state.fullW} × ${state.fullH} px`;
+            exportDimTag.textContent = `${state.fullW} × ${state.fullH} px`;
+            presetTag.textContent = state.presetKey && PRESETS[state.presetKey] ? PRESETS[state.presetKey].label : 'CUSTOM';
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('is-active', b.dataset.preset === state.presetKey));
+
+            const fmtSign = v => (v > 0 ? '+' : '') + v;
+            tempSlider.value = state.temp; tempVal.textContent = fmtSign(state.temp);
+            tintSlider.value = state.tint; tintVal.textContent = fmtSign(state.tint);
+            expSlider.value = state.exposure; expVal.textContent = fmtSign(state.exposure);
+            paperSlider.value = state.paperWhite; paperVal.textContent = state.paperWhite + '%';
+            glareSlider.value = state.glare; glareVal.textContent = state.glare + '%';
+            shadowSlider.value = state.shadows; shadowVal.textContent = fmtSign(state.shadows);
+            vibSlider.value = state.vibrance; vibVal.textContent = fmtSign(state.vibrance);
+
+            footerMeta.innerHTML = `<strong>${state.isDemo ? 'Demo Watercolor Photo' : state.sourceName}</strong> · ${state.fullW} × ${state.fullH} px · Full-Res Local Export`;
+        }
+
+        /* =====================================================================
+           Upload / Drop / Paste Photo Handler
+           ===================================================================== */
+        function loadUploadedPhoto(file) {
+            if (!file) return;
+            const isImg = (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name || '');
+            if (!isImg) { showToast('Please select a JPG, PNG, or WebP photo'); return; }
+
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                const slug = safeSlug((file.name || 'painting-photo').replace(/\.[^.]+$/, ''));
+                // Reset adjustments cleanly on fresh upload so artist starts from neutral truth
+                state.temp = 0; state.tint = 0; state.exposure = 0;
+                state.paperWhite = 0; state.glare = 0; state.shadows = 0; state.vibrance = 0;
+                state.presetKey = '';
+                state.pinNorm = null;
+                state.pickerActive = true;
+                setSourceArtwork(img, img.naturalWidth, img.naturalHeight, slug, false);
+                showToast('Photo loaded — click white paper with Eyedropper or tap Auto White Balance');
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); showToast('Could not decode image file'); };
+            img.src = url;
+        }
+
+        /* =====================================================================
+           Full-Resolution Export (Re-Processes Original Pixels, Zero Downscale)
+           ===================================================================== */
+        function renderFullResCorrectedCanvas() {
+            const w = state.fullW, h = state.fullH;
+            const cvs = document.createElement('canvas');
+            cvs.width = w; cvs.height = h;
+            const ctx = cvs.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(state.fullSource, 0, 0, w, h);
+            const id = ctx.getImageData(0, 0, w, h);
+            const out = ctx.createImageData(w, h);
+            processArtworkPixels(id.data, out.data, state);
+            ctx.putImageData(out, 0, 0);
+            return cvs;
+        }
+
+        function exportFullImage(mime, ext, quality) {
+            if (!state.fullSource) return;
+            showToast(`Rendering full-resolution ${state.fullW}×${state.fullH} ${ext.toUpperCase()}...`);
+            setTimeout(() => {
+                const cvs = renderFullResCorrectedCanvas();
+                cvs.toBlob(blob => {
+                    if (!blob) { showToast('Export failed'); return; }
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${state.sourceName}-truecolor.${ext}`;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1200);
+                    showToast(`Saved ${ext.toUpperCase()} (${cvs.width}×${cvs.height})`);
+                }, mime, quality);
+            }, 25);
+        }
+
+        function exportBeforeAfterCard() {
+            if (!state.previewOrigCvs || !state.previewFixedCvs) return;
+            const pw = state.previewFixedCvs.width;
+            const ph = state.previewFixedCvs.height;
+            const pad = 36, gap = 20, headH = 74, footH = 44;
+            const W = pad * 2 + pw * 2 + gap;
+            const H = headH + ph + footH + pad;
+
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+
+            ctx.fillStyle = '#FAECF6';
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#1D1D1F';
+            ctx.fillRect(0, 0, W, headH);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 22px Inter, -apple-system, sans-serif';
+            ctx.fillText('ARTWORK PHOTO COLOR FIX — BEFORE & AFTER', pad, 46);
+
+            ctx.drawImage(state.previewOrigCvs, pad, headH + 20);
+            ctx.drawImage(state.previewFixedCvs, pad + pw + gap, headH + 20);
+
+            // Corner labels
+            [
+                { x: pad + 14, label: 'ORIGINAL PHOTO' },
+                { x: pad + pw + gap + 14, label: 'CORRECTED TRUE COLOR' }
+            ].forEach(b => {
+                ctx.fillStyle = 'rgba(29,29,31,0.85)';
+                ctx.fillRect(b.x, headH + 34, 210, 30);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '600 13px Inter, -apple-system, sans-serif';
+                ctx.fillText(b.label, b.x + 12, headH + 54);
+            });
+
+            ctx.fillStyle = '#52525B';
+            ctx.font = '500 13px Inter, -apple-system, sans-serif';
+            ctx.fillText(`Temp ${state.temp > 0 ? '+' : ''}${state.temp} · Tint ${state.tint > 0 ? '+' : ''}${state.tint} · Paper White ${state.paperWhite}% · Oil Glare ${state.glare}% · ColorWheel.app`, pad, H - 16);
+
+            cvs.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${state.sourceName}-before-after.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded Before/After comparison PNG');
+            }, 'image/png');
+        }
+
+        /* =====================================================================
+           Interactive Split Curtain & Eyedropper Pointer Logic
+           ===================================================================== */
+        let draggingSplit = false;
+
+        splitLine.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            draggingSplit = true;
+            splitLine.setPointerCapture(e.pointerId);
+        });
+        splitLine.addEventListener('pointermove', (e) => {
+            if (!draggingSplit) return;
+            const rect = photoWrapper.getBoundingClientRect();
+            state.splitPos = clamp((e.clientX - rect.left) / rect.width, 0.04, 0.96);
+            drawStage();
+        });
+        function stopSplit(e) {
+            if (!draggingSplit) return;
+            draggingSplit = false;
+            try { splitLine.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        splitLine.addEventListener('pointerup', stopSplit);
+        splitLine.addEventListener('pointercancel', stopSplit);
+
+        photoWrapper.addEventListener('click', (e) => {
+            if (!state.pickerActive || draggingSplit || e.target.closest('.split-line')) return;
+            const rect = photoWrapper.getBoundingClientRect();
+            const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+            const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+            applyWhiteBalancePick(nx, ny);
+        });
+
+        /* =====================================================================
+           Event Listeners
+           ===================================================================== */
+        pickerBtn.addEventListener('click', () => {
+            state.pickerActive = !state.pickerActive;
+            updateTelemetryAndInspector();
+            drawStage();
+        });
+
+        document.getElementById('auto-wb-btn').addEventListener('click', runAutoWhiteBalance);
+
+        splitBtn.addEventListener('click', () => {
+            state.splitOn = !state.splitOn;
+            updateTelemetryAndInspector();
+            drawStage();
+        });
+
+        peekBtn.addEventListener('pointerdown', () => { state.peekOriginal = true; drawStage(); });
+        window.addEventListener('pointerup', () => { if (state.peekOriginal) { state.peekOriginal = false; drawStage(); } });
+
+        document.getElementById('reset-all-btn').addEventListener('click', () => {
+            state.temp = 0; state.tint = 0; state.exposure = 0;
+            state.paperWhite = 0; state.glare = 0; state.shadows = 0; state.vibrance = 0;
+            state.presetKey = '';
+            state.pinNorm = null;
+            recomputePreview();
+            showToast('Reset all color adjustments');
+        });
+
+        document.getElementById('reset-wb-btn').addEventListener('click', () => {
+            state.temp = 0; state.tint = 0; state.pinNorm = null; state.presetKey = '';
+            recomputePreview();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadUploadedPhoto(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        document.getElementById('demo-btn').addEventListener('click', () => {
+            loadDemoWatercolor();
+            showToast('Loaded demo tungsten-lit watercolor photo');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pr = PRESETS[btn.dataset.preset];
+                if (!pr) return;
+                state.presetKey = btn.dataset.preset;
+                state.temp = pr.temp;
+                state.tint = pr.tint;
+                state.exposure = pr.exposure;
+                state.paperWhite = pr.paperWhite;
+                state.glare = pr.glare;
+                state.shadows = pr.shadows;
+                state.vibrance = pr.vibrance;
+                recomputePreview();
+                showToast(`Applied ${pr.label} preset`);
+            });
+        });
+
+        function bindSlider(el, key) {
+            el.addEventListener('input', () => {
+                state[key] = parseInt(el.value, 10);
+                state.presetKey = '';
+                schedulePreviewUpdate();
+            });
+        }
+        bindSlider(tempSlider, 'temp');
+        bindSlider(tintSlider, 'tint');
+        bindSlider(expSlider, 'exposure');
+        bindSlider(paperSlider, 'paperWhite');
+        bindSlider(glareSlider, 'glare');
+        bindSlider(shadowSlider, 'shadows');
+        bindSlider(vibSlider, 'vibrance');
+
+        // Export handlers
+        document.getElementById('exp-jpg-btn').addEventListener('click', () => exportFullImage('image/jpeg', 'jpg', 0.95));
+        document.getElementById('exp-png-btn').addEventListener('click', () => exportFullImage('image/png', 'png', 1));
+        document.getElementById('exp-webp-btn').addEventListener('click', () => exportFullImage('image/webp', 'webp', 0.93));
+        document.getElementById('exp-ba-btn').addEventListener('click', exportBeforeAfterCard);
+
+        document.getElementById('copy-png-btn').addEventListener('click', () => {
+            if (!state.fullSource) return;
+            const cvs = renderFullResCorrectedCanvas();
+            cvs.toBlob(async blob => {
+                if (!blob) { showToast('Copy failed'); return; }
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast(`Copied ${cvs.width}×${cvs.height} PNG to clipboard`);
+                    } else {
+                        showToast('Clipboard PNG copy unavailable — use Download PNG');
+                    }
+                } catch (err) {
+                    showToast('Clipboard blocked — use Download PNG');
+                }
+            }, 'image/png');
+        });
+
+        // Drag & Drop + Paste Photo
+        stagePane.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.hidden = false; });
+        stagePane.addEventListener('dragleave', (e) => { if (!stagePane.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stagePane.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.hidden = true;
+            const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f) loadUploadedPhoto(f);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const f = items[i].getAsFile();
+                    if (f) { e.preventDefault(); loadUploadedPhoto(f); return; }
+                }
+            }
+        });
+
+        // Hold Space to Peek Original Raw Photo
+        window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.code === 'Space' && !e.repeat) {
+                e.preventDefault();
+                state.peekOriginal = true;
+                drawStage();
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space' && state.peekOriginal) {
+                state.peekOriginal = false;
+                drawStage();
+            }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => drawStage()).observe(canvasStageInner);
+        }
+        window.addEventListener('resize', drawStage);
+
+        function loadDemoWatercolor() {
+            const demoCvs = createDemoBadPhotoCanvas();
+            const pr = PRESETS.tungsten;
+            state.presetKey = 'tungsten';
+            state.temp = pr.temp;
+            state.tint = pr.tint;
+            state.exposure = pr.exposure;
+            state.paperWhite = pr.paperWhite;
+            state.glare = pr.glare;
+            state.shadows = pr.shadows;
+            state.vibrance = pr.vibrance;
+            state.splitOn = true;
+            state.splitPos = 0.52;
+            state.pinNorm = { x: 0.055, y: 0.14 };
+            setSourceArtwork(demoCvs, demoCvs.width, demoCvs.height, 'watercolor-sketchbook', true);
+        }
+
+        loadDemoWatercolor();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Photo &amp; HEX to Wall Paint Matcher – RAL, Sherwin-Williams, Benjamin Moore &amp; Farrow &amp; Ball</title>
+    <meta name="description" content="Match any HEX color or click a pixel on an inspiration room photo to find the closest real-world wall paint across RAL Classic, Sherwin-Williams, Benjamin Moore, and Farrow &amp; Ball equivalents using CIEDE2000 math. Check LRV, hidden undertones, and preview Daylight vs. Evening room lighting 100% locally in your browser.">
+    <link rel="canonical" href="https://colorwheel.app/tools/wall-paint-color-matcher/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/wall-paint-color-matcher/">
+    <meta property="og:title" content="Photo &amp; HEX to Wall Paint &amp; RAL Color Matcher">
+    <meta property="og:description" content="Find closest RAL Classic, Sherwin-Williams, Benjamin Moore, and Farrow &amp; Ball paint matches from any HEX or photo. Includes LRV, undertone warnings, and live Daylight vs. Evening room mockup.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free HEX &amp; Photo to Real Wall Paint &amp; RAL Matcher">
+    <meta name="twitter:description" content="Perceptual Delta-E 2000 matcher for RAL, Sherwin-Williams, Benjamin Moore &amp; Farrow &amp; Ball with LRV calculator, undertone alerts, and room lighting preview.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Photo & HEX to Wall Paint & RAL Color Matcher",
+          "url": "https://colorwheel.app/tools/wall-paint-color-matcher/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based paint color matcher that converts any HEX code or clicked photo pixel into the closest perceptual matches across RAL Classic, Sherwin-Williams, Benjamin Moore, and Farrow & Ball palettes using CIEDE2000 Delta-E math. Displays Light Reflectance Value (LRV), hidden warm/cool undertone diagnostics, live Daylight vs. Warm Evening room mockup visualization, and downloadable PNG paint spec cards."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Wall Paint & RAL Color Matcher",
+              "item": "https://colorwheel.app/tools/wall-paint-color-matcher/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I match a paint color from a room photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Switch to the PHOTO EYEDROPPER tab, upload or paste your inspiration photo, and click on a well-lit area of the painted wall (avoiding deep corner shadows or direct window glare). The tool averages a clean 5x5 pixel patch and ranks the closest RAL, Sherwin-Williams, Benjamin Moore, and Farrow & Ball matches by perceptual CIEDE2000 accuracy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does LRV (Light Reflectance Value) mean for wall paint?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "LRV measures how much visible light a painted surface reflects on a 0% (pure black) to 100% (pure white) scale. Colors above 75 LRV keep dim rooms feeling bright and spacious, 50–74 LRV paints act as balanced neutrals, 25–49 LRV paints bring rich midtone color, and paints under 25 LRV create dramatic dark accent walls."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does a gray wall paint sometimes look purple or green on my wall?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nearly all neutral grays and whites carry subtle red-violet, blue, or green-yellow undertones that become much stronger across four full walls—especially under cool north-facing daylight or warm 2700K evening bulbs. Check the Undertone Diagnostic and toggle Day vs. Night Split to preview how lighting shifts your match before buying paint."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my room photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. Photo pixel sampling, CIEDE2000 color matching, LRV calculation, and room preview rendering run 100% locally inside your browser with zero uploads."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-border: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 20px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Safari-Safe Visually-Hidden File Input */
+        .sr-file-input {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        /* Shared ColorWheel.app Controls (Generous Padding, Zero Overflow) */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 14px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            max-width: 100%;
+            white-space: normal;
+            flex-shrink: 0;
+        }
+
+        .tool-button:hover {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+        }
+
+        .tool-button.is-active:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .tool-button.primary:hover {
+            background-color: #323236;
+        }
+
+        .tool-button.sm {
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button:focus-visible,
+        .tool-text-field:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 9px 12px;
+            font-weight: 600;
+            font-size: 12.5px;
+            line-height: 1.25;
+            width: 100%;
+            min-width: 0;
+            text-align: left;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field::placeholder {
+            color: #8E8E93;
+            font-weight: 400;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left: Live Room Mockup, Photo Eyedropper & Paint Catalog Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .stage-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stage-right-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Tab 1 & 2 Visual Canvas Stage */
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .canvas-stage-inner {
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .visual-frame {
+            position: relative;
+            box-shadow: 0 12px 36px rgba(29, 29, 31, 0.14);
+            background-color: #FFFFFF;
+            flex-shrink: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .visual-frame.is-picker {
+            cursor: crosshair;
+        }
+
+        #room-canvas,
+        #photo-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .stage-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .stage-badge.right {
+            left: auto;
+            right: 10px;
+        }
+
+        /* Sampled Photo Crosshair Pin */
+        .sample-pin {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1.5px #1D1D1F, inset 0 0 0 1.5px #1D1D1F;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        /* Selected Paint Telemetry Strip Below Room/Photo */
+        .telemetry-strip {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 780px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tele-pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .split-swatch-box {
+            width: 44px;
+            height: 36px;
+            display: flex;
+            border: 1px solid rgba(29, 29, 31, 0.22);
+            flex-shrink: 0;
+        }
+
+        .split-swatch-box span {
+            flex: 1 1 0%;
+            height: 100%;
+        }
+
+        .tele-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .tele-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        .tele-sub {
+            font-size: 11px;
+            color: var(--color-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            line-height: 1.25;
+        }
+
+        .tele-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tele-pill {
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        .tele-pill.good { background-color: #DCFCE7; color: #166534; }
+        .tele-pill.warn { background-color: #FEF3C7; color: #92400E; }
+
+        /* Tab 3: Browse Full Paint Catalog */
+        .stage-scroll {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .catalog-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .catalog-search {
+            flex: 1 1 220px;
+            max-width: 340px;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 8px;
+        }
+
+        .cat-card {
+            all: unset;
+            box-sizing: border-box;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.12s;
+            min-width: 0;
+        }
+
+        .cat-card:hover {
+            border-color: var(--color-text);
+        }
+
+        .cat-card.is-selected {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .cat-swatch {
+            height: 62px;
+            width: 100%;
+            border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+        }
+
+        .cat-body {
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cat-brand-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .cat-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cat-hex {
+            font-size: 10.5px;
+            color: var(--color-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.85);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .drop-overlay span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: #D4D4D8;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right: Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 400px;
+            min-width: 320px;
+            max-width: 430px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-border);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .hex-input-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .color-swatch-input {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 36px;
+            border: 1px solid var(--color-border);
+            padding: 0;
+            background: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .color-swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-swatch-input::-webkit-color-swatch { border: none; }
+
+        /* Ranked Paint Match List */
+        .match-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .match-card {
+            all: unset;
+            box-sizing: border-box;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-left: 4px solid transparent;
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: border-color 0.12s, background-color 0.12s;
+            width: 100%;
+        }
+
+        .match-card:hover {
+            border-color: rgba(29, 29, 31, 0.35);
+        }
+
+        .match-card.is-selected {
+            border-color: var(--color-text);
+            border-left-color: var(--color-text);
+            box-shadow: 0 4px 14px rgba(29, 29, 31, 0.08);
+        }
+
+        .match-chip {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(29, 29, 31, 0.18);
+            flex-shrink: 0;
+            display: flex;
+        }
+
+        .match-chip span {
+            flex: 1 1 0%;
+            height: 100%;
+        }
+
+        .match-info {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .match-top-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .brand-tag {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            flex-shrink: 0;
+        }
+
+        .match-name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--color-text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .match-sub {
+            font-size: 10.5px;
+            color: var(--color-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        .match-score {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .match-pct {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .match-de {
+            font-size: 10px;
+            color: var(--color-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        /* Undertone & LRV Diagnostic Card */
+        .diag-card {
+            background-color: var(--color-surface);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .diag-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+        }
+
+        .diag-row strong {
+            color: var(--color-text);
+        }
+
+        .lrv-bar-track {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, #18181B, #71717A, #F4F4F5);
+            position: relative;
+        }
+
+        .lrv-pin {
+            position: absolute;
+            top: -3px;
+            width: 4px;
+            height: 14px;
+            background-color: #C82E6B;
+            transform: translateX(-50%);
+        }
+
+        .undertone-note {
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: var(--color-muted);
+            padding-top: 6px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .undertone-note strong {
+            color: var(--color-text);
+        }
+
+        /* Flex-wrap Export Group — Zero Button Text Overflow */
+        .export-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .export-grid .tool-button {
+            flex: 1 0 auto;
+        }
+
+        .export-grid .tool-button.primary {
+            flex: 1 1 100%;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181b;
+            color: #f4f4f5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272a;
+        }
+
+        .seo-container {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #ffffff;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #ffffff;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272a;
+            padding: 2px 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .seo-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3f3f46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 430px;
+                padding: 14px;
+            }
+            .canvas-stage-inner {
+                min-height: 300px;
+            }
+            .stage-scroll {
+                overflow: visible;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-border);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Photo & HEX to Real Wall Paint & RAL Matcher -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left: Live Room Mockup, Photo Eyedropper & Paint Catalog Stage -->
+            <section id="stage-pane" class="stage-pane" aria-label="Wall Paint Visualization and Photo Sampler">
+                <div class="stage-topbar">
+                    <div class="stage-tabs" role="tablist" aria-label="Paint Matcher Views">
+                        <button class="tool-button tab-btn is-active" data-tab="room" role="tab" aria-selected="true" type="button">ROOM MOCKUP</button>
+                        <button class="tool-button tab-btn" data-tab="photo" role="tab" aria-selected="false" type="button">PHOTO EYEDROPPER</button>
+                        <button class="tool-button tab-btn" data-tab="catalog" role="tab" aria-selected="false" type="button">CATALOG (<span id="cat-total-cnt">104</span>)</button>
+                    </div>
+                    <div class="stage-right-tools" id="room-toolbar">
+                        <button class="tool-button sm light-btn is-active" data-light="split" type="button">DAY vs NIGHT</button>
+                        <button class="tool-button sm light-btn" data-light="day" type="button">DAYLIGHT</button>
+                        <button class="tool-button sm light-btn" data-light="evening" type="button">2700K LAMP</button>
+                        <button class="tool-button sm light-btn" data-light="north" type="button">COOL NORTH</button>
+                    </div>
+                </div>
+
+                <!-- Tab 1: Live Architectural Room Mockup -->
+                <div id="view-room" class="stage-canvas-area">
+                    <div id="room-stage-inner" class="canvas-stage-inner">
+                        <div id="room-frame" class="visual-frame">
+                            <canvas id="room-canvas" aria-label="Interactive architectural wall paint mockup"></canvas>
+                            <span id="room-badge-left" class="stage-badge">DAYLIGHT (5500K)</span>
+                            <span id="room-badge-right" class="stage-badge right">WARM LAMP (2700K)</span>
+                        </div>
+                    </div>
+                    <div id="room-telemetry" class="telemetry-strip"></div>
+                </div>
+
+                <!-- Tab 2: Photo Pixel Eyedropper -->
+                <div id="view-photo" class="stage-canvas-area" hidden>
+                    <div id="photo-stage-inner" class="canvas-stage-inner">
+                        <div id="photo-frame" class="visual-frame is-picker">
+                            <canvas id="photo-canvas" aria-label="Click any wall or surface to match paint color"></canvas>
+                            <span class="stage-badge">CLICK ANY WALL TO SAMPLE PAINT</span>
+                            <div id="sample-pin" class="sample-pin" hidden></div>
+                        </div>
+                    </div>
+                    <div id="photo-telemetry" class="telemetry-strip"></div>
+                </div>
+
+                <!-- Tab 3: Searchable Paint Catalog -->
+                <div id="view-catalog" class="stage-scroll" hidden>
+                    <div class="catalog-toolbar">
+                        <input type="search" id="cat-search-input" class="tool-text-field catalog-search" placeholder="Search code or name (e.g. RAL 7016, Alabaster, Hague Blue)..." autocomplete="off" aria-label="Search wall paints">
+                        <button class="tool-button sm cat-brand-btn is-active" data-cb="all" type="button">ALL</button>
+                        <button class="tool-button sm cat-brand-btn" data-cb="RAL" type="button">RAL CLASSIC</button>
+                        <button class="tool-button sm cat-brand-btn" data-cb="SW" type="button">SHERWIN-WILLIAMS</button>
+                        <button class="tool-button sm cat-brand-btn" data-cb="BM" type="button">BENJAMIN MOORE</button>
+                        <button class="tool-button sm cat-brand-btn" data-cb="FB" type="button">FARROW &amp; BALL</button>
+                    </div>
+                    <div id="catalog-grid" class="catalog-grid"></div>
+                </div>
+
+                <div id="drop-overlay" class="drop-overlay" hidden>
+                    <span>Drop Any Room or Paint Inspiration Photo</span>
+                    <span class="sub">Click any painted surface to match RAL, Sherwin-Williams, Benjamin Moore &amp; Farrow &amp; Ball locally</span>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Drop / Paste</strong> any room photo or type a <strong>HEX</strong> · Matches ranked by perceptual <strong>CIEDE2000 (ΔE)</strong> · Always verify with a physical paint chip</span>
+                    <span id="footer-status"><strong>SW 6178 Clary Sage</strong> · LRV 41% · ΔE 1.2</span>
+                </div>
+            </section>
+
+            <!-- Right: Target Color, Brand Filter, Top 5 Matches, LRV/Undertone & Export -->
+            <aside class="inspector-pane" aria-label="Paint Matcher Controls and Results">
+
+                <!-- 1. Target HEX, Photo Upload & Brand Filter -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Target HEX or Photo Sample</span>
+                        <label for="file-input" class="tool-button sm primary">UPLOAD PHOTO</label>
+                        <input type="file" id="file-input" class="sr-file-input" accept="image/jpeg,image/png,image/webp,image/*">
+                    </div>
+                    <div class="hex-input-row">
+                        <input type="color" id="target-picker" class="color-swatch-input" value="#8B9682" aria-label="Target paint color picker">
+                        <input type="text" id="target-hex-in" class="tool-text-field" value="#8B9682" placeholder="#HEX" aria-label="Target HEX code">
+                        <button id="random-color-btn" class="tool-button sm" type="button">RANDOM</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Filter Paint Brand">
+                        <button class="tool-button sm brand-btn is-active" data-brand="all" type="button">ALL</button>
+                        <button class="tool-button sm brand-btn" data-brand="RAL" type="button">RAL</button>
+                        <button class="tool-button sm brand-btn" data-brand="SW" type="button">SHERWIN</button>
+                        <button class="tool-button sm brand-btn" data-brand="BM" type="button">BEN MOORE</button>
+                        <button class="tool-button sm brand-btn" data-brand="FB" type="button">FARROW</button>
+                    </div>
+                </div>
+
+                <!-- 2. Top 5 Closest Real-World Paint Matches -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Closest Paint Matches (CIEDE2000)</span>
+                        <strong id="match-filter-tag">ALL BRANDS</strong>
+                    </div>
+                    <div id="match-list" class="match-list" role="listbox" aria-label="Top matched paint colors"></div>
+                </div>
+
+                <!-- 3. LRV & Hidden Undertone Diagnostic -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>LRV &amp; Undertone Diagnostic</span>
+                        <strong id="diag-lrv-tag">LRV 41%</strong>
+                    </div>
+                    <div class="diag-card">
+                        <div class="diag-row">
+                            <span>Light Reflectance (0 Dark → 100 White)</span>
+                            <strong id="diag-lrv-band">Balanced Midtone</strong>
+                        </div>
+                        <div class="lrv-bar-track">
+                            <div id="lrv-pin" class="lrv-pin" style="left:41%;"></div>
+                        </div>
+                        <div id="undertone-note" class="undertone-note"></div>
+                    </div>
+
+                    <div class="btn-grid" style="margin-top:2px;" role="group" aria-label="Baseboard Trim Style">
+                        <button class="tool-button sm trim-btn is-active" data-trim="white" type="button">TRIM: WHITE</button>
+                        <button class="tool-button sm trim-btn" data-trim="cream" type="button">TRIM: CREAM</button>
+                        <button class="tool-button sm trim-btn" data-trim="drench" type="button">COLOR DRENCH</button>
+                    </div>
+                </div>
+
+                <!-- 4. Export Paint Spec Card & Copy -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Paint Schedule</span>
+                        <span>Local Only</span>
+                    </div>
+                    <div class="export-grid">
+                        <button id="exp-spec-btn" class="tool-button primary" type="button">DOWNLOAD PAINT SPEC CARD (PNG)</button>
+                        <button id="exp-room-btn" class="tool-button" type="button">ROOM PNG</button>
+                        <button id="copy-specs-btn" class="tool-button" type="button">COPY MATCH SPECS</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Photo &amp; HEX to Real Wall Paint &amp; RAL Color Matcher</h1>
+            <p>
+                Found the perfect moody sage, warm greige, or architectural charcoal in a design photo or brand palette and need its real-world paint code? Type any <strong>HEX code</strong> or upload an inspiration photo to click any surface—this matcher uses perceptual <strong>CIEDE2000 ($\Delta E_{00}$)</strong> color math to rank the closest equivalents across <strong>RAL Classic, Sherwin-Williams, Benjamin Moore, and Farrow &amp; Ball</strong>, flags hidden undertones before they surprise you on four walls, and previews the paint in <strong>Daylight vs. Warm 2700K Evening Lamp</strong> lighting—100% locally in your browser.
+            </p>
+
+            <h2>Understanding Paint LRV (Light Reflectance Value) &amp; Room Lighting</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>LRV Range</th>
+                            <th>Visual Feel on 4 Walls</th>
+                            <th>Best Rooms &amp; Architectural Uses</th>
+                            <th>Iconic Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>75 – 95%</code></td>
+                            <td>Crisp, airy, light-bouncing</td>
+                            <td>Trim, ceilings, low-light hallways, minimalist gallery walls</td>
+                            <td>BM Chantilly Lace, SW Pure White, RAL 9010</td>
+                        </tr>
+                        <tr>
+                            <td><code>55 – 74%</code></td>
+                            <td>Soft, inviting neutral</td>
+                            <td>Living rooms, open-plan kitchens, sunlit bedrooms</td>
+                            <td>SW Agreeable Gray, BM Revere Pewter, F&amp;B Skimming Stone</td>
+                        </tr>
+                        <tr>
+                            <td><code>25 – 54%</code></td>
+                            <td>Grounded, tailored midtone</td>
+                            <td>Dining rooms, cabinetry, offices, cozy lounges</td>
+                            <td>SW Evergreen Fog, BM October Mist, F&amp;B Pigeon</td>
+                        </tr>
+                        <tr>
+                            <td><code>3 – 24%</code></td>
+                            <td>Dramatic, cocooning accent</td>
+                            <td>Accent walls, libraries, front doors, architectural metal (RAL)</td>
+                            <td>BM Hale Navy, SW Iron Ore, RAL 7016 Anthracite</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Tips for Getting Accurate Paint Matches From Photos</h2>
+            <ul>
+                <li><strong>Sample Mid-Lit Wall Areas:</strong> When clicking a room photo in <strong>PHOTO EYEDROPPER</strong> mode, avoid dark ceiling corners and bright window glare—click an evenly lit patch of wall near eye level for the truest reading.</li>
+                <li><strong>Check Undertones Across Lighting:</strong> Cool north-facing rooms amplify blue and violet undertones, while warm evening 2700K lamps push neutrals yellower. Use the <strong>DAY vs NIGHT</strong> split toggle above to preview both moods side by side.</li>
+                <li><strong>Always Verify With a Physical Chip:</strong> Screens emit RGB light while real paint reflects pigment under your room's exact bulbs and sheen (matte, eggshell, satin). Use these closest digital matches to narrow down 2–3 physical sample pots before rolling a room.</li>
+            </ul>
+
+            <h2>Explore More Free Color &amp; Design Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/pigment-brand-converter/" class="link-button">Artist Pigment Brand Converter</a>
+                <a href="/tools/artwork-photo-color-fix/" class="link-button">Photo White Balance Fixer</a>
+                <a href="/tools/seasonal-color-analysis/" class="link-button">Seasonal Color Analysis</a>
+                <a href="/tools/color-palette-generator/" class="link-button">Color Palette Generator</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Palette Extractor</a>
+                <a href="/tools/wall-art-mockup/" class="link-button">Wall Art Room Mockup</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           Curated Real-World Architectural Paint Database (104 Iconic Colors)
+           RAL Classic, Sherwin-Williams, Benjamin Moore, Farrow & Ball
+           ===================================================================== */
+        const PAINT_DB = [
+            // --- RAL CLASSIC (28) ---
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 9016', name: 'Traffic White',     hex: '#F1F0EA' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 9010', name: 'Pure White',        hex: '#F1ECE1' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 9001', name: 'Cream',             hex: '#E9E0D2' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 1013', name: 'Oyster White',      hex: '#E3D9C6' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 1015', name: 'Light Ivory',       hex: '#E6D2B5' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 1001', name: 'Beige',             hex: '#D0B084' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 1019', name: 'Grey Beige',        hex: '#A48F7A' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7047', name: 'Telegrey 4',        hex: '#C8C8C7' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7035', name: 'Light Grey',        hex: '#CBD0CC' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7044', name: 'Silk Grey',         hex: '#B8B799' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7032', name: 'Pebble Grey',       hex: '#B5B0A1' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7030', name: 'Stone Grey',        hex: '#928E85' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7039', name: 'Quartz Grey',       hex: '#6B665E' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7016', name: 'Anthracite Grey',   hex: '#383E42' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 7021', name: 'Black Grey',        hex: '#2F3234' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 9005', name: 'Jet Black',         hex: '#0E0E10' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 6019', name: 'Pastel Green',      hex: '#B9CEAC' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 6021', name: 'Pale Green',        hex: '#86A47C' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 6011', name: 'Reseda Green',      hex: '#6B7C59' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 6005', name: 'Moss Green',        hex: '#114232' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 6009', name: 'Fir Green',         hex: '#27352A' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 5024', name: 'Pastel Blue',       hex: '#6A93B0' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 5014', name: 'Pigeon Blue',       hex: '#637D96' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 5003', name: 'Sapphire Blue',     hex: '#1F3855' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 5011', name: 'Steel Blue',        hex: '#1A2B3C' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 3012', name: 'Beige Red',         hex: '#C6846D' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 3009', name: 'Oxide Red',         hex: '#6D342D' },
+            { brand: 'RAL', brandFull: 'RAL Classic', code: 'RAL 1004', name: 'Golden Yellow',     hex: '#DDA619' },
+
+            // --- SHERWIN-WILLIAMS (26) ---
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7006', name: 'Extra White',       hex: '#EEEFEA' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7005', name: 'Pure White',        hex: '#EDECE6' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7008', name: 'Alabaster',         hex: '#EDEAE0' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7551', name: 'Greek Villa',       hex: '#F0ECE1' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7015', name: 'Repose Gray',       hex: '#CCC9C0' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7029', name: 'Agreeable Gray',    hex: '#D1CBC1' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7036', name: 'Accessible Beige',  hex: '#D1C7B8' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7043', name: 'Worldly Gray',      hex: '#CEC6BB' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7016', name: 'Mindful Gray',      hex: '#BCB7AD' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7641', name: 'Colonnade Gray',    hex: '#C6C0B6' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6106', name: 'Kilim Beige',       hex: '#D7C5AE' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7048', name: 'Urbane Bronze',     hex: '#54504A' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 7069', name: 'Iron Ore',          hex: '#434341' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6258', name: 'Tricorn Black',     hex: '#2F2F30' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6204', name: 'Sea Salt',          hex: '#CDD2CA' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6211', name: 'Rainwashed',        hex: '#C2CDC5' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6178', name: 'Clary Sage',        hex: '#A7AA95' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 9130', name: 'Evergreen Fog',     hex: '#95978A' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6179', name: 'Artichoke',         hex: '#7C7F65' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6194', name: 'Basil',             hex: '#596557' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6478', name: 'Watery',            hex: '#B3CCC9' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6244', name: 'Naval',             hex: '#2F3D4C' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6349', name: 'Cavern Clay',       hex: '#AC6B53' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6340', name: 'Baked Clay',        hex: '#C78A71' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6681', name: 'Butter Up',         hex: '#F6E09F' },
+            { brand: 'SW', brandFull: 'Sherwin-Williams', code: 'SW 6321', name: 'Red Bay',           hex: '#6B2F2A' },
+
+            // --- BENJAMIN MOORE (25) ---
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'OC-65',   name: 'Chantilly Lace',    hex: '#F5F6F1' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'OC-117',  name: 'Simply White',      hex: '#F4F3E9' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'OC-17',   name: 'White Dove',        hex: '#F0EFE6' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'OC-45',   name: 'Swiss Coffee',      hex: '#EFECE1' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'OC-23',   name: 'Classic Gray',      hex: '#E3E0D7' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'OC-20',   name: 'Pale Oak',          hex: '#DDD6CA' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-173',  name: 'Edgecomb Gray',     hex: '#D6CFC2' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-172',  name: 'Revere Pewter',     hex: '#CCC7BA' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2137-60', name: 'Gray Owl',          hex: '#D1D3CE' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-81',   name: 'Manchester Tan',    hex: '#D7CCB9' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'AF-100',  name: 'Pashmina',          hex: '#AEA598' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2111-50', name: 'Stone Hearth',      hex: '#AAA093' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-166',  name: 'Kendall Charcoal',  hex: '#676560' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2124-10', name: 'Wrought Iron',      hex: '#4A4B4D' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-154',  name: 'Hale Navy',         hex: '#434C58' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2062-10', name: 'Polo Blue',         hex: '#2F3D4E' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-144',  name: 'Palladian Blue',    hex: '#C2D1CC' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2144-40', name: 'October Mist',      hex: '#B3B8A6' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-114',  name: 'Saybrook Sage',     hex: '#9DA590' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'HC-116',  name: 'Guilford Green',    hex: '#BAC0AA' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2050-10', name: 'Salamander',        hex: '#293935' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: 'AF-290',  name: 'Caliente',          hex: '#8C3532' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2174-40', name: 'Terracotta Tile',   hex: '#B86A50' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2108-60', name: 'Abalone',           hex: '#CEC7C3' },
+            { brand: 'BM', brandFull: 'Benjamin Moore', code: '2022-60', name: 'Hawthorne Yellow',  hex: '#E6CF8E' },
+
+            // --- FARROW & BALL (25) ---
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 2005', name: 'All White',          hex: '#F6F4ED' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 239',  name: 'Wimborne White',     hex: '#F2EFE6' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 201',  name: 'Shaded White',       hex: '#DDD7C9' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 241',  name: 'Skimming Stone',     hex: '#DDD5C9' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 274',  name: 'Ammonite',           hex: '#D7D5CD' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 275',  name: 'Purbeck Stone',      hex: '#C4BFB6' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 229',  name: "Elephant's Breath",  hex: '#C1B7AC' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 276',  name: "Mole's Breath",      hex: '#8B857D' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 243',  name: 'Charleston Gray',    hex: '#7C746B' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 265',  name: 'Manor House Gray',   hex: '#8D9293' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 31',   name: 'Railings',           hex: '#44484B' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 256',  name: 'Pitch Black',        hex: '#2F2F30' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 266',  name: 'Mizzle',             hex: '#BFC5B7' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 234',  name: 'Vert de Terre',      hex: '#A7B19D' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 25',   name: 'Pigeon',             hex: '#97A096' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 47',   name: 'Green Smoke',        hex: '#677064' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 289',  name: 'Inchyra Blue',       hex: '#576565' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 292',  name: 'De Nimes',           hex: '#667883' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 281',  name: 'Stiffkey Blue',      hex: '#4A5D70' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 294',  name: 'Hague Blue',         hex: '#3B4B55' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 277',  name: 'Setting Plaster',    hex: '#DFC7B8' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 245',  name: 'Middleton Pink',     hex: '#EAD8D8' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 296',  name: 'Sulking Room Pink',  hex: '#A68382' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 270',  name: 'Calluna',            hex: '#CBC4CE' },
+            { brand: 'FB', brandFull: 'Farrow & Ball', code: 'No. 295',  name: 'Preference Red',     hex: '#6A4045' }
+        ];
+
+        /* =====================================================================
+           Exact sRGB -> Linear -> LRV, CIELAB & CIEDE2000 (Delta-E 2000) Math
+           ===================================================================== */
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return '#' + (c[0]+c[0]+c[1]+c[1]+c[2]+c[2]).toUpperCase();
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return '#' + c.toUpperCase();
+            return null;
+        }
+
+        function hexToRgb(hex) {
+            const c = hex.replace('#', '');
+            return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function srgbToLinear(c8) {
+            const s = c8 / 255;
+            return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        }
+
+        function rgbToLrv(r, g, b) {
+            const Y = 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+            return Math.round(clamp(Y * 100, 0, 100));
+        }
+
+        function rgbToLab(r, g, b) {
+            const rl = srgbToLinear(r), gl = srgbToLinear(g), bl = srgbToLinear(b);
+            const X = (0.4124564 * rl + 0.3575761 * gl + 0.1804375 * bl) / 0.95047;
+            const Y = (0.2126729 * rl + 0.7151522 * gl + 0.0721750 * bl) / 1.00000;
+            const Z = (0.0193339 * rl + 0.1191920 * gl + 0.9503041 * bl) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+            const fx = f(X), fy = f(Y), fz = f(Z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        function deltaE2000(lab1, lab2) {
+            const [L1, a1, b1] = lab1;
+            const [L2, a2, b2] = lab2;
+            const RAD = Math.PI / 180;
+            const DEG = 180 / Math.PI;
+
+            const C1 = Math.hypot(a1, b1);
+            const C2 = Math.hypot(a2, b2);
+            const Cbar = (C1 + C2) / 2;
+            const Cbar7 = Math.pow(Cbar, 7);
+            const G = 0.5 * (1 - Math.sqrt(Cbar7 / (Cbar7 + 6103515625))); // 25^7
+
+            const a1p = (1 + G) * a1;
+            const a2p = (1 + G) * a2;
+            const C1p = Math.hypot(a1p, b1);
+            const C2p = Math.hypot(a2p, b2);
+
+            const h1p = (b1 === 0 && a1p === 0) ? 0 : (Math.atan2(b1, a1p) * DEG + 360) % 360;
+            const h2p = (b2 === 0 && a2p === 0) ? 0 : (Math.atan2(b2, a2p) * DEG + 360) % 360;
+
+            const dLp = L2 - L1;
+            const dCp = C2p - C1p;
+            let dhp = 0;
+            if (C1p * C2p !== 0) {
+                const diff = h2p - h1p;
+                if (Math.abs(diff) <= 180) dhp = diff;
+                else if (diff > 180) dhp = diff - 360;
+                else dhp = diff + 360;
+            }
+            const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin((dhp / 2) * RAD);
+
+            const Lbarp = (L1 + L2) / 2;
+            const Cbarp = (C1p + C2p) / 2;
+            let Hbarp = h1p + h2p;
+            if (C1p * C2p !== 0) {
+                if (Math.abs(h1p - h2p) <= 180) Hbarp = (h1p + h2p) / 2;
+                else if (h1p + h2p < 360) Hbarp = (h1p + h2p + 360) / 2;
+                else Hbarp = (h1p + h2p - 360) / 2;
+            }
+
+            const T = 1
+                - 0.17 * Math.cos((Hbarp - 30) * RAD)
+                + 0.24 * Math.cos((2 * Hbarp) * RAD)
+                + 0.32 * Math.cos((3 * Hbarp + 6) * RAD)
+                - 0.20 * Math.cos((4 * Hbarp - 63) * RAD);
+
+            const dTheta = 30 * Math.exp(-Math.pow((Hbarp - 275) / 25, 2));
+            const Cbarp7 = Math.pow(Cbarp, 7);
+            const RC = 2 * Math.sqrt(Cbarp7 / (Cbarp7 + 6103515625));
+            const L50 = Math.pow(Lbarp - 50, 2);
+            const SL = 1 + (0.015 * L50) / Math.sqrt(20 + L50);
+            const SC = 1 + 0.045 * Cbarp;
+            const SH = 1 + 0.015 * Cbarp * T;
+            const RT = -Math.sin(2 * dTheta * RAD) * RC;
+
+            return Math.sqrt(
+                Math.pow(dLp / SL, 2) +
+                Math.pow(dCp / SC, 2) +
+                Math.pow(dHp / SH, 2) +
+                RT * (dCp / SC) * (dHp / SH)
+            );
+        }
+
+        // Precompute LAB & LRV for entire paint catalog once
+        PAINT_DB.forEach((p, idx) => {
+            p.id = idx;
+            p.rgb = hexToRgb(p.hex);
+            p.lab = rgbToLab(...p.rgb);
+            p.lrv = rgbToLrv(...p.rgb);
+        });
+
+        /* =====================================================================
+           Undertone & LRV Diagnostic Analyzer
+           ===================================================================== */
+        function analyzeUndertoneAndLrv(paint) {
+            const [L, a, b] = paint.lab;
+            const C = Math.hypot(a, b);
+            const h = ((Math.atan2(b, a) * 180 / Math.PI) + 360) % 360;
+            const lrv = paint.lrv;
+
+            let lrvBand = lrv >= 76 ? 'Bright White / Airy'
+                : (lrv >= 55 ? 'Light Neutral'
+                : (lrv >= 28 ? 'Balanced Midtone' : 'Deep Moody Accent'));
+
+            let undertoneLabel = 'Balanced Neutral';
+            let warning = 'Clean neutral balance—holds steady across both daylight and warm interior lamps.';
+
+            if (C < 3.2) {
+                if (b < -1.0) {
+                    undertoneLabel = 'Crisp Cool Neutral';
+                    warning = 'Subtle cool cast—looks razor-sharp in sunlit south rooms, slightly crisp in north light.';
+                } else if (b > 1.2) {
+                    undertoneLabel = 'Soft Warm Neutral';
+                    warning = 'Gentle creamy warmth keeps north-facing rooms from feeling icy or sterile.';
+                }
+            } else if (C < 14) {
+                // Muted neutrals, greiges & off-whites where hidden undertones surprise homeowners most!
+                if (h >= 290 || h < 35) {
+                    undertoneLabel = 'Hidden Pink / Violet-Taupe Undertone';
+                    warning = 'Watch out: subtle red-violet undertone can flash blush or lilac next to bright yellow-oak floors or cool daylight.';
+                } else if (h >= 35 && h < 88) {
+                    undertoneLabel = 'Warm Yellow-Beige Undertone';
+                    warning = 'Cozy golden-greige lean—reads richer and creamier under 2700K evening bulbs.';
+                } else if (h >= 88 && h < 155) {
+                    undertoneLabel = 'Subtle Sage / Green-Gray Undertone';
+                    warning = 'Earthy green undertone looks calm and organic—pair with crisp white trim or warm wood to keep it fresh.';
+                } else if (h >= 155 && h < 235) {
+                    undertoneLabel = 'Cool Blue-Green / Slate Undertone';
+                    warning = 'Reads noticeably cooler and bluer across four full walls, especially in shaded north-facing rooms.';
+                } else {
+                    undertoneLabel = 'Hidden Blue-Violet Undertone';
+                    warning = 'Watch out: cool periwinkle undertone can shift subtly lavender in north daylight—test a large sample board.';
+                }
+            } else {
+                // Saturated architectural colors
+                if (h >= 335 || h < 28) {
+                    undertoneLabel = 'Warm Red / Terracotta Family';
+                    warning = 'High-character warm clay/crimson tone—softens beautifully under warm evening lamp light.';
+                } else if (h >= 28 && h < 75) {
+                    undertoneLabel = 'Warm Ochre / Golden Earth';
+                    warning = 'Sunlit golden warmth intensifies in bright west-facing afternoon sunlight.';
+                } else if (h >= 75 && h < 165) {
+                    undertoneLabel = 'Botanical Sage / Heritage Green';
+                    warning = 'Grounded organic green—shifts slightly cooler in morning light and richer in evening lamp light.';
+                } else if (h >= 165 && h < 255) {
+                    undertoneLabel = 'Cool Coastal / Heritage Blue';
+                    warning = 'Crisp architectural blue—deepens dramatically in dim hallways and glows clean in daylight.';
+                } else {
+                    undertoneLabel = 'Plum / Aubergine Undertone';
+                    warning = 'Velvety violet-red lean—reads cozy and sophisticated with brass accents and warm bulbs.';
+                }
+            }
+
+            return { lrvBand, undertoneLabel, warning };
+        }
+
+        /* =====================================================================
+           Live Architectural Interior Room Mockup Renderer (Day vs Evening 2700K)
+           ===================================================================== */
+        function applyLightingTint(rgb, lightMode, shadeFactor) {
+            // shadeFactor modulates architectural shadows across wall corners (0.65..1.05)
+            let [r, g, b] = rgb;
+            if (lightMode === 'evening') {
+                // Warm 2700K incandescent bulb shift (boosts warm red/gold, dampens blue)
+                r = r * 1.07 * shadeFactor;
+                g = g * 0.96 * shadeFactor;
+                b = b * 0.78 * shadeFactor;
+            } else if (lightMode === 'north') {
+                // Cool 7000K north-facing daylight (subtle blue shift)
+                r = r * 0.92 * shadeFactor;
+                g = g * 0.97 * shadeFactor;
+                b = b * 1.06 * shadeFactor;
+            } else {
+                // Balanced 5500K gallery daylight
+                r = r * shadeFactor;
+                g = g * shadeFactor;
+                b = b * shadeFactor;
+            }
+            return `rgb(${clamp(Math.round(r), 0, 255)}, ${clamp(Math.round(g), 0, 255)}, ${clamp(Math.round(b), 0, 255)})`;
+        }
+
+        function drawArchitecturalRoom(ctx, W, H, wallHex, trimMode, lightMode) {
+            const wallRgb = hexToRgb(wallHex);
+            const trimRgb = trimMode === 'drench' ? wallRgb : (trimMode === 'cream' ? [242, 236, 222] : [248, 248, 246]);
+            const floorY = Math.round(H * 0.78);
+            const baseH = Math.round(H * 0.068);
+            const crownH = Math.round(H * 0.042);
+
+            // 1. Main Painted Wall with Realistic Soft Daylight Gradient
+            const wg = ctx.createLinearGradient(0, 0, W, floorY);
+            wg.addColorStop(0, applyLightingTint(wallRgb, lightMode, 1.05));
+            wg.addColorStop(0.55, applyLightingTint(wallRgb, lightMode, 0.98));
+            wg.addColorStop(1, applyLightingTint(wallRgb, lightMode, 0.86));
+            ctx.fillStyle = wg;
+            ctx.fillRect(0, 0, W, floorY);
+
+            // Soft architectural window light shaft in Daylight / North mode
+            if (lightMode === 'day' || lightMode === 'north') {
+                const beam = ctx.createLinearGradient(0, 0, W * 0.65, floorY);
+                beam.addColorStop(0, lightMode === 'north' ? 'rgba(220,238,255,0.16)' : 'rgba(255,252,240,0.18)');
+                beam.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = beam;
+                ctx.beginPath();
+                ctx.moveTo(0, crownH);
+                ctx.lineTo(W * 0.44, crownH);
+                ctx.lineTo(W * 0.72, floorY);
+                ctx.lineTo(0, floorY);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // 2. Subtle Architectural Wainscoting / Picture-Frame Wall Molding
+            const mPadX = Math.round(W * 0.075);
+            const mTop = Math.round(H * 0.12);
+            const mBot = floorY - baseH - Math.round(H * 0.06);
+            const panelW = (W - mPadX * 3) / 2;
+            [mPadX, mPadX * 2 + panelW].forEach(px => {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                ctx.lineWidth = Math.max(1.5, W * 0.0025);
+                ctx.strokeRect(px, mTop, panelW, mBot - mTop);
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.14)';
+                ctx.strokeRect(px + 2, mTop + 2, panelW, mBot - mTop);
+            });
+
+            // 3. Crown Molding & Tall Baseboard Trim
+            ctx.fillStyle = applyLightingTint(trimRgb, lightMode, 0.99);
+            ctx.fillRect(0, 0, W, crownH);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.10)';
+            ctx.fillRect(0, crownH, W, Math.max(2, H * 0.005));
+
+            ctx.fillStyle = applyLightingTint(trimRgb, lightMode, 0.95);
+            ctx.fillRect(0, floorY - baseH, W, baseH);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.fillRect(0, floorY - baseH, W, Math.max(1.5, H * 0.004));
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+            ctx.fillRect(0, floorY - baseH - 2, W, 2);
+
+            // 4. Warm Oak Plank Floor
+            const fg = ctx.createLinearGradient(0, floorY, 0, H);
+            fg.addColorStop(0, lightMode === 'evening' ? '#8E6A47' : '#A6845F');
+            fg.addColorStop(1, lightMode === 'evening' ? '#6D4E32' : '#856544');
+            ctx.fillStyle = fg;
+            ctx.fillRect(0, floorY, W, H - floorY);
+            ctx.strokeStyle = 'rgba(40, 24, 12, 0.18)';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                const y = floorY + ((H - floorY) * i) / 5;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+            }
+
+            // 5. Minimalist Framed Artwork on Left-Center Wall (gives tonal contrast anchor!)
+            const fw = Math.round(W * 0.22);
+            const fh = Math.round(H * 0.30);
+            const fx = Math.round(W * 0.27);
+            const fy = Math.round(H * 0.17);
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+            ctx.shadowBlur = Math.round(W * 0.018);
+            ctx.shadowOffsetY = Math.round(H * 0.012);
+            ctx.fillStyle = '#2B2520';
+            ctx.fillRect(fx, fy, fw, fh);
+            ctx.restore();
+            const fBorder = Math.max(4, Math.round(fw * 0.04));
+            ctx.fillStyle = applyLightingTint([247, 245, 240], lightMode, 1.0);
+            ctx.fillRect(fx + fBorder, fy + fBorder, fw - fBorder * 2, fh - fBorder * 2);
+            // Abstract warm terracotta & indigo art print inside mat
+            const mat = Math.round(fw * 0.13);
+            ctx.fillStyle = '#E5D9C8';
+            ctx.fillRect(fx + mat, fy + mat, fw - mat * 2, fh - mat * 2);
+            ctx.fillStyle = '#C66A4E';
+            ctx.beginPath();
+            ctx.arc(fx + fw * 0.56, fy + fh * 0.44, fw * 0.17, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#2C3D4F';
+            ctx.fillRect(fx + mat + fw * 0.08, fy + fh * 0.52, fw * 0.36, fh * 0.22);
+
+            // 6. Linen Mid-Century Sofa Silhouette
+            const sx = Math.round(W * 0.14);
+            const sw = Math.round(W * 0.50);
+            const sy = Math.round(H * 0.56);
+            const sh = Math.round(H * 0.25);
+            // Soft floor shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.20)';
+            ctx.beginPath();
+            ctx.ellipse(sx + sw / 2, floorY + H * 0.045, sw * 0.48, H * 0.025, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Wooden legs
+            ctx.fillStyle = '#4B3624';
+            ctx.fillRect(sx + sw * 0.08, sy + sh - 4, Math.max(4, W * 0.008), H * 0.055);
+            ctx.fillRect(sx + sw * 0.90, sy + sh - 4, Math.max(4, W * 0.008), H * 0.055);
+            // Back cushions
+            ctx.fillStyle = applyLightingTint([226, 219, 208], lightMode, 0.97);
+            ctx.beginPath(); ctx.roundRect(sx + sw * 0.06, sy, sw * 0.43, sh * 0.58, 8); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(sx + sw * 0.51, sy, sw * 0.43, sh * 0.58, 8); ctx.fill();
+            // Seat base & armrests
+            ctx.fillStyle = applyLightingTint([212, 204, 192], lightMode, 0.95);
+            ctx.beginPath(); ctx.roundRect(sx, sy + sh * 0.34, sw, sh * 0.66, 8); ctx.fill();
+            ctx.fillStyle = applyLightingTint([198, 190, 178], lightMode, 0.94);
+            ctx.fillRect(sx, sy + sh * 0.72, sw, sh * 0.28);
+
+            // 7. Brass Floor Lamp on Right (Casts Warm Glow Cone in Evening Mode!)
+            const lx = Math.round(W * 0.79);
+            const lampTopY = Math.round(H * 0.31);
+            if (lightMode === 'evening') {
+                const glow = ctx.createRadialGradient(lx, lampTopY + H * 0.06, 6, lx, lampTopY + H * 0.08, W * 0.36);
+                glow.addColorStop(0, 'rgba(255, 224, 152, 0.56)');
+                glow.addColorStop(0.45, 'rgba(255, 196, 110, 0.18)');
+                glow.addColorStop(1, 'rgba(255, 196, 110, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, W, floorY);
+            }
+            // Pole & base
+            ctx.fillStyle = '#9A7D43';
+            ctx.fillRect(lx - 2, lampTopY + H * 0.06, 4, floorY - lampTopY - H * 0.02);
+            ctx.beginPath();
+            ctx.ellipse(lx, floorY + H * 0.04, W * 0.045, H * 0.012, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Linen shade
+            ctx.fillStyle = lightMode === 'evening' ? '#FFF2CE' : applyLightingTint([240, 235, 224], lightMode, 0.98);
+            ctx.beginPath();
+            ctx.moveTo(lx - W * 0.045, lampTopY);
+            ctx.lineTo(lx + W * 0.045, lampTopY);
+            ctx.lineTo(lx + W * 0.062, lampTopY + H * 0.13);
+            ctx.lineTo(lx - W * 0.062, lampTopY + H * 0.13);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function renderRoomCanvasToCtx(ctx, W, H, paintHex) {
+            if (state.lightMode === 'split') {
+                const half = Math.floor(W / 2);
+                ctx.save();
+                ctx.beginPath(); ctx.rect(0, 0, half, H); ctx.clip();
+                drawArchitecturalRoom(ctx, W, H, paintHex, state.trimMode, 'day');
+                ctx.restore();
+
+                ctx.save();
+                ctx.beginPath(); ctx.rect(half, 0, W - half, H); ctx.clip();
+                drawArchitecturalRoom(ctx, W, H, paintHex, state.trimMode, 'evening');
+                ctx.restore();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(half - 1.5, 0, 3, H);
+            } else {
+                drawArchitecturalRoom(ctx, W, H, paintHex, state.trimMode, state.lightMode);
+            }
+        }
+
+        /* Built-In Demo Inspiration Room Photo for Tab 2 (Photo Eyedropper) */
+        function createDemoInspirationPhoto() {
+            const c = document.createElement('canvas');
+            c.width = 1200; c.height = 820;
+            const g = c.getContext('2d');
+            // Render a warm-lit sage living room photo with terracotta vase & navy pillow so users can click multiple surfaces
+            drawArchitecturalRoom(g, 1200, 820, '#8D9A84', 'cream', 'day');
+            // Add terracotta accent throw pillow & navy throw for fun sampling
+            g.fillStyle = '#B86A50';
+            g.beginPath(); g.roundRect(245, 488, 92, 86, 14); g.fill();
+            g.fillStyle = '#3B4B55';
+            g.beginPath(); g.roundRect(575, 492, 98, 82, 14); g.fill();
+            return c;
+        }
+
+        /* =====================================================================
+           State
+           ===================================================================== */
+        const state = {
+            activeTab: 'room',     // 'room' | 'photo' | 'catalog'
+            targetHex: '#9FA592',
+            brandFilter: 'all',    // 'all' | 'RAL' | 'SW' | 'BM' | 'FB'
+            catBrand: 'all',
+            catSearch: '',
+            lightMode: 'split',    // 'split' | 'day' | 'evening' | 'north'
+            trimMode: 'white',     // 'white' | 'cream' | 'drench'
+            matches: [],
+            selectedPaintId: null,
+            photoCanvas: createDemoInspirationPhoto(),
+            photoPinNorm: { x: 0.16, y: 0.34 }
+        };
+
+        /* === DOM References === */
+        const stagePane = document.getElementById('stage-pane');
+        const catTotalCnt = document.getElementById('cat-total-cnt');
+        const roomToolbar = document.getElementById('room-toolbar');
+        const viewRoom = document.getElementById('view-room');
+        const viewPhoto = document.getElementById('view-photo');
+        const viewCatalog = document.getElementById('view-catalog');
+
+        const roomStageInner = document.getElementById('room-stage-inner');
+        const roomFrame = document.getElementById('room-frame');
+        const roomCanvas = document.getElementById('room-canvas');
+        const rctx = roomCanvas.getContext('2d');
+        const roomBadgeLeft = document.getElementById('room-badge-left');
+        const roomBadgeRight = document.getElementById('room-badge-right');
+        const roomTelemetry = document.getElementById('room-telemetry');
+
+        const photoStageInner = document.getElementById('photo-stage-inner');
+        const photoFrame = document.getElementById('photo-frame');
+        const photoCanvas = document.getElementById('photo-canvas');
+        const pctx = photoCanvas.getContext('2d');
+        const samplePin = document.getElementById('sample-pin');
+        const photoTelemetry = document.getElementById('photo-telemetry');
+
+        const catSearchInput = document.getElementById('cat-search-input');
+        const catalogGrid = document.getElementById('catalog-grid');
+        const dropOverlay = document.getElementById('drop-overlay');
+        const footerStatus = document.getElementById('footer-status');
+
+        const fileInput = document.getElementById('file-input');
+        const targetPicker = document.getElementById('target-picker');
+        const targetHexIn = document.getElementById('target-hex-in');
+        const matchFilterTag = document.getElementById('match-filter-tag');
+        const matchListEl = document.getElementById('match-list');
+
+        const diagLrvTag = document.getElementById('diag-lrv-tag');
+        const diagLrvBand = document.getElementById('diag-lrv-band');
+        const lrvPin = document.getElementById('lrv-pin');
+        const undertoneNote = document.getElementById('undertone-note');
+
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2000);
+        }
+
+        /* =====================================================================
+           Matching Engine (Ranks Paint Catalog by CIEDE2000 Delta-E)
+           ===================================================================== */
+        function computeMatches(keepCurrentIfPresent) {
+            const targetRgb = hexToRgb(state.targetHex);
+            const targetLab = rgbToLab(...targetRgb);
+            const pool = state.brandFilter === 'all'
+                ? PAINT_DB
+                : PAINT_DB.filter(p => p.brand === state.brandFilter);
+
+            const scored = pool.map(p => {
+                const de = deltaE2000(targetLab, p.lab);
+                const pct = clamp(Math.round(100 - de * 2.2), 10, 100);
+                return { paint: p, de, pct };
+            }).sort((a, b) => a.de - b.de);
+
+            state.matches = scored.slice(0, 5);
+            if (!keepCurrentIfPresent || !state.matches.some(m => m.paint.id === state.selectedPaintId)) {
+                state.selectedPaintId = state.matches[0] ? state.matches[0].paint.id : PAINT_DB[0].id;
+            }
+        }
+
+        function getSelectedMatchObj() {
+            const found = state.matches.find(m => m.paint.id === state.selectedPaintId);
+            if (found) return found;
+            const p = PAINT_DB.find(x => x.id === state.selectedPaintId) || PAINT_DB[0];
+            const de = deltaE2000(rgbToLab(...hexToRgb(state.targetHex)), p.lab);
+            return { paint: p, de, pct: clamp(Math.round(100 - de * 2.2), 10, 100) };
+        }
+
+        /* =====================================================================
+           Draw Room Mockup & Photo Eyedropper Canvases
+           ===================================================================== */
+        function drawRoomStage() {
+            if (state.activeTab !== 'room') return;
+            const innerRect = roomStageInner.getBoundingClientRect();
+            const availW = Math.max(200, Math.floor(innerRect.width));
+            const availH = Math.max(150, Math.floor(innerRect.height));
+            const aspect = 1.48;
+
+            let dispW, dispH;
+            if (availW / availH > aspect) { dispH = availH; dispW = Math.floor(availH * aspect); }
+            else { dispW = availW; dispH = Math.floor(availW / aspect); }
+
+            roomFrame.style.width = dispW + 'px';
+            roomFrame.style.height = dispH + 'px';
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            roomCanvas.width = Math.round(dispW * dpr);
+            roomCanvas.height = Math.round(dispH * dpr);
+            rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const active = getSelectedMatchObj().paint;
+            renderRoomCanvasToCtx(rctx, dispW, dispH, active.hex);
+
+            if (state.lightMode === 'split') {
+                roomBadgeLeft.textContent = 'DAYLIGHT (5500K)';
+                roomBadgeRight.textContent = 'WARM LAMP (2700K)';
+                roomBadgeRight.hidden = false;
+            } else {
+                const labels = { day: 'BALANCED DAYLIGHT (5500K)', evening: 'WARM EVENING LAMP (2700K)', north: 'COOL NORTH LIGHT (7000K)' };
+                roomBadgeLeft.textContent = labels[state.lightMode];
+                roomBadgeRight.hidden = true;
+            }
+        }
+
+        function drawPhotoStage() {
+            if (state.activeTab !== 'photo' || !state.photoCanvas) return;
+            const innerRect = photoStageInner.getBoundingClientRect();
+            const availW = Math.max(200, Math.floor(innerRect.width));
+            const availH = Math.max(150, Math.floor(innerRect.height));
+            const aspect = state.photoCanvas.width / state.photoCanvas.height;
+
+            let dispW, dispH;
+            if (availW / availH > aspect) { dispH = availH; dispW = Math.floor(availH * aspect); }
+            else { dispW = availW; dispH = Math.floor(availW / aspect); }
+
+            photoFrame.style.width = dispW + 'px';
+            photoFrame.style.height = dispH + 'px';
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            photoCanvas.width = Math.round(dispW * dpr);
+            photoCanvas.height = Math.round(dispH * dpr);
+            pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            pctx.drawImage(state.photoCanvas, 0, 0, dispW, dispH);
+
+            if (state.photoPinNorm) {
+                samplePin.hidden = false;
+                samplePin.style.left = (state.photoPinNorm.x * 100).toFixed(2) + '%';
+                samplePin.style.top = (state.photoPinNorm.y * 100).toFixed(2) + '%';
+            } else {
+                samplePin.hidden = true;
+            }
+        }
+
+        function renderCatalogGrid() {
+            if (state.activeTab !== 'catalog') return;
+            const q = state.catSearch.trim().toLowerCase();
+            const items = PAINT_DB.filter(p => {
+                if (state.catBrand !== 'all' && p.brand !== state.catBrand) return false;
+                if (q && !(p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.brandFull.toLowerCase().includes(q) || p.hex.toLowerCase().includes(q))) return false;
+                return true;
+            });
+
+            catalogGrid.innerHTML = '';
+            items.forEach(p => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'cat-card' + (p.id === state.selectedPaintId ? ' is-selected' : '');
+                card.innerHTML = `
+                    <div class="cat-swatch" style="background-color:${p.hex};"></div>
+                    <div class="cat-body">
+                        <div class="cat-brand-line"><span>${p.code}</span><span>LRV ${p.lrv}</span></div>
+                        <div class="cat-name" title="${p.name}">${p.name}</div>
+                        <div class="cat-hex">${p.brandFull} · ${p.hex}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    state.targetHex = p.hex;
+                    state.brandFilter = 'all';
+                    computeMatches(false);
+                    state.selectedPaintId = p.id;
+                    state.activeTab = 'room';
+                    renderAll();
+                    showToast(`Previewing ${p.code} ${p.name} in Room Mockup`);
+                });
+                catalogGrid.appendChild(card);
+            });
+        }
+
+        /* =====================================================================
+           Master Render (Syncs Stage, Match List, Diagnostics & Telemetry)
+           ===================================================================== */
+        function buildTelemetryHtml(selObj) {
+            const p = selObj.paint;
+            const diag = analyzeUndertoneAndLrv(p);
+            const qualClass = selObj.de <= 2.5 ? 'good' : (selObj.de <= 6 ? '' : 'warn');
+            const qualLabel = selObj.de <= 1.8 ? 'EXACT MATCH' : (selObj.de <= 4 ? 'VERY CLOSE' : 'NEAREST MATCH');
+            return `
+                <div class="tele-pair">
+                    <div class="split-swatch-box" title="Left: Target ${state.targetHex} | Right: ${p.code} ${p.hex}">
+                        <span style="background-color:${state.targetHex};"></span>
+                        <span style="background-color:${p.hex};"></span>
+                    </div>
+                    <div class="tele-meta">
+                        <span class="tele-title">${p.code} ${p.name} (${p.brandFull})</span>
+                        <span class="tele-sub">Target ${state.targetHex} → Paint ${p.hex} · ΔE2000: ${selObj.de.toFixed(1)}</span>
+                    </div>
+                </div>
+                <div class="tele-pills">
+                    <span class="tele-pill ${qualClass}">${qualLabel} (${selObj.pct}%)</span>
+                    <span class="tele-pill">LRV ${p.lrv}%</span>
+                    <span class="tele-pill">${diag.undertoneLabel.split(' ')[0]} ${diag.undertoneLabel.split(' ')[1] || ''}</span>
+                </div>
+            `;
+        }
+
+        function renderAll() {
+            const selObj = getSelectedMatchObj();
+            const p = selObj.paint;
+            const diag = analyzeUndertoneAndLrv(p);
+
+            const isRoom = state.activeTab === 'room';
+            const isPhoto = state.activeTab === 'photo';
+            const isCat = state.activeTab === 'catalog';
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const active = b.dataset.tab === state.activeTab;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
+
+            viewRoom.hidden = !isRoom;
+            viewPhoto.hidden = !isPhoto;
+            viewCatalog.hidden = !isCat;
+            roomToolbar.hidden = !isRoom;
+
+            document.querySelectorAll('.light-btn').forEach(b => b.classList.toggle('is-active', b.dataset.light === state.lightMode));
+            document.querySelectorAll('.brand-btn').forEach(b => b.classList.toggle('is-active', b.dataset.brand === state.brandFilter));
+            document.querySelectorAll('.trim-btn').forEach(b => b.classList.toggle('is-active', b.dataset.trim === state.trimMode));
+            document.querySelectorAll('.cat-brand-btn').forEach(b => b.classList.toggle('is-active', b.dataset.cb === state.catBrand));
+
+            targetPicker.value = state.targetHex;
+            if (document.activeElement !== targetHexIn) targetHexIn.value = state.targetHex;
+
+            const brandLabels = { all: 'ALL BRANDS', RAL: 'RAL CLASSIC', SW: 'SHERWIN-WILLIAMS', BM: 'BENJAMIN MOORE', FB: 'FARROW & BALL' };
+            matchFilterTag.textContent = brandLabels[state.brandFilter];
+            catTotalCnt.textContent = PAINT_DB.length;
+
+            // Render Top 5 Ranked Matches
+            matchListEl.innerHTML = '';
+            state.matches.forEach(m => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'match-card' + (m.paint.id === state.selectedPaintId ? ' is-selected' : '');
+                card.innerHTML = `
+                    <div class="match-chip" title="Left: Target | Right: Paint Match">
+                        <span style="background-color:${state.targetHex};"></span>
+                        <span style="background-color:${m.paint.hex};"></span>
+                    </div>
+                    <div class="match-info">
+                        <div class="match-top-line">
+                            <span class="brand-tag">${m.paint.brand}</span>
+                            <span class="match-name" title="${m.paint.name}">${m.paint.name}</span>
+                        </div>
+                        <span class="match-sub">${m.paint.code} · ${m.paint.hex} · LRV ${m.paint.lrv}</span>
+                    </div>
+                    <div class="match-score">
+                        <span class="match-pct">${m.pct}%</span>
+                        <span class="match-de">ΔE ${m.de.toFixed(1)}</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    state.selectedPaintId = m.paint.id;
+                    renderAll();
+                });
+                matchListEl.appendChild(card);
+            });
+
+            // Diagnostics Card
+            diagLrvTag.textContent = `LRV ${p.lrv}%`;
+            diagLrvBand.textContent = diag.lrvBand;
+            lrvPin.style.left = clamp(p.lrv, 2, 98) + '%';
+            undertoneNote.innerHTML = `<strong>${diag.undertoneLabel}:</strong> ${diag.warning}`;
+
+            const teleHtml = buildTelemetryHtml(selObj);
+            roomTelemetry.innerHTML = teleHtml;
+            photoTelemetry.innerHTML = teleHtml;
+
+            footerStatus.innerHTML = `<strong>${p.code} ${p.name}</strong> · LRV ${p.lrv}% · ΔE ${selObj.de.toFixed(1)}`;
+
+            drawRoomStage();
+            drawPhotoStage();
+            renderCatalogGrid();
+        }
+
+        /* =====================================================================
+           Photo Upload & 5x5 Averaged Pixel Eyedropper
+           ===================================================================== */
+        function samplePhotoAtNorm(nx, ny) {
+            const c = state.photoCanvas;
+            if (!c) return;
+            const w = c.width, h = c.height;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            const cx = clamp(Math.round(nx * (w - 1)), 0, w - 1);
+            const cy = clamp(Math.round(ny * (h - 1)), 0, h - 1);
+            const x0 = Math.max(0, cx - 2), y0 = Math.max(0, cy - 2);
+            const sw = Math.min(w - x0, 5), sh = Math.min(h - y0, 5);
+            const d = ctx.getImageData(x0, y0, sw, sh).data;
+
+            let sr = 0, sg = 0, sb = 0, cnt = 0;
+            for (let i = 0; i < d.length; i += 4) {
+                sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++;
+            }
+            const hex = rgbToHex(sr / cnt, sg / cnt, sb / cnt);
+            state.photoPinNorm = { x: nx, y: ny };
+            state.targetHex = hex;
+            computeMatches(false);
+            renderAll();
+            const top = state.matches[0].paint;
+            showToast(`Sampled ${hex} → Closest: ${top.code} ${top.name}`);
+        }
+
+        function loadUploadedPhoto(file) {
+            if (!file) return;
+            const isImg = (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|heic)$/i.test(file.name || '');
+            if (!isImg) { showToast('Please select a JPG, PNG, or WebP photo'); return; }
+
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                const maxSide = 1400;
+                const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+                const c = document.createElement('canvas');
+                c.width = Math.max(24, Math.round(img.naturalWidth * s));
+                c.height = Math.max(24, Math.round(img.naturalHeight * s));
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                state.photoCanvas = c;
+                state.photoPinNorm = null;
+                state.activeTab = 'photo';
+                renderAll();
+                showToast('Photo loaded — click any wall or surface to find matching real paint');
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); showToast('Could not read photo'); };
+            img.src = url;
+        }
+
+        /* =====================================================================
+           Exports: Paint Spec Card PNG & Room Mockup PNG
+           ===================================================================== */
+        function exportPaintSpecCard() {
+            const selObj = getSelectedMatchObj();
+            const p = selObj.paint;
+            const diag = analyzeUndertoneAndLrv(p);
+
+            const W = 1200, H = 980, pad = 44;
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+
+            ctx.fillStyle = '#FAECF6';
+            ctx.fillRect(0, 0, W, H);
+
+            // Header
+            ctx.fillStyle = '#1D1D1F';
+            ctx.fillRect(0, 0, W, 118);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 32px Inter, -apple-system, sans-serif';
+            ctx.fillText(`${p.code}  ${p.name.toUpperCase()}`, pad, 56);
+            ctx.fillStyle = '#D4D4D8';
+            ctx.font = '400 17px Inter, -apple-system, sans-serif';
+            ctx.fillText(`${p.brandFull}  ·  ${p.hex}  ·  LRV ${p.lrv}% (${diag.lrvBand})  ·  Match ${selObj.pct}% (ΔE ${selObj.de.toFixed(1)})`, pad, 90);
+
+            // Room Daylight vs Evening Preview
+            const roomY = 148, roomW = W - pad * 2, roomH = 470;
+            ctx.save();
+            ctx.translate(pad, roomY);
+            renderRoomCanvasToCtx(ctx, roomW, roomH, p.hex);
+            ctx.strokeStyle = 'rgba(29,29,31,0.18)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(0, 0, roomW, roomH);
+            ctx.restore();
+
+            // Undertone Box
+            const uY = roomY + roomH + 22;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(pad, uY, roomW, 100);
+            ctx.strokeStyle = 'rgba(29,29,31,0.15)';
+            ctx.strokeRect(pad, uY, roomW, 100);
+            ctx.fillStyle = p.hex;
+            ctx.fillRect(pad + 16, uY + 16, 68, 68);
+            ctx.strokeRect(pad + 16, uY + 16, 68, 68);
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = '600 16px Inter, -apple-system, sans-serif';
+            ctx.fillText(`UNDERTONE DIAGNOSTIC: ${diag.undertoneLabel.toUpperCase()}`, pad + 102, uY + 42);
+            ctx.fillStyle = '#52525B';
+            ctx.font = '400 14.5px Inter, -apple-system, sans-serif';
+            ctx.fillText(diag.warning.slice(0, 104), pad + 102, uY + 70);
+
+            // Top 4 Runner-Up Cross-Brand Equivalents
+            const mY = uY + 124;
+            ctx.fillStyle = '#52525B';
+            ctx.font = '600 13px Inter, -apple-system, sans-serif';
+            ctx.fillText(`CLOSEST CROSS-BRAND EQUIVALENTS TO TARGET ${state.targetHex}`, pad, mY);
+
+            const cols = Math.min(4, state.matches.length);
+            const gap = 14;
+            const cw = (roomW - gap * (cols - 1)) / cols;
+            state.matches.slice(0, cols).forEach((m, i) => {
+                const x = pad + i * (cw + gap);
+                const y = mY + 14;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(x, y, cw, 140);
+                ctx.strokeStyle = 'rgba(29,29,31,0.15)';
+                ctx.strokeRect(x, y, cw, 140);
+                ctx.fillStyle = m.paint.hex;
+                ctx.fillRect(x, y, cw, 72);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 14px Inter, -apple-system, sans-serif';
+                ctx.fillText(m.paint.name.slice(0, 22), x + 12, y + 98);
+                ctx.fillStyle = '#52525B';
+                ctx.font = '500 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+                ctx.fillText(`${m.paint.code} · LRV ${m.paint.lrv} · ${m.pct}%`, x + 12, y + 122);
+            });
+
+            ctx.fillStyle = '#52525B';
+            ctx.font = '500 13px Inter, -apple-system, sans-serif';
+            ctx.fillText('Digital sRGB approximation — always verify with a physical paint chip.  ColorWheel.app/tools/wall-paint-color-matcher/', pad, H - 18);
+
+            cvs.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `paint-spec-${p.code.toLowerCase().replace(/\s+/g, '-')}.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`Downloaded Paint Spec Card (${p.code})`);
+            }, 'image/png');
+        }
+
+        function exportRoomPng() {
+            const p = getSelectedMatchObj().paint;
+            const W = 1600, H = 1080;
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            renderRoomCanvasToCtx(cvs.getContext('2d'), W, H, p.hex);
+            cvs.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `room-mockup-${p.code.toLowerCase().replace(/\s+/g, '-')}.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded Room Mockup PNG (1600×1080)');
+            }, 'image/png');
+        }
+
+        /* =====================================================================
+           Event Listeners
+           ===================================================================== */
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; renderAll(); });
+        });
+
+        document.querySelectorAll('.light-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.lightMode = btn.dataset.light; renderAll(); });
+        });
+
+        document.querySelectorAll('.brand-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.brandFilter = btn.dataset.brand;
+                computeMatches(false);
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.trim-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.trimMode = btn.dataset.trim; renderAll(); });
+        });
+
+        document.querySelectorAll('.cat-brand-btn').forEach(btn => {
+            btn.addEventListener('click', () => { state.catBrand = btn.dataset.cb; renderAll(); });
+        });
+
+        catSearchInput.addEventListener('input', () => { state.catSearch = catSearchInput.value; renderCatalogGrid(); });
+
+        targetPicker.addEventListener('input', () => {
+            state.targetHex = targetPicker.value.toUpperCase();
+            targetHexIn.value = state.targetHex;
+            computeMatches(false);
+            renderAll();
+        });
+
+        targetHexIn.addEventListener('input', () => {
+            const p = parseHex(targetHexIn.value);
+            if (p) {
+                state.targetHex = p;
+                targetPicker.value = p;
+                computeMatches(false);
+                renderAll();
+            }
+        });
+        targetHexIn.addEventListener('blur', renderAll);
+
+        document.getElementById('random-color-btn').addEventListener('click', () => {
+            const pick = PAINT_DB[Math.floor(Math.random() * PAINT_DB.length)];
+            state.targetHex = pick.hex;
+            computeMatches(false);
+            renderAll();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) loadUploadedPhoto(e.target.files[0]);
+            fileInput.value = '';
+        });
+
+        photoFrame.addEventListener('click', (e) => {
+            const rect = photoFrame.getBoundingClientRect();
+            const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+            const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+            samplePhotoAtNorm(nx, ny);
+        });
+
+        document.getElementById('exp-spec-btn').addEventListener('click', exportPaintSpecCard);
+        document.getElementById('exp-room-btn').addEventListener('click', exportRoomPng);
+
+        document.getElementById('copy-specs-btn').addEventListener('click', () => {
+            const sel = getSelectedMatchObj();
+            const p = sel.paint;
+            const diag = analyzeUndertoneAndLrv(p);
+            const lines = [
+                `Target HEX: ${state.targetHex}`,
+                `Best Paint Match: ${p.code} ${p.name} (${p.brandFull}) — ${p.hex} | LRV ${p.lrv}% | ΔE2000 ${sel.de.toFixed(1)} (${sel.pct}%)`,
+                `Undertone: ${diag.undertoneLabel} — ${diag.warning}`,
+                'Runner-Up Matches:',
+                ...state.matches.slice(1).map(m => `  - ${m.paint.code} ${m.paint.name} (${m.paint.brandFull}) ${m.paint.hex} | LRV ${m.paint.lrv}% | ΔE ${m.de.toFixed(1)}`)
+            ].join('\n');
+            navigator.clipboard.writeText(lines)
+                .then(() => showToast('Copied paint match specs'))
+                .catch(() => showToast('Clipboard unavailable'));
+        });
+
+        // Drag & Drop + Paste Room Inspiration Photo
+        stagePane.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.hidden = false; });
+        stagePane.addEventListener('dragleave', (e) => { if (!stagePane.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stagePane.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.hidden = true;
+            const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f) loadUploadedPhoto(f);
+        });
+
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.startsWith('image/')) {
+                    const f = items[i].getAsFile();
+                    if (f) { e.preventDefault(); loadUploadedPhoto(f); return; }
+                }
+            }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => { drawRoomStage(); drawPhotoStage(); }).observe(stagePane);
+        }
+        window.addEventListener('resize', () => { drawRoomStage(); drawPhotoStage(); });
+
+        computeMatches(false);
+        renderAll();
+    })();
+    </script>
+</body>
+</html>
