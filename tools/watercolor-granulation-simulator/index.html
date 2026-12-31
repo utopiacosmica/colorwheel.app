@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watercolor Granulation &amp; Pigment Separation Simulator – Free Mixing Lab</title>
+    <meta name="description" content="Simulate supergranulating watercolor mixes and pigment color separation in your browser before wasting paint. Combine real Colour Index pigments (PB29, PBk11, PB36, PR233, PG18, PV19), test Hot/Cold/Rough paper tooth, water load, board tilt, and export printable studio recipe cards.">
+    <link rel="canonical" href="https://colorwheel.app/tools/watercolor-granulation-simulator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/watercolor-granulation-simulator/">
+    <meta property="og:title" content="Watercolor Granulation &amp; Pigment Separation Simulator">
+    <meta property="og:description" content="Preview supergranulating watercolor washes, valley-vs-hill color separation, paper tooth, water load, and famous pigment recipes like Moonglow, Jane's Grey, and Lunar Blue.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Watercolor Granulation &amp; Pigment Separation Simulator">
+    <meta name="twitter:description" content="Test real granulating + smooth staining watercolor pigment recipes on Hot, Cold, and Rough cotton paper—100% private in-browser, zero watermarks.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Watercolor Granulation & Pigment Separation Simulator",
+          "url": "https://colorwheel.app/tools/watercolor-granulation-simulator/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Interactive watercolor pigment granulation and flocculation simulator. Combine 2 or 3 real Colour Index pigments (including PB29 French Ultramarine, PBk11 Lunar Black, PB36 Cerulean Chromium, PR233 Potter's Pink, PG18 Viridian, and smooth staining pigments), adjust paper texture (Hot Press, Cold Press, Rough), water load, board tilt, granulation medium, and export printable recipe swatch cards."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Watercolor Granulation Simulator",
+              "item": "https://colorwheel.app/tools/watercolor-granulation-simulator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do you create a supergranulating or color-separating watercolor mix?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Combine a heavy, flocculating pigment (such as PBk11 Lunar Black, PB29 French Ultramarine, PB36 Cerulean Chromium, or PR233 Potter's Pink) with a lightweight, smooth staining pigment (like PB15:3 Phthalo Blue, PV19 Quinacridone Rose, or PO48 Quinacridone Gold). When painted very wet on textured Cold Press or Rough cotton paper, heavy particles drop into the paper valleys while light staining particles float across the peaks and wash edges."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does water load and board tilt affect watercolor granulation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Higher water load (tea to milk consistency) gives heavy pigment particles enough suspension time to flocculate and settle into paper valleys before drying. A flat 0 degree board promotes mottled cauliflower flocculation, while a 15 to 30 degree tilt lets fast-flowing staining pigments run slightly ahead of heavier mineral particles for dramatic two-tone separation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the Granulation Index (GI%) shown in the simulator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Granulation Index measures the paper-adjusted micro-contrast of the wash midtone (adjusted lightness standard deviation divided by mean lightness). Smooth staining mixes score under 3%, classic granulating washes score 5% to 9%, and heavy supergranulating mixes with PBk11 or Rough paper exceed 10%."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I paint wet-in-wet interactively in this tool?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Switch to 2. WET-IN-WET STUDIO to drop mixed washes or individual pigments directly onto wet cotton paper and watch pigment flocculation, separation halos, and optional salt blooms form in real time."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.12);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls — Generous, Crisp Internal Text Padding */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover:not(:disabled) {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button.is-compact {
+            padding: 5px 10px;
+            min-height: 26px;
+            font-size: 11px;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: white;
+            color: var(--color-text);
+            border: none;
+            border-radius: 0;
+            padding: 8px 28px 8px 10px;
+            min-height: 32px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, #1D1D1F 50%), linear-gradient(135deg, #1D1D1F 50%, transparent 50%);
+            background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+
+        .tool-select:focus {
+            outline: 2px solid var(--color-text);
+            outline-offset: -2px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 1px solid var(--color-text);
+        }
+
+        .slider:disabled {
+            opacity: 0.35;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .paper-frame {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 36px rgba(29, 29, 31, 0.16);
+            background: #F8F5EE;
+            overflow: hidden;
+        }
+
+        #wash-canvas {
+            display: block;
+            touch-action: none;
+        }
+
+        #wash-canvas.is-paintable {
+            cursor: crosshair;
+        }
+
+        /* Floating Wet-Brush Palette Bar (Only in Wet-in-Wet Studio Mode) */
+        .wet-brush-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 16px;
+            border-top: 1px solid var(--color-line);
+            background-color: var(--color-surface-soft);
+        }
+
+        .wet-brush-bar[hidden] {
+            display: none;
+        }
+
+        .brush-swatch-dot {
+            width: 11px;
+            height: 11px;
+            border: 1px solid rgba(29, 29, 31, 0.35);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .tool-button.is-active .brush-swatch-dot {
+            border-color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Bottom Swatch Metrics Strip */
+        .metrics-strip {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 16px;
+            border-top: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .swatch-trio {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .metric-chip:hover {
+            background: #EFEFEF;
+        }
+
+        .metric-color-box {
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(29, 29, 31, 0.22);
+            flex-shrink: 0;
+        }
+
+        .metric-readouts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            font-size: 11px;
+            color: var(--color-muted);
+        }
+
+        .metric-readouts strong {
+            color: var(--color-text);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 400px;
+            min-width: 340px;
+            max-width: 430px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        /* Pigment Slot Card */
+        .pigment-slot-card {
+            background: white;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pigment-slot-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slot-color-pill {
+            width: 24px;
+            height: 24px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        .slot-select-wrap {
+            flex: 1 1 auto;
+            min-width: 0;
+            background: var(--color-surface-soft);
+        }
+
+        .slot-select-wrap .tool-select {
+            background-color: var(--color-surface-soft);
+            min-height: 28px;
+            padding: 5px 26px 5px 8px;
+        }
+
+        .pigment-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--color-muted);
+            text-transform: uppercase;
+        }
+
+        .pigment-tags strong {
+            color: var(--color-text);
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 940px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 360px;
+                padding: 12px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Watercolor Granulation & Pigment Separation Simulator -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left Stage -->
+            <section class="stage-pane" aria-label="Watercolor Paper Wash Simulation Stage">
+
+                <!-- Mode Toolbar -->
+                <div class="stage-toolbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Simulation View Mode">
+                        <button id="mode-wash-btn" class="tool-button is-active" type="button" role="tab" aria-selected="true">1. GRADED WASH</button>
+                        <button id="mode-wet-btn" class="tool-button" type="button" role="tab" aria-selected="false">2. WET-IN-WET STUDIO</button>
+                        <button id="mode-matrix-btn" class="tool-button" type="button" role="tab" aria-selected="false">3. SPLIT COMPARISON</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="zoom-inset-btn" class="tool-button is-active" type="button">2× GRAIN LOUPE: ON</button>
+                        <button id="reseed-paper-btn" class="tool-button" type="button">NEW PAPER</button>
+                    </div>
+                </div>
+
+                <!-- Simulated Cotton Paper Wash Stage -->
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div class="paper-frame">
+                        <canvas id="wash-canvas" aria-label="Simulated Watercolor Granulation Wash"></canvas>
+                    </div>
+                </div>
+
+                <!-- Interactive Wet-in-Wet Brush Bar (Visible Only in Mode 2) -->
+                <div id="wet-brush-bar" class="wet-brush-bar" hidden>
+                    <div class="toolbar-group" role="group" aria-label="Active Wet Brush Pigment">
+                        <button class="tool-button brush-src-btn is-active" data-brush="mix" type="button">DROP MIX</button>
+                        <button id="brush-p1-btn" class="tool-button brush-src-btn" data-brush="0" type="button"><span class="brush-swatch-dot" id="dot-b0"></span>P1</button>
+                        <button id="brush-p2-btn" class="tool-button brush-src-btn" data-brush="1" type="button"><span class="brush-swatch-dot" id="dot-b1"></span>P2</button>
+                        <button id="brush-p3-btn" class="tool-button brush-src-btn" data-brush="2" type="button" hidden><span class="brush-swatch-dot" id="dot-b2"></span>P3</button>
+                        <button class="tool-button brush-src-btn" data-brush="water" type="button">CLEAN WATER</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="seed-bloom-btn" class="tool-button" type="button">AUTO BLOOM</button>
+                        <button id="clear-wet-btn" class="tool-button" type="button">CLEAR SHEET</button>
+                    </div>
+                </div>
+
+                <!-- Live Physical Swatch Separation Readout -->
+                <div class="metrics-strip">
+                    <div class="swatch-trio">
+                        <div class="metric-chip" id="chip-valley" title="Click to copy Valley HEX">
+                            <span class="metric-color-box" id="box-valley"></span>
+                            <span>VALLEY <strong id="hex-valley">#000000</strong></span>
+                        </div>
+                        <div class="metric-chip" id="chip-mid" title="Click to copy Midtone HEX">
+                            <span class="metric-color-box" id="box-mid"></span>
+                            <span>WASH <strong id="hex-mid">#000000</strong></span>
+                        </div>
+                        <div class="metric-chip" id="chip-peak" title="Click to copy Peak / Halo HEX">
+                            <span class="metric-color-box" id="box-peak"></span>
+                            <span>PEAK / HALO <strong id="hex-peak">#000000</strong></span>
+                        </div>
+                    </div>
+                    <div class="metric-readouts">
+                        <span>Granulation Index: <strong id="gi-readout">0.0%</strong></span>
+                        <span>Color Split: <strong id="split-readout">High</strong></span>
+                    </div>
+                </div>
+
+                <!-- Stage Footer -->
+                <div class="stage-footer">
+                    <span id="stage-hint-text"><strong>Heavy mineral pigments</strong> settle into cotton paper valleys while lightweight staining pigments float across peaks &amp; edges</span>
+                    <span id="stage-meta-readout"><strong>Cold Press 300g</strong> · Tea-Milk Wash · 18° Tilt</span>
+                </div>
+
+            </section>
+
+            <!-- Right Inspector Controls -->
+            <aside class="inspector-pane" aria-label="Pigment Recipe and Paper Controls">
+
+                <!-- 1. Supergranulating Presets -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Classic Separating Recipes</span>
+                        <button id="random-mix-btn" class="tool-button is-compact" type="button">SURPRISE MIX</button>
+                    </div>
+                    <div class="btn-grid" id="preset-grid"></div>
+                </div>
+
+                <!-- 2. Pigment Mix Slots (2 or 3 Pigments) -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Pigment Formula</span>
+                        <button id="toggle-p3-btn" class="tool-button is-compact" type="button">+ ADD 3RD PIGMENT</button>
+                    </div>
+                    <div id="pigment-slots-container" style="display:flex;flex-direction:column;gap:7px;"></div>
+                </div>
+
+                <!-- 3. Paper Tooth & Wash Physics -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Paper &amp; Wash Physics</span>
+                        <strong id="consistency-tag">MILK WASH</strong>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Cotton Paper Texture">
+                        <button class="tool-button paper-btn" data-paper="hot" type="button">HOT PRESS</button>
+                        <button class="tool-button paper-btn is-active" data-paper="cold" type="button">COLD PRESS</button>
+                        <button class="tool-button paper-btn" data-paper="rough" type="button">ROUGH 300G</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Water Load (Butter → Tea)</span>
+                            <span id="water-val">68%</span>
+                        </div>
+                        <input type="range" id="water-slider" class="slider" min="15" max="95" step="1" value="68" aria-label="Water Load">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Board Tilt Angle</span>
+                            <span id="tilt-val">18°</span>
+                        </div>
+                        <input type="range" id="tilt-slider" class="slider" min="0" max="45" step="1" value="18" aria-label="Board Tilt Angle">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Granulation Medium Boost</span>
+                            <span id="medium-val">20%</span>
+                        </div>
+                        <input type="range" id="medium-slider" class="slider" min="0" max="100" step="5" value="20" aria-label="Granulation Medium Boost">
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Salt Effect">
+                        <button class="tool-button salt-btn is-active" data-salt="none" type="button">NO SALT</button>
+                        <button class="tool-button salt-btn" data-salt="fine" type="button">TABLE SALT</button>
+                        <button class="tool-button salt-btn" data-salt="rock" type="button">ROCK SALT</button>
+                    </div>
+                </div>
+
+                <!-- 4. Export Swatch & Recipe Card -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Studio Card</span>
+                        <strong id="recipe-code-tag">PB29 + PG18 + PR177</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-card-btn" class="tool-button primary" type="button">EXPORT RECIPE CARD PNG</button>
+                        <button id="export-wash-btn" class="tool-button" type="button">WASH TEXTURE PNG</button>
+                        <button id="copy-recipe-btn" class="tool-button" type="button">COPY RECIPE</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Watercolor Granulation &amp; Pigment Separation Simulator – Mix Supergranulating Washes Before Painting</h1>
+            <p>
+                Supergranulating watercolors produce some of the most atmospheric textures in painting—misty pine forests, weathered granite, rain clouds, and luminous shadowed snow—all in a single wash. Instead of buying dozens of premixed specialty tubes or burning through expensive 100% cotton paper by trial and error, use this free <strong>Watercolor Granulation Simulator</strong> to pair real <strong>Colour Index pigments</strong> (like <code>PB29</code>, <code>PBk11</code>, <code>PB36</code>, <code>PR233</code>, and <code>PG18</code>) with smooth staining runners, dial in paper tooth, water load, and board tilt, and export printable studio recipe cards.
+            </p>
+
+            <h2>How Pigment Separation Works on Cotton Paper</h2>
+            <p>
+                True watercolor granulation—technically called <strong>flocculation</strong>—happens when dense, coarse, or magnetically attracted mineral pigment particles clump together and drop into the microscopic valleys of Cold Press or Rough cotton paper. When you mix a heavy mineral pigment with a fine, lightweight organic staining pigment (such as Phthalo Blue <code>PB15:3</code> or Quinacridone Rose <code>PV19</code>), the two pigments physically separate in the water film: the heavy pigment anchors the valleys while the smooth staining pigment floats across the paper peaks and runs farther down a tilted wash.
+            </p>
+
+            <h2>Iconic Granulating &amp; Color-Separating Pigment Recipes</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Recipe Name</th>
+                        <th>Colour Index Codes</th>
+                        <th>Why It Separates</th>
+                        <th>Best Subject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Moonglow Split</strong></td><td><code>PB29 + PG18 + PR177</code></td><td>Heavy Ultramarine &amp; Viridian settle while smooth Anthraquinoid Red halos outward</td><td>Twilight shadows, moody clouds, winter bark</td></tr>
+                    <tr><td><strong>Lunar Blue</strong></td><td><code>PBk11 + PB15:3</code></td><td>Extreme iron-oxide flocculation (Lunar Black) drops under glowing Phthalo Blue</td><td>Stormy seas, slate cliffs, night skies</td></tr>
+                    <tr><td><strong>Jane's Grey</strong></td><td><code>PB29 + PBr7</code></td><td>Cool blue and warm earth granules settle side-by-side into luminous neutral grey</td><td>Stone architecture, cast shadows, fog</td></tr>
+                    <tr><td><strong>Tundra Pink</strong></td><td><code>PB29 + PR233</code></td><td>Coarse French Ultramarine separates cleanly from dusty mineral Potter's Pink</td><td>Dusk skies, desert canyons, floral shadows</td></tr>
+                    <tr><td><strong>Undersea Green</strong></td><td><code>PB29 + PO48</code></td><td>Granulating blue settles into valleys while transparent Quinacridone Gold glows on peaks</td><td>Mossy woodland, kelp, botanical foliage</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Studio Tips for Maximum Granulation</h2>
+            <ul>
+                <li><strong>Use Plenty of Water (Tea to Milk Consistency):</strong> Thick butter-consistency paint dries too fast for pigment particles to drift into valleys. Keep your paper glistening wet.</li>
+                <li><strong>Choose 100% Cotton Cold Press or Rough Paper:</strong> Deeper paper valleys trap coarse particles cleanly and allow longer open drying time than wood-pulp paper.</li>
+                <li><strong>Tilt Your Board 15°–25°:</strong> Gravity lets lightweight staining pigments gently outrun heavy mineral particles, exaggerating two-tone separation along wash edges.</li>
+                <li><strong>Don't Overwork the Wash:</strong> Drop the mix in and leave it undisturbed—re-brushing breaks up flocculated pigment clusters.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>What is the difference between Hot Press, Cold Press, and Rough for granulation?</h3>
+            <p>
+                <strong>Hot Press</strong> is smooth, so granulation shows mostly as delicate dendritic flocculation patterns (especially with <code>PBk11</code> Lunar Black). <strong>Cold Press</strong> offers balanced tooth for crisp speckled washes, while <strong>Rough 300g</strong> creates deep valleys that maximize dramatic mineral settling and peak-vs-valley color contrast.
+            </p>
+
+            <h3>Can I make smooth pigments granulate?</h3>
+            <p>
+                Smooth organic pigments like Phthalo Green or Quinacridone Rose don't granulate strongly on their own, but pairing them with a heavy partner pigment (like <code>PB29</code> or <code>PBk11</code>) or adding <strong>Granulation Medium</strong> encourages controlled flocculation and vivid color splitting.
+            </p>
+
+            <h2>Explore More Free Tools for Watercolor &amp; Traditional Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Paint Brand &amp; Pigment Converter</a>
+                <a href="/tools/palette-box-planner/" class="link-button">Custom Palette Box Planner</a>
+                <a href="/tools/paint-swatch-chart-maker/" class="link-button">Printable Swatch Chart Maker</a>
+                <a href="/tools/glazing-scumbling-simulator/" class="link-button">Glazing &amp; Scumbling Simulator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =========================================================================
+           1. REAL SINGLE-PIGMENT WATERCOLOR LIBRARY & FAMOUS SEPARATING PRESETS
+           ========================================================================= */
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        // Physical pigment parameters:
+        // mass: [R,G,B] concentrated masstone | under: [R,G,B] diluted undertone
+        // gran: 0..1 flocculation & valley-settling strength
+        // flow: 0..1 water mobility / staining halo spread
+        // tint: relative tinting strength
+        const PIGMENTS = [
+            // Heavy Granulating / Flocculating Mineral Pigments
+            { id: 'pb29',  code: 'PB29',   name: 'French Ultramarine',      group: 'Granulating', mass: [24, 42, 146],   under: [74, 118, 220],  gran: 0.88, flow: 0.36, tint: 1.05, opacity: 'T',  lf: 'I' },
+            { id: 'pbk11', code: 'PBk11',  name: 'Lunar Black',             group: 'Granulating', mass: [28, 29, 32],    under: [92, 95, 102],   gran: 1.00, flow: 0.14, tint: 1.25, opacity: 'O',  lf: 'I' },
+            { id: 'pb36',  code: 'PB36',   name: 'Cerulean Chromium',       group: 'Granulating', mass: [22, 116, 162],  under: [86, 178, 212],  gran: 0.90, flow: 0.26, tint: 0.85, opacity: 'SO', lf: 'I' },
+            { id: 'pb28',  code: 'PB28',   name: 'Cobalt Blue',             group: 'Granulating', mass: [28, 84, 186],   under: [88, 152, 232],  gran: 0.78, flow: 0.42, tint: 0.90, opacity: 'ST', lf: 'I' },
+            { id: 'pg50',  code: 'PG50',   name: 'Cobalt Teal',             group: 'Granulating', mass: [18, 168, 172],  under: [96, 216, 214],  gran: 0.82, flow: 0.30, tint: 0.80, opacity: 'SO', lf: 'I' },
+            { id: 'pg18',  code: 'PG18',   name: 'Viridian',                group: 'Granulating', mass: [16, 108, 88],   under: [72, 172, 146],  gran: 0.84, flow: 0.34, tint: 0.75, opacity: 'T',  lf: 'I' },
+            { id: 'pr233', code: 'PR233',  name: "Potter's Pink",           group: 'Granulating', mass: [184, 112, 112], under: [224, 168, 166], gran: 0.94, flow: 0.20, tint: 0.58, opacity: 'SO', lf: 'I' },
+            { id: 'pbr7b', code: 'PBr7',   name: 'Burnt Sienna',            group: 'Granulating', mass: [134, 58, 30],   under: [204, 118, 72],  gran: 0.76, flow: 0.40, tint: 0.95, opacity: 'T',  lf: 'I' },
+            { id: 'pbr7u', code: 'PBr7',   name: 'Raw Umber',               group: 'Granulating', mass: [78, 62, 42],    under: [148, 128, 98],  gran: 0.80, flow: 0.34, tint: 0.90, opacity: 'ST', lf: 'I' },
+            { id: 'py43',  code: 'PY43',   name: 'Goethite (Brown Ochre)',  group: 'Granulating', mass: [158, 114, 42],  under: [216, 178, 98],  gran: 0.92, flow: 0.24, tint: 0.78, opacity: 'ST', lf: 'I' },
+            { id: 'pbr11', code: 'PBr11',  name: 'Lunar Earth',             group: 'Granulating', mass: [96, 56, 36],    under: [172, 116, 78],  gran: 0.98, flow: 0.16, tint: 1.10, opacity: 'SO', lf: 'I' },
+            { id: 'pv14',  code: 'PV14',   name: 'Cobalt Violet',           group: 'Granulating', mass: [136, 72, 148],  under: [198, 140, 206], gran: 0.88, flow: 0.28, tint: 0.65, opacity: 'ST', lf: 'I' },
+            { id: 'pr101', code: 'PR101',  name: 'Transparent Red Oxide',   group: 'Granulating', mass: [142, 48, 28],   under: [214, 108, 68],  gran: 0.86, flow: 0.32, tint: 1.05, opacity: 'T',  lf: 'I' },
+
+            // Smooth Staining / Fast-Flowing Separating Partners
+            { id: 'pb153', code: 'PB15:3', name: 'Phthalo Blue (GS)',       group: 'Smooth Staining', mass: [10, 74, 152],   under: [42, 156, 224],  gran: 0.06, flow: 0.96, tint: 1.35, opacity: 'T',  lf: 'I' },
+            { id: 'pg7',   code: 'PG7',    name: 'Phthalo Green (BS)',      group: 'Smooth Staining', mass: [8, 102, 76],    under: [42, 184, 142],  gran: 0.06, flow: 0.95, tint: 1.30, opacity: 'T',  lf: 'I' },
+            { id: 'pv19',  code: 'PV19',   name: 'Quinacridone Rose',       group: 'Smooth Staining', mass: [176, 22, 92],   under: [238, 102, 162], gran: 0.08, flow: 0.92, tint: 1.15, opacity: 'T',  lf: 'I' },
+            { id: 'po48',  code: 'PO48',   name: 'Quinacridone Gold',       group: 'Smooth Staining', mass: [188, 106, 12],  under: [246, 196, 56],  gran: 0.10, flow: 0.90, tint: 1.10, opacity: 'T',  lf: 'I' },
+            { id: 'pr177', code: 'PR177',  name: 'Anthraquinoid Red',       group: 'Smooth Staining', mass: [148, 22, 42],   under: [222, 86, 104],  gran: 0.12, flow: 0.88, tint: 1.10, opacity: 'T',  lf: 'I' },
+            { id: 'pr255', code: 'PR255',  name: 'Pyrrol Scarlet',          group: 'Smooth Staining', mass: [204, 42, 26],   under: [248, 114, 78],  gran: 0.10, flow: 0.90, tint: 1.20, opacity: 'ST', lf: 'I' },
+            { id: 'py150', code: 'PY150',  name: 'Nickel Azo Yellow',       group: 'Smooth Staining', mass: [184, 134, 14],  under: [248, 218, 62],  gran: 0.08, flow: 0.94, tint: 1.18, opacity: 'T',  lf: 'I' },
+            { id: 'py97',  code: 'PY97',   name: 'Hansa Yellow Medium',     group: 'Smooth Staining', mass: [232, 184, 14],  under: [252, 232, 92],  gran: 0.08, flow: 0.86, tint: 1.00, opacity: 'ST', lf: 'I' },
+            { id: 'pb60',  code: 'PB60',   name: 'Indanthrone Blue',        group: 'Smooth Staining', mass: [22, 34, 88],    under: [68, 92, 162],   gran: 0.16, flow: 0.80, tint: 1.15, opacity: 'T',  lf: 'I' },
+            { id: 'pbk31', code: 'PBk31',  name: 'Perylene Green',          group: 'Smooth Staining', mass: [20, 44, 34],    under: [68, 112, 92],   gran: 0.12, flow: 0.84, tint: 1.15, opacity: 'T',  lf: 'I' }
+        ];
+
+        const PIGMENT_BY_ID = Object.fromEntries(PIGMENTS.map(p => [p.id, p]));
+
+        const PRESETS = [
+            { name: 'Moonglow',       slots: [{ id: 'pb29', w: 48 }, { id: 'pg18', w: 28 }, { id: 'pr177', w: 24 }], paper: 'cold',  water: 72, tilt: 18 },
+            { name: 'Lunar Blue',     slots: [{ id: 'pbk11', w: 45 }, { id: 'pb153', w: 55 }],                        paper: 'cold',  water: 76, tilt: 20 },
+            { name: "Jane's Grey",    slots: [{ id: 'pb29', w: 56 }, { id: 'pbr7b', w: 44 }],                         paper: 'rough', water: 70, tilt: 16 },
+            { name: 'Tundra Pink',    slots: [{ id: 'pb29', w: 38 }, { id: 'pr233', w: 62 }],                         paper: 'rough', water: 74, tilt: 14 },
+            { name: 'Undersea Green', slots: [{ id: 'pb29', w: 54 }, { id: 'po48', w: 46 }],                          paper: 'cold',  water: 68, tilt: 22 },
+            { name: 'Shadow Violet',  slots: [{ id: 'pb29', w: 45 }, { id: 'pg18', w: 30 }, { id: 'pr255', w: 25 }],  paper: 'cold',  water: 72, tilt: 16 },
+            { name: 'Nightfall Rose', slots: [{ id: 'pbk11', w: 42 }, { id: 'pv19', w: 58 }],                         paper: 'cold',  water: 78, tilt: 18 },
+            { name: 'Cascade Mist',   slots: [{ id: 'pbr7b', w: 50 }, { id: 'pb153', w: 50 }],                        paper: 'cold',  water: 74, tilt: 24 },
+            { name: 'Mossy Lichen',   slots: [{ id: 'pb36', w: 52 }, { id: 'py43', w: 48 }],                          paper: 'rough', water: 70, tilt: 14 }
+        ];
+
+        /* =========================================================================
+           2. SEEDED FAST 2D VALUE NOISE & COTTON PAPER HEIGHTFIELD GENERATOR
+           ========================================================================= */
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a |= 0; a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function createNoiseField(gridW, gridH, seed) {
+            const rng = mulberry32(seed);
+            const arr = new Float32Array(gridW * gridH);
+            for (let i = 0; i < arr.length; i++) arr[i] = rng();
+
+            return function sample(u, v) {
+                const x = ((u % gridW) + gridW) % gridW;
+                const y = ((v % gridH) + gridH) % gridH;
+                const x0 = x | 0, y0 = y | 0;
+                const x1 = (x0 + 1) % gridW;
+                const y1 = (y0 + 1) % gridH;
+                const fx = x - x0, fy = y - y0;
+                const sx = fx * fx * (3 - 2 * fx);
+                const sy = fy * fy * (3 - 2 * fy);
+                const i00 = arr[y0 * gridW + x0];
+                const i10 = arr[y0 * gridW + x1];
+                const i01 = arr[y1 * gridW + x0];
+                const i11 = arr[y1 * gridW + x1];
+                const top = i00 + (i10 - i00) * sx;
+                const bot = i01 + (i11 - i01) * sx;
+                return top + (bot - top) * sy;
+            };
+        }
+
+        // Paper cache holds precomputed valley depth [0..1] (1 = deep valley, 0 = peak),
+        // flocculation field [0..1], and subtle organic cotton fiber grain
+        let paperCache = null;
+
+        function ensurePaperFields(w, h, paperType, seed) {
+            if (paperCache && paperCache.w === w && paperCache.h === h && paperCache.paperType === paperType && paperCache.seed === seed) {
+                return paperCache;
+            }
+
+            const nCoarse = createNoiseField(64, 64, seed * 17 + 3);
+            const nMed    = createNoiseField(96, 96, seed * 31 + 11);
+            const nFine   = createNoiseField(128, 128, seed * 53 + 29);
+            const nFloc   = createNoiseField(64, 64, seed * 71 + 43);
+            const nDrift  = createNoiseField(48, 48, seed * 97 + 61);
+
+            const valley = new Float32Array(w * h);
+            const floc   = new Float32Array(w * h);
+            const drift  = new Float32Array(w * h);
+            const shade  = new Float32Array(w * h);
+
+            // Tooth scale & contrast differ sharply by paper press
+            let scaleMult = 1.0, valleyContrast = 1.0, toothDepth = 0.032;
+            if (paperType === 'hot') {
+                scaleMult = 1.6; valleyContrast = 0.34; toothDepth = 0.011;
+            } else if (paperType === 'cold') {
+                scaleMult = 1.0; valleyContrast = 0.92; toothDepth = 0.028;
+            } else {
+                // Rough 300g: larger, deeper rounded cotton craters
+                scaleMult = 0.68; valleyContrast = 1.38; toothDepth = 0.044;
+            }
+
+            const invMin = 1 / Math.min(w, h);
+            for (let y = 0; y < h; y++) {
+                const ny = y * invMin;
+                const rowOff = y * w;
+                for (let x = 0; x < w; x++) {
+                    const nx = x * invMin;
+                    const c1 = nCoarse(nx * 24 * scaleMult, ny * 24 * scaleMult);
+                    const c2 = nMed(nx * 56 * scaleMult, ny * 56 * scaleMult);
+                    const c3 = nFine(nx * 124 * scaleMult, ny * 124 * scaleMult);
+
+                    // Cotton paper tooth: rounded dimples & fibrous micro-pockets
+                    let rawH = c1 * 0.44 + c2 * 0.38 + c3 * 0.18;
+                    let v = 0.5 + (0.5 - rawH) * valleyContrast * 2.15;
+                    v = clamp(v, 0, 1);
+                    // Nonlinear deepening of valleys for authentic pigment pooling
+                    valley[rowOff + x] = v * v * (3 - 2 * v);
+
+                    // Flocculation clusters (clumping independent of paper tooth — key for PBk11 on Hot Press!)
+                    const f1 = nFloc(nx * 18, ny * 18);
+                    const f2 = nMed(nx * 46 + 13.7, ny * 46 + 5.2);
+                    const f3 = nFine(nx * 105 + 7.1, ny * 105 + 19.3);
+                    const fl = clamp((f1 * 0.42 + f2 * 0.38 + f3 * 0.20 - 0.18) * 1.45, 0, 1);
+                    floc[rowOff + x] = fl;
+
+                    // Macro water flow streaks (used for gravity runoff & organic wash edges)
+                    drift[rowOff + x] = nDrift(nx * 7.5, ny * 16);
+
+                    // Subtle directional paper lighting relief
+                    shade[rowOff + x] = 1 - (valley[rowOff + x] - 0.45) * toothDepth * 2;
+                }
+            }
+
+            paperCache = { w, h, paperType, seed, valley, floc, drift, shade };
+            return paperCache;
+        }
+
+        /* =========================================================================
+           3. STATE
+           ========================================================================= */
+        const state = {
+            mode: 'wash',            // 'wash' | 'wet' | 'matrix'
+            activePreset: 'Moonglow',
+            slots: [
+                { id: 'pb29',  weight: 48 },
+                { id: 'pg18',  weight: 28 },
+                { id: 'pr177', weight: 24 }
+            ],
+            useThird: true,
+            paper: 'cold',           // 'hot' | 'cold' | 'rough'
+            waterLoad: 72,           // 15..95
+            boardTilt: 18,           // 0..45
+            mediumBoost: 20,         // 0..100
+            salt: 'none',            // 'none' | 'fine' | 'rock'
+            showLoupe: true,
+            paperSeed: 2026,
+
+            // Wet-in-wet interactive strokes
+            activeBrush: 'mix',      // 'mix' | '0' | '1' | '2' | 'water'
+            wetStrokes: [],          // [{ x, y, r, brush, seed }]
+
+            // Computed metrics
+            metrics: {
+                valleyHex: '#253162',
+                midHex: '#4F4E74',
+                peakHex: '#A76A81',
+                giPct: 8.4,
+                splitLabel: 'High'
+            }
+        };
+
+        /* =========================================================================
+           4. DOM REFERENCES
+           ========================================================================= */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const washCanvas = document.getElementById('wash-canvas');
+        const wetBrushBar = document.getElementById('wet-brush-bar');
+
+        const modeWashBtn = document.getElementById('mode-wash-btn');
+        const modeWetBtn = document.getElementById('mode-wet-btn');
+        const modeMatrixBtn = document.getElementById('mode-matrix-btn');
+        const zoomInsetBtn = document.getElementById('zoom-inset-btn');
+
+        const presetGrid = document.getElementById('preset-grid');
+        const slotsContainer = document.getElementById('pigment-slots-container');
+        const toggleP3Btn = document.getElementById('toggle-p3-btn');
+
+        const consistencyTag = document.getElementById('consistency-tag');
+        const waterSlider = document.getElementById('water-slider');
+        const waterVal = document.getElementById('water-val');
+        const tiltSlider = document.getElementById('tilt-slider');
+        const tiltVal = document.getElementById('tilt-val');
+        const mediumSlider = document.getElementById('medium-slider');
+        const mediumVal = document.getElementById('medium-val');
+
+        const boxValley = document.getElementById('box-valley');
+        const boxMid = document.getElementById('box-mid');
+        const boxPeak = document.getElementById('box-peak');
+        const hexValley = document.getElementById('hex-valley');
+        const hexMid = document.getElementById('hex-mid');
+        const hexPeak = document.getElementById('hex-peak');
+        const giReadout = document.getElementById('gi-readout');
+        const splitReadout = document.getElementById('split-readout');
+        const recipeCodeTag = document.getElementById('recipe-code-tag');
+        const stageHintText = document.getElementById('stage-hint-text');
+        const stageMetaReadout = document.getElementById('stage-meta-readout');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2100);
+        }
+
+        function getActiveSlots() {
+            const list = state.useThird ? state.slots.slice(0, 3) : state.slots.slice(0, 2);
+            const sum = list.reduce((a, s) => a + Math.max(1, s.weight), 0) || 1;
+            return list.map(s => ({
+                pigment: PIGMENT_BY_ID[s.id] || PIGMENTS[0],
+                frac: Math.max(1, s.weight) / sum,
+                rawWeight: s.weight
+            }));
+        }
+
+        function getConsistencyLabel(w) {
+            if (w < 32) return 'BUTTER';
+            if (w < 54) return 'CREAM';
+            if (w < 76) return 'MILK WASH';
+            return 'TEA WASH';
+        }
+
+        /* =========================================================================
+           5. PHYSICAL SUBTRACTIVE WATERCOLOR MIXER (BEER-LAMBERT + VALLEY SETTLING)
+           ========================================================================= */
+        // Computes transmitted RGB on warm 100% cotton paper (#F8F4EC) from individual pigment optical densities
+        function evaluateWatercolorPixel(paperR, paperG, paperB, activeList, localDensities, paperShade) {
+            // Subtractive Beer-Lambert transmittance per channel:
+            // Each pigment absorbs light according to its undertone (dilute) transitioning to masstone (dense)
+            let tR = 1.0, tG = 1.0, tB = 1.0;
+
+            for (let i = 0; i < activeList.length; i++) {
+                const d = localDensities[i];
+                if (d <= 0.001) continue;
+                const p = activeList[i].pigment;
+                // Blend between undertone (dilute wash) and masstone (dense pooling)
+                const massBlend = clamp(d * 0.72, 0, 1);
+                const pr = (p.under[0] * (1 - massBlend) + p.mass[0] * massBlend) / 255;
+                const pg = (p.under[1] * (1 - massBlend) + p.mass[1] * massBlend) / 255;
+                const pb = (p.under[2] * (1 - massBlend) + p.mass[2] * massBlend) / 255;
+
+                // Optical density power law (Beer-Lambert)
+                const eff = d * p.tint;
+                tR *= Math.pow(Math.max(0.03, pr), eff);
+                tG *= Math.pow(Math.max(0.03, pg), eff);
+                tB *= Math.pow(Math.max(0.03, pb), eff);
+            }
+
+            return [
+                clamp(paperR * tR * paperShade, 0, 255),
+                clamp(paperG * tG * paperShade, 0, 255),
+                clamp(paperB * tB * paperShade, 0, 255)
+            ];
+        }
+
+        function buildSaltMap(w, h, saltMode, seed) {
+            if (saltMode === 'none') return null;
+            const map = new Float32Array(w * h);
+            const rng = mulberry32(seed * 41 + (saltMode === 'rock' ? 99 : 17));
+            const count = saltMode === 'rock' ? 28 : 115;
+            const minR = saltMode === 'rock' ? Math.min(w, h) * 0.025 : Math.min(w, h) * 0.009;
+            const maxR = saltMode === 'rock' ? Math.min(w, h) * 0.068 : Math.min(w, h) * 0.024;
+
+            for (let s = 0; s < count; s++) {
+                const cx = w * (0.10 + rng() * 0.80);
+                const cy = h * (0.12 + rng() * 0.76);
+                const rad = minR + rng() * (maxR - minR);
+                const x0 = Math.max(0, Math.floor(cx - rad * 1.45));
+                const x1 = Math.min(w - 1, Math.ceil(cx + rad * 1.45));
+                const y0 = Math.max(0, Math.floor(cy - rad * 1.45));
+                const y1 = Math.min(h - 1, Math.ceil(cy + rad * 1.45));
+                const rays = 5 + Math.floor(rng() * 5);
+                const phase = rng() * Math.PI * 2;
+
+                for (let y = y0; y <= y1; y++) {
+                    const dy = y - cy;
+                    for (let x = x0; x <= x1; x++) {
+                        const dx = x - cx;
+                        const dist = Math.hypot(dx, dy);
+                        const ang = Math.atan2(dy, dx);
+                        const star = 1 + 0.24 * Math.sin(ang * rays + phase);
+                        const nd = dist / (rad * star);
+                        if (nd < 1.0) {
+                            // Salt pulls water & pigment away from crystal center (positive value = repel)
+                            const repel = (1 - nd * nd) * 0.78;
+                            if (repel > map[y * w + x]) map[y * w + x] = repel;
+                        } else if (nd < 1.35) {
+                            // Subtle pushed-out dark pigment ring around crystal
+                            const ring = -0.26 * Math.sin(((nd - 1.0) / 0.35) * Math.PI);
+                            if (map[y * w + x] <= 0 && ring < map[y * w + x]) map[y * w + x] = ring;
+                        }
+                    }
+                }
+            }
+            return map;
+        }
+
+        // Renders a single physical graded wash rectangle onto an ImageData buffer
+        function renderWashRegion(dst, bufW, bufH, rx, ry, rw, rh, activeList, fields, saltMap, collectMetrics) {
+            const waterNorm = state.waterLoad / 100;             // 0.15 .. 0.95
+            const tiltNorm  = state.boardTilt / 45;              // 0 .. 1
+            const medNorm   = state.mediumBoost / 100;           // 0 .. 1
+
+            // Warm 100% cotton paper base (#F8F4EC)
+            const pR = 248, pG = 244, pB = 236;
+
+            // Paper tooth coupling factor
+            const toothMult = state.paper === 'hot' ? 0.32 : (state.paper === 'cold' ? 1.0 : 1.42);
+            // Water openness: granulation peaks strongly in milk/tea range
+            const waterGranBoost = 0.35 + waterNorm * 1.15;
+            // Concentration decreases as water load rises
+            const baseConcentration = 1.65 - waterNorm * 0.88;
+
+            const nPigs = activeList.length;
+            const localDens = new Float32Array(nPigs);
+
+            // Metric accumulators (sampled inside clean midtone band 28%..72% vertically)
+            let midLumaSum = 0, midLumaSqSum = 0, midCount = 0;
+            let blankLumaSum = 0, blankLumaSqSum = 0;
+            let valR = 0, valG = 0, valB = 0, valCnt = 0;
+            let pkR = 0, pkG = 0, pkB = 0, pkCnt = 0;
+            let avgR = 0, avgG = 0, avgB = 0;
+
+            for (let ly = 0; ly < rh; ly++) {
+                const gy = ry + ly;
+                if (gy < 0 || gy >= bufH) continue;
+                const vNorm = ly / Math.max(1, rh - 1); // 0 = top concentrated bead, 1 = pale bottom wash
+
+                for (let lx = 0; lx < rw; lx++) {
+                    const gx = rx + lx;
+                    if (gx < 0 || gx >= bufW) continue;
+                    const uNorm = lx / Math.max(1, rw - 1);
+
+                    const fIdx = gy * fields.w + gx;
+                    const valley = fields.valley[fIdx];
+                    const floc   = fields.floc[fIdx];
+                    const drift  = fields.drift[fIdx];
+                    const shade  = fields.shade[fIdx];
+
+                    // Organic soft brush edge along perimeter of wash swatch
+                    const edgeDistX = Math.min(uNorm, 1 - uNorm);
+                    const edgeDistY = Math.min(vNorm, 1 - vNorm);
+                    const edgeNoise = (drift - 0.5) * 0.032 + (floc - 0.5) * 0.012;
+                    const maskX = clamp((edgeDistX - 0.015 + edgeNoise) / 0.025, 0, 1);
+                    const maskY = clamp((edgeDistY - 0.012 + edgeNoise) / 0.022, 0, 1);
+                    const mask = maskX * maskY;
+
+                    const outIdx = (gy * bufW + gx) * 4;
+
+                    if (mask <= 0.002) {
+                        dst[outIdx]     = clamp(pR * shade, 0, 255);
+                        dst[outIdx + 1] = clamp(pG * shade, 0, 255);
+                        dst[outIdx + 2] = clamp(pB * shade, 0, 255);
+                        dst[outIdx + 3] = 255;
+                        continue;
+                    }
+
+                    // Capillary dark drying edge (backrun rim) when very wet
+                    const rim = (1 - Math.min(maskX, maskY)) * (0.28 * waterNorm);
+
+                    // Salt displacement at pixel
+                    const saltVal = saltMap ? saltMap[fIdx] : 0;
+
+                    for (let i = 0; i < nPigs; i++) {
+                        const slot = activeList[i];
+                        const p = slot.pigment;
+
+                        // Effective granulation includes user's Granulation Medium boost
+                        const effGran = clamp(p.gran + (1 - p.gran) * medNorm * 0.55, 0, 1.15);
+
+                        // Vertical wash gradient:
+                        // Smooth high-flow pigments travel farther down a tilted board than heavy mineral pigments!
+                        const gravityTravel = tiltNorm * (p.flow - 0.45) * 0.52;
+                        const effectiveV = clamp(vNorm - gravityTravel + (drift - 0.5) * 0.08 * waterNorm, 0, 1);
+                        const washProfile = Math.pow(1 - effectiveV * 0.78, 1.15);
+
+                        // Heavy pigments settle deeply into valleys + flocculate into clumps;
+                        // Smooth pigments stay even on peaks and bleed slightly stronger into wet halos/edges!
+                        const valleyAffinity = (valley - 0.46) * effGran * toothMult * waterGranBoost * 1.45;
+                        const flocClump = (floc - 0.44) * effGran * (0.72 + medNorm * 0.6) * waterGranBoost * 1.28;
+
+                        // Slight anti-valley lift for ultra-smooth runners so peaks show the separating undertone cleanly
+                        const peakHalo = (0.55 - valley) * (1 - effGran) * p.flow * waterNorm * 0.42;
+
+                        // Edge capillary bloom favors lighter, faster-flowing pigments
+                        const edgeHalo = rim * (0.5 + p.flow * 0.9);
+
+                        let localMod = 1.0 + valleyAffinity + flocClump + peakHalo + edgeHalo;
+                        if (saltVal !== 0) {
+                            // Light staining pigments are pulled away by salt slightly more cleanly
+                            localMod *= clamp(1 - saltVal * (0.72 + p.flow * 0.35), 0.08, 1.45);
+                        }
+
+                        localDens[i] = Math.max(0, slot.frac * baseConcentration * washProfile * Math.max(0.04, localMod) * mask);
+                    }
+
+                    const [r, g, b] = evaluateWatercolorPixel(pR, pG, pB, activeList, localDens, shade);
+                    dst[outIdx]     = r;
+                    dst[outIdx + 1] = g;
+                    dst[outIdx + 2] = b;
+                    dst[outIdx + 3] = 255;
+
+                    if (collectMetrics && vNorm > 0.28 && vNorm < 0.72 && uNorm > 0.14 && uNorm < 0.86) {
+                        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                        const bLuma = 0.299 * (pR * shade) + 0.587 * (pG * shade) + 0.114 * (pB * shade);
+                        midLumaSum += luma;
+                        midLumaSqSum += luma * luma;
+                        blankLumaSum += bLuma;
+                        blankLumaSqSum += bLuma * bLuma;
+                        avgR += r; avgG += g; avgB += b;
+                        midCount++;
+
+                        if (valley > 0.74) { valR += r; valG += g; valB += b; valCnt++; }
+                        else if (valley < 0.24) { pkR += r; pkG += g; pkB += b; pkCnt++; }
+                    }
+                }
+            }
+
+            if (collectMetrics && midCount > 0) {
+                const meanL = midLumaSum / midCount;
+                const varP = Math.max(0, midLumaSqSum / midCount - meanL * meanL);
+                const meanB = blankLumaSum / midCount;
+                const varB = Math.max(0, blankLumaSqSum / midCount - meanB * meanB);
+                // Real Granulation Index formula: 100 * sqrt(max(0, SDp^2 - SDb^2)) / meanL
+                const adjSD = Math.sqrt(Math.max(0, varP - varB));
+                const giPct = meanL > 1 ? (100 * adjSD) / meanL : 0;
+
+                const vr = valCnt ? valR / valCnt : avgR / midCount;
+                const vg = valCnt ? valG / valCnt : avgG / midCount;
+                const vb = valCnt ? valB / valCnt : avgB / midCount;
+
+                const pr = pkCnt ? pkR / pkCnt : avgR / midCount;
+                const pg = pkCnt ? pkG / pkCnt : avgG / midCount;
+                const pb = pkCnt ? pkB / pkCnt : avgB / midCount;
+
+                // Measure hue/color separation between valleys and peaks
+                const maxV = Math.max(vr, vg, vb, 1);
+                const maxP = Math.max(pr, pg, pb, 1);
+                const chromaSplit = Math.hypot(vr / maxV - pr / maxP, vg / maxV - pg / maxP, vb / maxV - pb / maxP);
+                let splitLabel = 'Subtle';
+                if (chromaSplit > 0.22 && giPct > 5.5) splitLabel = 'Extreme Split';
+                else if (chromaSplit > 0.13 || giPct > 7.5) splitLabel = 'Strong Split';
+                else if (chromaSplit > 0.06 || giPct > 4.0) splitLabel = 'Moderate';
+
+                state.metrics = {
+                    valleyHex: rgbToHex(vr, vg, vb),
+                    midHex: rgbToHex(avgR / midCount, avgG / midCount, avgB / midCount),
+                    peakHex: rgbToHex(pr, pg, pb),
+                    giPct,
+                    splitLabel
+                };
+            }
+        }
+
+        /* =========================================================================
+           6. INTERACTIVE WET-IN-WET STUDIO RENDERER
+           ========================================================================= */
+        function seedDefaultWetBlooms() {
+            state.wetStrokes = [
+                { x: 0.34, y: 0.44, r: 0.24, brush: 'mix', seed: 11 },
+                { x: 0.56, y: 0.50, r: 0.23, brush: '0',   seed: 23 },
+                { x: 0.64, y: 0.42, r: 0.22, brush: '1',   seed: 37 },
+                { x: 0.45, y: 0.62, r: 0.20, brush: state.useThird ? '2' : 'mix', seed: 53 }
+            ];
+        }
+
+        function renderWetStudio(dst, w, h, activeList, fields, saltMap) {
+            const waterNorm = state.waterLoad / 100;
+            const medNorm   = state.mediumBoost / 100;
+            const toothMult = state.paper === 'hot' ? 0.32 : (state.paper === 'cold' ? 1.0 : 1.42);
+            const waterGranBoost = 0.38 + waterNorm * 1.18;
+            const baseConc = 1.68 - waterNorm * 0.80;
+            const pR = 248, pG = 244, pB = 236;
+            const nPigs = activeList.length;
+
+            // Accumulate wet pigment pools per pixel across all user brush drops
+            const pool = new Float32Array(w * h * nPigs);
+            const wetness = new Float32Array(w * h);
+
+            const minDim = Math.min(w, h);
+            for (let s = 0; s < state.wetStrokes.length; s++) {
+                const st = state.wetStrokes[s];
+                const cx = st.x * w;
+                const cy = st.y * h;
+                const baseR = st.r * minDim;
+                const maxR = baseR * 1.45;
+                const x0 = Math.max(0, Math.floor(cx - maxR));
+                const x1 = Math.min(w - 1, Math.ceil(cx + maxR));
+                const y0 = Math.max(0, Math.floor(cy - maxR));
+                const y1 = Math.min(h - 1, Math.ceil(cy + maxR));
+
+                for (let y = y0; y <= y1; y++) {
+                    const dy = y - cy;
+                    const rowOff = y * w;
+                    for (let x = x0; x <= x1; x++) {
+                        const dx = x - cx;
+                        const dist = Math.hypot(dx, dy);
+                        const fIdx = rowOff + x;
+                        const organicR = baseR * (0.82 + fields.drift[fIdx] * 0.36 + (fields.floc[fIdx] - 0.5) * 0.14);
+                        if (dist >= organicR) continue;
+                        const nd = dist / organicR;
+
+                        if (st.brush === 'water') {
+                            // Clean water pushes existing pigment radially outward (cauliflower bloom!)
+                            const push = Math.pow(1 - nd, 1.4) * 0.72;
+                            for (let p = 0; p < nPigs; p++) {
+                                pool[fIdx * nPigs + p] *= (1 - push);
+                            }
+                            continue;
+                        }
+
+                        // Soft watercolor drop profile with capillary drying rim
+                        const rimBoost = nd > 0.76 ? Math.sin(((nd - 0.76) / 0.24) * Math.PI) * 0.42 * waterNorm : 0;
+                        const falloff = Math.pow(1 - nd * nd, 0.85) + rimBoost;
+                        wetness[fIdx] = Math.min(1, wetness[fIdx] + falloff);
+
+                        for (let p = 0; p < nPigs; p++) {
+                            let weight = 0;
+                            if (st.brush === 'mix') weight = activeList[p].frac;
+                            else if (Number(st.brush) === p) weight = 1.0;
+                            if (weight <= 0) continue;
+
+                            // Faster-flowing smooth pigments bloom wider than heavy granulating particles!
+                            const mob = activeList[p].pigment.flow;
+                            const pigR = organicR * (0.84 + mob * 0.24 * waterNorm);
+                            if (dist < pigR) {
+                                const pnd = dist / pigR;
+                                const pRim = pnd > 0.75 ? Math.sin(((pnd - 0.75) / 0.25) * Math.PI) * (0.25 + mob * 0.35) * waterNorm : 0;
+                                const amt = (Math.pow(1 - pnd * pnd, 0.9) + pRim) * weight;
+                                pool[fIdx * nPigs + p] = Math.min(2.2, pool[fIdx * nPigs + p] + amt * 0.82);
+                            }
+                        }
+                    }
+                }
+            }
+
+            const localDens = new Float32Array(nPigs);
+            let midLumaSum = 0, midLumaSqSum = 0, midCount = 0;
+            let blankLumaSum = 0, blankLumaSqSum = 0;
+            let valR = 0, valG = 0, valB = 0, valCnt = 0;
+            let pkR = 0, pkG = 0, pkB = 0, pkCnt = 0;
+            let avgR = 0, avgG = 0, avgB = 0;
+
+            for (let fIdx = 0; fIdx < w * h; fIdx++) {
+                const shade = fields.shade[fIdx];
+                const outIdx = fIdx * 4;
+                if (wetness[fIdx] <= 0.002) {
+                    dst[outIdx]     = clamp(pR * shade, 0, 255);
+                    dst[outIdx + 1] = clamp(pG * shade, 0, 255);
+                    dst[outIdx + 2] = clamp(pB * shade, 0, 255);
+                    dst[outIdx + 3] = 255;
+                    continue;
+                }
+
+                const valley = fields.valley[fIdx];
+                const floc = fields.floc[fIdx];
+                const saltVal = saltMap ? saltMap[fIdx] : 0;
+
+                for (let i = 0; i < nPigs; i++) {
+                    const rawPool = pool[fIdx * nPigs + i];
+                    if (rawPool <= 0.001) { localDens[i] = 0; continue; }
+                    const p = activeList[i].pigment;
+                    const effGran = clamp(p.gran + (1 - p.gran) * medNorm * 0.55, 0, 1.15);
+                    const valleyAffinity = (valley - 0.46) * effGran * toothMult * waterGranBoost * 1.48;
+                    const flocClump = (floc - 0.44) * effGran * (0.74 + medNorm * 0.58) * waterGranBoost * 1.25;
+                    const peakHalo = (0.55 - valley) * (1 - effGran) * p.flow * waterNorm * 0.40;
+                    let mod = 1 + valleyAffinity + flocClump + peakHalo;
+                    if (saltVal !== 0) mod *= clamp(1 - saltVal * (0.72 + p.flow * 0.35), 0.08, 1.45);
+                    localDens[i] = Math.max(0, rawPool * baseConc * Math.max(0.04, mod));
+                }
+
+                const [r, g, b] = evaluateWatercolorPixel(pR, pG, pB, activeList, localDens, shade);
+                dst[outIdx]     = r;
+                dst[outIdx + 1] = g;
+                dst[outIdx + 2] = b;
+                dst[outIdx + 3] = 255;
+
+                if (wetness[fIdx] > 0.35) {
+                    const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const bLuma = 0.299 * (pR * shade) + 0.587 * (pG * shade) + 0.114 * (pB * shade);
+                    midLumaSum += luma; midLumaSqSum += luma * luma;
+                    blankLumaSum += bLuma; blankLumaSqSum += bLuma * bLuma;
+                    avgR += r; avgG += g; avgB += b;
+                    midCount++;
+                    if (valley > 0.72) { valR += r; valG += g; valB += b; valCnt++; }
+                    else if (valley < 0.26) { pkR += r; pkG += g; pkB += b; pkCnt++; }
+                }
+            }
+
+            if (midCount > 20) {
+                const meanL = midLumaSum / midCount;
+                const varP = Math.max(0, midLumaSqSum / midCount - meanL * meanL);
+                const meanB = blankLumaSum / midCount;
+                const varB = Math.max(0, blankLumaSqSum / midCount - meanB * meanB);
+                const giPct = meanL > 1 ? (100 * Math.sqrt(Math.max(0, varP - varB))) / meanL : 0;
+                const vr = valCnt ? valR / valCnt : avgR / midCount;
+                const vg = valCnt ? valG / valCnt : avgG / midCount;
+                const vb = valCnt ? valB / valCnt : avgB / midCount;
+                const pr = pkCnt ? pkR / pkCnt : avgR / midCount;
+                const pg = pkCnt ? pkG / pkCnt : avgG / midCount;
+                const pb = pkCnt ? pkB / pkCnt : avgB / midCount;
+                const maxV = Math.max(vr, vg, vb, 1);
+                const maxP = Math.max(pr, pg, pb, 1);
+                const chromaSplit = Math.hypot(vr / maxV - pr / maxP, vg / maxV - pg / maxP, vb / maxV - pb / maxP);
+                let splitLabel = 'Subtle';
+                if (chromaSplit > 0.22 && giPct > 5.5) splitLabel = 'Extreme Split';
+                else if (chromaSplit > 0.13 || giPct > 7.5) splitLabel = 'Strong Split';
+                else if (chromaSplit > 0.06 || giPct > 4.0) splitLabel = 'Moderate';
+
+                state.metrics = {
+                    valleyHex: rgbToHex(vr, vg, vb),
+                    midHex: rgbToHex(avgR / midCount, avgG / midCount, avgB / midCount),
+                    peakHex: rgbToHex(pr, pg, pb),
+                    giPct,
+                    splitLabel
+                };
+            }
+        }
+
+        /* =========================================================================
+           7. MASTER STAGE RENDERER (GRADED WASH / WET-IN-WET / SPLIT COMPARISON)
+           ========================================================================= */
+        function renderSimulationToCanvas(targetCanvas, simW, simH, includeLoupe) {
+            targetCanvas.width = simW;
+            targetCanvas.height = simH;
+            const ctx = targetCanvas.getContext('2d');
+            const imgData = ctx.createImageData(simW, simH);
+            const dst = imgData.data;
+
+            const fields = ensurePaperFields(simW, simH, state.paper, state.paperSeed);
+            const saltMap = buildSaltMap(simW, simH, state.salt, state.paperSeed);
+            const activeList = getActiveSlots();
+
+            // Fill entire sheet with warm textured cotton paper
+            for (let i = 0; i < simW * simH; i++) {
+                const s = fields.shade[i];
+                const o = i * 4;
+                dst[o]     = clamp(248 * s, 0, 255);
+                dst[o + 1] = clamp(244 * s, 0, 255);
+                dst[o + 2] = clamp(236 * s, 0, 255);
+                dst[o + 3] = 255;
+            }
+
+            if (state.mode === 'wash') {
+                const padX = Math.round(simW * 0.065);
+                const padY = Math.round(simH * 0.075);
+                renderWashRegion(dst, simW, simH, padX, padY, simW - padX * 2, simH - padY * 2, activeList, fields, saltMap, true);
+                ctx.putImageData(imgData, 0, 0);
+
+                // Subtle studio pencil labels on paper margin
+                ctx.save();
+                ctx.fillStyle = 'rgba(29, 29, 31, 0.56)';
+                ctx.font = `600 ${Math.max(10, Math.round(simW * 0.0145))}px Inter, sans-serif`;
+                const codeStr = activeList.map(s => `${s.pigment.code} (${Math.round(s.frac * 100)}%)`).join('  +  ');
+                ctx.fillText(codeStr, padX, Math.max(16, padY - 10));
+                ctx.textAlign = 'right';
+                ctx.fillText(`${state.paper.toUpperCase()} PRESS · ${getConsistencyLabel(state.waterLoad)} · ${state.boardTilt}° TILT`, simW - padX, Math.max(16, padY - 10));
+                ctx.restore();
+
+            } else if (state.mode === 'wet') {
+                renderWetStudio(dst, simW, simH, activeList, fields, saltMap);
+                ctx.putImageData(imgData, 0, 0);
+
+            } else {
+                // 3-Way Split Comparison Matrix: Individual pigments on left, Combined Supergranulating Wash on right
+                const pad = Math.round(simW * 0.045);
+                const gap = Math.round(simW * 0.025);
+                const topLabel = Math.round(simH * 0.085);
+                const availW = simW - pad * 2;
+                const availH = simH - topLabel - pad;
+                const leftColW = Math.round(availW * 0.36);
+                const rightColW = availW - leftColW - gap;
+                const nPigs = activeList.length;
+                const subH = Math.floor((availH - gap * (nPigs - 1)) / nPigs);
+
+                for (let i = 0; i < nPigs; i++) {
+                    const subY = topLabel + i * (subH + gap);
+                    const solo = [{ pigment: activeList[i].pigment, frac: 1.0 }];
+                    renderWashRegion(dst, simW, simH, pad, subY, leftColW, subH, solo, fields, null, false);
+                }
+
+                renderWashRegion(dst, simW, simH, pad + leftColW + gap, topLabel, rightColW, availH, activeList, fields, saltMap, true);
+                ctx.putImageData(imgData, 0, 0);
+
+                // Crisp studio panel captions
+                ctx.save();
+                ctx.fillStyle = '#1D1D1F';
+                const fs = Math.max(10, Math.round(simW * 0.014));
+                ctx.font = `600 ${fs}px Inter, sans-serif`;
+                for (let i = 0; i < nPigs; i++) {
+                    const subY = topLabel + i * (subH + gap);
+                    const p = activeList[i].pigment;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+                    ctx.fillRect(pad + 6, subY + 6, leftColW - 12, fs + 10);
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillText(`${p.code} · ${p.name} (${Math.round(activeList[i].frac * 100)}%)`, pad + 11, subY + fs + 9);
+                }
+                const rx = pad + leftColW + gap;
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillText('COMBINED SEPARATING WASH', rx, Math.max(18, topLabel - 12));
+                ctx.fillText('COMPONENT PIGMENTS', pad, Math.max(18, topLabel - 12));
+                ctx.restore();
+            }
+
+            // Optional 2.5x Magnified Paper-Grain Valley Loupe Inset
+            if (includeLoupe && state.showLoupe) {
+                const lSize = Math.round(Math.min(simW, simH) * 0.27);
+                const lx = simW - lSize - Math.round(simW * 0.035);
+                const ly = simH - lSize - Math.round(simH * 0.045);
+
+                // Sample from midtone heart of wash
+                const sampleX = state.mode === 'matrix' ? Math.round(simW * 0.66) : Math.round(simW * 0.48);
+                const sampleY = Math.round(simH * 0.48);
+                const crop = Math.round(lSize / 2.6);
+
+                // Copy pixels before drawing border
+                const snap = document.createElement('canvas');
+                snap.width = crop; snap.height = crop;
+                snap.getContext('2d').drawImage(targetCanvas, sampleX - crop / 2, sampleY - crop / 2, crop, crop, 0, 0, crop, crop);
+
+                // Target box on wash
+                ctx.save();
+                ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(sampleX - crop / 2, sampleY - crop / 2, crop, crop);
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(sampleX - crop / 2 - 1, sampleY - crop / 2 - 1, crop + 2, crop + 2);
+
+                // Loupe frame
+                ctx.shadowColor = 'rgba(29, 29, 31, 0.28)';
+                ctx.shadowBlur = 16;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(lx - 4, ly - 4, lSize + 8, lSize + 8);
+                ctx.shadowBlur = 0;
+
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(snap, 0, 0, crop, crop, lx, ly, lSize, lSize);
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(lx, ly, lSize, lSize);
+
+                // Badge
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillRect(lx, ly, 86, 18);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '600 10px Inter, sans-serif';
+                ctx.fillText('2.6× GRAIN', lx + 8, ly + 12);
+                ctx.restore();
+            }
+        }
+
+        function renderStage() {
+            const rect = stageArea.getBoundingClientRect();
+            const availW = Math.max(260, rect.width - 32);
+            const availH = Math.max(220, rect.height - 32);
+            const aspect = 4 / 3;
+
+            let dispW, dispH;
+            if (availW / availH > aspect) {
+                dispH = Math.floor(availH);
+                dispW = Math.floor(availH * aspect);
+            } else {
+                dispW = Math.floor(availW);
+                dispH = Math.floor(availW / aspect);
+            }
+
+            // Internal simulation resolution capped around 680px wide for instant 60ms slider responsiveness
+            const simW = clamp(Math.round(dispW), 440, 680);
+            const simH = Math.round(simW / aspect);
+
+            washCanvas.style.width = dispW + 'px';
+            washCanvas.style.height = dispH + 'px';
+            washCanvas.classList.toggle('is-paintable', state.mode === 'wet');
+
+            renderSimulationToCanvas(washCanvas, simW, simH, true);
+            updateMetricStrip();
+        }
+
+        /* =========================================================================
+           8. UI RENDERING (PRESETS, PIGMENT SLOTS, METRICS & INSPECTOR)
+           ========================================================================= */
+        function renderPresets() {
+            presetGrid.innerHTML = '';
+            PRESETS.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-button' + (state.activePreset === p.name ? ' is-active' : '');
+                btn.textContent = p.name;
+                btn.addEventListener('click', () => {
+                    state.activePreset = p.name;
+                    state.useThird = p.slots.length === 3;
+                    state.slots = [
+                        { id: p.slots[0].id, weight: p.slots[0].w },
+                        { id: p.slots[1].id, weight: p.slots[1].w },
+                        { id: p.slots[2] ? p.slots[2].id : 'pr177', weight: p.slots[2] ? p.slots[2].w : 25 }
+                    ];
+                    state.paper = p.paper;
+                    state.waterLoad = p.water;
+                    state.boardTilt = p.tilt;
+                    renderAll();
+                    showToast(`Loaded ${p.name} separating recipe`);
+                });
+                presetGrid.appendChild(btn);
+            });
+        }
+
+        function renderPigmentSlots() {
+            slotsContainer.innerHTML = '';
+            const active = getActiveSlots();
+            const count = state.useThird ? 3 : 2;
+
+            const granList = PIGMENTS.filter(p => p.group === 'Granulating');
+            const smoothList = PIGMENTS.filter(p => p.group === 'Smooth Staining');
+
+            for (let i = 0; i < count; i++) {
+                const slot = state.slots[i];
+                const p = PIGMENT_BY_ID[slot.id] || PIGMENTS[0];
+                const pct = Math.round(active[i].frac * 100);
+                const gRating = Math.max(1, Math.min(5, Math.round(p.gran * 5)));
+                const massHex = rgbToHex(p.mass[0], p.mass[1], p.mass[2]);
+
+                const card = document.createElement('div');
+                card.className = 'pigment-slot-card';
+
+                const optionsHtml = `
+                    <optgroup label="Heavy Granulating / Mineral">
+                        ${granList.map(item => `<option value="${item.id}" ${item.id === p.id ? 'selected' : ''}>${item.code} · ${item.name}</option>`).join('')}
+                    </optgroup>
+                    <optgroup label="Smooth Staining / Fast-Flowing">
+                        ${smoothList.map(item => `<option value="${item.id}" ${item.id === p.id ? 'selected' : ''}>${item.code} · ${item.name}</option>`).join('')}
+                    </optgroup>
+                `;
+
+                card.innerHTML = `
+                    <div class="pigment-slot-head">
+                        <span class="slot-color-pill" style="background-color:${massHex};"></span>
+                        <div class="slot-select-wrap">
+                            <select class="tool-select slot-select" data-idx="${i}" aria-label="Pigment ${i + 1}">
+                                ${optionsHtml}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pigment-tags">
+                        <span><strong>${p.code}</strong> · ${p.group === 'Granulating' ? 'Granulating' : 'Smooth'} · G${gRating}/5</span>
+                        <span>Opacity ${p.opacity} · LF ${p.lf}</span>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Mix Share (P${i + 1})</span>
+                            <span class="slot-pct-label">${pct}%</span>
+                        </div>
+                        <input type="range" class="slider slot-weight-slider" data-idx="${i}" min="5" max="100" step="1" value="${slot.weight}" aria-label="Pigment ${i + 1} Mix Share">
+                    </div>
+                `;
+
+                const sel = card.querySelector('.slot-select');
+                sel.addEventListener('change', () => {
+                    state.slots[i].id = sel.value;
+                    state.activePreset = '';
+                    renderAll();
+                });
+
+                const sld = card.querySelector('.slot-weight-slider');
+                sld.addEventListener('input', () => {
+                    state.slots[i].weight = parseInt(sld.value, 10);
+                    state.activePreset = '';
+                    // Update percentages inline without destroying slider focus
+                    const curAct = getActiveSlots();
+                    slotsContainer.querySelectorAll('.slot-pct-label').forEach((lbl, idx) => {
+                        if (curAct[idx]) lbl.textContent = `${Math.round(curAct[idx].frac * 100)}%`;
+                    });
+                    renderPresets();
+                    renderStage();
+                    updateInspectorTags();
+                });
+
+                slotsContainer.appendChild(card);
+            }
+        }
+
+        function updateMetricStrip() {
+            const m = state.metrics;
+            boxValley.style.backgroundColor = m.valleyHex;
+            boxMid.style.backgroundColor = m.midHex;
+            boxPeak.style.backgroundColor = m.peakHex;
+            hexValley.textContent = m.valleyHex;
+            hexMid.textContent = m.midHex;
+            hexPeak.textContent = m.peakHex;
+            giReadout.textContent = `${m.giPct.toFixed(1)}%`;
+            splitReadout.textContent = m.splitLabel;
+        }
+
+        function updateInspectorTags() {
+            const active = getActiveSlots();
+            recipeCodeTag.textContent = active.map(s => s.pigment.code).join(' + ');
+            consistencyTag.textContent = getConsistencyLabel(state.waterLoad);
+
+            const paperName = state.paper === 'hot' ? 'Hot Press 300g' : (state.paper === 'cold' ? 'Cold Press 300g' : 'Rough 300g');
+            stageMetaReadout.innerHTML = `<strong>${paperName}</strong> · ${getConsistencyLabel(state.waterLoad)} · ${state.boardTilt}° Tilt`;
+
+            // Update wet brush button swatches & labels
+            active.forEach((s, idx) => {
+                const dot = document.getElementById(`dot-b${idx}`);
+                if (dot) dot.style.backgroundColor = rgbToHex(s.pigment.mass[0], s.pigment.mass[1], s.pigment.mass[2]);
+            });
+            document.getElementById('brush-p3-btn').hidden = !state.useThird;
+            if (!state.useThird && state.activeBrush === '2') state.activeBrush = 'mix';
+        }
+
+        function renderInspector() {
+            modeWashBtn.classList.toggle('is-active', state.mode === 'wash');
+            modeWetBtn.classList.toggle('is-active', state.mode === 'wet');
+            modeMatrixBtn.classList.toggle('is-active', state.mode === 'matrix');
+            modeWashBtn.setAttribute('aria-selected', String(state.mode === 'wash'));
+            modeWetBtn.setAttribute('aria-selected', String(state.mode === 'wet'));
+            modeMatrixBtn.setAttribute('aria-selected', String(state.mode === 'matrix'));
+
+            wetBrushBar.hidden = state.mode !== 'wet';
+
+            if (state.mode === 'wet') {
+                stageHintText.innerHTML = '<strong>Click or drag on wet paper</strong> to drop pigments or clean water blooms and watch particles separate';
+            } else if (state.mode === 'matrix') {
+                stageHintText.innerHTML = '<strong>Split Comparison</strong> · Inspect how each pigment behaves solo vs. combined in a single wet wash';
+            } else {
+                stageHintText.innerHTML = '<strong>Heavy mineral pigments</strong> settle into cotton paper valleys while lightweight staining pigments float across peaks &amp; edges';
+            }
+
+            zoomInsetBtn.textContent = state.showLoupe ? '2× GRAIN LOUPE: ON' : '2× GRAIN LOUPE: OFF';
+            zoomInsetBtn.classList.toggle('is-active', state.showLoupe);
+
+            toggleP3Btn.textContent = state.useThird ? 'REMOVE 3RD' : '+ ADD 3RD PIGMENT';
+            toggleP3Btn.classList.toggle('is-active', state.useThird);
+
+            document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('is-active', b.dataset.paper === state.paper));
+            document.querySelectorAll('.salt-btn').forEach(b => b.classList.toggle('is-active', b.dataset.salt === state.salt));
+            document.querySelectorAll('.brush-src-btn').forEach(b => b.classList.toggle('is-active', b.dataset.brush === state.activeBrush));
+
+            waterSlider.value = state.waterLoad;
+            waterVal.textContent = `${state.waterLoad}%`;
+            tiltSlider.value = state.boardTilt;
+            tiltVal.textContent = `${state.boardTilt}°`;
+            tiltSlider.disabled = state.mode === 'wet';
+            mediumSlider.value = state.mediumBoost;
+            mediumVal.textContent = `${state.mediumBoost}%`;
+
+            updateInspectorTags();
+        }
+
+        function renderAll() {
+            renderPresets();
+            renderPigmentSlots();
+            renderInspector();
+            renderStage();
+        }
+
+        /* =========================================================================
+           9. WET-IN-WET INTERACTIVE CANVAS PAINTING
+           ========================================================================= */
+        let isPaintingWet = false;
+        let lastDropPos = null;
+
+        function dropWetAtEvent(e) {
+            const rect = washCanvas.getBoundingClientRect();
+            const nx = clamp((e.clientX - rect.left) / rect.width, 0.02, 0.98);
+            const ny = clamp((e.clientY - rect.top) / rect.height, 0.02, 0.98);
+            if (lastDropPos && Math.hypot(nx - lastDropPos.x, ny - lastDropPos.y) < 0.045) return;
+            lastDropPos = { x: nx, y: ny };
+
+            const dropR = state.activeBrush === 'water' ? 0.14 : (0.14 + (state.waterLoad / 100) * 0.10);
+            state.wetStrokes.push({ x: nx, y: ny, r: dropR, brush: state.activeBrush, seed: state.wetStrokes.length + 1 });
+            if (state.wetStrokes.length > 48) state.wetStrokes.shift();
+            renderStage();
+        }
+
+        washCanvas.addEventListener('pointerdown', (e) => {
+            if (state.mode !== 'wet' || e.button !== 0) return;
+            isPaintingWet = true;
+            lastDropPos = null;
+            washCanvas.setPointerCapture(e.pointerId);
+            dropWetAtEvent(e);
+        });
+
+        washCanvas.addEventListener('pointermove', (e) => {
+            if (!isPaintingWet || state.mode !== 'wet') return;
+            dropWetAtEvent(e);
+        });
+
+        function endWetPaint(e) {
+            if (!isPaintingWet) return;
+            isPaintingWet = false;
+            lastDropPos = null;
+            try { washCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        washCanvas.addEventListener('pointerup', endWetPaint);
+        washCanvas.addEventListener('pointercancel', endWetPaint);
+
+        /* =========================================================================
+           10. EXPORTS (STUDIO RECIPE CARD PNG, WASH TEXTURE PNG, COPY RECIPE)
+           ========================================================================= */
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1200);
+        }
+
+        function exportRecipeCardPng() {
+            const active = getActiveSlots();
+            const m = state.metrics;
+
+            // Render crisp 1120x840 wash
+            const washCvs = document.createElement('canvas');
+            renderSimulationToCanvas(washCvs, 1040, 780, true);
+
+            const W = 1480, H = 1020;
+            const pad = 48;
+            const cvs = document.createElement('canvas');
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, W, H);
+
+            // Top dark bar
+            ctx.fillStyle = '#1D1D1F';
+            ctx.fillRect(0, 0, W, 80);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 24px Inter, -apple-system, sans-serif';
+            ctx.textBaseline = 'middle';
+            const titleText = state.activePreset
+                ? `WATERCOLOR GRANULATION RECIPE · ${state.activePreset.toUpperCase()}`
+                : `WATERCOLOR GRANULATION RECIPE · ${active.map(s => s.pigment.code).join(' + ')}`;
+            ctx.fillText(titleText, pad, 41);
+            ctx.font = '400 15px Inter, -apple-system, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('colorwheel.app/tools/watercolor-granulation-simulator', W - pad, 41);
+            ctx.textAlign = 'left';
+
+            // Left: Simulated cotton wash
+            const wx = pad, wy = 114, ww = 920, wh = 690;
+            ctx.drawImage(washCvs, wx, wy, ww, wh);
+            ctx.strokeStyle = '#1D1D1F';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(wx, wy, ww, wh);
+
+            // Right: Recipe Details Panel
+            const rx = wx + ww + 36;
+            const rw = W - rx - pad;
+            ctx.fillStyle = '#FAECF6';
+            ctx.fillRect(rx, wy, rw, wh);
+
+            let cy = wy + 34;
+            ctx.fillStyle = '#52525B';
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText('PIGMENT FORMULA', rx + 24, cy);
+            cy += 24;
+
+            active.forEach(s => {
+                const p = s.pigment;
+                const hex = rgbToHex(p.mass[0], p.mass[1], p.mass[2]);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(rx + 24, cy, rw - 48, 66);
+                ctx.fillStyle = hex;
+                ctx.fillRect(rx + 36, cy + 13, 40, 40);
+                ctx.strokeStyle = 'rgba(29,29,31,0.22)';
+                ctx.strokeRect(rx + 36, cy + 13, 40, 40);
+
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 16px Inter, sans-serif';
+                ctx.fillText(`${p.code} · ${Math.round(s.frac * 100)}%`, rx + 90, cy + 25);
+                ctx.fillStyle = '#52525B';
+                ctx.font = '400 13px Inter, sans-serif';
+                ctx.fillText(`${p.name} (${p.group === 'Granulating' ? 'Granulating' : 'Smooth'})`, rx + 90, cy + 47);
+                cy += 78;
+            });
+
+            cy += 10;
+            ctx.fillStyle = '#52525B';
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText('WASH CONDITIONS', rx + 24, cy);
+            cy += 26;
+
+            const paperLabel = state.paper === 'hot' ? 'Hot Press 300g' : (state.paper === 'cold' ? 'Cold Press 300g' : 'Rough 300g');
+            const rows = [
+                ['Paper Tooth', paperLabel],
+                ['Water Load', `${state.waterLoad}% (${getConsistencyLabel(state.waterLoad)})`],
+                ['Board Tilt', `${state.boardTilt}°`],
+                ['Granulation Medium', `${state.mediumBoost}%`],
+                ['Granulation Index', `${m.giPct.toFixed(1)}% (${m.splitLabel})`]
+            ];
+            rows.forEach(([k, v]) => {
+                ctx.fillStyle = '#52525B';
+                ctx.font = '400 14px Inter, sans-serif';
+                ctx.fillText(k, rx + 24, cy);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 14px Inter, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(v, rx + rw - 24, cy);
+                ctx.textAlign = 'left';
+                cy += 32;
+            });
+
+            // Bottom Extracted Optical Separation Swatches
+            const swY = wy + wh + 32;
+            const swW = (W - pad * 2 - 40) / 3;
+            const chips = [
+                ['VALLEY SEDIMENT', m.valleyHex],
+                ['MIDTONE WASH', m.midHex],
+                ['PEAK / STAINING HALO', m.peakHex]
+            ];
+            chips.forEach(([lbl, hx], i) => {
+                const bx = pad + i * (swW + 20);
+                ctx.fillStyle = hx;
+                ctx.fillRect(bx, swY, 96, 96);
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(bx, swY, 96, 96);
+
+                ctx.fillStyle = '#52525B';
+                ctx.font = '600 12px Inter, sans-serif';
+                ctx.fillText(lbl, bx + 114, swY + 34);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 22px Inter, sans-serif';
+                ctx.fillText(hx, bx + 114, swY + 64);
+            });
+
+            cvs.toBlob(blob => {
+                if (blob) {
+                    const slug = active.map(s => s.pigment.code.replace(/[^a-zA-Z0-9]/g, '')).join('-').toLowerCase();
+                    downloadBlob(blob, `watercolor-granulation-recipe-${slug}.png`);
+                    showToast('Exported Studio Recipe Card PNG');
+                }
+            }, 'image/png');
+        }
+
+        function exportWashTexturePng() {
+            const cvs = document.createElement('canvas');
+            renderSimulationToCanvas(cvs, 1280, 960, false);
+            cvs.toBlob(blob => {
+                if (blob) {
+                    downloadBlob(blob, `watercolor-granulation-wash-${state.paper}.png`);
+                    showToast('Exported Clean Wash Texture PNG (1280×960)');
+                }
+            }, 'image/png');
+        }
+
+        function copyRecipeText() {
+            const active = getActiveSlots();
+            const m = state.metrics;
+            const lines = [
+                `Watercolor Granulation Recipe${state.activePreset ? ` (${state.activePreset})` : ''}`,
+                ...active.map(s => `- ${s.pigment.code} ${s.pigment.name}: ${Math.round(s.frac * 100)}%`),
+                `Paper: ${state.paper.toUpperCase()} Press 300g | Water: ${state.waterLoad}% (${getConsistencyLabel(state.waterLoad)}) | Tilt: ${state.boardTilt}° | Medium: ${state.mediumBoost}%`,
+                `Separation Swatches — Valley: ${m.valleyHex} | Midtone: ${m.midHex} | Peak/Halo: ${m.peakHex} | GI: ${m.giPct.toFixed(1)}% (${m.splitLabel})`
+            ];
+            navigator.clipboard.writeText(lines.join('\n')).then(() => {
+                showToast('Copied watercolor recipe to clipboard');
+            }).catch(() => showToast('Clipboard blocked by browser'));
+        }
+
+        /* =========================================================================
+           11. EVENT WIRING
+           ========================================================================= */
+        modeWashBtn.addEventListener('click', () => { state.mode = 'wash'; renderAll(); });
+        modeWetBtn.addEventListener('click', () => {
+            state.mode = 'wet';
+            if (!state.wetStrokes.length) seedDefaultWetBlooms();
+            renderAll();
+        });
+        modeMatrixBtn.addEventListener('click', () => { state.mode = 'matrix'; renderAll(); });
+
+        zoomInsetBtn.addEventListener('click', () => {
+            state.showLoupe = !state.showLoupe;
+            renderInspector();
+            renderStage();
+        });
+
+        document.getElementById('reseed-paper-btn').addEventListener('click', () => {
+            state.paperSeed = Math.floor(Math.random() * 99999);
+            paperCache = null;
+            renderStage();
+            showToast('Generated fresh cotton paper grain');
+        });
+
+        document.getElementById('random-mix-btn').addEventListener('click', () => {
+            const gran = PIGMENTS.filter(p => p.group === 'Granulating');
+            const smooth = PIGMENTS.filter(p => p.group === 'Smooth Staining');
+            const p1 = gran[Math.floor(Math.random() * gran.length)];
+            const p2 = smooth[Math.floor(Math.random() * smooth.length)];
+            const p3 = gran[Math.floor(Math.random() * gran.length)];
+            state.activePreset = '';
+            state.useThird = Math.random() > 0.55;
+            state.slots = [
+                { id: p1.id, weight: 42 + Math.floor(Math.random() * 20) },
+                { id: p2.id, weight: 38 + Math.floor(Math.random() * 22) },
+                { id: p3.id === p1.id ? 'pr233' : p3.id, weight: 20 + Math.floor(Math.random() * 18) }
+            ];
+            renderAll();
+            showToast(`Mixed ${p1.code} + ${p2.code}${state.useThird ? ' + ' + PIGMENT_BY_ID[state.slots[2].id].code : ''}`);
+        });
+
+        toggleP3Btn.addEventListener('click', () => {
+            state.useThird = !state.useThird;
+            state.activePreset = '';
+            renderAll();
+        });
+
+        document.querySelectorAll('.paper-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.paper = btn.dataset.paper;
+                renderInspector();
+                renderStage();
+            });
+        });
+
+        waterSlider.addEventListener('input', () => {
+            state.waterLoad = parseInt(waterSlider.value, 10);
+            waterVal.textContent = `${state.waterLoad}%`;
+            updateInspectorTags();
+            renderStage();
+        });
+
+        tiltSlider.addEventListener('input', () => {
+            state.boardTilt = parseInt(tiltSlider.value, 10);
+            tiltVal.textContent = `${state.boardTilt}°`;
+            updateInspectorTags();
+            renderStage();
+        });
+
+        mediumSlider.addEventListener('input', () => {
+            state.mediumBoost = parseInt(mediumSlider.value, 10);
+            mediumVal.textContent = `${state.mediumBoost}%`;
+            renderStage();
+        });
+
+        document.querySelectorAll('.salt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.salt = btn.dataset.salt;
+                renderInspector();
+                renderStage();
+            });
+        });
+
+        // Wet-in-wet controls
+        document.querySelectorAll('.brush-src-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.activeBrush = btn.dataset.brush;
+                renderInspector();
+            });
+        });
+
+        document.getElementById('seed-bloom-btn').addEventListener('click', () => {
+            seedDefaultWetBlooms();
+            renderStage();
+        });
+
+        document.getElementById('clear-wet-btn').addEventListener('click', () => {
+            state.wetStrokes = [];
+            renderStage();
+            showToast('Cleared wet paper — click anywhere to drop pigment');
+        });
+
+        // Clickable Swatch Chips to copy Valley / Wash / Peak HEX
+        [
+            ['chip-valley', () => state.metrics.valleyHex, 'Valley HEX'],
+            ['chip-mid',    () => state.metrics.midHex,    'Wash HEX'],
+            ['chip-peak',   () => state.metrics.peakHex,   'Peak / Halo HEX']
+        ].forEach(([id, getter, label]) => {
+            document.getElementById(id).addEventListener('click', () => {
+                const hx = getter();
+                navigator.clipboard.writeText(hx).then(() => showToast(`Copied ${label}: ${hx}`)).catch(() => {});
+            });
+        });
+
+        // Exports
+        document.getElementById('export-card-btn').addEventListener('click', exportRecipeCardPng);
+        document.getElementById('export-wash-btn').addEventListener('click', exportWashTexturePng);
+        document.getElementById('copy-recipe-btn').addEventListener('click', copyRecipeText);
+
+        window.addEventListener('resize', renderStage);
+
+        renderAll();
+    })();
+    </script>
+</body>
+</html>

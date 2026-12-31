@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Stitch, Tapestry &amp; Mosaic Pattern Maker (DMC Thread Matcher) – Free Tool</title>
+    <meta name="description" content="Convert any photo or painting into a printable symbol-keyed cross-stitch, tapestry, or mosaic pattern chart 100% privately in your browser. Perceptual CIELAB matching to real DMC embroidery floss codes, exact stitch counts, 8m skein &amp; tile calculator, and B&amp;W or color chart export with zero watermarks.">
+    <link rel="canonical" href="https://colorwheel.app/tools/cross-stitch-pattern-maker/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/cross-stitch-pattern-maker/">
+    <meta property="og:title" content="Free Cross-Stitch, Tapestry &amp; Mosaic Pattern Maker (DMC Matcher)">
+    <meta property="og:description" content="Turn photos and paintings into crisp DMC cross-stitch symbol charts, tufting grids, and mosaic tile blueprints with exact skein counts, stitch spotlighting, and print-ready exports.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cross-Stitch, Tapestry &amp; Mosaic Pattern Maker (DMC Matcher)">
+    <meta name="twitter:description" content="Free in-browser photo to cross-stitch converter with authentic DMC floss matching, skein calculator, confetti cleaner, and printable symbol charts.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Cross-Stitch, Tapestry & Mosaic Pattern Chart Maker (DMC Matcher)",
+          "url": "https://colorwheel.app/tools/cross-stitch-pattern-maker/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based cross-stitch, needlepoint tapestry, tufting, and mosaic pattern generator. Converts paintings and photos into symbol-keyed charts matched perceptually in CIELAB to authentic DMC six-strand embroidery floss codes, with 11 to 22-count Aida finished size calculators, 8-meter skein estimators, single-color spotlight mode, confetti reduction, and high-resolution color or black-and-white printable chart export."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cross-Stitch & Mosaic Pattern Maker",
+              "item": "https://colorwheel.app/tools/cross-stitch-pattern-maker/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the tool match image colors to real DMC embroidery floss codes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every pixel is first quantized using perceptual k-means clustering (with optional Floyd-Steinberg dithering), then each palette color is converted into CIE L*a*b* color space and matched by perceptual Delta E distance to the closest authentic DMC six-strand embroidery floss shade."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many cross stitches are in one 8-meter skein of DMC floss?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Using 2 strands of six-strand DMC floss (8 meters / 8.7 yards per skein) with a 15% allowance for starts, stops, and travel, one skein covers approximately 1,545 stitches on 14-count Aida, 1,765 stitches on 16-count Aida, and 1,985 stitches on 18-count Aida."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I reduce messy single confetti stitches in a photo pattern?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Set Dithering to 0% for cleaner color blocks, lower the Max Colors setting, or click Clean Confetti to automatically merge isolated single-pixel specks into their dominant surrounding color."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use this chart maker for glass mosaic tiles or punch-needle tufting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Switch Craft Mode from Cross-Stitch to Mosaic Tile or Tapestry to compute real-world mosaic dimensions with tile size and grout spacing, exact tile counts per color, or yarn lengths."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.12);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Accessible Off-Screen File Input (Never display:none so native labels work on Safari/iOS/Chrome) */
+        .sr-file-input {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls — Generous Internal Text Padding */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover:not(:disabled) {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button.is-compact {
+            padding: 5px 10px;
+            min-height: 26px;
+            font-size: 11px;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button.secondary-outlined {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            border: 1.5px solid var(--color-text);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.secondary-outlined:hover:not(:disabled) {
+            background-color: var(--color-surface-soft);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 1px solid var(--color-text);
+        }
+
+        .slider:disabled {
+            opacity: 0.35;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-canvas-area.is-dragover::after {
+            content: 'DROP IMAGE TO GENERATE PATTERN CHART';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.84);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* Empty Onboarding Card */
+        .empty-stage {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 560px;
+            background-color: white;
+            border: 2px solid var(--color-text);
+            padding: 36px 28px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 12px 32px rgba(29, 29, 31, 0.1);
+        }
+
+        .empty-stage[hidden] {
+            display: none !important;
+        }
+
+        .empty-badge {
+            background-color: var(--color-text);
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .empty-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .empty-desc {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--color-muted);
+            max-width: 455px;
+        }
+
+        .empty-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .canvas-wrap[hidden] {
+            display: none !important;
+        }
+
+        #chart-canvas {
+            display: block;
+            box-shadow: 0 12px 32px rgba(29, 29, 31, 0.15);
+            background: white;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        #chart-canvas.is-panning {
+            cursor: grabbing;
+        }
+
+        /* Floating Spotlight & Zoom Controls */
+        .spotlight-banner {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-text);
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            z-index: 25;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+            white-space: nowrap;
+        }
+
+        .spotlight-banner.is-visible {
+            display: inline-flex;
+        }
+
+        .spot-dot {
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .zoom-hud {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            display: inline-flex;
+            gap: 4px;
+            z-index: 20;
+            box-shadow: 0 4px 14px rgba(29, 29, 31, 0.14);
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 405px;
+            min-width: 345px;
+            max-width: 435px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .sub-panel[hidden] {
+            display: none !important;
+        }
+
+        /* Finished Size & Summary Strip */
+        .summary-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .summary-box {
+            background: white;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .summary-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .summary-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* DMC / Thread / Tile Legend List */
+        .floss-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .floss-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            padding: 6px 9px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.12s, background-color 0.12s;
+            user-select: none;
+        }
+
+        .floss-row:hover {
+            border-color: rgba(29, 29, 31, 0.35);
+        }
+
+        .floss-row.is-isolated {
+            border-color: var(--color-text);
+            background: var(--color-text);
+            color: white;
+        }
+
+        .floss-row.is-done {
+            opacity: 0.48;
+        }
+
+        .floss-sym-box {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            line-height: 1;
+        }
+
+        .floss-info {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .floss-code-line {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .floss-name-line {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--color-muted);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .floss-row.is-isolated .floss-name-line,
+        .floss-row.is-isolated .floss-qty-sub {
+            color: #D4D4D8;
+        }
+
+        .floss-qty-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .floss-qty-main {
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .floss-qty-sub {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--color-muted);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .done-check-btn {
+            all: unset;
+            background: var(--color-surface-soft);
+            color: var(--color-text);
+            padding: 5px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+
+        .done-check-btn:hover {
+            background: var(--color-text);
+            color: white;
+        }
+
+        .floss-row.is-isolated .done-check-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 940px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex: 0 0 auto;
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-pane {
+                flex: 0 0 auto;
+            }
+            .stage-canvas-area {
+                height: 420px;
+                min-height: 360px;
+                padding: 12px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Single Shared Accessible File Input -->
+    <input type="file" id="img-file-input" class="sr-file-input" accept="image/*">
+
+    <!-- Full-Viewport Cross-Stitch, Tapestry & Mosaic Pattern Chart Maker -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left Stage -->
+            <section class="stage-pane" aria-label="Interactive Pattern Chart Stage">
+
+                <!-- Mode & Import Toolbar -->
+                <div class="stage-toolbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Chart View Style">
+                        <button id="view-symbol-btn" class="tool-button is-active" type="button" role="tab" aria-selected="true">1. SYMBOL CHART</button>
+                        <button id="view-stitch-btn" class="tool-button" type="button" role="tab" aria-selected="false">2. STITCH PREVIEW</button>
+                        <button id="view-bw-btn" class="tool-button" type="button" role="tab" aria-selected="false">3. B&amp;W PRINT</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="upload-img-btn" class="tool-button" type="button">+ UPLOAD PHOTO</button>
+                        <button id="load-demo-btn" class="tool-button" type="button">LOAD DEMO</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Canvas Area -->
+                <div id="stage-canvas-area" class="stage-canvas-area">
+
+                    <!-- Empty Onboarding Card -->
+                    <div id="empty-stage" class="empty-stage">
+                        <span class="empty-badge">DMC Floss · Tapestry · Mosaic</span>
+                        <h2 class="empty-title">Photo to Cross-Stitch &amp; Mosaic Pattern Maker</h2>
+                        <p class="empty-desc">
+                            Drop any painting, portrait, or illustration to build a crisp <strong>Symbol-Keyed Pattern Chart</strong> matched perceptually in CIELAB to real <strong>DMC Embroidery Floss codes</strong>—complete with 14/16/18-count fabric sizing, 8m skein estimates, confetti cleanup, and print-ready sheets.
+                        </p>
+                        <div class="empty-actions">
+                            <button id="empty-upload-btn" class="tool-button primary" type="button">SELECT PHOTO OR ART</button>
+                            <button id="empty-demo-btn" class="tool-button secondary-outlined" type="button">TRY DEMO PATTERN</button>
+                        </div>
+                    </div>
+
+                    <!-- Pattern Canvas Wrap -->
+                    <div id="canvas-wrap" class="canvas-wrap" hidden>
+                        <div id="spotlight-banner" class="spotlight-banner">
+                            <span id="spot-dot" class="spot-dot">A</span>
+                            <span id="spot-text">Spotlighting DMC 310</span>
+                            <button id="clear-spot-btn" class="tool-button is-compact" type="button">SHOW ALL</button>
+                        </div>
+
+                        <canvas id="chart-canvas" aria-label="Symbol-Keyed Cross-Stitch Pattern Chart"></canvas>
+
+                        <div class="zoom-hud" role="group" aria-label="Chart Zoom">
+                            <button id="zoom-out-btn" class="tool-button is-compact" type="button">−</button>
+                            <button id="zoom-fit-btn" class="tool-button is-compact" type="button">FIT</button>
+                            <button id="zoom-in-btn" class="tool-button is-compact" type="button">+</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Stage Footer -->
+                <div class="stage-footer">
+                    <span id="stage-hint-text"><strong>Click any stitch</strong> or thread row to spotlight that color · <strong>Scroll</strong> to zoom · <strong>Drag</strong> to pan</span>
+                    <span id="stage-meta-readout"><strong>Ready</strong> · No pattern loaded</span>
+                </div>
+
+            </section>
+
+            <!-- Right Controls Inspector Sidebar -->
+            <aside class="inspector-pane" aria-label="Pattern Chart and DMC Settings">
+
+                <!-- 1. Craft Mode & Grid Resolution -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Craft Mode &amp; Grid Size</span>
+                        <strong id="grid-dims-tag">72 × 72</strong>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Craft Medium">
+                        <button class="tool-button craft-btn is-active" data-craft="cross" type="button">CROSS-STITCH</button>
+                        <button class="tool-button craft-btn" data-craft="tapestry" type="button">TAPESTRY</button>
+                        <button class="tool-button craft-btn" data-craft="mosaic" type="button">MOSAIC TILE</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span id="width-slider-label">Pattern Width (Stitches)</span>
+                            <span id="width-val">72 st</span>
+                        </div>
+                        <input type="range" id="width-slider" class="slider" min="20" max="150" step="2" value="72" aria-label="Pattern Grid Width">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Max Colors (DMC Matched)</span>
+                            <span id="colors-val">14 colors</span>
+                        </div>
+                        <input type="range" id="colors-slider" class="slider" min="4" max="32" step="1" value="14" aria-label="Maximum Thread Colors">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Dithering (Flat Blocks → Photo)</span>
+                            <span id="dither-val">20%</span>
+                        </div>
+                        <input type="range" id="dither-slider" class="slider" min="0" max="100" step="5" value="20" aria-label="Floyd-Steinberg Dithering Strength">
+                    </div>
+
+                    <div class="btn-grid">
+                        <button id="clean-confetti-btn" class="tool-button" type="button">CLEAN CONFETTI</button>
+                        <button id="gridlines-btn" class="tool-button is-active" type="button">10×10 GRID: ON</button>
+                    </div>
+                </div>
+
+                <!-- 2. Material & Skein / Tile Calculator -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="mat-panel-title">Fabric &amp; DMC Floss</span>
+                        <strong id="finished-size-tag">—</strong>
+                    </div>
+
+                    <!-- Cross-Stitch Subpanel -->
+                    <div id="sub-cross" class="sub-panel">
+                        <div class="btn-grid" role="group" aria-label="Aida Fabric Count" style="margin-bottom:6px;">
+                            <button class="tool-button count-btn" data-count="11" type="button">11 ct</button>
+                            <button class="tool-button count-btn is-active" data-count="14" type="button">14 ct</button>
+                            <button class="tool-button count-btn" data-count="16" type="button">16 ct</button>
+                            <button class="tool-button count-btn" data-count="18" type="button">18 ct</button>
+                            <button class="tool-button count-btn" data-count="22" type="button">22 ct</button>
+                        </div>
+                        <div class="btn-grid" role="group" aria-label="Floss Strands" style="margin-bottom:6px;">
+                            <button class="tool-button strand-btn" data-strands="1" type="button">1 STRAND</button>
+                            <button class="tool-button strand-btn is-active" data-strands="2" type="button">2 STRANDS</button>
+                            <button class="tool-button strand-btn" data-strands="3" type="button">3 STRANDS</button>
+                        </div>
+                    </div>
+
+                    <!-- Tapestry / Tufting Subpanel -->
+                    <div id="sub-tapestry" class="sub-panel" hidden>
+                        <div class="btn-grid" role="group" aria-label="Tapestry Canvas Mesh" style="margin-bottom:6px;">
+                            <button class="tool-button mesh-btn" data-mesh="5" type="button">5 MESH (RUG)</button>
+                            <button class="tool-button mesh-btn is-active" data-mesh="7" type="button">7 MESH</button>
+                            <button class="tool-button mesh-btn" data-mesh="10" type="button">10 MESH</button>
+                            <button class="tool-button mesh-btn" data-mesh="12" type="button">12 MESH</button>
+                        </div>
+                    </div>
+
+                    <!-- Mosaic Subpanel -->
+                    <div id="sub-mosaic" class="sub-panel" hidden>
+                        <div class="btn-grid" role="group" aria-label="Mosaic Tile Size" style="margin-bottom:6px;">
+                            <button class="tool-button tile-btn" data-tile="10" type="button">10 mm</button>
+                            <button class="tool-button tile-btn is-active" data-tile="15" type="button">15 mm</button>
+                            <button class="tool-button tile-btn" data-tile="20" type="button">20 mm</button>
+                            <button class="tool-button tile-btn" data-tile="25" type="button">25 mm</button>
+                        </div>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Allowance Buffer (Tails / Spares)</span>
+                            <span id="buffer-val">+15%</span>
+                        </div>
+                        <input type="range" id="buffer-slider" class="slider" min="0" max="35" step="5" value="15" aria-label="Thread or Tile Buffer">
+                    </div>
+
+                    <div class="summary-strip" style="margin-top:4px;">
+                        <div class="summary-box">
+                            <span class="summary-label" id="sum-label-1">Total Stitches</span>
+                            <span class="summary-val" id="sum-val-1">0</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="summary-label" id="sum-label-2">Total DMC Skeins</span>
+                            <span class="summary-val" id="sum-val-2">0 skeins</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Matched DMC Floss / Tile Color Key -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="legend-panel-title">DMC Color Key (Tap to Spotlight)</span>
+                        <strong id="legend-count-tag">0 Colors</strong>
+                    </div>
+                    <div id="floss-list" class="floss-list"></div>
+                </div>
+
+                <!-- 4. Export Printable Chart & Shopping List -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Pattern &amp; Key</span>
+                        <button id="reset-all-btn" class="tool-button is-compact" type="button">RESET</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-color-chart-btn" class="tool-button primary" type="button">EXPORT SYMBOL CHART PNG</button>
+                        <button id="export-bw-chart-btn" class="tool-button" type="button">B&amp;W PRINT CHART</button>
+                        <button id="export-preview-btn" class="tool-button" type="button">STITCH PREVIEW PNG</button>
+                        <button id="print-pdf-btn" class="tool-button" type="button">PRINT / SAVE PDF</button>
+                        <button id="copy-dmc-btn" class="tool-button" type="button">COPY DMC LIST</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Free Cross-Stitch, Tapestry &amp; Mosaic Pattern Chart Maker – Real DMC Floss Matcher</h1>
+            <p>
+                Turn your paintings, illustrations, or favorite photographs into clean, stitchable <strong>Symbol-Keyed Pattern Charts</strong> in seconds—100% locally in your browser with zero sign-up and zero watermarks. Unlike basic pixelizers that guess generic RGB colors, this pattern studio clusters your artwork and matches every thread perceptually in <strong>CIE L*a*b* space</strong> to authentic <strong>DMC Six-Strand Embroidery Floss</strong> codes, calculates exact 8-meter skein requirements by fabric count, and doubles as a <strong>Tapestry / Tufting</strong> and <strong>Mosaic Tile</strong> blueprint generator.
+            </p>
+
+            <h2>How Many Cross Stitches Fit in One DMC Skein?</h2>
+            <p>
+                One standard skein of DMC six-strand embroidery floss contains <strong>8 meters (8.7 yards)</strong> of thread. When stitching with 2 strands, you split it into 24 meters of working thread. The table below shows realistic per-skein stitch estimates including a standard <strong>15% allowance</strong> for anchoring tails, travel, and minor tension variation:
+            </p>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Fabric Count</th>
+                        <th>1 Strand (+15% Buffer)</th>
+                        <th>2 Strands (+15% Buffer)</th>
+                        <th>3 Strands (+15% Buffer)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>11-Count Aida</strong></td><td><code>~2,430 stitches</code></td><td><code>~1,215 stitches</code></td><td><code>~810 stitches</code></td></tr>
+                    <tr><td><strong>14-Count Aida (or 28-ct over 2)</strong></td><td><code>~3,090 stitches</code></td><td><code>~1,545 stitches</code></td><td><code>~1,030 stitches</code></td></tr>
+                    <tr><td><strong>16-Count Aida (or 32-ct over 2)</strong></td><td><code>~3,530 stitches</code></td><td><code>~1,765 stitches</code></td><td><code>~1,175 stitches</code></td></tr>
+                    <tr><td><strong>18-Count Aida (or 36-ct over 2)</strong></td><td><code>~3,975 stitches</code></td><td><code>~1,985 stitches</code></td><td><code>~1,325 stitches</code></td></tr>
+                    <tr><td><strong>22-Count Hardanger</strong></td><td><code>~4,855 stitches</code></td><td><code>~2,430 stitches</code></td><td><code>~1,620 stitches</code></td></tr>
+                </tbody>
+            </table>
+
+            <h2>Built for Stitchers, Tapestry Weavers &amp; Mosaic Artists</h2>
+            <ul>
+                <li><strong>Tap-to-Spotlight Color Tracking:</strong> Click any DMC row in the right-hand Color Key—or click directly on any stitch in the grid—to dim every other symbol and highlight only your active thread color across the pattern.</li>
+                <li><strong>1-Click Confetti Cleanup:</strong> Photographic charts often produce frustrating isolated single-stitch specks. Click <code>CLEAN CONFETTI</code> to smooth stray outlier pixels into their dominant neighboring thread without losing crisp outlines.</li>
+                <li><strong>Black-and-White Ink-Saver Charts:</strong> Switch to <code>3. B&amp;W PRINT</code> or export <code>B&amp;W PRINT CHART</code> to print crisp, high-contrast symbol grids on a monochrome home laser printer, complete with bold 10×10 lines, row/column numbers, and center arrows.</li>
+                <li><strong>Tapestry &amp; Glass Mosaic Modes:</strong> Switch craft modes at any time to see physical rug dimensions (5–12 mesh) or exact 10mm–25mm glass tile counts with grout allowance.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Which fabric count should I pick for a detailed painting?</h3>
+            <p>
+                <strong>14-count Aida</strong> (2 strands) is the classic beginner-friendly standard with easy-to-see holes. For finer photographic or painterly portraits with 100–150 stitches across, <strong>16-count</strong> or <strong>18-count Aida</strong> keeps the finished piece compact while sharpening detail.
+            </p>
+
+            <h3>Should I use Dithering for illustrations vs. photos?</h3>
+            <p>
+                For bold illustrations, folk art, or mosaic tiles, set <strong>Dithering to 0%–10%</strong> to keep crisp flat blocks of color. For smooth gradients, skies, and portraits, try <strong>20%–45% dithering</strong> to blend transitions smoothly without excessive confetti.
+            </p>
+
+            <h2>Explore More Free Tools for Artists &amp; Makers</h2>
+            <div class="seo-links">
+                <a href="/tools/paint-by-numbers-generator/" class="link-button">Paint by Numbers Generator</a>
+                <a href="/tools/pixel-art-converter/" class="link-button">Image to Pixel Art Converter</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/image-palette-extractor/" class="link-button">Image Color Palette Extractor</a>
+                <a href="/tools/mural-doodle-grid-calculator/" class="link-button">Mural Doodle Grid &amp; Paint Calculator</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function initApp() {
+            /* =========================================================================
+               1. AUTHENTIC DMC SIX-STRAND EMBROIDERY FLOSS CATALOG (391 CORE SHADES)
+               ========================================================================= */
+            const DMC_RAW = [
+                ['B5200','Snow White','#FFFFFF'],['BLANC','White','#FCFBF8'],['ECRU','Ecru','#F0EADA'],
+                ['3865','Winter White','#F9F7F1'],['712','Cream','#FFFBEB'],['746','Off White','#FCFCEE'],
+                ['01','White Tin','#E8E8E2'],['02','Tin','#D4D4CC'],['03','Medium Tin','#B8B8B0'],
+                ['04','Dark Tin','#92928A'],['762','Pearl Gray Very Light','#ECECEC'],['415','Pearl Gray','#D3D3D6'],
+                ['318','Steel Gray Light','#ABABAB'],['168','Pewter Very Light','#C8C8C8'],['169','Pewter Light','#8E8E8E'],
+                ['414','Steel Gray Dark','#8C8C8C'],['317','Pewter Gray','#6C6C6C'],['413','Pewter Gray Dark','#565656'],
+                ['3799','Pewter Gray Very Dark','#424242'],['310','Black','#111111'],
+                ['3072','Beaver Gray Very Light','#E6E8E8'],['648','Beaver Gray Light','#BCB4AC'],['647','Beaver Gray Medium','#B0A69C'],
+                ['646','Beaver Gray Dark','#877D73'],['645','Beaver Gray Very Dark','#6E655C'],['844','Beaver Brown Ultra Dark','#484848'],
+                ['3024','Brown Gray Very Light','#EBEAE7'],['3023','Brown Gray Light','#B1AA97'],['3022','Brown Gray Medium','#8E9078'],
+                ['3021','Brown Gray Very Dark','#4F4B41'],['453','Shell Gray Light','#D7CECA'],['452','Shell Gray Medium','#C0B3AE'],
+                ['451','Shell Gray Dark','#917B73'],['3866','Mocha Brown Ultra Very Light','#FAF6F0'],
+                ['666','Bright Red','#E31D42'],['321','Christmas Red','#C72B3B'],['304','Red Medium','#B71F33'],
+                ['817','Coral Red Very Dark','#BB051F'],['349','Coral Dark','#D21035'],['350','Coral Medium','#E04848'],
+                ['351','Coral','#E96A67'],['352','Coral Light','#FD9C97'],['353','Peach','#FED7CC'],
+                ['347','Salmon Very Dark','#BF2D2D'],['3328','Salmon Dark','#E36D6D'],['760','Salmon','#F5ADAD'],
+                ['3712','Salmon Medium','#F18787'],['761','Salmon Light','#FFC9C9'],['3713','Salmon Very Light','#FFE2E2'],
+                ['498','Red Dark','#A7132B'],['816','Garnet','#970B23'],['815','Garnet Medium','#87071F'],
+                ['814','Garnet Dark','#7B001B'],['902','Garnet Very Dark','#822637'],['3801','Melon Very Dark','#E74967'],
+                ['3831','Raspberry Dark','#B32F48'],['3832','Raspberry Medium','#DB556E'],['3833','Raspberry Light','#EA8699'],
+                ['150','Dusty Rose Ultra Very Dark','#AB0249'],['309','Rose Deep','#D62B5B'],['326','Rose Very Dark','#B33B4B'],
+                ['335','Rose','#EE546E'],['899','Rose Medium','#F27688'],['3326','Rose Light','#FBADB4'],
+                ['776','Pink Medium','#FCB0B9'],['818','Baby Pink','#FFDFD9'],['819','Baby Pink Light','#FFEEEB'],
+                ['600','Cranberry Very Dark','#CD2F63'],['601','Cranberry Dark','#D1286A'],['602','Cranberry Medium','#E24874'],
+                ['603','Cranberry','#FFA4BE'],['604','Cranberry Light','#FFB0BE'],['605','Cranberry Very Light','#FFC0CD'],
+                ['915','Plum Dark','#820043'],['917','Plum Medium','#9B1359'],['3607','Plum Light','#C54989'],
+                ['3608','Plum Very Light','#EA9CC4'],['3609','Plum Ultra Light','#F4AED5'],
+                ['3685','Mauve Very Dark','#881531'],['3687','Mauve','#C96B70'],['3688','Mauve Medium','#E7A9AC'],
+                ['3689','Mauve Light','#FBBFC2'],['315','Antique Mauve Medium Dark','#814952'],['316','Antique Mauve Medium','#B7737F'],
+                ['3726','Antique Mauve Dark','#9B5B66'],['3727','Antique Mauve Light','#DBA9B2'],['3042','Antique Violet Light','#B79DA7'],
+                ['3041','Antique Violet Medium','#956F7C'],['3740','Antique Violet Dark','#785762'],
+                ['221','Shell Pink Very Dark','#883E43'],['223','Shell Pink Light','#CC847C'],['224','Shell Pink Very Light','#EBB7AF'],
+                ['225','Shell Pink Ultra Very Light','#FFDFD5'],['152','Shell Pink Medium Light','#E2A099'],
+                ['3721','Shell Pink Dark','#A14B51'],['3722','Shell Pink Medium','#BC6C64'],
+                ['606','Bright Orange Red','#FA3203'],['608','Bright Orange','#FD5D35'],['947','Burnt Orange','#FF7B4D'],
+                ['900','Burnt Orange Dark','#D15807'],['920','Copper Medium','#AC5414'],['921','Copper','#C66218'],
+                ['922','Copper Light','#E27323'],['919','Red Copper','#A64510'],['918','Red Copper Dark','#82340A'],
+                ['355','Terra Cotta Dark','#984436'],['356','Terra Cotta Medium','#C56A5B'],['3830','Terra Cotta','#B95544'],
+                ['3777','Terra Cotta Very Dark','#863022'],['3857','Rosewood Dark','#68251A'],['3858','Rosewood Medium','#964A3F'],
+                ['3859','Rosewood Light','#BA8B7C'],['720','Orange Spice Dark','#E55C1F'],['721','Orange Spice Medium','#F27842'],
+                ['722','Orange Spice Light','#F7976F'],['3825','Pumpkin Pale','#FDBD96'],['740','Tangerine','#FF8B00'],
+                ['741','Tangerine Medium','#FFA32B'],['742','Tangerine Light','#FFBF57'],['970','Pumpkin Light','#F78B13'],
+                ['971','Pumpkin','#F67F00'],['972','Canary Deep','#FFB515'],['973','Canary Bright','#FFE300'],
+                ['3824','Apricot Light','#FECDC2'],['3340','Apricot Medium','#FF836F'],['3341','Apricot','#FCAB98'],
+                ['754','Peach Light','#F7CBBF'],['948','Peach Very Light','#FEE7DA'],['3770','Tawny Very Light','#FFEEE3'],
+                ['307','Lemon','#FDED54'],['444','Lemon Dark','#FFD600'],['445','Lemon Light','#FFFB8B'],
+                ['725','Topaz','#FFC840'],['726','Topaz Light','#FDD755'],['727','Topaz Very Light','#FFF1AF'],
+                ['728','Topaz Golden','#E4B468'],['783','Topaz Medium','#CE9124'],['782','Topaz Dark','#AE7720'],
+                ['780','Topaz Ultra Very Dark','#94631A'],['743','Yellow Medium','#FED376'],['744','Yellow Pale','#FFE793'],
+                ['745','Yellow Pale Light','#FFE9AD'],['3820','Straw Dark','#DFB65F'],['3821','Straw','#F3CE75'],
+                ['3822','Straw Light','#F6DC98'],['3823','Yellow Ultra Pale','#FFFDE3'],['3852','Straw Very Dark','#CD9D37'],
+                ['3853','Autumn Gold Dark','#F29746'],['3854','Autumn Gold Medium','#F2AF68'],['3855','Autumn Gold Light','#FAD396'],
+                ['676','Old Gold Light','#E5CE97'],['677','Old Gold Very Light','#F5ECCB'],['729','Old Gold Medium','#D0A53E'],
+                ['680','Old Gold Dark','#BC8D0E'],['3829','Old Gold Very Dark','#A98204'],['834','Golden Olive Very Light','#DBBE7F'],
+                ['833','Golden Olive Light','#C8AB6C'],['832','Golden Olive','#BD9B51'],['831','Golden Olive Medium','#AA8F56'],
+                ['830','Golden Olive Dark','#8D784B'],['829','Golden Olive Very Dark','#7E6B42'],
+                ['370','Mustard Medium','#B89D64'],['371','Mustard','#BFA671'],['372','Mustard Light','#CCB784'],
+                ['700','Christmas Green Bright','#07731B'],['701','Christmas Green Light','#3F8F29'],['702','Kelly Green','#47A72F'],
+                ['703','Chartreuse','#7BB547'],['704','Chartreuse Bright','#9ECF34'],['904','Parrot Green Very Dark','#557822'],
+                ['905','Parrot Green Dark','#628A28'],['906','Parrot Green Medium','#7FB335'],['907','Parrot Green Light','#C7E666'],
+                ['699','Christmas Green','#056517'],['890','Pistachio Green Ultra Dark','#174923'],['319','Pistachio Green Very Dark','#204C2E'],
+                ['367','Pistachio Green Dark','#617A52'],['320','Pistachio Green Medium','#69885A'],['368','Pistachio Green Light','#A6C298'],
+                ['369','Pistachio Green Very Light','#D7EDCC'],['986','Forest Green Very Dark','#405230'],['987','Forest Green Dark','#587141'],
+                ['988','Forest Green Medium','#738B5B'],['989','Forest Green','#8DA675'],['164','Forest Green Light','#C8D8B8'],
+                ['3345','Hunter Green Dark','#1B5915'],['3346','Hunter Green','#406A3A'],['3347','Yellow Green Medium','#71935C'],
+                ['3348','Yellow Green Light','#CCD9B1'],['469','Avocado Green','#72843C'],['470','Avocado Green Light','#94AB4F'],
+                ['471','Avocado Green Very Light','#AEBF79'],['472','Avocado Green Ultra Light','#D8E498'],
+                ['934','Black Avocado Green','#313919'],['935','Avocado Green Dark','#424D21'],['936','Avocado Green Very Dark','#4C5826'],
+                ['937','Avocado Green Medium','#627133'],['3362','Pine Green Dark','#5E6B47'],['3363','Pine Green Medium','#728256'],
+                ['3364','Pine Green','#83975F'],['520','Fern Green Dark','#666D4F'],['522','Fern Green','#969E7E'],
+                ['523','Fern Green Light','#ABB197'],['524','Fern Green Very Light','#C4CDAC'],['3051','Green Gray Dark','#5F6648'],
+                ['3052','Green Gray Medium','#889268'],['3053','Green Gray','#9CA482'],['730','Olive Green Very Dark','#827B30'],
+                ['732','Olive Green','#948C36'],['733','Olive Green Medium','#BCB34C'],['734','Olive Green Light','#C7C077'],
+                ['580','Moss Green Dark','#888D33'],['581','Moss Green','#A7AE38'],['165','Moss Green Very Light','#EFF4A4'],
+                ['166','Moss Green Medium Light','#C0C840'],['500','Blue Green Very Dark','#044D33'],['501','Blue Green Dark','#396F52'],
+                ['502','Blue Green','#5B9071'],['503','Blue Green Medium','#7BAC94'],['504','Blue Green Very Light','#C4DECC'],
+                ['505','Jade Green','#338362'],['561','Jade Very Dark','#2C6A45'],['562','Jade Medium','#53976A'],
+                ['563','Jade Light','#8FC098'],['564','Jade Very Light','#A7CDAF'],['3814','Aquamarine','#508B7D'],
+                ['3815','Celadon Green Dark','#477759'],['3816','Celadon Green','#65A57D'],['3817','Celadon Green Light','#99C3AA'],
+                ['910','Emerald Green Dark','#187E56'],['911','Emerald Green Medium','#189065'],['912','Emerald Green Light','#1B9D6B'],
+                ['913','Nile Green Medium','#6DAB77'],['954','Nile Green','#88BA91'],['955','Nile Green Light','#A2D6AD'],
+                ['966','Baby Green Medium','#B9D7C0'],['991','Aquamarine Dark','#477B6E'],['992','Aquamarine Light','#6FAE9F'],
+                ['993','Aquamarine Very Light','#90C0B4'],['3849','Teal Green Light','#52B3A4'],['3848','Teal Green Medium','#559392'],
+                ['3847','Teal Green Dark','#347D75'],['3812','Seagreen Very Dark','#2F8C84'],['959','Seagreen Medium','#59C7B4'],
+                ['958','Seagreen Dark','#3EB6A1'],['964','Seagreen Light','#A9E2D8'],['3851','Green Bright Light','#49B3A1'],
+                ['3846','Turquoise Bright Light','#06E3E6'],['3845','Turquoise Bright Medium','#04C4CA'],['3844','Turquoise Bright Dark','#12AEBA'],
+                ['3843','Electric Blue','#14AAD0'],['3842','Wedgwood Dark','#32667C'],['517','Wedgwood Dark','#3B768F'],
+                ['518','Wedgwood Light','#4F93A7'],['519','Sky Blue','#7EB1C8'],['3766','Peacock Blue Light','#99CFD9'],
+                ['3765','Peacock Blue Very Dark','#347F8C'],['807','Peacock Blue','#64ABBA'],['806','Peacock Blue Dark','#3D95A5'],
+                ['3760','Wedgwood Medium','#3E85A2'],['3761','Sky Blue Light','#ACD8E2'],['747','Sky Blue Very Light','#E5FCFD'],
+                ['3808','Turquoise Ultra Very Dark','#366970'],['3809','Turquoise Very Dark','#3F7C85'],['3810','Turquoise Dark','#488E9A'],
+                ['3811','Turquoise Very Light','#BCE3E6'],['597','Turquoise','#5BA3B3'],['598','Turquoise Light','#90C3CC'],
+                ['995','Electric Blue Dark','#2696B6'],['996','Electric Blue Medium','#30C2EC'],['3840','Lavender Blue Light','#B0C0DA'],
+                ['796','Royal Blue Dark','#11416D'],['797','Royal Blue','#13477D'],['798','Delft Blue Dark','#466A8E'],
+                ['799','Delft Blue Medium','#748EB6'],['800','Delft Blue Pale','#C0CCDE'],['809','Delft Blue','#94A8C6'],
+                ['820','Royal Blue Very Dark','#0E365C'],['823','Navy Blue Dark','#213063'],['939','Navy Blue Very Dark','#1B2853'],
+                ['336','Navy Blue','#253B73'],['311','Navy Blue Medium','#1C5066'],['312','Baby Blue Very Dark','#35668B'],
+                ['322','Baby Blue Dark','#5A8FB8'],['334','Baby Blue Medium','#739FC1'],['3755','Baby Blue','#93B4CE'],
+                ['3325','Baby Blue Light','#B8D2E6'],['3756','Baby Blue Ultra Very Light','#EEFCFC'],['775','Baby Blue Very Light','#D9EBF1'],
+                ['824','Blue Very Dark','#396987'],['825','Blue Dark','#4781A5'],['826','Blue Medium','#6B9EBF'],
+                ['827','Blue Very Light','#BDDDED'],['828','Blue Ultra Very Light','#C5E8ED'],['162','Blue Ultra Very Light','#DBECF5'],
+                ['930','Antique Blue Dark','#455C71'],['931','Antique Blue Medium','#6A859E'],['932','Antique Blue Light','#A2B5C6'],
+                ['3750','Antique Blue Very Dark','#384C5E'],['3752','Antique Blue Very Light','#C7D1DB'],['3753','Antique Blue Ultra Very Light','#DBE2E9'],
+                ['159','Blue Gray Light','#C7CAD7'],['160','Blue Gray Medium','#999FB7'],['161','Blue Gray','#7880A4'],
+                ['158','Cornflower Blue Very Dark','#4C526E'],['157','Cornflower Blue Very Light','#BBC3D9'],
+                ['791','Cornflower Blue Very Dark','#464563'],['792','Cornflower Blue Dark','#555B7B'],['793','Cornflower Blue Medium','#707DA2'],
+                ['794','Cornflower Blue Light','#8F9CC1'],['3807','Cornflower Blue','#60678C'],
+                ['550','Violet Very Dark','#5C184E'],['552','Violet Medium','#803A6B'],['553','Violet','#A3638B'],
+                ['554','Violet Light','#DBB3CB'],['327','Violet Dark','#633666'],['153','Violet Very Light','#E6CCD9'],
+                ['154','Grape Very Dark','#572433'],['3834','Grape Dark','#72375D'],['3835','Grape Medium','#946083'],
+                ['3836','Grape Light','#BA91AA'],['208','Lavender Very Dark','#835B8B'],['209','Lavender Dark','#A37BA7'],
+                ['210','Lavender Medium','#C39FC3'],['211','Lavender Light','#E3CBE3'],['24','White Lavender','#E6DFEB'],
+                ['25','Ultra Light Lavender','#D8D0E4'],['26','Pale Lavender','#C4B8D9'],['28','Medium Light Eggplant','#857CA6'],
+                ['29','Eggplant','#4C3E63'],['333','Blue Violet Very Dark','#5C5478'],['340','Blue Violet Medium','#ADA7C7'],
+                ['341','Blue Violet Light','#B7BFDD'],['155','Blue Violet Medium Dark','#9891B6'],['156','Blue Violet Medium Light','#A3AED1'],
+                ['3746','Blue Violet Dark','#776B98'],['3747','Blue Violet Very Light','#D3D7ED'],['3837','Lavender Ultra Dark','#6C3A6E'],
+                ['3371','Black Brown','#1E1108'],['938','Coffee Brown Ultra Dark','#361F0E'],['898','Coffee Brown Very Dark','#492A13'],
+                ['801','Coffee Brown Dark','#653919'],['433','Brown Medium','#7A451F'],['434','Brown Light','#985E33'],
+                ['435','Brown Very Light','#B87748'],['436','Tan','#CB9051'],['437','Tan Light','#E4BB8E'],
+                ['738','Tan Very Light','#ECCC9E'],['739','Tan Ultra Very Light','#F8E4C8'],['300','Mahogany Very Dark','#6F2F00'],
+                ['400','Mahogany Dark','#8F430F'],['301','Mahogany Medium','#B35F2B'],['402','Mahogany Very Light','#F7A777'],
+                ['3776','Mahogany Light','#CF7939'],['3826','Golden Brown','#AD7239'],['975','Golden Brown Dark','#914F12'],
+                ['976','Golden Brown Medium','#C28142'],['977','Golden Brown Light','#DC9C56'],['3827','Golden Brown Pale','#F7BB77'],
+                ['420','Hazelnut Brown Dark','#A07042'],['422','Hazelnut Brown Light','#C69F7B'],['869','Hazelnut Brown Very Dark','#835E39'],
+                ['3828','Hazelnut Brown','#B78B61'],['779','Cocoa Dark','#624B45'],['3860','Cocoa','#7D5D57'],
+                ['3861','Cocoa Light','#A68881'],['3862','Mocha Beige Dark','#8A6E4E'],['3863','Mocha Beige Medium','#A4835C'],
+                ['3864','Mocha Beige Light','#CBB69C'],['838','Beige Brown Very Dark','#594937'],['839','Beige Brown Dark','#675541'],
+                ['840','Beige Brown Medium','#9A7C5C'],['841','Beige Brown Light','#B69B7E'],['842','Beige Brown Very Light','#D1BAA1'],
+                ['3031','Mocha Brown Very Dark','#4B3C2A'],['3032','Mocha Brown Medium','#B39F8B'],['3033','Mocha Brown Very Light','#E3D8CC'],
+                ['3781','Mocha Brown Dark','#6B5743'],['3782','Mocha Brown Light','#D2BCA6'],['3790','Beige Gray Ultra Dark','#7F6A55'],
+                ['610','Drab Brown Dark','#796047'],['611','Drab Brown','#967656'],['612','Drab Brown Light','#BC9A78'],
+                ['613','Drab Brown Very Light','#DCC4AA'],['3787','Brown Gray Dark','#625D50'],
+                ['407','Desert Sand Dark','#BB8161'],['3772','Desert Sand Very Dark','#A06C50'],['3773','Desert Sand Medium','#B67552'],
+                ['3774','Desert Sand Very Light','#F3E1D7'],['945','Tawny','#FBD5BB'],['3856','Mahogany Ultra Very Light','#FFD3B5']
+            ];
+
+            const SYMBOLS = [
+                '●','▲','■','★','◆','✚','✖','▼','◐','♦','♥','♠','♣','☀','❖','◈',
+                'A','B','C','D','E','F','H','K','L','M','N','P','R','S','T','V','W','X','Y','Z'
+            ];
+
+            /* =========================================================================
+               2. CIE L*a*b* CONVERSION & PERCEPTUAL DMC COLOR MATCHING
+               ========================================================================= */
+            const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+            function hexToRgb(hex) {
+                const c = hex.replace('#', '');
+                return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+            }
+
+            function rgbToLab(r, g, b) {
+                let sr = r / 255, sg = g / 255, sb = b / 255;
+                sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+                sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+                sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+                let x = (sr * 0.4124564 + sg * 0.3575761 + sb * 0.1804375) / 0.95047;
+                let y = (sr * 0.2126729 + sg * 0.7151522 + sb * 0.0721750);
+                let z = (sr * 0.0193339 + sg * 0.1191920 + sb * 0.9503041) / 1.08883;
+
+                const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116);
+                x = f(x); y = f(y); z = f(z);
+                return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+            }
+
+            const DMC_CATALOG = DMC_RAW.map(([code, name, hex]) => {
+                const [r, g, b] = hexToRgb(hex);
+                const [L, a, bL] = rgbToLab(r, g, b);
+                return { code, name, hex, r, g, b, L, a, bL };
+            });
+
+            function findNearestDmc(r, g, b) {
+                const [L, a, bL] = rgbToLab(r, g, b);
+                let best = DMC_CATALOG[0], bestD = Infinity;
+                for (let i = 0; i < DMC_CATALOG.length; i++) {
+                    const c = DMC_CATALOG[i];
+                    const dL = L - c.L, da = a - c.a, db = bL - c.bL;
+                    const d = dL * dL + da * da + db * db;
+                    if (d < bestD) { bestD = d; best = c; }
+                }
+                return best;
+            }
+
+            function mulberry32(seed) {
+                let a = seed >>> 0;
+                return function () {
+                    a |= 0; a = (a + 0x6D2B79F5) | 0;
+                    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
+
+            /* =========================================================================
+               3. STATE
+               ========================================================================= */
+            const state = {
+                viewMode: 'symbol',
+                craftMode: 'cross',
+                srcImg: null, // HTMLImageElement or HTMLCanvasElement
+                srcName: '',
+
+                gridW: 72,
+                gridH: 72,
+                maxColors: 14,
+                ditherPct: 20,
+                showGridlines: true,
+
+                aidaCount: 14,
+                strands: 2,
+                tapestryMesh: 7,
+                tileMm: 15,
+                bufferPct: 15,
+
+                palette: [],
+                gridIndices: null,
+                isolatedIdx: -1,
+
+                zoom: 1,
+                panX: 0,
+                panY: 0
+            };
+
+            /* =========================================================================
+               4. DOM REFERENCES
+               ========================================================================= */
+            const stageArea = document.getElementById('stage-canvas-area');
+            const emptyStage = document.getElementById('empty-stage');
+            const canvasWrap = document.getElementById('canvas-wrap');
+            const chartCanvas = document.getElementById('chart-canvas');
+            const spotlightBanner = document.getElementById('spotlight-banner');
+            const spotDot = document.getElementById('spot-dot');
+            const spotText = document.getElementById('spot-text');
+
+            const viewSymbolBtn = document.getElementById('view-symbol-btn');
+            const viewStitchBtn = document.getElementById('view-stitch-btn');
+            const viewBwBtn = document.getElementById('view-bw-btn');
+            const imgFileInput = document.getElementById('img-file-input');
+
+            const gridDimsTag = document.getElementById('grid-dims-tag');
+            const widthSliderLabel = document.getElementById('width-slider-label');
+            const widthSlider = document.getElementById('width-slider');
+            const widthVal = document.getElementById('width-val');
+            const colorsSlider = document.getElementById('colors-slider');
+            const colorsVal = document.getElementById('colors-val');
+            const ditherSlider = document.getElementById('dither-slider');
+            const ditherVal = document.getElementById('dither-val');
+            const gridlinesBtn = document.getElementById('gridlines-btn');
+
+            const matPanelTitle = document.getElementById('mat-panel-title');
+            const finishedSizeTag = document.getElementById('finished-size-tag');
+            const subCross = document.getElementById('sub-cross');
+            const subTapestry = document.getElementById('sub-tapestry');
+            const subMosaic = document.getElementById('sub-mosaic');
+            const bufferSlider = document.getElementById('buffer-slider');
+            const bufferVal = document.getElementById('buffer-val');
+            const sumLabel1 = document.getElementById('sum-label-1');
+            const sumVal1 = document.getElementById('sum-val-1');
+            const sumLabel2 = document.getElementById('sum-label-2');
+            const sumVal2 = document.getElementById('sum-val-2');
+
+            const legendPanelTitle = document.getElementById('legend-panel-title');
+            const legendCountTag = document.getElementById('legend-count-tag');
+            const flossListEl = document.getElementById('floss-list');
+            const stageMetaReadout = document.getElementById('stage-meta-readout');
+            const toastEl = document.getElementById('toast');
+
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.style.opacity = '1';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2200);
+            }
+
+            /* =========================================================================
+               5. PATTERN GENERATION ENGINE (SUPPORTS BOTH IMAGE AND CANVAS SOURCES)
+               ========================================================================= */
+            function buildPattern() {
+                if (!state.srcImg) {
+                    state.palette = [];
+                    state.gridIndices = null;
+                    state.isolatedIdx = -1;
+                    return;
+                }
+
+                const img = state.srcImg;
+                const srcW = img.naturalWidth || img.width || 1;
+                const srcH = img.naturalHeight || img.height || 1;
+                const asp = srcW / Math.max(1, srcH);
+                const gw = state.gridW;
+                const gh = Math.max(12, Math.round(gw / asp));
+                state.gridH = gh;
+
+                const tmp = document.createElement('canvas');
+                tmp.width = gw; tmp.height = gh;
+                const tctx = tmp.getContext('2d', { willReadFrequently: true });
+                tctx.imageSmoothingEnabled = true;
+                tctx.imageSmoothingQuality = 'high';
+                tctx.fillStyle = '#FFFFFF';
+                tctx.fillRect(0, 0, gw, gh);
+                tctx.drawImage(img, 0, 0, gw, gh);
+                const px = tctx.getImageData(0, 0, gw, gh).data;
+
+                const nCells = gw * gh;
+                const samples = [];
+                const stride = Math.max(1, Math.floor(nCells / 4000));
+                for (let i = 0; i < nCells; i += stride) {
+                    const o = i * 4;
+                    samples.push([px[o], px[o + 1], px[o + 2]]);
+                }
+
+                const k = Math.min(state.maxColors, samples.length);
+                const rng = mulberry32(4177);
+                const centroids = [samples[Math.floor(rng() * samples.length)].slice()];
+                const distSq = (r1, g1, b1, r2, g2, b2) => {
+                    const dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
+                    return dr * dr * 2.1 + dg * dg * 4.0 + db * db * 2.7;
+                };
+
+                const minD = new Float64Array(samples.length).fill(Infinity);
+                for (let c = 1; c < k; c++) {
+                    const last = centroids[c - 1];
+                    let sumD = 0;
+                    for (let i = 0; i < samples.length; i++) {
+                        const s = samples[i];
+                        const d = distSq(s[0], s[1], s[2], last[0], last[1], last[2]);
+                        if (d < minD[i]) minD[i] = d;
+                        sumD += minD[i];
+                    }
+                    if (sumD <= 1e-6) {
+                        centroids.push(samples[c % samples.length].slice());
+                        continue;
+                    }
+                    let pick = rng() * sumD, chosen = 0;
+                    for (let i = 0; i < samples.length; i++) {
+                        pick -= minD[i];
+                        if (pick <= 0) { chosen = i; break; }
+                    }
+                    centroids.push(samples[chosen].slice());
+                }
+
+                const sR = new Float64Array(k), sG = new Float64Array(k), sB = new Float64Array(k);
+                const cnt = new Uint32Array(k);
+                for (let iter = 0; iter < 11; iter++) {
+                    sR.fill(0); sG.fill(0); sB.fill(0); cnt.fill(0);
+                    for (let i = 0; i < samples.length; i++) {
+                        const s = samples[i];
+                        let best = 0, bestD = Infinity;
+                        for (let c = 0; c < k; c++) {
+                            const ctr = centroids[c];
+                            const d = distSq(s[0], s[1], s[2], ctr[0], ctr[1], ctr[2]);
+                            if (d < bestD) { bestD = d; best = c; }
+                        }
+                        sR[best] += s[0]; sG[best] += s[1]; sB[best] += s[2]; cnt[best]++;
+                    }
+                    for (let c = 0; c < k; c++) {
+                        if (cnt[c] > 0) {
+                            centroids[c][0] = sR[c] / cnt[c];
+                            centroids[c][1] = sG[c] / cnt[c];
+                            centroids[c][2] = sB[c] / cnt[c];
+                        }
+                    }
+                }
+
+                const seenDmc = new Set();
+                const dmcPal = [];
+                for (let c = 0; c < k; c++) {
+                    const match = findNearestDmc(centroids[c][0], centroids[c][1], centroids[c][2]);
+                    if (!seenDmc.has(match.code)) {
+                        seenDmc.add(match.code);
+                        dmcPal.push({ ...match, count: 0, done: false });
+                    }
+                }
+
+                const buf = new Float32Array(nCells * 3);
+                for (let i = 0; i < nCells; i++) {
+                    buf[i * 3]     = px[i * 4];
+                    buf[i * 3 + 1] = px[i * 4 + 1];
+                    buf[i * 3 + 2] = px[i * 4 + 2];
+                }
+
+                const ditherAmt = state.ditherPct / 100;
+                const indices = new Uint16Array(nCells);
+                const pLen = dmcPal.length;
+
+                for (let y = 0; y < gh; y++) {
+                    for (let x = 0; x < gw; x++) {
+                        const idx = y * gw + x;
+                        const r = clamp(buf[idx * 3], 0, 255);
+                        const g = clamp(buf[idx * 3 + 1], 0, 255);
+                        const b = clamp(buf[idx * 3 + 2], 0, 255);
+
+                        let best = 0, bestD = Infinity;
+                        for (let c = 0; c < pLen; c++) {
+                            const col = dmcPal[c];
+                            const d = distSq(r, g, b, col.r, col.g, col.b);
+                            if (d < bestD) { bestD = d; best = c; }
+                        }
+                        indices[idx] = best;
+                        dmcPal[best].count++;
+
+                        if (ditherAmt > 0.001) {
+                            const errR = (r - dmcPal[best].r) * ditherAmt;
+                            const errG = (g - dmcPal[best].g) * ditherAmt;
+                            const errB = (b - dmcPal[best].b) * ditherAmt;
+
+                            const pushErr = (nx, ny, w) => {
+                                if (nx < 0 || nx >= gw || ny < 0 || ny >= gh) return;
+                                const ni = (ny * gw + nx) * 3;
+                                buf[ni]     += errR * w;
+                                buf[ni + 1] += errG * w;
+                                buf[ni + 2] += errB * w;
+                            };
+                            pushErr(x + 1, y,     7 / 16);
+                            pushErr(x - 1, y + 1, 3 / 16);
+                            pushErr(x,     y + 1, 5 / 16);
+                            pushErr(x + 1, y + 1, 1 / 16);
+                        }
+                    }
+                }
+
+                finalizePaletteAndIndices(dmcPal, indices);
+            }
+
+            function finalizePaletteAndIndices(rawPal, rawIndices) {
+                const used = rawPal
+                    .map((c, oldIdx) => ({ c, oldIdx }))
+                    .filter(item => item.c.count > 0)
+                    .sort((a, b) => b.c.count - a.c.count);
+
+                const remap = new Uint16Array(rawPal.length);
+                const nextPal = used.map((item, newIdx) => {
+                    remap[item.oldIdx] = newIdx;
+                    return { ...item.c, symbol: SYMBOLS[newIdx % SYMBOLS.length] };
+                });
+
+                for (let i = 0; i < rawIndices.length; i++) {
+                    rawIndices[i] = remap[rawIndices[i]];
+                }
+
+                state.palette = nextPal;
+                state.gridIndices = rawIndices;
+                state.isolatedIdx = -1;
+            }
+
+            function cleanConfettiPass() {
+                if (!state.gridIndices || !state.palette.length) return;
+                const gw = state.gridW, gh = state.gridH;
+                const src = state.gridIndices;
+                const out = new Uint16Array(src.length);
+                let replaced = 0;
+
+                for (let y = 0; y < gh; y++) {
+                    for (let x = 0; x < gw; x++) {
+                        const idx = y * gw + x;
+                        const cur = src[idx];
+                        let sameNbr = 0;
+                        const freq = new Map();
+
+                        for (let dy = -1; dy <= 1; dy++) {
+                            for (let dx = -1; dx <= 1; dx++) {
+                                if (dx === 0 && dy === 0) continue;
+                                const nx = x + dx, ny = y + dy;
+                                if (nx < 0 || nx >= gw || ny < 0 || ny >= gh) continue;
+                                const v = src[ny * gw + nx];
+                                if (v === cur) sameNbr++;
+                                freq.set(v, (freq.get(v) || 0) + 1);
+                            }
+                        }
+
+                        if (sameNbr <= 1 && freq.size > 0) {
+                            let bestCol = cur, bestCnt = -1;
+                            freq.forEach((c, col) => {
+                                if (col !== cur && c > bestCnt) { bestCnt = c; bestCol = col; }
+                            });
+                            if (bestCnt >= 3) {
+                                out[idx] = bestCol;
+                                replaced++;
+                            } else {
+                                out[idx] = cur;
+                            }
+                        } else {
+                            out[idx] = cur;
+                        }
+                    }
+                }
+
+                const freshPal = state.palette.map(p => ({ ...p, count: 0 }));
+                for (let i = 0; i < out.length; i++) freshPal[out[i]].count++;
+                finalizePaletteAndIndices(freshPal, out);
+                renderAll();
+                showToast(`Cleaned ${replaced} isolated confetti stitch${replaced === 1 ? '' : 'es'}`);
+            }
+
+            /* =========================================================================
+               6. REAL-WORLD MATERIAL CALCULATOR
+               ========================================================================= */
+            function getFinishedDimensions() {
+                const gw = state.gridW, gh = state.gridH;
+                if (state.craftMode === 'cross') {
+                    const wIn = gw / state.aidaCount;
+                    const hIn = gh / state.aidaCount;
+                    return {
+                        primary: `${wIn.toFixed(1)} × ${hIn.toFixed(1)} in`,
+                        secondary: `${(wIn * 2.54).toFixed(1)} × ${(hIn * 2.54).toFixed(1)} cm`
+                    };
+                } else if (state.craftMode === 'tapestry') {
+                    const wIn = gw / state.tapestryMesh;
+                    const hIn = gh / state.tapestryMesh;
+                    return {
+                        primary: `${wIn.toFixed(1)} × ${hIn.toFixed(1)} in`,
+                        secondary: `${(wIn * 2.54).toFixed(1)} × ${(hIn * 2.54).toFixed(1)} cm`
+                    };
+                } else {
+                    const grout = 2;
+                    const wCm = (gw * (state.tileMm + grout)) / 10;
+                    const hCm = (gh * (state.tileMm + grout)) / 10;
+                    return {
+                        primary: `${wCm.toFixed(1)} × ${hCm.toFixed(1)} cm`,
+                        secondary: `${(wCm / 2.54).toFixed(1)} × ${(hCm / 2.54).toFixed(1)} in`
+                    };
+                }
+            }
+
+            function calcMaterialForCount(count) {
+                const buf = 1 + state.bufferPct / 100;
+                if (state.craftMode === 'cross') {
+                    const flossMeters = count * 0.0045 * (14 / state.aidaCount) * (state.strands / 2) * buf;
+                    const buySkeins = Math.max(1, Math.ceil(flossMeters / 8.0));
+                    return {
+                        buyUnits: buySkeins,
+                        mainLabel: `${buySkeins} skein${buySkeins > 1 ? 's' : ''}`,
+                        subLabel: `${count.toLocaleString()} st · ${flossMeters.toFixed(1)}m`
+                    };
+                } else if (state.craftMode === 'tapestry') {
+                    const yarnMeters = count * 0.028 * (7 / state.tapestryMesh) * buf;
+                    const buySkeins = Math.max(1, Math.ceil(yarnMeters / 10));
+                    return {
+                        buyUnits: buySkeins,
+                        mainLabel: `${buySkeins} skein${buySkeins > 1 ? 's' : ''}`,
+                        subLabel: `${count.toLocaleString()} st · ${yarnMeters.toFixed(1)}m`
+                    };
+                } else {
+                    const buyTiles = Math.ceil(count * buf);
+                    return {
+                        buyUnits: buyTiles,
+                        mainLabel: `${buyTiles.toLocaleString()} tiles`,
+                        subLabel: `${count.toLocaleString()} net (+${state.bufferPct}%)`
+                    };
+                }
+            }
+
+            /* =========================================================================
+               7. PATTERN CHART RENDERER
+               ========================================================================= */
+            function getContrastingInk(r, g, b) {
+                const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+                return yiq >= 136 ? '#1D1D1F' : '#FFFFFF';
+            }
+
+            function renderChartToContext(ctx, gw, gh, cellPx, marginPx, mode, isolatedIdx, showGridlines) {
+                const totalW = marginPx * 2 + gw * cellPx;
+                const totalH = marginPx * 2 + gh * cellPx;
+                const indices = state.gridIndices;
+                const pal = state.palette;
+
+                ctx.fillStyle = mode === 'stitch' ? (state.craftMode === 'mosaic' ? '#D4D4D8' : '#F4EFE6') : '#FFFFFF';
+                ctx.fillRect(0, 0, totalW, totalH);
+
+                const ox = marginPx, oy = marginPx;
+
+                for (let y = 0; y < gh; y++) {
+                    const py = oy + y * cellPx;
+                    for (let x = 0; x < gw; x++) {
+                        const px = ox + x * cellPx;
+                        const cIdx = indices[y * gw + x];
+                        const col = pal[cIdx];
+                        const isDimmed = isolatedIdx !== -1 && isolatedIdx !== cIdx;
+
+                        if (mode === 'symbol') {
+                            if (isDimmed) {
+                                const luma = Math.round(col.r * 0.299 + col.g * 0.587 + col.b * 0.114);
+                                const soft = Math.round(luma * 0.16 + 245 * 0.84);
+                                ctx.fillStyle = `rgb(${soft},${soft},${soft})`;
+                                ctx.fillRect(px, py, cellPx, cellPx);
+                            } else {
+                                ctx.fillStyle = col.hex;
+                                ctx.fillRect(px, py, cellPx, cellPx);
+                            }
+                        } else if (mode === 'bw') {
+                            ctx.fillStyle = isDimmed ? '#F7F7F7' : '#FFFFFF';
+                            ctx.fillRect(px, py, cellPx, cellPx);
+                            if (isolatedIdx !== -1 && isolatedIdx === cIdx) {
+                                ctx.fillStyle = '#FAECF6';
+                                ctx.fillRect(px, py, cellPx, cellPx);
+                            }
+                        } else {
+                            let fillHex = col.hex;
+                            if (isDimmed) {
+                                const luma = Math.round(col.r * 0.299 + col.g * 0.587 + col.b * 0.114);
+                                const soft = Math.round(luma * 0.2 + 235 * 0.8);
+                                fillHex = `rgb(${soft},${soft},${soft})`;
+                            }
+
+                            if (state.craftMode === 'mosaic') {
+                                const gap = Math.max(1, cellPx * 0.11);
+                                const tw = cellPx - gap;
+                                ctx.fillStyle = fillHex;
+                                ctx.fillRect(px + gap / 2, py + gap / 2, tw, tw);
+                                if (!isDimmed && cellPx >= 6) {
+                                    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                                    ctx.fillRect(px + gap / 2, py + gap / 2, tw, Math.max(1, tw * 0.16));
+                                }
+                            } else if (state.craftMode === 'tapestry') {
+                                ctx.fillStyle = '#EBE4D8';
+                                ctx.fillRect(px, py, cellPx, cellPx);
+                                ctx.strokeStyle = fillHex;
+                                ctx.lineCap = 'round';
+                                ctx.lineWidth = Math.max(1.5, cellPx * 0.44);
+                                const pad = cellPx * 0.22;
+                                ctx.beginPath();
+                                ctx.moveTo(px + pad, py + cellPx - pad);
+                                ctx.lineTo(px + cellPx - pad, py + pad);
+                                ctx.stroke();
+                            } else {
+                                ctx.fillStyle = '#F3EDE2';
+                                ctx.fillRect(px, py, cellPx, cellPx);
+                                if (cellPx < 4.5) {
+                                    ctx.fillStyle = fillHex;
+                                    ctx.fillRect(px, py, cellPx, cellPx);
+                                } else {
+                                    const pad = cellPx * 0.16;
+                                    ctx.lineCap = 'round';
+                                    ctx.lineWidth = Math.max(1.2, cellPx * 0.26);
+                                    ctx.strokeStyle = fillHex;
+                                    ctx.beginPath();
+                                    ctx.moveTo(px + pad, py + pad);
+                                    ctx.lineTo(px + cellPx - pad, py + cellPx - pad);
+                                    ctx.stroke();
+                                    ctx.strokeStyle = 'rgba(0,0,0,0.14)';
+                                    ctx.lineWidth = Math.max(1, cellPx * 0.14);
+                                    ctx.beginPath();
+                                    ctx.moveTo(px + cellPx * 0.35, py + cellPx * 0.65);
+                                    ctx.lineTo(px + cellPx * 0.65, py + cellPx * 0.35);
+                                    ctx.stroke();
+                                    ctx.strokeStyle = fillHex;
+                                    ctx.lineWidth = Math.max(1.2, cellPx * 0.26);
+                                    ctx.beginPath();
+                                    ctx.moveTo(px + pad, py + cellPx - pad);
+                                    ctx.lineTo(px + cellPx - pad, py + pad);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if ((mode === 'symbol' || mode === 'bw') && cellPx >= 7.5) {
+                    const fontSize = Math.max(6, Math.floor(cellPx * 0.62));
+                    ctx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    for (let y = 0; y < gh; y++) {
+                        const cy = oy + (y + 0.52) * cellPx;
+                        for (let x = 0; x < gw; x++) {
+                            const cIdx = indices[y * gw + x];
+                            const isDimmed = isolatedIdx !== -1 && isolatedIdx !== cIdx;
+                            if (isDimmed) continue;
+                            const col = pal[cIdx];
+                            ctx.fillStyle = mode === 'bw' ? '#1D1D1F' : getContrastingInk(col.r, col.g, col.b);
+                            ctx.fillText(col.symbol, ox + (x + 0.5) * cellPx, cy);
+                        }
+                    }
+                }
+
+                if (showGridlines && mode !== 'stitch') {
+                    if (cellPx >= 4) {
+                        ctx.strokeStyle = mode === 'bw' ? 'rgba(29,29,31,0.28)' : 'rgba(29,29,31,0.22)';
+                        ctx.lineWidth = 0.75;
+                        ctx.beginPath();
+                        for (let x = 0; x <= gw; x++) {
+                            const px = ox + x * cellPx;
+                            ctx.moveTo(px, oy); ctx.lineTo(px, oy + gh * cellPx);
+                        }
+                        for (let y = 0; y <= gh; y++) {
+                            const py = oy + y * cellPx;
+                            ctx.moveTo(ox, py); ctx.lineTo(ox + gw * cellPx, py);
+                        }
+                        ctx.stroke();
+                    }
+
+                    ctx.strokeStyle = '#1D1D1F';
+                    ctx.lineWidth = Math.max(1.4, Math.min(2.4, cellPx * 0.14));
+                    ctx.beginPath();
+                    for (let x = 0; x <= gw; x += 10) {
+                        const px = ox + x * cellPx;
+                        ctx.moveTo(px, oy); ctx.lineTo(px, oy + gh * cellPx);
+                    }
+                    for (let y = 0; y <= gh; y += 10) {
+                        const py = oy + y * cellPx;
+                        ctx.moveTo(ox, py); ctx.lineTo(ox + gw * cellPx, py);
+                    }
+                    ctx.rect(ox, oy, gw * cellPx, gh * cellPx);
+                    ctx.stroke();
+
+                    if (marginPx >= 18) {
+                        const rFont = Math.max(9, Math.min(13, Math.floor(marginPx * 0.44)));
+                        ctx.fillStyle = '#52525B';
+                        ctx.font = `600 ${rFont}px Inter, sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'bottom';
+                        for (let x = 10; x <= gw; x += 10) {
+                            ctx.fillText(String(x), ox + x * cellPx, oy - 5);
+                        }
+                        ctx.textAlign = 'right';
+                        ctx.textBaseline = 'middle';
+                        for (let y = 10; y <= gh; y += 10) {
+                            ctx.fillText(String(y), ox - 5, oy + y * cellPx);
+                        }
+
+                        const midX = ox + (gw / 2) * cellPx;
+                        const midY = oy + (gh / 2) * cellPx;
+                        ctx.fillStyle = '#E11D48';
+                        ctx.beginPath();
+                        ctx.moveTo(midX, oy - 2);
+                        ctx.lineTo(midX - 5, oy - 10);
+                        ctx.lineTo(midX + 5, oy - 10);
+                        ctx.closePath(); ctx.fill();
+                        ctx.beginPath();
+                        ctx.moveTo(ox - 2, midY);
+                        ctx.lineTo(ox - 10, midY - 5);
+                        ctx.lineTo(ox - 10, midY + 5);
+                        ctx.closePath(); ctx.fill();
+                    }
+                }
+            }
+
+            /* =========================================================================
+               8. INTERACTIVE STAGE CANVAS (ZOOM, PAN & CLICK-TO-SPOTLIGHT)
+               ========================================================================= */
+            let lastRenderLayout = { cellPx: 10, marginPx: 24, ox: 0, oy: 0 };
+
+            function renderStageCanvas() {
+                if (!state.gridIndices || !state.palette.length) return;
+
+                const rect = stageArea.getBoundingClientRect();
+                const availW = Math.max(220, rect.width - 36);
+                const availH = Math.max(220, rect.height - 36);
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                chartCanvas.style.width = availW + 'px';
+                chartCanvas.style.height = availH + 'px';
+                chartCanvas.width = Math.round(availW * dpr);
+                chartCanvas.height = Math.round(availH * dpr);
+
+                const ctx = chartCanvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.fillStyle = '#F3E3EE';
+                ctx.fillRect(0, 0, availW, availH);
+
+                const marginPx = state.viewMode === 'stitch' ? 14 : 26;
+                const baseCell = Math.min((availW - marginPx * 2) / state.gridW, (availH - marginPx * 2) / state.gridH);
+                const cellPx = Math.max(2, baseCell * state.zoom);
+
+                const chartW = marginPx * 2 + state.gridW * cellPx;
+                const chartH = marginPx * 2 + state.gridH * cellPx;
+
+                const maxPanX = Math.max(0, (chartW - availW) / 2 + 40);
+                const maxPanY = Math.max(0, (chartH - availH) / 2 + 40);
+                state.panX = clamp(state.panX, -maxPanX, maxPanX);
+                state.panY = clamp(state.panY, -maxPanY, maxPanY);
+
+                const drawX = Math.round((availW - chartW) / 2 + state.panX);
+                const drawY = Math.round((availH - chartH) / 2 + state.panY);
+
+                lastRenderLayout = { cellPx, marginPx, ox: drawX + marginPx, oy: drawY + marginPx };
+
+                ctx.save();
+                ctx.translate(drawX, drawY);
+                ctx.shadowColor = 'rgba(29, 29, 31, 0.16)';
+                ctx.shadowBlur = 24;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, chartW, chartH);
+                ctx.shadowBlur = 0;
+
+                renderChartToContext(ctx, state.gridW, state.gridH, cellPx, marginPx, state.viewMode, state.isolatedIdx, state.showGridlines);
+                ctx.restore();
+            }
+
+            let isDragging = false, didDrag = false;
+            let dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
+
+            chartCanvas.addEventListener('pointerdown', (e) => {
+                if (!state.gridIndices || e.button !== 0) return;
+                isDragging = true;
+                didDrag = false;
+                dragStartX = e.clientX; dragStartY = e.clientY;
+                panStartX = state.panX; panStartY = state.panY;
+                chartCanvas.setPointerCapture(e.pointerId);
+            });
+
+            chartCanvas.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - dragStartX;
+                const dy = e.clientY - dragStartY;
+                if (Math.hypot(dx, dy) > 4) {
+                    didDrag = true;
+                    chartCanvas.classList.add('is-panning');
+                    state.panX = panStartX + dx;
+                    state.panY = panStartY + dy;
+                    renderStageCanvas();
+                }
+            });
+
+            function endCanvasDrag(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                chartCanvas.classList.remove('is-panning');
+                try { chartCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+
+                if (!didDrag && state.gridIndices) {
+                    const r = chartCanvas.getBoundingClientRect();
+                    const lx = e.clientX - r.left;
+                    const ly = e.clientY - r.top;
+                    const gx = Math.floor((lx - lastRenderLayout.ox) / lastRenderLayout.cellPx);
+                    const gy = Math.floor((ly - lastRenderLayout.oy) / lastRenderLayout.cellPx);
+                    if (gx >= 0 && gx < state.gridW && gy >= 0 && gy < state.gridH) {
+                        const clickedIdx = state.gridIndices[gy * state.gridW + gx];
+                        state.isolatedIdx = state.isolatedIdx === clickedIdx ? -1 : clickedIdx;
+                        renderInspector();
+                        renderStageCanvas();
+                    }
+                }
+            }
+            chartCanvas.addEventListener('pointerup', endCanvasDrag);
+            chartCanvas.addEventListener('pointercancel', endCanvasDrag);
+
+            chartCanvas.addEventListener('wheel', (e) => {
+                if (!state.gridIndices) return;
+                e.preventDefault();
+                const factor = e.deltaY < 0 ? 1.18 : (1 / 1.18);
+                state.zoom = clamp(+(state.zoom * factor).toFixed(3), 0.85, 6.0);
+                renderStageCanvas();
+            }, { passive: false });
+
+            /* =========================================================================
+               9. INSPECTOR & DMC FLOSS KEY RENDERING
+               ========================================================================= */
+            function renderFlossKey() {
+                flossListEl.innerHTML = '';
+                const totalCells = state.gridW * state.gridH;
+                let totalBuy = 0;
+
+                state.palette.forEach((col, idx) => {
+                    const mat = calcMaterialForCount(col.count);
+                    totalBuy += mat.buyUnits;
+
+                    const row = document.createElement('div');
+                    row.className = 'floss-row' + (idx === state.isolatedIdx ? ' is-isolated' : '') + (col.done ? ' is-done' : '');
+                    const ink = getContrastingInk(col.r, col.g, col.b);
+                    const codePrefix = state.craftMode === 'mosaic' ? `TILE #${idx + 1} · ${col.hex}` : `DMC ${col.code}`;
+
+                    row.innerHTML = `
+                        <span class="floss-sym-box" style="background-color:${col.hex};color:${ink};">${col.symbol}</span>
+                        <div class="floss-info">
+                            <span class="floss-code-line">${codePrefix}</span>
+                            <span class="floss-name-line">${col.name}</span>
+                        </div>
+                        <div class="floss-qty-col">
+                            <span class="floss-qty-main">${mat.mainLabel}</span>
+                            <span class="floss-qty-sub">${mat.subLabel}</span>
+                        </div>
+                        <button type="button" class="done-check-btn" title="Mark thread color completed">${col.done ? 'DONE ✓' : 'TRACK'}</button>
+                    `;
+
+                    row.addEventListener('click', (e) => {
+                        if (e.target.closest('.done-check-btn')) return;
+                        state.isolatedIdx = state.isolatedIdx === idx ? -1 : idx;
+                        renderInspector();
+                        renderStageCanvas();
+                    });
+
+                    row.querySelector('.done-check-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        col.done = !col.done;
+                        renderFlossKey();
+                    });
+
+                    flossListEl.appendChild(row);
+                });
+
+                legendCountTag.textContent = `${state.palette.length} Colors`;
+
+                if (!state.srcImg) {
+                    sumVal1.textContent = '0';
+                    sumVal2.textContent = '—';
+                    finishedSizeTag.textContent = '—';
+                } else {
+                    const fin = getFinishedDimensions();
+                    finishedSizeTag.textContent = `${fin.primary} (${fin.secondary})`;
+                    if (state.craftMode === 'cross') {
+                        sumLabel1.textContent = 'Total Stitches';
+                        sumVal1.textContent = totalCells.toLocaleString();
+                        sumLabel2.textContent = 'Total DMC Skeins';
+                        sumVal2.textContent = `${totalBuy} skeins (8m)`;
+                    } else if (state.craftMode === 'tapestry') {
+                        sumLabel1.textContent = 'Total Tent Stitches';
+                        sumVal1.textContent = totalCells.toLocaleString();
+                        sumLabel2.textContent = 'Tapestry Yarn';
+                        sumVal2.textContent = `${totalBuy} skeins`;
+                    } else {
+                        sumLabel1.textContent = 'Net Mosaic Tiles';
+                        sumVal1.textContent = totalCells.toLocaleString();
+                        sumLabel2.textContent = `Tiles (+${state.bufferPct}%)`;
+                        sumVal2.textContent = `${totalBuy.toLocaleString()} tiles`;
+                    }
+                }
+
+                if (state.isolatedIdx !== -1 && state.palette[state.isolatedIdx]) {
+                    const c = state.palette[state.isolatedIdx];
+                    spotDot.style.backgroundColor = c.hex;
+                    spotDot.style.color = getContrastingInk(c.r, c.g, c.b);
+                    spotDot.textContent = c.symbol;
+                    const mat = calcMaterialForCount(c.count);
+                    spotText.textContent = state.craftMode === 'mosaic'
+                        ? `${c.hex} (${c.name}) · ${mat.mainLabel}`
+                        : `DMC ${c.code} · ${c.name} · ${c.count.toLocaleString()} st (${mat.mainLabel})`;
+                    spotlightBanner.classList.add('is-visible');
+                } else {
+                    spotlightBanner.classList.remove('is-visible');
+                }
+            }
+
+            function renderInspector() {
+                const hasImg = !!state.srcImg;
+                emptyStage.hidden = hasImg;
+                canvasWrap.hidden = !hasImg;
+
+                viewSymbolBtn.classList.toggle('is-active', state.viewMode === 'symbol');
+                viewStitchBtn.classList.toggle('is-active', state.viewMode === 'stitch');
+                viewBwBtn.classList.toggle('is-active', state.viewMode === 'bw');
+                viewSymbolBtn.setAttribute('aria-selected', String(state.viewMode === 'symbol'));
+                viewStitchBtn.setAttribute('aria-selected', String(state.viewMode === 'stitch'));
+                viewBwBtn.setAttribute('aria-selected', String(state.viewMode === 'bw'));
+
+                document.querySelectorAll('.craft-btn').forEach(b => b.classList.toggle('is-active', b.dataset.craft === state.craftMode));
+                document.querySelectorAll('.count-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.count) === state.aidaCount));
+                document.querySelectorAll('.strand-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.strands) === state.strands));
+                document.querySelectorAll('.mesh-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.mesh) === state.tapestryMesh));
+                document.querySelectorAll('.tile-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.tile) === state.tileMm));
+
+                subCross.hidden = state.craftMode !== 'cross';
+                subTapestry.hidden = state.craftMode !== 'tapestry';
+                subMosaic.hidden = state.craftMode !== 'mosaic';
+
+                if (state.craftMode === 'cross') {
+                    widthSliderLabel.textContent = 'Pattern Width (Stitches)';
+                    widthVal.textContent = `${state.gridW} st`;
+                    matPanelTitle.textContent = 'Fabric & DMC Floss';
+                    legendPanelTitle.textContent = 'DMC Color Key (Tap to Spotlight)';
+                } else if (state.craftMode === 'tapestry') {
+                    widthSliderLabel.textContent = 'Tapestry Width (Stitches)';
+                    widthVal.textContent = `${state.gridW} st`;
+                    matPanelTitle.textContent = 'Canvas Mesh & Yarn';
+                    legendPanelTitle.textContent = 'Yarn Color Key (DMC Ref)';
+                } else {
+                    widthSliderLabel.textContent = 'Mosaic Width (Tiles)';
+                    widthVal.textContent = `${state.gridW} tiles`;
+                    matPanelTitle.textContent = 'Tile Size & Grout';
+                    legendPanelTitle.textContent = 'Mosaic Tile Color Key';
+                }
+
+                gridDimsTag.textContent = hasImg ? `${state.gridW} × ${state.gridH}` : `${state.gridW} wide`;
+                widthSlider.value = state.gridW;
+                colorsSlider.value = state.maxColors;
+                colorsVal.textContent = `${state.maxColors} colors`;
+                ditherSlider.value = state.ditherPct;
+                ditherVal.textContent = `${state.ditherPct}%`;
+                bufferSlider.value = state.bufferPct;
+                bufferVal.textContent = `+${state.bufferPct}%`;
+
+                gridlinesBtn.textContent = state.showGridlines ? '10×10 GRID: ON' : '10×10 GRID: OFF';
+                gridlinesBtn.classList.toggle('is-active', state.showGridlines);
+
+                [
+                    'clean-confetti-btn', 'export-color-chart-btn', 'export-bw-chart-btn',
+                    'export-preview-btn', 'print-pdf-btn', 'copy-dmc-btn', 'reset-all-btn'
+                ].forEach(id => { document.getElementById(id).disabled = !hasImg; });
+
+                renderFlossKey();
+
+                if (!hasImg) {
+                    stageMetaReadout.innerHTML = '<strong>Ready</strong> · Drop any painting or photo';
+                } else {
+                    const fin = getFinishedDimensions();
+                    stageMetaReadout.innerHTML = `<strong>${state.gridW} × ${state.gridH}</strong> · ${fin.primary} · ${state.palette.length} Colors`;
+                }
+            }
+
+            function renderAll() {
+                renderInspector();
+                if (state.srcImg) renderStageCanvas();
+            }
+
+            /* =========================================================================
+               10. IMAGE LOADING & SYNCHRONOUS DEMO PATTERN GENERATOR
+               ========================================================================= */
+            function handleImageFile(file) {
+                if (!file) return;
+                const isImg = (file.type && file.type.startsWith('image/')) ||
+                    /\.(png|jpe?g|webp|gif|bmp|svg|avif)$/i.test(file.name || '');
+                if (!isImg) {
+                    showToast('Please select an image file (PNG, JPG, WebP)');
+                    return;
+                }
+                const objUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(objUrl);
+                    try {
+                        state.srcImg = img;
+                        state.srcName = file.name || 'pattern';
+                        state.zoom = 1; state.panX = 0; state.panY = 0;
+                        buildPattern();
+                        renderAll();
+                        showToast(`Matched ${state.palette.length} DMC shades (${state.gridW}×${state.gridH})`);
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Error building pattern');
+                    }
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(objUrl);
+                    showToast('Could not decode image file');
+                };
+                img.src = objUrl;
+            }
+
+            function loadDemoArt() {
+                try {
+                    const w = 600, h = 600;
+                    const c = document.createElement('canvas');
+                    c.width = w; c.height = h;
+                    const ctx = c.getContext('2d');
+
+                    ctx.fillStyle = '#FCFBF8';
+                    ctx.fillRect(0, 0, w, h);
+
+                    ctx.fillStyle = '#5A8FB8';
+                    ctx.fillRect(36, 36, 528, 175);
+                    ctx.fillStyle = '#93B4CE';
+                    ctx.fillRect(36, 200, 528, 95);
+                    ctx.fillStyle = '#FAD396';
+                    ctx.fillRect(36, 280, 528, 70);
+
+                    ctx.fillStyle = '#FFD600';
+                    ctx.beginPath(); ctx.arc(415, 190, 68, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#F78B13';
+                    ctx.beginPath(); ctx.arc(415, 190, 44, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.fillStyle = '#253B73';
+                    ctx.beginPath();
+                    ctx.moveTo(36, 360); ctx.lineTo(180, 210); ctx.lineTo(320, 330);
+                    ctx.lineTo(445, 255); ctx.lineTo(564, 360); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#3F8F29';
+                    ctx.beginPath();
+                    ctx.moveTo(36, 440); ctx.quadraticCurveTo(210, 315, 395, 410);
+                    ctx.quadraticCurveTo(495, 455, 564, 375); ctx.lineTo(564, 564); ctx.lineTo(36, 564); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#174923';
+                    ctx.beginPath();
+                    ctx.moveTo(36, 485); ctx.quadraticCurveTo(240, 425, 564, 495);
+                    ctx.lineTo(564, 564); ctx.lineTo(36, 564); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#FCFBF8';
+                    ctx.fillRect(150, 355, 128, 92);
+                    ctx.fillStyle = '#C72B3B';
+                    ctx.beginPath(); ctx.moveTo(132, 362); ctx.lineTo(214, 294); ctx.lineTo(296, 362); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#653919';
+                    ctx.fillRect(198, 398, 32, 49);
+                    ctx.fillStyle = '#FFD600';
+                    ctx.fillRect(166, 382, 22, 24);
+                    ctx.fillRect(240, 382, 22, 24);
+
+                    const blooms = [[110, 515, '#E31D42'], [220, 525, '#FD5D35'], [345, 510, '#E31D42'], [465, 520, '#FFD600'], [515, 488, '#E96A67']];
+                    blooms.forEach(([bx, by, col]) => {
+                        ctx.fillStyle = col;
+                        ctx.beginPath(); ctx.arc(bx, by, 18, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#FCFBF8';
+                        ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+                    });
+
+                    ctx.strokeStyle = '#253B73';
+                    ctx.lineWidth = 14;
+                    ctx.strokeRect(28, 28, 544, 544);
+
+                    // Feed canvas directly & synchronously (no data: URL round-trip)
+                    state.srcImg = c;
+                    state.srcName = 'folk-cottage-sampler';
+                    state.gridW = 64;
+                    state.maxColors = 12;
+                    state.ditherPct = 0;
+                    state.zoom = 1; state.panX = 0; state.panY = 0;
+                    buildPattern();
+                    renderAll();
+                    showToast('Loaded 64×64 Demo Sampler — tap any DMC row to spotlight stitches');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Could not generate demo pattern');
+                }
+            }
+
+            /* =========================================================================
+               11. HIGH-RES EXPORTS
+               ========================================================================= */
+            function downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1400);
+            }
+
+            function buildPrintableSheetCanvas(chartMode) {
+                const gw = state.gridW, gh = state.gridH;
+                const cellPx = clamp(Math.floor(1520 / Math.max(gw, gh)), 14, 28);
+                const chartMargin = 38;
+                const chartW = chartMargin * 2 + gw * cellPx;
+                const chartH = chartMargin * 2 + gh * cellPx;
+
+                const pad = 50;
+                const W = Math.max(1280, chartW + pad * 2);
+                const topHeaderH = 92;
+
+                const cols = 2;
+                const rows = Math.ceil(state.palette.length / cols);
+                const rowH = 44;
+                const legendTitleH = 54;
+                const H = topHeaderH + 26 + chartH + 34 + legendTitleH + rows * rowH + 64;
+
+                const cvs = document.createElement('canvas');
+                cvs.width = W; cvs.height = H;
+                const ctx = cvs.getContext('2d');
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillRect(0, 0, W, topHeaderH);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '600 24px Inter, -apple-system, sans-serif';
+                ctx.textBaseline = 'middle';
+                const modeTitle = state.craftMode === 'mosaic' ? 'MOSAIC TILE PATTERN CHART' : (state.craftMode === 'tapestry' ? 'TAPESTRY PATTERN CHART' : 'CROSS-STITCH DMC PATTERN CHART');
+                ctx.fillText(modeTitle, pad, 36);
+
+                const fin = getFinishedDimensions();
+                ctx.font = '400 14px Inter, -apple-system, sans-serif';
+                ctx.fillStyle = '#D4D4D8';
+                const subInfo = state.craftMode === 'cross'
+                    ? `${gw} × ${gh} Stitches · ${state.aidaCount}-ct Aida (${fin.primary} / ${fin.secondary}) · ${state.strands} Strands · ${state.palette.length} DMC Colors`
+                    : `${gw} × ${gh} Grid · ${fin.primary} (${fin.secondary}) · ${state.palette.length} Colors`;
+                ctx.fillText(subInfo, pad, 66);
+
+                ctx.textAlign = 'right';
+                ctx.fillText('colorwheel.app/tools/cross-stitch-pattern-maker', W - pad, 46);
+                ctx.textAlign = 'left';
+
+                const cx = Math.round((W - chartW) / 2);
+                const cy = topHeaderH + 26;
+                ctx.save();
+                ctx.translate(cx, cy);
+                renderChartToContext(ctx, gw, gh, cellPx, chartMargin, chartMode, -1, true);
+                ctx.restore();
+
+                const legY = cy + chartH + 34;
+                ctx.fillStyle = '#1D1D1F';
+                ctx.font = '600 18px Inter, -apple-system, sans-serif';
+                ctx.fillText(state.craftMode === 'mosaic' ? 'MOSAIC TILE COLOR KEY' : 'DMC EMBROIDERY FLOSS COLOR KEY', pad, legY + 18);
+
+                const colGap = 32;
+                const colW = (W - pad * 2 - colGap) / cols;
+
+                state.palette.forEach((col, i) => {
+                    const c = i % cols;
+                    const r = Math.floor(i / cols);
+                    const rx = pad + c * (colW + colGap);
+                    const ry = legY + legendTitleH + r * rowH;
+
+                    ctx.fillStyle = r % 2 === 0 ? '#FAFAFA' : '#FFFFFF';
+                    ctx.fillRect(rx, ry, colW, rowH - 2);
+                    ctx.strokeStyle = 'rgba(29,29,31,0.14)';
+                    ctx.strokeRect(rx, ry, colW, rowH - 2);
+
+                    ctx.fillStyle = chartMode === 'bw' ? '#FFFFFF' : col.hex;
+                    ctx.fillRect(rx + 8, ry + 7, 28, 28);
+                    ctx.strokeStyle = '#1D1D1F';
+                    ctx.strokeRect(rx + 8, ry + 7, 28, 28);
+                    ctx.fillStyle = chartMode === 'bw' ? '#1D1D1F' : getContrastingInk(col.r, col.g, col.b);
+                    ctx.font = '700 15px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(col.symbol, rx + 22, ry + 22);
+
+                    let textStartX = rx + 46;
+                    if (chartMode === 'bw') {
+                        ctx.fillStyle = col.hex;
+                        ctx.fillRect(rx + 42, ry + 11, 20, 20);
+                        ctx.strokeStyle = 'rgba(29,29,31,0.3)';
+                        ctx.strokeRect(rx + 42, ry + 11, 20, 20);
+                        textStartX = rx + 70;
+                    }
+
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.font = '600 14px Inter, sans-serif';
+                    const label = state.craftMode === 'mosaic' ? `${col.hex} · ${col.name}` : `DMC ${col.code} · ${col.name}`;
+                    ctx.fillText(label, textStartX, ry + 21);
+
+                    const mat = calcMaterialForCount(col.count);
+                    ctx.textAlign = 'right';
+                    ctx.font = '600 13px Inter, sans-serif';
+                    ctx.fillText(`${mat.mainLabel} (${col.count.toLocaleString()})`, rx + colW - 10, ry + 21);
+                    ctx.textAlign = 'left';
+                });
+
+                return cvs;
+            }
+
+            function exportPatternPng(mode, slug) {
+                if (!state.gridIndices) return;
+                const cvs = buildPrintableSheetCanvas(mode);
+                cvs.toBlob(blob => {
+                    if (blob) {
+                        downloadBlob(blob, `colorwheel-pattern-${slug}-${state.gridW}x${state.gridH}.png`);
+                        showToast(`Exported ${slug.toUpperCase()} Pattern Sheet (${cvs.width}×${cvs.height})`);
+                    }
+                }, 'image/png');
+            }
+
+            function exportStitchPreviewPng() {
+                if (!state.gridIndices) return;
+                const cellPx = clamp(Math.floor(1600 / Math.max(state.gridW, state.gridH)), 12, 24);
+                const margin = 20;
+                const cvs = document.createElement('canvas');
+                cvs.width = margin * 2 + state.gridW * cellPx;
+                cvs.height = margin * 2 + state.gridH * cellPx;
+                const ctx = cvs.getContext('2d');
+                renderChartToContext(ctx, state.gridW, state.gridH, cellPx, margin, 'stitch', -1, false);
+                cvs.toBlob(blob => {
+                    if (blob) {
+                        downloadBlob(blob, `colorwheel-stitch-preview-${state.gridW}x${state.gridH}.png`);
+                        showToast(`Exported Stitch Preview PNG (${cvs.width}×${cvs.height})`);
+                    }
+                }, 'image/png');
+            }
+
+            function printPatternPdf() {
+                if (!state.gridIndices) return;
+                const chartMode = state.viewMode === 'bw' ? 'bw' : 'symbol';
+                const cvs = buildPrintableSheetCanvas(chartMode);
+                const dataUrl = cvs.toDataURL('image/png');
+                const win = window.open('', '_blank');
+                if (!win) {
+                    showToast('Popup blocked — use Export Symbol Chart PNG instead');
+                    return;
+                }
+                win.document.open();
+                win.document.write(
+                    '<!DOCTYPE html><html><head><title>Print Pattern Chart<\/title><style>' +
+                    '@page { margin: 10mm; } ' +
+                    'body { margin: 0; display: flex; justify-content: center; background: #fff; } ' +
+                    'img { max-width: 100%; height: auto; display: block; }' +
+                    '<\/style><\/head><body><img src="' + dataUrl + '" onload="window.print();"><\/body><\/html>'
+                );
+                win.document.close();
+            }
+
+            function copyDmcList() {
+                if (!state.palette.length) return;
+                const fin = getFinishedDimensions();
+                const lines = [
+                    `Pattern: ${state.gridW} x ${state.gridH} (${fin.primary} / ${fin.secondary}) — ${state.palette.length} Colors`,
+                    'Symbol | Code | Name | HEX | Stitches/Tiles | Buy'
+                ];
+                state.palette.forEach((col, i) => {
+                    const mat = calcMaterialForCount(col.count);
+                    const code = state.craftMode === 'mosaic' ? `Tile #${i + 1}` : `DMC ${col.code}`;
+                    lines.push(`${col.symbol} | ${code} | ${col.name} | ${col.hex} | ${col.count} | ${mat.mainLabel}`);
+                });
+                navigator.clipboard.writeText(lines.join('\n')).then(() => {
+                    showToast('Copied full DMC shopping list to clipboard');
+                }).catch(() => showToast('Clipboard blocked by browser'));
+            }
+
+            /* =========================================================================
+               12. EVENT WIRING
+               ========================================================================= */
+            viewSymbolBtn.addEventListener('click', () => { state.viewMode = 'symbol'; renderAll(); });
+            viewStitchBtn.addEventListener('click', () => { state.viewMode = 'stitch'; renderAll(); });
+            viewBwBtn.addEventListener('click', () => { state.viewMode = 'bw'; renderAll(); });
+
+            ['upload-img-btn', 'empty-upload-btn'].forEach(id => {
+                document.getElementById(id).addEventListener('click', () => imgFileInput.click());
+            });
+
+            document.getElementById('load-demo-btn').addEventListener('click', loadDemoArt);
+            document.getElementById('empty-demo-btn').addEventListener('click', loadDemoArt);
+
+            imgFileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+                imgFileInput.value = '';
+            });
+
+            stageArea.addEventListener('dragover', (e) => { e.preventDefault(); stageArea.classList.add('is-dragover'); });
+            stageArea.addEventListener('dragleave', (e) => {
+                if (!stageArea.contains(e.relatedTarget)) stageArea.classList.remove('is-dragover');
+            });
+            stageArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                stageArea.classList.remove('is-dragover');
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleImageFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            document.getElementById('zoom-in-btn').addEventListener('click', () => {
+                state.zoom = clamp(+(state.zoom * 1.35).toFixed(2), 0.85, 6);
+                renderStageCanvas();
+            });
+            document.getElementById('zoom-out-btn').addEventListener('click', () => {
+                state.zoom = clamp(+(state.zoom / 1.35).toFixed(2), 0.85, 6);
+                renderStageCanvas();
+            });
+            document.getElementById('zoom-fit-btn').addEventListener('click', () => {
+                state.zoom = 1; state.panX = 0; state.panY = 0;
+                renderStageCanvas();
+            });
+
+            document.getElementById('clear-spot-btn').addEventListener('click', () => {
+                state.isolatedIdx = -1;
+                renderAll();
+            });
+
+            document.querySelectorAll('.craft-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.craftMode = btn.dataset.craft;
+                    renderAll();
+                });
+            });
+
+            let rebuildTimer = null;
+            function scheduleRebuild() {
+                clearTimeout(rebuildTimer);
+                rebuildTimer = setTimeout(() => {
+                    buildPattern();
+                    renderAll();
+                }, 60);
+            }
+
+            widthSlider.addEventListener('input', () => {
+                state.gridW = parseInt(widthSlider.value, 10);
+                widthVal.textContent = state.craftMode === 'mosaic' ? `${state.gridW} tiles` : `${state.gridW} st`;
+                if (state.srcImg) scheduleRebuild();
+            });
+
+            colorsSlider.addEventListener('input', () => {
+                state.maxColors = parseInt(colorsSlider.value, 10);
+                colorsVal.textContent = `${state.maxColors} colors`;
+                if (state.srcImg) scheduleRebuild();
+            });
+
+            ditherSlider.addEventListener('input', () => {
+                state.ditherPct = parseInt(ditherSlider.value, 10);
+                ditherVal.textContent = `${state.ditherPct}%`;
+                if (state.srcImg) scheduleRebuild();
+            });
+
+            document.getElementById('clean-confetti-btn').addEventListener('click', cleanConfettiPass);
+
+            gridlinesBtn.addEventListener('click', () => {
+                state.showGridlines = !state.showGridlines;
+                renderAll();
+            });
+
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                btn.addEventListener('click', () => { state.aidaCount = Number(btn.dataset.count); renderInspector(); });
+            });
+            document.querySelectorAll('.strand-btn').forEach(btn => {
+                btn.addEventListener('click', () => { state.strands = Number(btn.dataset.strands); renderInspector(); });
+            });
+            document.querySelectorAll('.mesh-btn').forEach(btn => {
+                btn.addEventListener('click', () => { state.tapestryMesh = Number(btn.dataset.mesh); renderInspector(); });
+            });
+            document.querySelectorAll('.tile-btn').forEach(btn => {
+                btn.addEventListener('click', () => { state.tileMm = Number(btn.dataset.tile); renderInspector(); });
+            });
+            bufferSlider.addEventListener('input', () => {
+                state.bufferPct = parseInt(bufferSlider.value, 10);
+                renderInspector();
+            });
+
+            document.getElementById('export-color-chart-btn').addEventListener('click', () => exportPatternPng('symbol', 'color-chart'));
+            document.getElementById('export-bw-chart-btn').addEventListener('click', () => exportPatternPng('bw', 'bw-print'));
+            document.getElementById('export-preview-btn').addEventListener('click', exportStitchPreviewPng);
+            document.getElementById('print-pdf-btn').addEventListener('click', printPatternPdf);
+            document.getElementById('copy-dmc-btn').addEventListener('click', copyDmcList);
+
+            document.getElementById('reset-all-btn').addEventListener('click', () => {
+                state.srcImg = null;
+                state.palette = [];
+                state.gridIndices = null;
+                state.isolatedIdx = -1;
+                state.zoom = 1; state.panX = 0; state.panY = 0;
+                renderAll();
+                showToast('Cleared pattern');
+            });
+
+            window.addEventListener('paste', (e) => {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.startsWith('image/')) {
+                        const blob = items[i].getAsFile();
+                        if (blob) { e.preventDefault(); handleImageFile(blob); return; }
+                    }
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (state.srcImg) renderStageCanvas();
+            });
+
+            renderAll();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    })();
+    </script>
+</body>
+</html>

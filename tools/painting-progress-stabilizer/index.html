@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painting WIP Auto-Aligner &amp; Progress Reel Stabilizer – Free Online Tool</title>
+    <meta name="description" content="Align crooked easel photos into a rock-steady painting progress video 100% privately in your browser. Perspective-warp 4 canvas corners, auto-match room lighting and white balance, and export 9:16 Reels (MP4/WebM), looping GIFs, or progression sheets with zero watermarks.">
+    <link rel="canonical" href="https://colorwheel.app/tools/painting-progress-stabilizer/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/painting-progress-stabilizer/">
+    <meta property="og:title" content="Painting WIP Auto-Aligner &amp; Progress Reel Stabilizer">
+    <meta property="og:description" content="Turn uneven easel progress shots into a pixel-locked painting timelapse Reel, looping GIF, or step-by-step progression sheet—100% local, zero watermarks.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Painting WIP Auto-Aligner &amp; Progress Reel Stabilizer">
+    <meta name="twitter:description" content="4-corner perspective alignment, white-balance lighting stabilizer, crossfade &amp; stop-motion Reel export for painters. Free and 100% private in-browser.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Painting WIP Auto-Aligner & Progress Reel Stabilizer",
+          "url": "https://colorwheel.app/tools/painting-progress-stabilizer/",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based painting progress stabilizer. Upload work-in-progress easel photos taken from different angles and lighting conditions, align the 4 canvas corners with projective homography warping, normalize white balance across sessions, and export stabilized 9:16 Reels, looping GIFs, or step-by-step PNG progression sheets."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Painting Progress Stabilizer",
+              "item": "https://colorwheel.app/tools/painting-progress-stabilizer/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I align crooked painting progress photos taken on different days?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload all your work-in-progress easel photos at once, click Auto-Detect Canvas or drag the 4 corner handles (TL, TR, BR, BL) onto your painting's corners with the built-in zoom loupe. True 3x3 projective homography removes camera tilt, zoom changes, and keystone distortion so every stage locks to the exact same rectangle."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the Lighting & White Balance Stabilizer avoid darkening early sketches?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Instead of forcing every stage to the same average brightness, the stabilizer anchors each photo's highlight white point (95th-percentile RGB) to your chosen reference frame—such as your finished painting—so warm lamp casts and exposure jumps disappear without turning a bright pencil underdrawing muddy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What formats can I export for Instagram Reels, TikTok, and portfolios?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can export stabilized 9:16, 4:5, 1:1, 16:9, or Match-Painting videos directly as MP4 or WebM, generate an infinitely looping animated GIF, download a side-by-side PNG Progression Sheet of all stages, or save individual straightened PNG frames."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my artwork photos uploaded to any server or watermarked?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. Corner detection, perspective warping, white-balance matching, video encoding, and GIF generation run 100% locally inside your browser with zero uploads, zero accounts, and zero watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.12);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls — Generous, Clean Internal Padding */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover:not(:disabled) {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button.is-compact {
+            padding: 5px 10px;
+            min-height: 26px;
+            font-size: 11px;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-text-field {
+            all: unset;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 10px;
+            min-height: 32px;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            width: 86px;
+            text-align: center;
+            cursor: text;
+            box-sizing: border-box;
+        }
+
+        .tool-text-field:focus {
+            box-shadow: 0 0 0 2px var(--color-text);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 1px solid var(--color-text);
+        }
+
+        .slider:disabled {
+            opacity: 0.35;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-canvas-area.is-dragover::after {
+            content: 'DROP WIP PAINTING PHOTOS HERE';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.84);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* Empty Upload State */
+        .empty-stage {
+            width: 100%;
+            max-width: 560px;
+            background-color: white;
+            border: 2px solid var(--color-text);
+            padding: 36px 28px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 12px 32px rgba(29, 29, 31, 0.1);
+        }
+
+        .empty-stage[hidden] {
+            display: none;
+        }
+
+        .empty-badge {
+            background-color: var(--color-text);
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .empty-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .empty-desc {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--color-muted);
+            max-width: 440px;
+        }
+
+        .empty-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        /* Interactive Alignment & Preview Canvases */
+        .canvas-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .canvas-wrap[hidden] {
+            display: none;
+        }
+
+        #align-canvas {
+            display: block;
+            box-shadow: 0 12px 32px rgba(29, 29, 31, 0.14);
+            touch-action: none;
+            cursor: crosshair;
+            background: white;
+        }
+
+        #reel-canvas {
+            display: block;
+            box-shadow: 0 12px 32px rgba(29, 29, 31, 0.16);
+            background: #1D1D1F;
+        }
+
+        /* Magnifier Loupe While Dragging Corner */
+        #loupe-canvas {
+            position: absolute;
+            width: 136px;
+            height: 136px;
+            border: 3px solid var(--color-text);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px white;
+            pointer-events: none;
+            z-index: 30;
+            display: none;
+            background: white;
+        }
+
+        /* Playback Transport Overlay Bar (Only in Preview Mode) */
+        .playback-bar {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border-top: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .playback-bar[hidden] {
+            display: none;
+        }
+
+        .playback-scrubber {
+            flex: 1 1 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .playback-time {
+            font-size: 11px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        /* Filmstrip (WIP Sequence Bar) */
+        .filmstrip-bar {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-top: 1px solid var(--color-line);
+            background-color: var(--color-surface-soft);
+            overflow-x: auto;
+            min-height: 76px;
+        }
+
+        .filmstrip-bar[hidden] {
+            display: none;
+        }
+
+        .frame-chip {
+            position: relative;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 5px 10px 5px 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            user-select: none;
+            transition: border-color 0.12s, background-color 0.12s;
+        }
+
+        .frame-chip:hover {
+            background: #F8F8F8;
+        }
+
+        .frame-chip.is-selected {
+            border-color: var(--color-text);
+            background: var(--color-text);
+            color: white;
+        }
+
+        .frame-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            display: block;
+            background: #E4E4E7;
+            flex-shrink: 0;
+        }
+
+        .frame-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 48px;
+        }
+
+        .frame-step-num {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .frame-status {
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0.72;
+            line-height: 1.2;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 385px;
+            min-width: 330px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        .export-progress-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: white;
+            padding: 8px 10px;
+        }
+
+        .export-progress-wrap.is-visible {
+            display: flex;
+        }
+
+        .export-progress-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .export-progress-track {
+            width: 100%;
+            height: 4px;
+            background: #E4E4E7;
+            overflow: hidden;
+        }
+
+        .export-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--color-text);
+            transition: width 0.1s linear;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 920px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 360px;
+                padding: 12px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Painting WIP Auto-Aligner & Progress Reel Stabilizer -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left Stage -->
+            <section class="stage-pane" aria-label="WIP Alignment and Reel Preview Stage">
+
+                <!-- Mode & Import Bar -->
+                <div class="stage-toolbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Workspace Mode">
+                        <button id="mode-align-btn" class="tool-button is-active" type="button" role="tab" aria-selected="true">1. ALIGN CORNERS</button>
+                        <button id="mode-preview-btn" class="tool-button" type="button" role="tab" aria-selected="false">2. PREVIEW REEL</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="add-photos-btn" class="tool-button" type="button">+ ADD WIP PHOTOS</button>
+                        <button id="load-demo-btn" class="tool-button" type="button">LOAD DEMO</button>
+                        <input type="file" id="wip-file-input" accept="image/*" multiple hidden>
+                    </div>
+                </div>
+
+                <!-- Main Interactive Canvas Area -->
+                <div id="stage-canvas-area" class="stage-canvas-area">
+
+                    <!-- Empty Onboarding State -->
+                    <div id="empty-stage" class="empty-stage">
+                        <span class="empty-badge">100% Private In-Browser</span>
+                        <h2 class="empty-title">Stabilize Crooked Painting Progress Photos</h2>
+                        <p class="empty-desc">
+                            Drop 2 to 30 messy easel photos taken across different days, angles, and room lighting. Lock the 4 canvas corners on each step, auto-balance lighting flicker, and export a buttery <strong>9:16 Reel</strong>, <strong>Looping GIF</strong>, or <strong>Step-by-Step Sheet</strong>.
+                        </p>
+                        <div class="empty-actions">
+                            <button id="empty-upload-btn" class="tool-button primary" type="button">SELECT WIP PHOTOS</button>
+                            <button id="empty-demo-btn" class="tool-button" type="button">TRY 5-STEP DEMO PAINTING</button>
+                        </div>
+                    </div>
+
+                    <!-- Alignment Canvas Wrap -->
+                    <div id="align-wrap" class="canvas-wrap" hidden>
+                        <canvas id="align-canvas" aria-label="4-Corner Painting Alignment Editor"></canvas>
+                        <canvas id="loupe-canvas" width="136" height="136" aria-hidden="true"></canvas>
+                    </div>
+
+                    <!-- Reel Preview Canvas Wrap -->
+                    <div id="reel-wrap" class="canvas-wrap" hidden>
+                        <canvas id="reel-canvas" aria-label="Stabilized Progress Reel Preview"></canvas>
+                    </div>
+
+                </div>
+
+                <!-- Preview Playback Transport -->
+                <div id="playback-bar" class="playback-bar" hidden>
+                    <button id="play-toggle-btn" class="tool-button is-active" type="button">PAUSE</button>
+                    <button id="prev-step-btn" class="tool-button" type="button">PREV</button>
+                    <button id="next-step-btn" class="tool-button" type="button">NEXT</button>
+                    <div class="playback-scrubber">
+                        <input type="range" id="reel-scrub-slider" class="slider" min="0" max="1" step="0.001" value="0" style="margin:0;" aria-label="Reel Timeline Scrubber">
+                        <span id="playback-time-label" class="playback-time">0.0s / 0.0s</span>
+                    </div>
+                </div>
+
+                <!-- Filmstrip Sequence Bar -->
+                <div id="filmstrip-bar" class="filmstrip-bar" hidden aria-label="WIP Photo Sequence"></div>
+
+                <!-- Stage Status Footer -->
+                <div class="stage-footer">
+                    <span id="stage-hint-text"><strong>Drag 4 corners</strong> onto canvas edges · <strong>← / →</strong> switch steps · <strong>Space</strong> play/pause Reel</span>
+                    <span id="stage-meta-readout"><strong>0 Frames</strong> · Ready</span>
+                </div>
+
+            </section>
+
+            <!-- Right Inspector Controls -->
+            <aside class="inspector-pane" aria-label="Stabilizer Settings">
+
+                <!-- 1. Selected Frame Alignment -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="frame-panel-title">Frame #1 Alignment</span>
+                        <strong id="frame-panel-status">No Photos</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="auto-detect-btn" class="tool-button" type="button">AUTO-DETECT</button>
+                        <button id="auto-detect-all-btn" class="tool-button" type="button">AUTO ALL</button>
+                        <button id="copy-prev-btn" class="tool-button" type="button">COPY PREV</button>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="reset-quad-btn" class="tool-button" type="button">RESET QUAD</button>
+                        <button id="rotate-frame-btn" class="tool-button" type="button">ROTATE 90°</button>
+                        <button id="move-left-btn" class="tool-button" type="button">MOVE ←</button>
+                        <button id="move-right-btn" class="tool-button" type="button">MOVE →</button>
+                        <button id="remove-frame-btn" class="tool-button" type="button">REMOVE</button>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="ghost-toggle-btn" class="tool-button" type="button">ONION SKIN: OFF</button>
+                        <button id="grid-toggle-btn" class="tool-button is-active" type="button">ALIGN GRID: ON</button>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Onion-Skin Opacity</span>
+                            <span id="ghost-opacity-val">35%</span>
+                        </div>
+                        <input type="range" id="ghost-opacity-slider" class="slider" min="10" max="80" step="1" value="35" aria-label="Onion-Skin Ghost Opacity">
+                    </div>
+                </div>
+
+                <!-- 2. Reel Format & Backdrop -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Reel Format</span>
+                        <strong id="reel-dim-tag">1080 × 1920</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Output Aspect Ratio">
+                        <button class="tool-button ratio-btn is-active" data-ratio="9:16" type="button">9:16 REEL</button>
+                        <button class="tool-button ratio-btn" data-ratio="4:5" type="button">4:5 POST</button>
+                        <button class="tool-button ratio-btn" data-ratio="1:1" type="button">1:1</button>
+                        <button class="tool-button ratio-btn" data-ratio="16:9" type="button">16:9</button>
+                        <button class="tool-button ratio-btn" data-ratio="match" type="button">MATCH ART</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Export Resolution">
+                        <button class="tool-button res-btn" data-res="720" type="button">720p</button>
+                        <button class="tool-button res-btn is-active" data-res="1080" type="button">1080p HD</button>
+                        <button class="tool-button res-btn" data-res="1440" type="button">2K (1440p)</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Studio Backdrop">
+                        <button class="tool-button bg-btn is-active" data-bg="blur" type="button">BLUR ART</button>
+                        <button class="tool-button bg-btn" data-bg="#FFFFFF" type="button">WHITE</button>
+                        <button class="tool-button bg-btn" data-bg="#1D1D1F" type="button">DARK</button>
+                        <button class="tool-button bg-btn" data-bg="#F5EFE6" type="button">LINEN</button>
+                        <input type="text" id="bg-hex-input" class="tool-text-field" value="#1D1D1F" aria-label="Custom Backdrop HEX">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Painting Margin</span>
+                            <span id="margin-val">6%</span>
+                        </div>
+                        <input type="range" id="margin-slider" class="slider" min="0" max="18" step="1" value="6" aria-label="Painting Margin">
+                    </div>
+                </div>
+
+                <!-- 3. Timing & Transition -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Motion &amp; Timing</span>
+                        <strong id="duration-tag">0.0s</strong>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Transition Style">
+                        <button class="tool-button trans-btn is-active" data-trans="fade" type="button">CROSSFADE</button>
+                        <button class="tool-button trans-btn" data-trans="cut" type="button">STOP-MOTION</button>
+                        <button class="tool-button trans-btn" data-trans="wipe" type="button">SWIPE WIPE</button>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Step Hold</span>
+                            <span id="hold-val">0.8s</span>
+                        </div>
+                        <input type="range" id="hold-slider" class="slider" min="0.2" max="2.5" step="0.1" value="0.8" aria-label="Step Hold Duration">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Transition Speed</span>
+                            <span id="fade-val">0.45s</span>
+                        </div>
+                        <input type="range" id="fade-slider" class="slider" min="0" max="1.2" step="0.05" value="0.45" aria-label="Transition Duration">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Final Painting Hold</span>
+                            <span id="final-hold-val">2.0s</span>
+                        </div>
+                        <input type="range" id="final-hold-slider" class="slider" min="0.5" max="4.5" step="0.1" value="2.0" aria-label="Final Painting Hold Duration">
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Overlay Caption">
+                        <button class="tool-button overlay-btn is-active" data-overlay="none" type="button">NO LABEL</button>
+                        <button class="tool-button overlay-btn" data-overlay="step" type="button">STEP #</button>
+                        <button class="tool-button overlay-btn" data-overlay="bar" type="button">PROGRESS BAR</button>
+                    </div>
+                </div>
+
+                <!-- 4. Lighting & White-Balance Stabilizer -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Lighting Stabilizer</span>
+                        <button id="light-match-toggle" class="tool-button is-compact is-active" type="button">MATCH: ON</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Lighting Anchor Frame">
+                        <button class="tool-button anchor-btn is-active" data-anchor="last" type="button">MATCH FINAL ART</button>
+                        <button class="tool-button anchor-btn" data-anchor="first" type="button">MATCH STEP #1</button>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>White-Balance Strength</span>
+                            <span id="light-strength-val">75%</span>
+                        </div>
+                        <input type="range" id="light-strength-slider" class="slider" min="0" max="100" step="5" value="75" aria-label="White-Balance Match Strength">
+                    </div>
+                </div>
+
+                <!-- 5. Export -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Progress</span>
+                        <button id="clear-all-btn" class="tool-button is-compact" type="button">CLEAR ALL</button>
+                    </div>
+
+                    <div id="export-progress-wrap" class="export-progress-wrap">
+                        <div class="export-progress-head">
+                            <span id="export-progress-label">Rendering Reel...</span>
+                            <span id="export-progress-pct">0%</span>
+                        </div>
+                        <div class="export-progress-track">
+                            <div id="export-progress-fill" class="export-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="export-grid">
+                        <button id="export-video-btn" class="tool-button primary" type="button">EXPORT REEL VIDEO</button>
+                        <button id="export-gif-btn" class="tool-button" type="button">EXPORT GIF</button>
+                        <button id="export-sheet-btn" class="tool-button" type="button">PROGRESS SHEET</button>
+                        <button id="export-frame-btn" class="tool-button" type="button">THIS FRAME PNG</button>
+                        <button id="export-all-png-btn" class="tool-button" type="button">ALL FRAMES PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Painting WIP Auto-Aligner &amp; Progress Reel Stabilizer – Turn Messy Easel Photos into Smooth Timelapses</h1>
+            <p>
+                Most painters forget to set up a tripod before every studio session. You finish a painting over five days and end up with a camera roll of crooked, zoomed-in, differently lit phone shots that jump violently if you drop them into a regular video editor. This free, <strong>100% in-browser Painting Progress Stabilizer</strong> uses true <strong>3×3 projective homography</strong> to warp each stage onto one pixel-locked rectangle, automatically calms warm/cool room lighting flicker, and exports ready-to-post <strong>9:16 Reels, looping GIFs, and Progression Sheets</strong> with zero watermarks.
+            </p>
+
+            <h2>How It Stabilizes Painting Progress Shots</h2>
+            <ol>
+                <li><strong>Drop Your WIP Photos:</strong> Upload 2 to 30 progress shots taken at your easel, drawing table, or watercolor block—even if every photo was shot at a different angle or distance.</li>
+                <li><strong>Lock the 4 Canvas Corners:</strong> Click <code>AUTO-DETECT</code> or drag the 4 corner handles (<code>TL</code>, <code>TR</code>, <code>BR</code>, <code>BL</code>) using the built-in <strong>3.5× Zoom Magnifier Loupe</strong> and optional <strong>Onion-Skin Ghost Overlay</strong>.</li>
+                <li><strong>Calm Lighting Flicker:</strong> Toggle <code>MATCH: ON</code> to anchor each session's highlight white balance to your finished artwork photo so yellow evening lamps and blue morning windows blend seamlessly.</li>
+                <li><strong>Export for Reels, TikTok, or Portfolio:</strong> Render a smooth crossfade, stop-motion, or wipe-reveal video (MP4/WebM), a looping animated GIF, or a crisp side-by-side PNG Progression Sheet.</li>
+            </ol>
+
+            <h2>Best Export Settings by Platform</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Platform / Use</th>
+                        <th>Recommended Format</th>
+                        <th>Aspect &amp; Resolution</th>
+                        <th>Motion Style</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Instagram Reels / TikTok / Shorts</strong></td><td><code>EXPORT REEL VIDEO</code></td><td><code>9:16 · 1080p HD</code></td><td>Crossfade (0.45s) + Blur Art Backdrop + 2.0s Final Hold</td></tr>
+                    <tr><td><strong>Instagram Feed Carousel / Post</strong></td><td><code>PROGRESS SHEET</code> or <code>REEL VIDEO</code></td><td><code>4:5 · 1080p HD</code></td><td>Stop-Motion (0.6s hold) or aligned multi-panel PNG</td></tr>
+                    <tr><td><strong>Substack, Behance &amp; Art Blogs</strong></td><td><code>EXPORT GIF</code></td><td><code>MATCH ART · 720p</code></td><td>Crossfade or Swipe Wipe, infinite seamless loop</td></tr>
+                    <tr><td><strong>YouTube Process Videos</strong></td><td><code>EXPORT REEL VIDEO</code></td><td><code>16:9 · 1080p / 2K</code></td><td>Crossfade + Linen or Dark Studio Backdrop</td></tr>
+                    <tr><td><strong>Print Process Breakdown</strong></td><td><code>ALL FRAMES PNG</code></td><td><code>MATCH ART · 2K</code></td><td>Straightened, color-matched lossless PNG per stage</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Why Highlight-Anchored Lighting Stabilization Matters for Painters</h2>
+            <p>
+                Generic video auto-exposure tools force every frame to have the same average brightness—which ruins painting timelapses because an early pencil sketch on white paper is naturally much brighter than a richly painted finished oil canvas. Our <strong>White-Balance Stabilizer</strong> samples the 95th-percentile highlight RGB channel balance instead of crushing midtones, removing fluorescent or tungsten lamp color casts while preserving the genuine value build-up from underpainting to final glazes.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Does this work with oil, watercolor, gouache, and sketchbook drawings?</h3>
+            <p>
+                Yes. Any rectangular surface with four visible corners—stretched canvas, linen panels, taped watercolor borders, sketchbook spreads, or wooden cradle boards—can be stabilized cleanly.
+            </p>
+
+            <h3>What video format does Export Reel Video download?</h3>
+            <p>
+                Your browser renders frames locally using hardware-accelerated Canvas recording, automatically exporting <strong>MP4 (H.264)</strong> on browsers with native MP4 MediaRecorder support (Safari and modern Chromium builds) and high-bitrate <strong>WebM</strong> elsewhere, both ready to upload directly to Instagram, TikTok, or YouTube.
+            </p>
+
+            <h3>Can I test the tool before uploading my own photos?</h3>
+            <p>
+                Yes—click <strong>LOAD DEMO</strong> at the top of the workspace to load a 5-stage synthetic oil painting captured from deliberately tilted, zoomed, and color-shifted angles so you can test corner alignment, lighting matching, and Reel playback immediately.
+            </p>
+
+            <h2>Explore More Free Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/painting-photo-straightener/" class="link-button">Painting Photo Straightener</a>
+                <a href="/tools/artwork-photo-color-fix/" class="link-button">Artwork White Balance Fixer</a>
+                <a href="/tools/gif-maker/" class="link-button">Animated GIF Maker</a>
+                <a href="/tools/collage-maker/" class="link-button">Photo Collage Maker</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        /* =========================================================================
+           1. UTILITIES & PROJECTIVE 3x3 HOMOGRAPHY (UNIT SQUARE -> ARBITRARY QUAD)
+           ========================================================================= */
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+        function parseHex(str) {
+            const c = String(str || '').trim().replace(/^#/, '');
+            if (/^[0-9a-fA-F]{3}$/.test(c)) return '#' + (c[0]+c[0]+c[1]+c[1]+c[2]+c[2]).toUpperCase();
+            if (/^[0-9a-fA-F]{6}$/.test(c)) return '#' + c.toUpperCase();
+            return null;
+        }
+
+        function computeUnitSquareToQuadHomography(pts) {
+            const x0 = pts[0].x, y0 = pts[0].y;
+            const x1 = pts[1].x, y1 = pts[1].y;
+            const x2 = pts[2].x, y2 = pts[2].y;
+            const x3 = pts[3].x, y3 = pts[3].y;
+
+            const dx1 = x1 - x2;
+            const dx2 = x3 - x2;
+            const dx3 = x0 - x1 + x2 - x3;
+            const dy1 = y1 - y2;
+            const dy2 = y3 - y2;
+            const dy3 = y0 - y1 + y2 - y3;
+
+            const det = dx1 * dy2 - dx2 * dy1;
+            let a, b, c, d, e, f, g, h;
+            if (Math.abs(det) < 1e-8 || (Math.abs(dx3) < 1e-6 && Math.abs(dy3) < 1e-6)) {
+                g = 0; h = 0;
+                a = x1 - x0; b = x3 - x0; c = x0;
+                d = y1 - y0; e = y3 - y0; f = y0;
+            } else {
+                g = (dx3 * dy2 - dx2 * dy3) / det;
+                h = (dx1 * dy3 - dx3 * dy1) / det;
+                a = x1 - x0 + g * x1;
+                b = x3 - x0 + h * x3;
+                c = x0;
+                d = y1 - y0 + g * y1;
+                e = y3 - y0 + h * y3;
+                f = y0;
+            }
+            return { a, b, c, d, e, f, g, h };
+        }
+
+        function isConvexQuad(pts) {
+            let sign = 0;
+            for (let i = 0; i < 4; i++) {
+                const p0 = pts[i];
+                const p1 = pts[(i + 1) % 4];
+                const p2 = pts[(i + 2) % 4];
+                const cross = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x);
+                if (Math.abs(cross) < 1e-5) return false;
+                const s = cross > 0 ? 1 : -1;
+                if (sign === 0) sign = s;
+                else if (s !== sign) return false;
+            }
+            return true;
+        }
+
+        function quadAreaNormalized(pts) {
+            let sum = 0;
+            for (let i = 0; i < 4; i++) {
+                const j = (i + 1) % 4;
+                sum += pts[i].x * pts[j].y - pts[j].x * pts[i].y;
+            }
+            return Math.abs(sum) * 0.5;
+        }
+
+        /* =========================================================================
+           2. IMAGE ROTATION HELPER & AUTO-DETECT CANVAS CORNERS
+           ========================================================================= */
+        function createSourceCanvas(img, rotateDeg) {
+            const rot = ((rotateDeg % 360) + 360) % 360;
+            const swap = rot === 90 || rot === 270;
+            const w = swap ? img.naturalHeight : img.naturalWidth;
+            const h = swap ? img.naturalWidth : img.naturalHeight;
+            const scale = Math.min(1, 2200 / Math.max(w, h));
+            const cw = Math.max(2, Math.round(w * scale));
+            const ch = Math.max(2, Math.round(h * scale));
+
+            const cvs = document.createElement('canvas');
+            cvs.width = cw;
+            cvs.height = ch;
+            const ctx = cvs.getContext('2d', { willReadFrequently: true });
+            ctx.translate(cw / 2, ch / 2);
+            ctx.rotate((rot * Math.PI) / 180);
+            const dw = swap ? ch : cw;
+            const dh = swap ? cw : ch;
+            ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+            return cvs;
+        }
+
+        function autoDetectCanvasQuad(srcCanvas) {
+            const sw = srcCanvas.width;
+            const sh = srcCanvas.height;
+            const maxDim = 220;
+            const scale = Math.min(1, maxDim / Math.max(sw, sh));
+            const w = Math.max(32, Math.round(sw * scale));
+            const h = Math.max(32, Math.round(sh * scale));
+
+            const tmp = document.createElement('canvas');
+            tmp.width = w; tmp.height = h;
+            const tctx = tmp.getContext('2d', { willReadFrequently: true });
+            tctx.drawImage(srcCanvas, 0, 0, w, h);
+            const data = tctx.getImageData(0, 0, w, h).data;
+
+            let br = 0, bg = 0, bb = 0, bcnt = 0;
+            const bx = Math.max(2, Math.floor(w * 0.05));
+            const by = Math.max(2, Math.floor(h * 0.05));
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    if (x < bx || x >= w - bx || y < by || y >= h - by) {
+                        const i = (y * w + x) * 4;
+                        br += data[i]; bg += data[i + 1]; bb += data[i + 2]; bcnt++;
+                    }
+                }
+            }
+            br /= bcnt; bg /= bcnt; bb /= bcnt;
+
+            let bVar = 0;
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    if (x < bx || x >= w - bx || y < by || y >= h - by) {
+                        const i = (y * w + x) * 4;
+                        const dr = data[i] - br, dg = data[i + 1] - bg, db = data[i + 2] - bb;
+                        bVar += Math.sqrt(dr * dr + dg * dg + db * db);
+                    }
+                }
+            }
+            const borderSpread = bVar / bcnt;
+            const distThresh = clamp(borderSpread * 1.45 + 24, 28, 72);
+
+            const mask = new Uint8Array(w * h);
+            for (let y = 2; y < h - 2; y++) {
+                for (let x = 2; x < w - 2; x++) {
+                    const i = (y * w + x) * 4;
+                    const dr = data[i] - br, dg = data[i + 1] - bg, db = data[i + 2] - bb;
+                    const d = Math.sqrt(dr * dr + dg * dg + db * db);
+                    if (d > distThresh) mask[y * w + x] = 1;
+                }
+            }
+
+            const clean = new Uint8Array(w * h);
+            for (let y = 2; y < h - 2; y++) {
+                for (let x = 2; x < w - 2; x++) {
+                    let sum = 0;
+                    for (let dy = -1; dy <= 1; dy++) {
+                        for (let dx = -1; dx <= 1; dx++) {
+                            sum += mask[(y + dy) * w + (x + dx)];
+                        }
+                    }
+                    if (sum >= 6) clean[y * w + x] = 1;
+                }
+            }
+
+            let bestTL = null, bestTR = null, bestBR = null, bestBL = null;
+            let minSum = Infinity, maxDiff = -Infinity, maxSum = -Infinity, minDiff = Infinity;
+            let count = 0;
+
+            for (let y = 2; y < h - 2; y++) {
+                for (let x = 2; x < w - 2; x++) {
+                    if (!clean[y * w + x]) continue;
+                    count++;
+                    const s = x + y;
+                    const d = x - y;
+                    if (s < minSum)  { minSum = s;  bestTL = { x: x / w, y: y / h }; }
+                    if (d > maxDiff) { maxDiff = d; bestTR = { x: x / w, y: y / h }; }
+                    if (s > maxSum)  { maxSum = s;  bestBR = { x: x / w, y: y / h }; }
+                    if (d < minDiff) { minDiff = d; bestBL = { x: x / w, y: y / h }; }
+                }
+            }
+
+            if (count > w * h * 0.12 && bestTL && bestTR && bestBR && bestBL) {
+                const candidate = [bestTL, bestTR, bestBR, bestBL];
+                const area = quadAreaNormalized(candidate);
+                if (area > 0.14 && area < 0.94 && isConvexQuad(candidate)) {
+                    return { quad: candidate, detected: true };
+                }
+            }
+
+            return {
+                quad: [
+                    { x: 0.06, y: 0.06 },
+                    { x: 0.94, y: 0.06 },
+                    { x: 0.94, y: 0.94 },
+                    { x: 0.06, y: 0.94 }
+                ],
+                detected: false
+            };
+        }
+
+        /* =========================================================================
+           3. PROJECTIVE WARP + HIGHLIGHT-ANCHORED LIGHTING NORMALIZER
+           ========================================================================= */
+        function warpFrameToCanvas(srcCanvas, quadNorm, outW, outH, colorGain) {
+            const sw = srcCanvas.width;
+            const sh = srcCanvas.height;
+            const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+            const srcData = sctx.getImageData(0, 0, sw, sh).data;
+
+            const ptsPx = quadNorm.map(p => ({ x: p.x * (sw - 1), y: p.y * (sh - 1) }));
+            const H = computeUnitSquareToQuadHomography(ptsPx);
+
+            const outCvs = document.createElement('canvas');
+            outCvs.width = outW;
+            outCvs.height = outH;
+            const octx = outCvs.getContext('2d', { willReadFrequently: true });
+            const outImg = octx.createImageData(outW, outH);
+            const dst = outImg.data;
+
+            const gR = colorGain ? colorGain.r : 1;
+            const gG = colorGain ? colorGain.g : 1;
+            const gB = colorGain ? colorGain.b : 1;
+
+            const invW = 1 / Math.max(1, outW - 1);
+            const invH = 1 / Math.max(1, outH - 1);
+            const maxX = sw - 1.001;
+            const maxY = sh - 1.001;
+
+            for (let y = 0; y < outH; y++) {
+                const v = y * invH;
+                const bvc = H.b * v + H.c;
+                const evf = H.e * v + H.f;
+                const hv1 = H.h * v + 1;
+                let rowOff = y * outW * 4;
+
+                for (let x = 0; x < outW; x++) {
+                    const u = x * invW;
+                    const invDen = 1 / (H.g * u + hv1);
+                    let sx = (H.a * u + bvc) * invDen;
+                    let sy = (H.d * u + evf) * invDen;
+
+                    if (sx < 0) sx = 0; else if (sx > maxX) sx = maxX;
+                    if (sy < 0) sy = 0; else if (sy > maxY) sy = maxY;
+
+                    const x0 = sx | 0;
+                    const y0 = sy | 0;
+                    const fx = sx - x0;
+                    const fy = sy - y0;
+                    const fx1 = 1 - fx;
+                    const fy1 = 1 - fy;
+
+                    const w00 = fx1 * fy1;
+                    const w10 = fx * fy1;
+                    const w01 = fx1 * fy;
+                    const w11 = fx * fy;
+
+                    const idx00 = (y0 * sw + x0) * 4;
+                    const idx10 = idx00 + 4;
+                    const idx01 = idx00 + sw * 4;
+                    const idx11 = idx01 + 4;
+
+                    let r = srcData[idx00] * w00 + srcData[idx10] * w10 + srcData[idx01] * w01 + srcData[idx11] * w11;
+                    let g = srcData[idx00 + 1] * w00 + srcData[idx10 + 1] * w10 + srcData[idx01 + 1] * w01 + srcData[idx11 + 1] * w11;
+                    let b = srcData[idx00 + 2] * w00 + srcData[idx10 + 2] * w10 + srcData[idx01 + 2] * w01 + srcData[idx11 + 2] * w11;
+
+                    r *= gR; g *= gG; b *= gB;
+                    dst[rowOff]     = r > 255 ? 255 : (r < 0 ? 0 : r + 0.5);
+                    dst[rowOff + 1] = g > 255 ? 255 : (g < 0 ? 0 : g + 0.5);
+                    dst[rowOff + 2] = b > 255 ? 255 : (b < 0 ? 0 : b + 0.5);
+                    dst[rowOff + 3] = 255;
+                    rowOff += 4;
+                }
+            }
+
+            octx.putImageData(outImg, 0, 0);
+            return outCvs;
+        }
+
+        function computeHighlightWhitePoint(warpedCanvas) {
+            const w = warpedCanvas.width;
+            const h = warpedCanvas.height;
+            const ctx = warpedCanvas.getContext('2d', { willReadFrequently: true });
+            const d = ctx.getImageData(0, 0, w, h).data;
+
+            const histR = new Uint32Array(256);
+            const histG = new Uint32Array(256);
+            const histB = new Uint32Array(256);
+            let total = 0;
+
+            const x0 = Math.floor(w * 0.08), x1 = Math.ceil(w * 0.92);
+            const y0 = Math.floor(h * 0.08), y1 = Math.ceil(h * 0.92);
+            const step = Math.max(1, Math.floor(Math.sqrt((x1 - x0) * (y1 - y0) / 8000)));
+
+            for (let y = y0; y < y1; y += step) {
+                for (let x = x0; x < x1; x += step) {
+                    const i = (y * w + x) * 4;
+                    histR[d[i]]++;
+                    histG[d[i + 1]]++;
+                    histB[d[i + 2]]++;
+                    total++;
+                }
+            }
+
+            const p95 = (hist) => {
+                const target = Math.floor(total * 0.94);
+                let acc = 0;
+                for (let v = 0; v < 256; v++) {
+                    acc += hist[v];
+                    if (acc >= target) return Math.max(40, v);
+                }
+                return 235;
+            };
+
+            return { r: p95(histR), g: p95(histG), b: p95(histB) };
+        }
+
+        /* =========================================================================
+           4. PURE-JS ANIMATED GIF89a ENCODER (MEDIAN-CUT 256 PALETTE + LZW)
+           ========================================================================= */
+        function encodeAnimatedGif(framesData, width, height) {
+            const samples = [];
+            const stride = Math.max(4, Math.floor((width * height) / 3500)) * 4;
+            for (let f = 0; f < framesData.length; f++) {
+                const d = framesData[f].rgba;
+                for (let i = 0; i < d.length; i += stride) {
+                    samples.push([d[i], d[i + 1], d[i + 2]]);
+                }
+            }
+
+            function buildPalette(pixels, maxColors) {
+                if (!pixels.length) return [[0, 0, 0]];
+                let buckets = [pixels];
+                while (buckets.length < maxColors) {
+                    let bestIdx = -1, bestRange = -1, bestChan = 0;
+                    for (let i = 0; i < buckets.length; i++) {
+                        const b = buckets[i];
+                        if (b.length < 2) continue;
+                        let rMin = 255, rMax = 0, gMin = 255, gMax = 0, bMin = 255, bMax = 0;
+                        for (let j = 0; j < b.length; j++) {
+                            const p = b[j];
+                            if (p[0] < rMin) rMin = p[0]; if (p[0] > rMax) rMax = p[0];
+                            if (p[1] < gMin) gMin = p[1]; if (p[1] > gMax) gMax = p[1];
+                            if (p[2] < bMin) bMin = p[2]; if (p[2] > bMax) bMax = p[2];
+                        }
+                        const rr = rMax - rMin, gr = gMax - gMin, br = bMax - bMin;
+                        const mx = Math.max(rr, gr, br);
+                        if (mx > bestRange) {
+                            bestRange = mx;
+                            bestIdx = i;
+                            bestChan = mx === rr ? 0 : (mx === gr ? 1 : 2);
+                        }
+                    }
+                    if (bestIdx === -1 || bestRange <= 2) break;
+                    const bucket = buckets.splice(bestIdx, 1)[0];
+                    bucket.sort((a, b) => a[bestChan] - b[bestChan]);
+                    const mid = bucket.length >> 1;
+                    buckets.push(bucket.slice(0, mid), bucket.slice(mid));
+                }
+                const pal = buckets.map(b => {
+                    let r = 0, g = 0, bl = 0;
+                    for (let i = 0; i < b.length; i++) { r += b[i][0]; g += b[i][1]; bl += b[i][2]; }
+                    return [Math.round(r / b.length), Math.round(g / b.length), Math.round(bl / b.length)];
+                });
+                while (pal.length < 256) pal.push([0, 0, 0]);
+                return pal;
+            }
+
+            const palette = buildPalette(samples, 256);
+
+            const lut = new Uint8Array(32768);
+            for (let r5 = 0; r5 < 32; r5++) {
+                const r = (r5 << 3) | 4;
+                for (let g5 = 0; g5 < 32; g5++) {
+                    const g = (g5 << 3) | 4;
+                    for (let b5 = 0; b5 < 32; b5++) {
+                        const b = (b5 << 3) | 4;
+                        let best = 0, bestD = Infinity;
+                        for (let p = 0; p < 256; p++) {
+                            const dr = r - palette[p][0];
+                            const dg = g - palette[p][1];
+                            const db = b - palette[p][2];
+                            const dist = dr * dr * 2 + dg * dg * 4 + db * db;
+                            if (dist < bestD) { bestD = dist; best = p; }
+                        }
+                        lut[(r5 << 10) | (g5 << 5) | b5] = best;
+                    }
+                }
+            }
+
+            const bayer4 = [
+                -7.5,  0.5, -5.5,  2.5,
+                 4.5, -3.5,  6.5, -1.5,
+                -4.5,  3.5, -6.5,  1.5,
+                 7.5, -0.5,  5.5, -2.5
+            ];
+
+            const out = [];
+            const writeByte = b => out.push(b & 0xFF);
+            const writeU16 = v => { out.push(v & 0xFF); out.push((v >> 8) & 0xFF); };
+            const writeStr = s => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+
+            writeStr('GIF89a');
+            writeU16(width);
+            writeU16(height);
+            writeByte(0xF7);
+            writeByte(0);
+            writeByte(0);
+
+            for (let i = 0; i < 256; i++) {
+                writeByte(palette[i][0]);
+                writeByte(palette[i][1]);
+                writeByte(palette[i][2]);
+            }
+
+            writeByte(0x21); writeByte(0xFF); writeByte(0x0B);
+            writeStr('NETSCAPE2.0');
+            writeByte(0x03); writeByte(0x01); writeU16(0); writeByte(0x00);
+
+            function writeLzwData(indices) {
+                const minCodeSize = 8;
+                writeByte(minCodeSize);
+                const clearCode = 256;
+                const eoiCode = 257;
+                let codeSize = 9;
+                let nextCode = 258;
+                let maxCode = 512;
+
+                const HASH_SIZE = 8192;
+                const keys = new Int32Array(HASH_SIZE);
+                const vals = new Uint16Array(HASH_SIZE);
+                keys.fill(-1);
+
+                const subBlock = new Uint8Array(255);
+                let subLen = 0;
+                let bitBuf = 0;
+                let bitCount = 0;
+
+                function flushSub() {
+                    if (subLen > 0) {
+                        writeByte(subLen);
+                        for (let i = 0; i < subLen; i++) writeByte(subBlock[i]);
+                        subLen = 0;
+                    }
+                }
+
+                function emitCode(code) {
+                    bitBuf |= (code << bitCount);
+                    bitCount += codeSize;
+                    while (bitCount >= 8) {
+                        subBlock[subLen++] = bitBuf & 0xFF;
+                        bitBuf >>= 8;
+                        bitCount -= 8;
+                        if (subLen === 255) flushSub();
+                    }
+                }
+
+                emitCode(clearCode);
+                let prefix = indices[0];
+
+                for (let i = 1; i < indices.length; i++) {
+                    const k = indices[i];
+                    const key = (prefix << 8) | k;
+                    let slot = ((key * 2654435761) >>> 19) & (HASH_SIZE - 1);
+                    let found = -1;
+                    while (keys[slot] !== -1) {
+                        if (keys[slot] === key) { found = vals[slot]; break; }
+                        slot = (slot + 1) & (HASH_SIZE - 1);
+                    }
+                    if (found !== -1) {
+                        prefix = found;
+                    } else {
+                        emitCode(prefix);
+                        if (nextCode < 4096) {
+                            keys[slot] = key;
+                            vals[slot] = nextCode++;
+                            if (nextCode > maxCode && codeSize < 12) {
+                                codeSize++;
+                                maxCode <<= 1;
+                            }
+                        } else {
+                            emitCode(clearCode);
+                            keys.fill(-1);
+                            codeSize = 9;
+                            nextCode = 258;
+                            maxCode = 512;
+                        }
+                        prefix = k;
+                    }
+                }
+
+                emitCode(prefix);
+                emitCode(eoiCode);
+                if (bitCount > 0) {
+                    subBlock[subLen++] = bitBuf & 0xFF;
+                }
+                flushSub();
+                writeByte(0x00);
+            }
+
+            const indexed = new Uint8Array(width * height);
+            for (let f = 0; f < framesData.length; f++) {
+                const { rgba, delayCs } = framesData[f];
+
+                writeByte(0x21); writeByte(0xF9); writeByte(0x04);
+                writeByte(0x00);
+                writeU16(Math.max(2, Math.round(delayCs)));
+                writeByte(0x00); writeByte(0x00);
+
+                writeByte(0x2C);
+                writeU16(0); writeU16(0);
+                writeU16(width); writeU16(height);
+                writeByte(0x00);
+
+                let p = 0;
+                for (let y = 0; y < height; y++) {
+                    const bRow = (y & 3) << 2;
+                    for (let x = 0; x < width; x++) {
+                        const dither = bayer4[bRow | (x & 3)];
+                        const idx4 = p << 2;
+                        const r = clamp(rgba[idx4] + dither, 0, 255) >> 3;
+                        const g = clamp(rgba[idx4 + 1] + dither, 0, 255) >> 3;
+                        const b = clamp(rgba[idx4 + 2] + dither, 0, 255) >> 3;
+                        indexed[p++] = lut[(r << 10) | (g << 5) | b];
+                    }
+                }
+
+                writeLzwData(indexed);
+            }
+
+            writeByte(0x3B);
+            return new Blob([new Uint8Array(out)], { type: 'image/gif' });
+        }
+
+        /* =========================================================================
+           5. STATE MANAGEMENT
+           ========================================================================= */
+        const state = {
+            mode: 'align',
+            frames: [],
+            selectedIdx: 0,
+            showGhost: false,
+            ghostOpacity: 0.35,
+            showAlignGrid: true,
+
+            ratioKey: '9:16',
+            resShortEdge: 1080,
+            backdrop: 'blur',
+            marginPct: 6,
+            transition: 'fade',
+            stepHold: 0.8,
+            transDur: 0.45,
+            finalHold: 2.0,
+            overlay: 'none',
+
+            lightMatch: true,
+            lightAnchor: 'last',
+            lightStrength: 0.75,
+
+            isPlaying: true,
+            playTime: 0,
+            lastTickTs: 0,
+            isExporting: false,
+            nextId: 1
+        };
+
+        /* =========================================================================
+           6. DOM REFERENCES
+           ========================================================================= */
+        const stageArea = document.getElementById('stage-canvas-area');
+        const emptyStage = document.getElementById('empty-stage');
+        const alignWrap = document.getElementById('align-wrap');
+        const reelWrap = document.getElementById('reel-wrap');
+        const alignCanvas = document.getElementById('align-canvas');
+        const loupeCanvas = document.getElementById('loupe-canvas');
+        const reelCanvas = document.getElementById('reel-canvas');
+        const playbackBar = document.getElementById('playback-bar');
+        const filmstripBar = document.getElementById('filmstrip-bar');
+        const stageHintText = document.getElementById('stage-hint-text');
+        const stageMetaReadout = document.getElementById('stage-meta-readout');
+
+        const modeAlignBtn = document.getElementById('mode-align-btn');
+        const modePreviewBtn = document.getElementById('mode-preview-btn');
+        const wipFileInput = document.getElementById('wip-file-input');
+
+        const playToggleBtn = document.getElementById('play-toggle-btn');
+        const reelScrubSlider = document.getElementById('reel-scrub-slider');
+        const playbackTimeLabel = document.getElementById('playback-time-label');
+
+        const framePanelTitle = document.getElementById('frame-panel-title');
+        const framePanelStatus = document.getElementById('frame-panel-status');
+        const ghostToggleBtn = document.getElementById('ghost-toggle-btn');
+        const gridToggleBtn = document.getElementById('grid-toggle-btn');
+        const ghostOpacitySlider = document.getElementById('ghost-opacity-slider');
+        const ghostOpacityVal = document.getElementById('ghost-opacity-val');
+
+        const reelDimTag = document.getElementById('reel-dim-tag');
+        const bgHexInput = document.getElementById('bg-hex-input');
+        const marginSlider = document.getElementById('margin-slider');
+        const marginVal = document.getElementById('margin-val');
+
+        const durationTag = document.getElementById('duration-tag');
+        const holdSlider = document.getElementById('hold-slider');
+        const holdVal = document.getElementById('hold-val');
+        const fadeSlider = document.getElementById('fade-slider');
+        const fadeVal = document.getElementById('fade-val');
+        const finalHoldSlider = document.getElementById('final-hold-slider');
+        const finalHoldVal = document.getElementById('final-hold-val');
+
+        const lightMatchToggle = document.getElementById('light-match-toggle');
+        const lightStrengthSlider = document.getElementById('light-strength-slider');
+        const lightStrengthVal = document.getElementById('light-strength-val');
+
+        const exportProgressWrap = document.getElementById('export-progress-wrap');
+        const exportProgressLabel = document.getElementById('export-progress-label');
+        const exportProgressPct = document.getElementById('export-progress-pct');
+        const exportProgressFill = document.getElementById('export-progress-fill');
+        const toastEl = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2200);
+        }
+
+        /* =========================================================================
+           7. GEOMETRY, ASPECT RATIO & TIMELINE CALCULATIONS
+           ========================================================================= */
+        function getPaintingAspect() {
+            if (!state.frames.length) return 4 / 5;
+            const ref = state.frames[0];
+            const w = ref.srcCanvas.width;
+            const h = ref.srcCanvas.height;
+            const q = ref.quad;
+            const topW = Math.hypot((q[1].x - q[0].x) * w, (q[1].y - q[0].y) * h);
+            const botW = Math.hypot((q[2].x - q[3].x) * w, (q[2].y - q[3].y) * h);
+            const leftH = Math.hypot((q[3].x - q[0].x) * w, (q[3].y - q[0].y) * h);
+            const rightH = Math.hypot((q[2].x - q[1].x) * w, (q[2].y - q[1].y) * h);
+            const avgW = (topW + botW) * 0.5;
+            const avgH = Math.max(1, (leftH + rightH) * 0.5);
+            return clamp(avgW / avgH, 0.35, 2.8);
+        }
+
+        function getOutputDimensions(overrideShort) {
+            const base = overrideShort || state.resShortEdge;
+            if (state.ratioKey === 'match') {
+                const asp = getPaintingAspect();
+                if (asp >= 1) {
+                    const h = Math.round(base / 2) * 2;
+                    const w = Math.round((base * asp) / 2) * 2;
+                    return { w, h };
+                } else {
+                    const w = Math.round(base / 2) * 2;
+                    const h = Math.round((base / asp) / 2) * 2;
+                    return { w, h };
+                }
+            }
+            const map = {
+                '9:16': [9, 16],
+                '4:5':  [4, 5],
+                '1:1':  [1, 1],
+                '16:9': [16, 9]
+            };
+            const [rw, rh] = map[state.ratioKey] || [9, 16];
+            if (rw <= rh) {
+                return { w: Math.round(base / 2) * 2, h: Math.round(((base * rh) / rw) / 2) * 2 };
+            } else {
+                return { w: Math.round(((base * rw) / rh) / 2) * 2, h: Math.round(base / 2) * 2 };
+            }
+        }
+
+        function getTotalDuration() {
+            const n = state.frames.length;
+            if (n === 0) return 0;
+            if (n === 1) return state.finalHold;
+            const trans = state.transition === 'cut' ? 0 : state.transDur;
+            return (n - 1) * (state.stepHold + trans) + state.finalHold;
+        }
+
+        function getColorGainForFrame(idx) {
+            if (!state.lightMatch || state.frames.length < 2 || state.lightStrength <= 0) {
+                return { r: 1, g: 1, b: 1 };
+            }
+            const anchorIdx = state.lightAnchor === 'first' ? 0 : (state.frames.length - 1);
+            const target = state.frames[anchorIdx].whitePoint;
+            const cur = state.frames[idx].whitePoint;
+            if (!target || !cur) return { r: 1, g: 1, b: 1 };
+
+            const s = state.lightStrength;
+            const gr = clamp(target.r / cur.r, 0.72, 1.38);
+            const gg = clamp(target.g / cur.g, 0.72, 1.38);
+            const gb = clamp(target.b / cur.b, 0.72, 1.38);
+            return {
+                r: 1 + (gr - 1) * s,
+                g: 1 + (gg - 1) * s,
+                b: 1 + (gb - 1) * s
+            };
+        }
+
+        /* =========================================================================
+           8. WARP CACHE MANAGEMENT (PREVIEW RESOLUTION)
+           ========================================================================= */
+        const PREVIEW_ART_MAX = 640;
+
+        function getPreviewArtSize() {
+            const asp = getPaintingAspect();
+            if (asp >= 1) {
+                return { w: PREVIEW_ART_MAX, h: Math.max(64, Math.round(PREVIEW_ART_MAX / asp)) };
+            }
+            return { w: Math.max(64, Math.round(PREVIEW_ART_MAX * asp)), h: PREVIEW_ART_MAX };
+        }
+
+        function ensureFrameStats(frame) {
+            if (frame.whitePoint) return;
+            const tiny = warpFrameToCanvas(frame.srcCanvas, frame.quad, 160, 160, null);
+            frame.whitePoint = computeHighlightWhitePoint(tiny);
+        }
+
+        function invalidateFrameCache(idx, allLighting) {
+            if (allLighting) {
+                state.frames.forEach(f => { f.previewWarped = null; });
+            } else if (state.frames[idx]) {
+                state.frames[idx].whitePoint = null;
+                state.frames[idx].previewWarped = null;
+                const anchorIdx = state.lightAnchor === 'first' ? 0 : (state.frames.length - 1);
+                if (idx === 0 || idx === anchorIdx) {
+                    state.frames.forEach(f => { f.previewWarped = null; });
+                }
+            }
+        }
+
+        function getPreviewWarpedFrame(idx) {
+            const f = state.frames[idx];
+            if (!f) return null;
+            state.frames.forEach(ensureFrameStats);
+            const { w, h } = getPreviewArtSize();
+            if (f.previewWarped && f.previewWarped.width === w && f.previewWarped.height === h) {
+                return f.previewWarped;
+            }
+            const gain = getColorGainForFrame(idx);
+            f.previewWarped = warpFrameToCanvas(f.srcCanvas, f.quad, w, h, gain);
+            return f.previewWarped;
+        }
+
+        /* =========================================================================
+           9. COMPOSITE REEL FRAME RENDERER (SHARED BY PREVIEW, VIDEO & GIF)
+           ========================================================================= */
+        function renderReelFrameAtTime(ctx, outW, outH, tSec, warpedList) {
+            const n = warpedList.length;
+            if (!n) return;
+
+            const trans = state.transition === 'cut' ? 0 : state.transDur;
+            const segDur = state.stepHold + trans;
+
+            let idxA = 0, idxB = 0, alpha = 0;
+            if (n === 1) {
+                idxA = 0; idxB = 0; alpha = 0;
+            } else {
+                const maxIntro = (n - 1) * segDur;
+                if (tSec >= maxIntro) {
+                    idxA = n - 1; idxB = n - 1; alpha = 0;
+                } else {
+                    const seg = Math.floor(tSec / segDur);
+                    const localT = tSec - seg * segDur;
+                    idxA = clamp(seg, 0, n - 1);
+                    if (localT <= state.stepHold || trans <= 0.001) {
+                        idxB = idxA;
+                        alpha = 0;
+                    } else {
+                        idxB = Math.min(n - 1, idxA + 1);
+                        const rawP = clamp((localT - state.stepHold) / trans, 0, 1);
+                        alpha = rawP < 0.5 ? 4 * rawP * rawP * rawP : 1 - Math.pow(-2 * rawP + 2, 3) / 2;
+                    }
+                }
+            }
+
+            const artA = warpedList[idxA];
+            const artB = warpedList[idxB];
+
+            // 1. Backdrop
+            ctx.save();
+            if (state.backdrop === 'blur') {
+                ctx.fillStyle = '#18181B';
+                ctx.fillRect(0, 0, outW, outH);
+                const bgScale = Math.max(outW / artA.width, outH / artA.height) * 1.15;
+                const bgW = artA.width * bgScale;
+                const bgH = artA.height * bgScale;
+                ctx.filter = `blur(${Math.max(14, Math.round(outW * 0.032))}px) brightness(0.45) saturate(1.1)`;
+                ctx.drawImage(artA, (outW - bgW) / 2, (outH - bgH) / 2, bgW, bgH);
+                ctx.filter = 'none';
+            } else {
+                ctx.fillStyle = state.backdrop;
+                ctx.fillRect(0, 0, outW, outH);
+            }
+            ctx.restore();
+
+            // 2. Centered Painting Rect Inside Safe Margin
+            const padX = outW * (state.marginPct / 100);
+            const padY = outH * (state.marginPct / 100);
+            const availW = Math.max(20, outW - padX * 2);
+            const availH = Math.max(20, outH - padY * 2);
+            const artAspect = artA.width / artA.height;
+
+            let drawW, drawH;
+            if (availW / availH > artAspect) {
+                drawH = availH;
+                drawW = availH * artAspect;
+            } else {
+                drawW = availW;
+                drawH = availW / artAspect;
+            }
+            const drawX = (outW - drawW) / 2;
+            const drawY = (outH - drawH) / 2;
+
+            if (state.marginPct > 0) {
+                ctx.save();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+                ctx.shadowBlur = Math.max(12, outW * 0.028);
+                ctx.shadowOffsetY = Math.max(4, outH * 0.008);
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(drawX, drawY, drawW, drawH);
+                ctx.restore();
+            }
+
+            // 3. Draw Stabilized Art Stage(s)
+            ctx.save();
+            ctx.drawImage(artA, drawX, drawY, drawW, drawH);
+            if (idxB !== idxA && alpha > 0.001) {
+                if (state.transition === 'wipe') {
+                    const wipeW = drawW * alpha;
+                    ctx.beginPath();
+                    ctx.rect(drawX, drawY, wipeW, drawH);
+                    ctx.clip();
+                    ctx.drawImage(artB, drawX, drawY, drawW, drawH);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                    ctx.lineWidth = Math.max(2, outW * 0.003);
+                    ctx.beginPath();
+                    ctx.moveTo(drawX + wipeW, drawY);
+                    ctx.lineTo(drawX + wipeW, drawY + drawH);
+                    ctx.stroke();
+                } else {
+                    ctx.globalAlpha = alpha;
+                    ctx.drawImage(artB, drawX, drawY, drawW, drawH);
+                }
+            }
+            ctx.restore();
+
+            // 4. Optional Minimal Step Caption / Progress Bar
+            if (state.overlay === 'step') {
+                const shownStep = (alpha > 0.5 ? idxB : idxA) + 1;
+                const label = `STEP ${shownStep} / ${n}`;
+                const fontSize = Math.max(13, Math.round(outW * 0.028));
+                ctx.save();
+                ctx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
+                const tw = ctx.measureText(label).width;
+                const bx = drawX + Math.round(fontSize * 0.7);
+                const by = drawY + drawH - Math.round(fontSize * 2.1);
+                const padH = Math.round(fontSize * 0.65);
+                const padV = Math.round(fontSize * 0.4);
+                ctx.fillStyle = 'rgba(29, 29, 31, 0.82)';
+                ctx.fillRect(bx, by, tw + padH * 2, fontSize + padV * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.textBaseline = 'top';
+                ctx.fillText(label, bx + padH, by + padV + 1);
+                ctx.restore();
+            } else if (state.overlay === 'bar') {
+                const totalDur = Math.max(0.001, getTotalDuration());
+                const prog = clamp(tSec / totalDur, 0, 1);
+                const barH = Math.max(4, Math.round(outH * 0.006));
+                ctx.save();
+                ctx.fillStyle = 'rgba(29, 29, 31, 0.35)';
+                ctx.fillRect(drawX, drawY + drawH - barH, drawW, barH);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(drawX, drawY + drawH - barH, drawW * prog, barH);
+                ctx.restore();
+            }
+        }
+
+        /* =========================================================================
+           10. ALIGNMENT CANVAS INTERACTION (4 HANDLES + ZOOM LOUPE + ONION SKIN)
+           ========================================================================= */
+        let alignDisplayW = 500, alignDisplayH = 400;
+        let activeDragCorner = -1;
+        let hoveredCorner = -1;
+        const CORNER_LABELS = ['TL', 'TR', 'BR', 'BL'];
+
+        function renderAlignCanvas() {
+            const frame = state.frames[state.selectedIdx];
+            if (!frame) return;
+
+            const areaRect = stageArea.getBoundingClientRect();
+            const availW = Math.max(200, areaRect.width - 36);
+            const availH = Math.max(200, areaRect.height - 36);
+            const srcW = frame.srcCanvas.width;
+            const srcH = frame.srcCanvas.height;
+            const aspect = srcW / srcH;
+
+            if (availW / availH > aspect) {
+                alignDisplayH = Math.floor(availH);
+                alignDisplayW = Math.floor(availH * aspect);
+            } else {
+                alignDisplayW = Math.floor(availW);
+                alignDisplayH = Math.floor(availW / aspect);
+            }
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            alignCanvas.style.width = alignDisplayW + 'px';
+            alignCanvas.style.height = alignDisplayH + 'px';
+            alignCanvas.width = Math.round(alignDisplayW * dpr);
+            alignCanvas.height = Math.round(alignDisplayH * dpr);
+
+            const ctx = alignCanvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            ctx.drawImage(frame.srcCanvas, 0, 0, alignDisplayW, alignDisplayH);
+
+            const pts = frame.quad.map(p => ({ x: p.x * alignDisplayW, y: p.y * alignDisplayH }));
+            ctx.save();
+            ctx.fillStyle = 'rgba(29, 29, 31, 0.42)';
+            ctx.beginPath();
+            ctx.rect(0, 0, alignDisplayW, alignDisplayH);
+            ctx.moveTo(pts[0].x, pts[0].y);
+            ctx.lineTo(pts[3].x, pts[3].y);
+            ctx.lineTo(pts[2].x, pts[2].y);
+            ctx.lineTo(pts[1].x, pts[1].y);
+            ctx.closePath();
+            ctx.fill('evenodd');
+            ctx.restore();
+
+            if (state.showGhost && state.frames.length > 1) {
+                const ghostIdx = state.selectedIdx === 0 ? state.frames.length - 1 : state.selectedIdx - 1;
+                const ghostWarped = getPreviewWarpedFrame(ghostIdx);
+                if (ghostWarped) {
+                    drawImageIntoQuadMesh(ctx, ghostWarped, pts, state.ghostOpacity);
+                }
+            }
+
+            if (state.showAlignGrid) {
+                const H = computeUnitSquareToQuadHomography(pts);
+                ctx.save();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.lineWidth = 1;
+                for (let k = 1; k <= 2; k++) {
+                    const f = k / 3;
+                    const pTop = projPt(H, f, 0);
+                    const pBot = projPt(H, f, 1);
+                    ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pBot.x, pBot.y); ctx.stroke();
+                    const pLft = projPt(H, 0, f);
+                    const pRgt = projPt(H, 1, f);
+                    ctx.beginPath(); ctx.moveTo(pLft.x, pLft.y); ctx.lineTo(pRgt.x, pRgt.y); ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            ctx.lineTo(pts[1].x, pts[1].y);
+            ctx.lineTo(pts[2].x, pts[2].y);
+            ctx.lineTo(pts[3].x, pts[3].y);
+            ctx.closePath();
+            ctx.strokeStyle = '#1D1D1F';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.restore();
+
+            pts.forEach((p, idx) => {
+                const isAct = idx === activeDragCorner || idx === hoveredCorner;
+                const sz = isAct ? 24 : 20;
+                ctx.save();
+                ctx.fillStyle = isAct ? '#FFFFFF' : '#1D1D1F';
+                ctx.strokeStyle = isAct ? '#1D1D1F' : '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
+                ctx.strokeRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
+
+                ctx.fillStyle = isAct ? '#1D1D1F' : '#FFFFFF';
+                ctx.font = '600 9px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(CORNER_LABELS[idx], p.x, p.y + 0.5);
+                ctx.restore();
+            });
+        }
+
+        function projPt(H, u, v) {
+            const d = H.g * u + H.h * v + 1;
+            return { x: (H.a * u + H.b * v + H.c) / d, y: (H.d * u + H.e * v + H.f) / d };
+        }
+
+        function drawImageIntoQuadMesh(ctx, img, pts, opacity) {
+            const H = computeUnitSquareToQuadHomography(pts);
+            const steps = 6;
+            const iw = img.width, ih = img.height;
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            for (let iy = 0; iy < steps; iy++) {
+                for (let ix = 0; ix < steps; ix++) {
+                    const u0 = ix / steps, u1 = (ix + 1) / steps;
+                    const v0 = iy / steps, v1 = (iy + 1) / steps;
+                    const p00 = projPt(H, u0, v0);
+                    const p10 = projPt(H, u1, v0);
+                    const p11 = projPt(H, u1, v1);
+                    const p01 = projPt(H, u0, v1);
+
+                    drawTexturedTri(ctx, img,
+                        u0 * iw, v0 * ih, u1 * iw, v0 * ih, u1 * iw, v1 * ih,
+                        p00.x, p00.y, p10.x, p10.y, p11.x, p11.y);
+                    drawTexturedTri(ctx, img,
+                        u0 * iw, v0 * ih, u1 * iw, v1 * ih, u0 * iw, v1 * ih,
+                        p00.x, p00.y, p11.x, p11.y, p01.x, p01.y);
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawTexturedTri(ctx, img, sx0, sy0, sx1, sy1, sx2, sy2, dx0, dy0, dx1, dy1, dx2, dy2) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(dx0, dy0); ctx.lineTo(dx1, dy1); ctx.lineTo(dx2, dy2);
+            ctx.closePath();
+            ctx.clip();
+
+            const denom = (sx0 * (sy1 - sy2) + sx1 * (sy2 - sy0) + sx2 * (sy0 - sy1));
+            if (Math.abs(denom) > 1e-5) {
+                const a = (dx0 * (sy1 - sy2) + dx1 * (sy2 - sy0) + dx2 * (sy0 - sy1)) / denom;
+                const b = (dy0 * (sy1 - sy2) + dy1 * (sy2 - sy0) + dy2 * (sy0 - sy1)) / denom;
+                const c = (dx0 * (sx2 - sx1) + dx1 * (sx0 - sx2) + dx2 * (sx1 - sx0)) / denom;
+                const d = (dy0 * (sx2 - sx1) + dy1 * (sx0 - sx2) + dy2 * (sx1 - sx0)) / denom;
+                const e = (dx0 * (sx1 * sy2 - sx2 * sy1) + dx1 * (sx2 * sy0 - sx0 * sy2) + dx2 * (sx0 * sy1 - sx1 * sy0)) / denom;
+                const f = (dy0 * (sx1 * sy2 - sx2 * sy1) + dy1 * (sx2 * sy0 - sx0 * sy2) + dy2 * (sx0 * sy1 - sx1 * sy0)) / denom;
+                ctx.transform(a, b, c, d, e, f);
+                ctx.drawImage(img, 0, 0);
+            }
+            ctx.restore();
+        }
+
+        function updateLoupe(clientX, clientY, normX, normY) {
+            const frame = state.frames[state.selectedIdx];
+            if (!frame) return;
+            const wrapRect = alignWrap.getBoundingClientRect();
+            const lx = clientX - wrapRect.left;
+            const ly = clientY - wrapRect.top;
+
+            const offX = lx > wrapRect.width * 0.55 ? -156 : 24;
+            const offY = ly > wrapRect.height * 0.55 ? -156 : 24;
+            loupeCanvas.style.left = clamp(lx + offX, 6, Math.max(6, wrapRect.width - 142)) + 'px';
+            loupeCanvas.style.top = clamp(ly + offY, 6, Math.max(6, wrapRect.height - 142)) + 'px';
+            loupeCanvas.style.display = 'block';
+
+            const lctx = loupeCanvas.getContext('2d');
+            const size = 136;
+            const zoom = 3.2;
+            const sw = frame.srcCanvas.width;
+            const sh = frame.srcCanvas.height;
+            const cropW = (size / zoom) * (sw / alignDisplayW);
+            const cropH = (size / zoom) * (sh / alignDisplayH);
+            const cx = normX * sw;
+            const cy = normY * sh;
+
+            lctx.fillStyle = '#1D1D1F';
+            lctx.fillRect(0, 0, size, size);
+            lctx.drawImage(frame.srcCanvas, cx - cropW / 2, cy - cropH / 2, cropW, cropH, 0, 0, size, size);
+
+            lctx.strokeStyle = 'rgba(29,29,31,0.85)';
+            lctx.lineWidth = 3;
+            lctx.beginPath();
+            lctx.moveTo(size / 2, 0); lctx.lineTo(size / 2, size);
+            lctx.moveTo(0, size / 2); lctx.lineTo(size, size / 2);
+            lctx.stroke();
+
+            lctx.strokeStyle = '#FFFFFF';
+            lctx.lineWidth = 1;
+            lctx.beginPath();
+            lctx.moveTo(size / 2, 0); lctx.lineTo(size / 2, size);
+            lctx.moveTo(0, size / 2); lctx.lineTo(size, size / 2);
+            lctx.stroke();
+        }
+
+        function getPointerOnAlignCanvas(e) {
+            const r = alignCanvas.getBoundingClientRect();
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            return { px, py, nx: clamp(px / r.width, 0, 1), ny: clamp(py / r.height, 0, 1) };
+        }
+
+        function findNearestCorner(px, py) {
+            const frame = state.frames[state.selectedIdx];
+            if (!frame) return -1;
+            let best = -1, bestDist = 28;
+            frame.quad.forEach((p, idx) => {
+                const d = Math.hypot(p.x * alignDisplayW - px, p.y * alignDisplayH - py);
+                if (d < bestDist) { bestDist = d; best = idx; }
+            });
+            return best;
+        }
+
+        alignCanvas.addEventListener('pointerdown', (e) => {
+            if (!state.frames.length || e.button !== 0) return;
+            const pos = getPointerOnAlignCanvas(e);
+            const idx = findNearestCorner(pos.px, pos.py);
+            if (idx === -1) return;
+            activeDragCorner = idx;
+            alignCanvas.setPointerCapture(e.pointerId);
+            updateLoupe(e.clientX, e.clientY, state.frames[state.selectedIdx].quad[idx].x, state.frames[state.selectedIdx].quad[idx].y);
+            renderAlignCanvas();
+        });
+
+        alignCanvas.addEventListener('pointermove', (e) => {
+            if (!state.frames.length) return;
+            const pos = getPointerOnAlignCanvas(e);
+            if (activeDragCorner !== -1) {
+                const frame = state.frames[state.selectedIdx];
+                const testQuad = frame.quad.map((p, i) => i === activeDragCorner ? { x: pos.nx, y: pos.ny } : p);
+                if (isConvexQuad(testQuad)) {
+                    frame.quad = testQuad;
+                    frame.detected = true;
+                    invalidateFrameCache(state.selectedIdx, false);
+                }
+                updateLoupe(e.clientX, e.clientY, frame.quad[activeDragCorner].x, frame.quad[activeDragCorner].y);
+                renderAlignCanvas();
+                updateReadouts();
+            } else {
+                const h = findNearestCorner(pos.px, pos.py);
+                if (h !== hoveredCorner) {
+                    hoveredCorner = h;
+                    alignCanvas.style.cursor = h !== -1 ? 'grab' : 'default';
+                    renderAlignCanvas();
+                }
+            }
+        });
+
+        function endCornerDrag(e) {
+            if (activeDragCorner === -1) return;
+            activeDragCorner = -1;
+            loupeCanvas.style.display = 'none';
+            try { alignCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+            renderAlignCanvas();
+            renderFilmstrip();
+        }
+        alignCanvas.addEventListener('pointerup', endCornerDrag);
+        alignCanvas.addEventListener('pointercancel', endCornerDrag);
+
+        /* =========================================================================
+           11. REEL LIVE PREVIEW LOOP
+           ========================================================================= */
+        function renderReelPreview() {
+            if (!state.frames.length) return;
+            const outDim = getOutputDimensions();
+            const aspect = outDim.w / outDim.h;
+            const areaRect = stageArea.getBoundingClientRect();
+            const availW = Math.max(180, areaRect.width - 36);
+            const availH = Math.max(180, areaRect.height - 36);
+
+            let dispW, dispH;
+            if (availW / availH > aspect) {
+                dispH = Math.floor(availH);
+                dispW = Math.floor(availH * aspect);
+            } else {
+                dispW = Math.floor(availW);
+                dispH = Math.floor(availW / aspect);
+            }
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const cw = Math.max(2, Math.round(dispW * dpr));
+            const ch = Math.max(2, Math.round(dispH * dpr));
+
+            reelCanvas.style.width = dispW + 'px';
+            reelCanvas.style.height = dispH + 'px';
+            if (reelCanvas.width !== cw || reelCanvas.height !== ch) {
+                reelCanvas.width = cw;
+                reelCanvas.height = ch;
+            }
+
+            const warpedList = state.frames.map((_, i) => getPreviewWarpedFrame(i));
+            const ctx = reelCanvas.getContext('2d');
+            renderReelFrameAtTime(ctx, cw, ch, state.playTime, warpedList);
+
+            const total = Math.max(0.01, getTotalDuration());
+            reelScrubSlider.value = clamp(state.playTime / total, 0, 1).toFixed(3);
+            playbackTimeLabel.textContent = `${state.playTime.toFixed(1)}s / ${total.toFixed(1)}s`;
+        }
+
+        function tickAnimation(ts) {
+            if (state.mode === 'preview' && state.frames.length > 0 && state.isPlaying && !state.isExporting) {
+                if (!state.lastTickTs) state.lastTickTs = ts;
+                const dt = Math.min(0.1, (ts - state.lastTickTs) / 1000);
+                state.lastTickTs = ts;
+                const total = Math.max(0.1, getTotalDuration());
+                state.playTime = (state.playTime + dt) % total;
+                renderReelPreview();
+            } else {
+                state.lastTickTs = 0;
+            }
+            requestAnimationFrame(tickAnimation);
+        }
+        requestAnimationFrame(tickAnimation);
+
+        /* =========================================================================
+           12. FILE IMPORT & SYNTHETIC 5-STEP DEMO PAINTING GENERATOR
+           ========================================================================= */
+        function makeThumbnailUrl(srcCanvas) {
+            const c = document.createElement('canvas');
+            c.width = 96; c.height = 96;
+            const ctx = c.getContext('2d');
+            const s = Math.max(96 / srcCanvas.width, 96 / srcCanvas.height);
+            const dw = srcCanvas.width * s, dh = srcCanvas.height * s;
+            ctx.drawImage(srcCanvas, (96 - dw) / 2, (96 - dh) / 2, dw, dh);
+            return c.toDataURL('image/jpeg', 0.8);
+        }
+
+        function addImageToFrames(img, name, presetQuad) {
+            const srcCanvas = createSourceCanvas(img, 0);
+            let quad, detected;
+            if (presetQuad) {
+                quad = presetQuad;
+                detected = true;
+            } else {
+                const auto = autoDetectCanvasQuad(srcCanvas);
+                quad = auto.quad;
+                detected = auto.detected;
+            }
+            const frame = {
+                id: state.nextId++,
+                name: name || `Step ${state.frames.length + 1}`,
+                img,
+                rotate: 0,
+                srcCanvas,
+                quad,
+                detected,
+                thumbUrl: makeThumbnailUrl(srcCanvas),
+                previewWarped: null,
+                whitePoint: null
+            };
+            state.frames.push(frame);
+        }
+
+        function handleFiles(fileList) {
+            const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+            files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+            let loaded = 0;
+            const images = new Array(files.length);
+            files.forEach((file, idx) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    images[idx] = { img, name: file.name };
+                    loaded++;
+                    if (loaded === files.length) {
+                        const firstNewIdx = state.frames.length;
+                        images.forEach(item => { if (item) addImageToFrames(item.img, item.name, null); });
+                        state.selectedIdx = firstNewIdx;
+                        invalidateFrameCache(0, true);
+                        renderAll();
+                        showToast(`Added ${files.length} WIP photo${files.length > 1 ? 's' : ''} (auto-aligned)`);
+                    }
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    loaded++;
+                };
+                img.src = url;
+            });
+        }
+
+        function generateDemoPainting() {
+            state.frames = [];
+            state.selectedIdx = 0;
+
+            const artW = 540, artH = 680;
+            const stageConfigs = [
+                { name: 'Step 1 - Charcoal Sketch',  dx: -24, dy: 14,  rot: -5.5, scale: 0.72, skewX: 0.05,  skewY: -0.04, tint: [1.05, 1.02, 0.94] },
+                { name: 'Step 2 - Umber Underpaint', dx: 28,  dy: -18, rot: 4.8,  scale: 0.66, skewX: -0.06, skewY: 0.03,  tint: [1.14, 0.97, 0.80] },
+                { name: 'Step 3 - Sky & Sea Block',  dx: -14, dy: -22, rot: -3.2, scale: 0.78, skewX: 0.04,  skewY: 0.05,  tint: [0.86, 0.96, 1.12] },
+                { name: 'Step 4 - Midtones & Light', dx: 22,  dy: 20,  rot: 6.0,  scale: 0.69, skewX: -0.05, skewY: -0.04, tint: [1.10, 0.99, 0.86] },
+                { name: 'Step 5 - Final Impasto',    dx: 0,   dy: 4,   rot: -1.4, scale: 0.76, skewX: 0.01,  skewY: 0.01,  tint: [1.00, 1.00, 1.00] }
+            ];
+
+            function renderPaintingStage(stageIdx) {
+                const c = document.createElement('canvas');
+                c.width = artW; c.height = artH;
+                const ctx = c.getContext('2d');
+
+                ctx.fillStyle = '#F3EDE2';
+                ctx.fillRect(0, 0, artW, artH);
+                ctx.fillStyle = 'rgba(130, 115, 95, 0.06)';
+                for (let y = 0; y < artH; y += 6) ctx.fillRect(0, y, artW, 1);
+                for (let x = 0; x < artW; x += 6) ctx.fillRect(x, 0, 1, artH);
+
+                ctx.strokeStyle = 'rgba(65, 55, 48, 0.55)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(0, 355); ctx.lineTo(artW, 355);
+                ctx.moveTo(0, 415); ctx.quadraticCurveTo(150, 330, 315, 368); ctx.lineTo(360, 405);
+                ctx.moveTo(185, 290); ctx.lineTo(205, 195); ctx.lineTo(240, 195); ctx.lineTo(255, 290);
+                ctx.stroke();
+                ctx.beginPath(); ctx.arc(415, 175, 44, 0, Math.PI * 2); ctx.stroke();
+
+                if (stageIdx >= 1) {
+                    const skyWash = ctx.createLinearGradient(0, 0, 0, 355);
+                    skyWash.addColorStop(0, 'rgba(155, 112, 76, 0.34)');
+                    skyWash.addColorStop(1, 'rgba(218, 178, 128, 0.28)');
+                    ctx.fillStyle = skyWash;
+                    ctx.fillRect(0, 0, artW, 355);
+
+                    ctx.fillStyle = 'rgba(110, 74, 48, 0.62)';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 445); ctx.quadraticCurveTo(145, 325, 330, 372); ctx.lineTo(375, 420); ctx.lineTo(0, 455); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = 'rgba(128, 92, 62, 0.45)';
+                    ctx.fillRect(0, 355, artW, artH - 355);
+                }
+
+                if (stageIdx >= 2) {
+                    const skyG = ctx.createLinearGradient(0, 0, 0, 355);
+                    skyG.addColorStop(0, '#4E7AA8');
+                    skyG.addColorStop(0.58, '#A9C0CC');
+                    skyG.addColorStop(1, '#F1C28B');
+                    ctx.fillStyle = skyG;
+                    ctx.fillRect(0, 0, artW, 355);
+
+                    const seaG = ctx.createLinearGradient(0, 355, 0, artH);
+                    seaG.addColorStop(0, '#3C6482');
+                    seaG.addColorStop(0.55, '#2A4E68');
+                    seaG.addColorStop(1, '#1E384C');
+                    ctx.fillStyle = seaG;
+                    ctx.fillRect(0, 355, artW, artH - 355);
+
+                    ctx.fillStyle = '#53433A';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 470); ctx.quadraticCurveTo(140, 322, 332, 372); ctx.lineTo(382, 422); ctx.lineTo(0, 500); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#EAE2D6';
+                    ctx.beginPath();
+                    ctx.moveTo(186, 355); ctx.lineTo(203, 196); ctx.lineTo(240, 196); ctx.lineTo(256, 355); ctx.closePath();
+                    ctx.fill();
+                    ctx.fillStyle = '#B84A39';
+                    ctx.fillRect(197, 178, 49, 20);
+                }
+
+                if (stageIdx >= 3) {
+                    ctx.fillStyle = 'rgba(246, 206, 152, 0.72)';
+                    for (let i = 0; i < 6; i++) {
+                        ctx.beginPath();
+                        ctx.ellipse(90 + i * 78, 130 + (i % 3) * 34, 68, 22, -0.06, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.fillStyle = '#8A96A8';
+                    ctx.beginPath();
+                    ctx.moveTo(186, 355); ctx.lineTo(203, 196); ctx.lineTo(222, 196); ctx.lineTo(214, 355); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#9C714D';
+                    ctx.beginPath();
+                    ctx.moveTo(155, 368); ctx.quadraticCurveTo(255, 350, 345, 385); ctx.lineTo(315, 422); ctx.lineTo(140, 405); ctx.closePath();
+                    ctx.fill();
+
+                    for (let r = 0; r < 24; r++) {
+                        const y = 372 + r * 12;
+                        ctx.fillStyle = r % 2 === 0 ? 'rgba(243, 189, 126, 0.45)' : 'rgba(130, 176, 198, 0.35)';
+                        ctx.fillRect(290 + Math.sin(r * 1.9) * 35, y, 95 + (r % 4) * 28, 5);
+                    }
+                }
+
+                if (stageIdx >= 4) {
+                    const sunG = ctx.createRadialGradient(415, 175, 10, 415, 175, 125);
+                    sunG.addColorStop(0, '#FFF8E1');
+                    sunG.addColorStop(0.28, 'rgba(255, 224, 152, 0.85)');
+                    sunG.addColorStop(1, 'rgba(255, 200, 120, 0)');
+                    ctx.fillStyle = sunG;
+                    ctx.fillRect(280, 45, 260, 260);
+
+                    for (let r = 0; r < 26; r++) {
+                        const y = 364 + r * 11;
+                        const spread = 14 + r * 3.8;
+                        ctx.fillStyle = 'rgba(255, 240, 195, 0.82)';
+                        ctx.fillRect(415 - spread / 2 + Math.sin(r * 2.1) * 8, y, spread, 4);
+                    }
+
+                    ctx.fillStyle = '#FFF5CC';
+                    ctx.fillRect(212, 181, 20, 12);
+                    ctx.fillStyle = '#9C3124';
+                    ctx.beginPath(); ctx.moveTo(194, 179); ctx.lineTo(222, 152); ctx.lineTo(250, 179); ctx.closePath(); ctx.fill();
+
+                    ctx.fillStyle = '#2B2220';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 560); ctx.quadraticCurveTo(115, 510, 220, 605); ctx.lineTo(260, artH); ctx.lineTo(0, artH); ctx.closePath();
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#F7F2E8';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(12, 476); ctx.quadraticCurveTo(165, 444, 376, 424);
+                    ctx.stroke();
+                }
+
+                return c;
+            }
+
+            const photoW = 860, photoH = 1020;
+            let remaining = stageConfigs.length;
+
+            stageConfigs.forEach((cfg, idx) => {
+                const artCvs = renderPaintingStage(idx);
+                const photoCvs = document.createElement('canvas');
+                photoCvs.width = photoW; photoCvs.height = photoH;
+                const pctx = photoCvs.getContext('2d', { willReadFrequently: true });
+
+                const wallG = pctx.createLinearGradient(0, 0, photoW, photoH);
+                wallG.addColorStop(0, '#3C3937');
+                wallG.addColorStop(1, '#282625');
+                pctx.fillStyle = wallG;
+                pctx.fillRect(0, 0, photoW, photoH);
+
+                const rad = (cfg.rot * Math.PI) / 180;
+                const cos = Math.cos(rad), sin = Math.sin(rad);
+                const halfW = (artW * cfg.scale) / 2;
+                const halfH = (artH * cfg.scale) / 2;
+                const cx = photoW / 2 + cfg.dx;
+                const cy = photoH / 2 + cfg.dy;
+
+                const rawPts = [
+                    { x: -halfW * (1 - cfg.skewX), y: -halfH * (1 - cfg.skewY) },
+                    { x:  halfW * (1 + cfg.skewX), y: -halfH * (1 + cfg.skewY) },
+                    { x:  halfW * (1 - cfg.skewX * 0.7), y:  halfH * (1 - cfg.skewY * 0.5) },
+                    { x: -halfW * (1 + cfg.skewX * 0.7), y:  halfH * (1 + cfg.skewY * 0.5) }
+                ].map(p => ({
+                    x: cx + p.x * cos - p.y * sin,
+                    y: cy + p.x * sin + p.y * cos
+                }));
+
+                pctx.fillStyle = '#5E4530';
+                pctx.fillRect(cx - halfW * 1.15, cy + halfH * 0.96, halfW * 2.3, 26);
+
+                drawImageIntoQuadMesh(pctx, artCvs, rawPts, 1);
+
+                const imgData = pctx.getImageData(0, 0, photoW, photoH);
+                const d = imgData.data;
+                const [tr, tg, tb] = cfg.tint;
+                for (let i = 0; i < d.length; i += 4) {
+                    d[i]     = Math.min(255, d[i] * tr);
+                    d[i + 1] = Math.min(255, d[i + 1] * tg);
+                    d[i + 2] = Math.min(255, d[i + 2] * tb);
+                }
+                pctx.putImageData(imgData, 0, 0);
+
+                const dataUrl = photoCvs.toDataURL('image/jpeg', 0.92);
+                const normQuad = rawPts.map(p => ({ x: p.x / photoW, y: p.y / photoH }));
+                const img = new Image();
+                img.onload = () => {
+                    state.frames[idx] = {
+                        id: state.nextId++,
+                        name: cfg.name,
+                        img,
+                        rotate: 0,
+                        srcCanvas: createSourceCanvas(img, 0),
+                        quad: normQuad,
+                        detected: true,
+                        thumbUrl: makeThumbnailUrl(photoCvs),
+                        previewWarped: null,
+                        whitePoint: null
+                    };
+                    remaining--;
+                    if (remaining === 0) {
+                        state.selectedIdx = 0;
+                        state.mode = 'preview';
+                        state.playTime = 0;
+                        state.isPlaying = true;
+                        invalidateFrameCache(0, true);
+                        renderAll();
+                        showToast('Loaded 5-step Demo — switch to 1. ALIGN CORNERS to see the crooked raw shots');
+                    }
+                };
+                img.src = dataUrl;
+            });
+        }
+
+        /* =========================================================================
+           13. FULL UI RENDERING (FILMSTRIP, INSPECTOR, MODE SWITCHING)
+           ========================================================================= */
+        function renderFilmstrip() {
+            filmstripBar.innerHTML = '';
+            if (!state.frames.length) {
+                filmstripBar.hidden = true;
+                return;
+            }
+            filmstripBar.hidden = false;
+            state.frames.forEach((f, idx) => {
+                const chip = document.createElement('div');
+                chip.className = 'frame-chip' + (idx === state.selectedIdx ? ' is-selected' : '');
+                chip.innerHTML = `
+                    <img class="frame-thumb" src="${f.thumbUrl}" alt="Step ${idx + 1}">
+                    <div class="frame-meta">
+                        <span class="frame-step-num">Step ${idx + 1}</span>
+                        <span class="frame-status">${f.detected ? 'Aligned' : 'Default'}</span>
+                    </div>
+                `;
+                chip.addEventListener('click', () => {
+                    state.selectedIdx = idx;
+                    if (state.mode === 'preview') {
+                        const trans = state.transition === 'cut' ? 0 : state.transDur;
+                        state.playTime = idx * (state.stepHold + trans);
+                        state.isPlaying = false;
+                        renderReelPreview();
+                    } else {
+                        renderAlignCanvas();
+                    }
+                    renderFilmstrip();
+                    renderInspector();
+                });
+                filmstripBar.appendChild(chip);
+            });
+        }
+
+        function updateReadouts() {
+            const dim = getOutputDimensions();
+            const dur = getTotalDuration();
+            reelDimTag.textContent = `${dim.w} × ${dim.h}`;
+            durationTag.textContent = `${dur.toFixed(1)}s`;
+            stageMetaReadout.innerHTML = state.frames.length
+                ? `<strong>${dim.w} × ${dim.h} px</strong> · ${state.frames.length} Steps · ${dur.toFixed(1)}s`
+                : `<strong>0 Frames</strong> · Drop WIP photos to start`;
+        }
+
+        function renderInspector() {
+            const hasFrames = state.frames.length > 0;
+            const cur = state.frames[state.selectedIdx];
+
+            modeAlignBtn.classList.toggle('is-active', state.mode === 'align');
+            modePreviewBtn.classList.toggle('is-active', state.mode === 'preview');
+            modeAlignBtn.setAttribute('aria-selected', String(state.mode === 'align'));
+            modePreviewBtn.setAttribute('aria-selected', String(state.mode === 'preview'));
+
+            emptyStage.hidden = hasFrames;
+            alignWrap.hidden = !hasFrames || state.mode !== 'align';
+            reelWrap.hidden = !hasFrames || state.mode !== 'preview';
+            playbackBar.hidden = !hasFrames || state.mode !== 'preview';
+
+            if (state.mode === 'align') {
+                stageHintText.innerHTML = '<strong>Drag 4 corners</strong> onto canvas edges · <strong>← / →</strong> switch steps · <strong>Space</strong> preview Reel';
+            } else {
+                stageHintText.innerHTML = '<strong>Stabilized Reel Preview</strong> · Click any step below to jump · <strong>Space</strong> play/pause';
+            }
+
+            playToggleBtn.textContent = state.isPlaying ? 'PAUSE' : 'PLAY';
+            playToggleBtn.classList.toggle('is-active', state.isPlaying);
+
+            framePanelTitle.textContent = hasFrames ? `Step #${state.selectedIdx + 1} Alignment` : 'Frame Alignment';
+            framePanelStatus.textContent = cur ? `${cur.srcCanvas.width}×${cur.srcCanvas.height}` : 'No Photos';
+
+            const disableFrameBtns = !hasFrames || state.isExporting;
+            [
+                'auto-detect-btn', 'auto-detect-all-btn', 'reset-quad-btn', 'rotate-frame-btn',
+                'remove-frame-btn', 'ghost-toggle-btn', 'grid-toggle-btn',
+                'export-video-btn', 'export-gif-btn', 'export-sheet-btn',
+                'export-frame-btn', 'export-all-png-btn', 'clear-all-btn'
+            ].forEach(id => {
+                document.getElementById(id).disabled = disableFrameBtns;
+            });
+
+            document.getElementById('copy-prev-btn').disabled = disableFrameBtns || state.selectedIdx === 0;
+            document.getElementById('move-left-btn').disabled = disableFrameBtns || state.selectedIdx === 0;
+            document.getElementById('move-right-btn').disabled = disableFrameBtns || state.selectedIdx >= state.frames.length - 1;
+
+            ghostToggleBtn.textContent = state.showGhost ? 'ONION SKIN: ON' : 'ONION SKIN: OFF';
+            ghostToggleBtn.classList.toggle('is-active', state.showGhost);
+            ghostOpacitySlider.disabled = !hasFrames || !state.showGhost;
+            ghostOpacitySlider.value = Math.round(state.ghostOpacity * 100);
+            ghostOpacityVal.textContent = Math.round(state.ghostOpacity * 100) + '%';
+
+            gridToggleBtn.textContent = state.showAlignGrid ? 'ALIGN GRID: ON' : 'ALIGN GRID: OFF';
+            gridToggleBtn.classList.toggle('is-active', state.showAlignGrid);
+
+            document.querySelectorAll('.ratio-btn').forEach(b => b.classList.toggle('is-active', b.dataset.ratio === state.ratioKey));
+            document.querySelectorAll('.res-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.res) === state.resShortEdge));
+            document.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('is-active', b.dataset.bg.toLowerCase() === state.backdrop.toLowerCase()));
+            if (state.backdrop !== 'blur' && document.activeElement !== bgHexInput) {
+                bgHexInput.value = state.backdrop;
+            }
+            marginSlider.value = state.marginPct;
+            marginVal.textContent = state.marginPct + '%';
+
+            document.querySelectorAll('.trans-btn').forEach(b => b.classList.toggle('is-active', b.dataset.trans === state.transition));
+            holdSlider.value = state.stepHold;
+            holdVal.textContent = state.stepHold.toFixed(1) + 's';
+            fadeSlider.value = state.transDur;
+            fadeSlider.disabled = state.transition === 'cut';
+            fadeVal.textContent = state.transition === 'cut' ? '0.00s' : state.transDur.toFixed(2) + 's';
+            finalHoldSlider.value = state.finalHold;
+            finalHoldVal.textContent = state.finalHold.toFixed(1) + 's';
+
+            document.querySelectorAll('.overlay-btn').forEach(b => b.classList.toggle('is-active', b.dataset.overlay === state.overlay));
+
+            lightMatchToggle.textContent = state.lightMatch ? 'MATCH: ON' : 'MATCH: OFF';
+            lightMatchToggle.classList.toggle('is-active', state.lightMatch);
+            document.querySelectorAll('.anchor-btn').forEach(b => {
+                b.classList.toggle('is-active', b.dataset.anchor === state.lightAnchor);
+                b.disabled = !state.lightMatch;
+            });
+            lightStrengthSlider.disabled = !state.lightMatch;
+            lightStrengthSlider.value = Math.round(state.lightStrength * 100);
+            lightStrengthVal.textContent = Math.round(state.lightStrength * 100) + '%';
+
+            updateReadouts();
+        }
+
+        function renderAll() {
+            renderFilmstrip();
+            renderInspector();
+            if (state.frames.length) {
+                if (state.mode === 'align') renderAlignCanvas();
+                else renderReelPreview();
+            }
+        }
+
+        /* =========================================================================
+           14. HIGH-RES EXPORTS (VIDEO MP4/WEBM, ANIMATED GIF, SHEET PNG, FRAMES)
+           ========================================================================= */
+        function setExportUI(active, label, pct) {
+            state.isExporting = active;
+            exportProgressWrap.classList.toggle('is-visible', active);
+            if (label) exportProgressLabel.textContent = label;
+            if (typeof pct === 'number') {
+                const p = clamp(Math.round(pct), 0, 100);
+                exportProgressPct.textContent = p + '%';
+                exportProgressFill.style.width = p + '%';
+            }
+            renderInspector();
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        async function buildHighResWarpedList(maxArtLongEdge, onProgress) {
+            state.frames.forEach(ensureFrameStats);
+            const asp = getPaintingAspect();
+            const artW = asp >= 1 ? maxArtLongEdge : Math.max(64, Math.round(maxArtLongEdge * asp));
+            const artH = asp >= 1 ? Math.max(64, Math.round(maxArtLongEdge / asp)) : maxArtLongEdge;
+
+            const list = [];
+            for (let i = 0; i < state.frames.length; i++) {
+                const f = state.frames[i];
+                const gain = getColorGainForFrame(i);
+                list.push(warpFrameToCanvas(f.srcCanvas, f.quad, artW, artH, gain));
+                if (onProgress) onProgress((i + 1) / state.frames.length);
+                await new Promise(r => setTimeout(r, 0));
+            }
+            return list;
+        }
+
+        async function exportVideoReel() {
+            if (!state.frames.length || state.isExporting) return;
+            if (typeof MediaRecorder === 'undefined') {
+                showToast('Video recording unsupported in this browser — use Export GIF or Progress Sheet.');
+                return;
+            }
+
+            setExportUI(true, 'Warping high-res stages...', 5);
+            try {
+                const { w, h } = getOutputDimensions();
+                const warpedList = await buildHighResWarpedList(Math.max(w, h), p => {
+                    setExportUI(true, 'Warping high-res stages...', 5 + p * 25);
+                });
+
+                const recCanvas = document.createElement('canvas');
+                recCanvas.width = w;
+                recCanvas.height = h;
+                const rctx = recCanvas.getContext('2d');
+
+                const mimeCandidates = [
+                    { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4' },
+                    { mime: 'video/mp4', ext: 'mp4' },
+                    { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+                    { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+                    { mime: 'video/webm', ext: 'webm' }
+                ];
+                const chosen = mimeCandidates.find(c => MediaRecorder.isTypeSupported(c.mime)) || { mime: '', ext: 'webm' };
+
+                const fps = 30;
+                const stream = recCanvas.captureStream(fps);
+                const opts = chosen.mime ? { mimeType: chosen.mime, videoBitsPerSecond: 8500000 } : { videoBitsPerSecond: 8500000 };
+                const recorder = new MediaRecorder(stream, opts);
+                const chunks = [];
+                recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+
+                const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+                const totalDur = Math.max(0.5, getTotalDuration());
+
+                renderReelFrameAtTime(rctx, w, h, 0, warpedList);
+                recorder.start();
+
+                const startWall = performance.now();
+                await new Promise(resolve => {
+                    function step() {
+                        const elapsed = (performance.now() - startWall) / 1000;
+                        const t = Math.min(totalDur, elapsed);
+                        renderReelFrameAtTime(rctx, w, h, t, warpedList);
+                        setExportUI(true, `Recording ${chosen.ext.toUpperCase()} Reel...`, 30 + (t / totalDur) * 68);
+                        if (elapsed < totalDur) {
+                            requestAnimationFrame(step);
+                        } else {
+                            setTimeout(resolve, 120);
+                        }
+                    }
+                    requestAnimationFrame(step);
+                });
+
+                recorder.stop();
+                await donePromise;
+
+                const blob = new Blob(chunks, { type: chosen.mime || 'video/webm' });
+                downloadBlob(blob, `colorwheel-painting-progress-${w}x${h}.${chosen.ext}`);
+                showToast(`Exported ${chosen.ext.toUpperCase()} Reel (${w}×${h})`);
+            } catch (err) {
+                console.error(err);
+                showToast('Video export failed — try Export GIF');
+            } finally {
+                setExportUI(false);
+            }
+        }
+
+        async function exportAnimatedGifReel() {
+            if (!state.frames.length || state.isExporting) return;
+            setExportUI(true, 'Warping stages for GIF...', 5);
+            try {
+                const gifShort = Math.min(540, state.resShortEdge);
+                const { w, h } = getOutputDimensions(gifShort);
+                const warpedList = await buildHighResWarpedList(Math.max(w, h), p => {
+                    setExportUI(true, 'Warping stages for GIF...', 5 + p * 25);
+                });
+
+                const cvs = document.createElement('canvas');
+                cvs.width = w; cvs.height = h;
+                const ctx = cvs.getContext('2d', { willReadFrequently: true });
+
+                const gifFrames = [];
+                const n = warpedList.length;
+                const trans = state.transition === 'cut' ? 0 : state.transDur;
+                const segDur = state.stepHold + trans;
+                const transSteps = trans > 0.05 ? Math.max(4, Math.min(10, Math.round(trans * 12))) : 0;
+
+                for (let i = 0; i < n; i++) {
+                    const tHold = i * segDur;
+                    renderReelFrameAtTime(ctx, w, h, tHold, warpedList);
+                    const holdSec = (i === n - 1) ? state.finalHold : state.stepHold;
+                    gifFrames.push({
+                        rgba: new Uint8ClampedArray(ctx.getImageData(0, 0, w, h).data),
+                        delayCs: Math.round(holdSec * 100)
+                    });
+
+                    if (i < n - 1 && transSteps > 0) {
+                        const dt = trans / (transSteps + 1);
+                        for (let s = 1; s <= transSteps; s++) {
+                            renderReelFrameAtTime(ctx, w, h, tHold + state.stepHold + dt * s, warpedList);
+                            gifFrames.push({
+                                rgba: new Uint8ClampedArray(ctx.getImageData(0, 0, w, h).data),
+                                delayCs: Math.max(4, Math.round(dt * 100))
+                            });
+                        }
+                    }
+                    setExportUI(true, 'Sampling GIF keyframes...', 30 + ((i + 1) / n) * 35);
+                    await new Promise(r => setTimeout(r, 0));
+                }
+
+                setExportUI(true, 'Encoding GIF89a palette & LZW...', 75);
+                await new Promise(r => setTimeout(r, 20));
+                const blob = encodeAnimatedGif(gifFrames, w, h);
+                setExportUI(true, 'Complete', 100);
+                downloadBlob(blob, `colorwheel-painting-progress-${w}x${h}.gif`);
+                showToast(`Exported looping GIF (${gifFrames.length} frames, ${(blob.size / 1024).toFixed(0)} KB)`);
+            } catch (err) {
+                console.error(err);
+                showToast('GIF export failed');
+            } finally {
+                setExportUI(false);
+            }
+        }
+
+        async function exportProgressSheetPng() {
+            if (!state.frames.length || state.isExporting) return;
+            setExportUI(true, 'Building Progress Sheet...', 15);
+            try {
+                const n = state.frames.length;
+                const cols = n <= 4 ? n : (n <= 6 ? 3 : 4);
+                const rows = Math.ceil(n / cols);
+                const warpedList = await buildHighResWarpedList(900, p => {
+                    setExportUI(true, 'Warping stages...', 15 + p * 65);
+                });
+
+                const cellW = warpedList[0].width;
+                const cellH = warpedList[0].height;
+                const gap = Math.round(Math.min(cellW, cellH) * 0.045);
+                const pad = Math.round(Math.min(cellW, cellH) * 0.07);
+                const labelH = Math.round(Math.min(cellW, cellH) * 0.085);
+
+                const totalW = pad * 2 + cols * cellW + (cols - 1) * gap;
+                const totalH = pad * 2 + rows * (cellH + labelH) + (rows - 1) * gap;
+
+                const sheet = document.createElement('canvas');
+                sheet.width = totalW;
+                sheet.height = totalH;
+                const ctx = sheet.getContext('2d');
+
+                const bg = state.backdrop === 'blur' ? '#FFFFFF' : state.backdrop;
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, totalW, totalH);
+
+                const isDark = bg.toUpperCase() === '#1D1D1F' || bg.toUpperCase() === '#000000';
+                const txtColor = isDark ? '#F4F4F5' : '#1D1D1F';
+                const fontSize = Math.max(18, Math.round(labelH * 0.45));
+                ctx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
+                ctx.textBaseline = 'middle';
+
+                warpedList.forEach((art, idx) => {
+                    const c = idx % cols;
+                    const r = Math.floor(idx / cols);
+                    const x = pad + c * (cellW + gap);
+                    const y = pad + r * (cellH + labelH + gap);
+                    ctx.drawImage(art, x, y, cellW, cellH);
+
+                    ctx.fillStyle = txtColor;
+                    const title = idx === n - 1 ? `STEP ${idx + 1} · FINAL` : `STEP ${idx + 1}`;
+                    ctx.fillText(title, x, y + cellH + labelH * 0.52);
+                });
+
+                setExportUI(true, 'Saving PNG...', 95);
+                sheet.toBlob(blob => {
+                    if (blob) {
+                        downloadBlob(blob, `colorwheel-painting-progress-sheet-${n}steps.png`);
+                        showToast(`Exported ${n}-step Progression Sheet (${totalW}×${totalH})`);
+                    }
+                    setExportUI(false);
+                }, 'image/png');
+            } catch (err) {
+                console.error(err);
+                showToast('Sheet export failed');
+                setExportUI(false);
+            }
+        }
+
+        async function exportSingleOrAllPng(exportAll) {
+            if (!state.frames.length || state.isExporting) return;
+            setExportUI(true, 'Warping lossless PNG...', 20);
+            try {
+                state.frames.forEach(ensureFrameStats);
+                const asp = getPaintingAspect();
+                const maxEdge = Math.max(1400, state.resShortEdge);
+                const artW = asp >= 1 ? maxEdge : Math.round(maxEdge * asp);
+                const artH = asp >= 1 ? Math.round(maxEdge / asp) : maxEdge;
+
+                const indices = exportAll ? state.frames.map((_, i) => i) : [state.selectedIdx];
+                for (let k = 0; k < indices.length; k++) {
+                    const idx = indices[k];
+                    const f = state.frames[idx];
+                    const gain = getColorGainForFrame(idx);
+                    const warped = warpFrameToCanvas(f.srcCanvas, f.quad, artW, artH, gain);
+                    await new Promise(resolve => {
+                        warped.toBlob(blob => {
+                            if (blob) downloadBlob(blob, `painting-step-${String(idx + 1).padStart(2, '0')}-aligned.png`);
+                            resolve();
+                        }, 'image/png');
+                    });
+                    setExportUI(true, `Exported ${k + 1} / ${indices.length}...`, 20 + ((k + 1) / indices.length) * 80);
+                    await new Promise(r => setTimeout(r, 140));
+                }
+                showToast(exportAll ? `Exported all ${indices.length} aligned PNG frames` : `Exported Step #${state.selectedIdx + 1} aligned PNG`);
+            } finally {
+                setExportUI(false);
+            }
+        }
+
+        /* =========================================================================
+           15. EVENT WIRING
+           ========================================================================= */
+        modeAlignBtn.addEventListener('click', () => {
+            state.mode = 'align';
+            renderAll();
+        });
+        modePreviewBtn.addEventListener('click', () => {
+            if (!state.frames.length) return;
+            state.mode = 'preview';
+            state.isPlaying = true;
+            renderAll();
+        });
+
+        document.getElementById('add-photos-btn').addEventListener('click', () => wipFileInput.click());
+        document.getElementById('empty-upload-btn').addEventListener('click', () => wipFileInput.click());
+        document.getElementById('load-demo-btn').addEventListener('click', generateDemoPainting);
+        document.getElementById('empty-demo-btn').addEventListener('click', generateDemoPainting);
+
+        wipFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) handleFiles(e.target.files);
+            wipFileInput.value = '';
+        });
+
+        stageArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            stageArea.classList.add('is-dragover');
+        });
+        stageArea.addEventListener('dragleave', (e) => {
+            if (!stageArea.contains(e.relatedTarget)) stageArea.classList.remove('is-dragover');
+        });
+        stageArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            stageArea.classList.remove('is-dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        document.getElementById('auto-detect-btn').addEventListener('click', () => {
+            const f = state.frames[state.selectedIdx];
+            if (!f) return;
+            const res = autoDetectCanvasQuad(f.srcCanvas);
+            f.quad = res.quad;
+            f.detected = res.detected;
+            invalidateFrameCache(state.selectedIdx, false);
+            renderAll();
+            showToast(res.detected ? `Auto-detected canvas on Step #${state.selectedIdx + 1}` : 'No clear border found — applied 6% inset');
+        });
+
+        document.getElementById('auto-detect-all-btn').addEventListener('click', () => {
+            let found = 0;
+            state.frames.forEach(f => {
+                const res = autoDetectCanvasQuad(f.srcCanvas);
+                f.quad = res.quad;
+                f.detected = res.detected;
+                if (res.detected) found++;
+            });
+            invalidateFrameCache(0, true);
+            renderAll();
+            showToast(`Auto-detected ${found} / ${state.frames.length} frames`);
+        });
+
+        document.getElementById('copy-prev-btn').addEventListener('click', () => {
+            if (state.selectedIdx <= 0) return;
+            const prev = state.frames[state.selectedIdx - 1];
+            const cur = state.frames[state.selectedIdx];
+            cur.quad = prev.quad.map(p => ({ x: p.x, y: p.y }));
+            cur.detected = true;
+            invalidateFrameCache(state.selectedIdx, false);
+            renderAll();
+            showToast(`Copied corners from Step #${state.selectedIdx}`);
+        });
+
+        document.getElementById('reset-quad-btn').addEventListener('click', () => {
+            const f = state.frames[state.selectedIdx];
+            if (!f) return;
+            f.quad = [
+                { x: 0.05, y: 0.05 }, { x: 0.95, y: 0.05 },
+                { x: 0.95, y: 0.95 }, { x: 0.05, y: 0.95 }
+            ];
+            f.detected = false;
+            invalidateFrameCache(state.selectedIdx, false);
+            renderAll();
+        });
+
+        document.getElementById('rotate-frame-btn').addEventListener('click', () => {
+            const f = state.frames[state.selectedIdx];
+            if (!f) return;
+            f.rotate = (f.rotate + 90) % 360;
+            f.srcCanvas = createSourceCanvas(f.img, f.rotate);
+            f.thumbUrl = makeThumbnailUrl(f.srcCanvas);
+            const res = autoDetectCanvasQuad(f.srcCanvas);
+            f.quad = res.quad;
+            f.detected = res.detected;
+            invalidateFrameCache(state.selectedIdx, false);
+            renderAll();
+        });
+
+        document.getElementById('move-left-btn').addEventListener('click', () => {
+            const i = state.selectedIdx;
+            if (i <= 0) return;
+            [state.frames[i - 1], state.frames[i]] = [state.frames[i], state.frames[i - 1]];
+            state.selectedIdx = i - 1;
+            invalidateFrameCache(0, true);
+            renderAll();
+        });
+
+        document.getElementById('move-right-btn').addEventListener('click', () => {
+            const i = state.selectedIdx;
+            if (i >= state.frames.length - 1) return;
+            [state.frames[i], state.frames[i + 1]] = [state.frames[i + 1], state.frames[i]];
+            state.selectedIdx = i + 1;
+            invalidateFrameCache(0, true);
+            renderAll();
+        });
+
+        document.getElementById('remove-frame-btn').addEventListener('click', () => {
+            if (!state.frames.length) return;
+            state.frames.splice(state.selectedIdx, 1);
+            state.selectedIdx = clamp(state.selectedIdx, 0, Math.max(0, state.frames.length - 1));
+            if (!state.frames.length) state.mode = 'align';
+            invalidateFrameCache(0, true);
+            renderAll();
+        });
+
+        ghostToggleBtn.addEventListener('click', () => {
+            state.showGhost = !state.showGhost;
+            renderInspector();
+            if (state.mode === 'align') renderAlignCanvas();
+        });
+
+        gridToggleBtn.addEventListener('click', () => {
+            state.showAlignGrid = !state.showAlignGrid;
+            renderInspector();
+            if (state.mode === 'align') renderAlignCanvas();
+        });
+
+        ghostOpacitySlider.addEventListener('input', () => {
+            state.ghostOpacity = parseInt(ghostOpacitySlider.value, 10) / 100;
+            ghostOpacityVal.textContent = ghostOpacitySlider.value + '%';
+            if (state.mode === 'align' && state.showGhost) renderAlignCanvas();
+        });
+
+        playToggleBtn.addEventListener('click', () => {
+            state.isPlaying = !state.isPlaying;
+            renderInspector();
+        });
+
+        document.getElementById('prev-step-btn').addEventListener('click', () => {
+            if (!state.frames.length) return;
+            state.selectedIdx = (state.selectedIdx - 1 + state.frames.length) % state.frames.length;
+            const trans = state.transition === 'cut' ? 0 : state.transDur;
+            state.playTime = state.selectedIdx * (state.stepHold + trans);
+            state.isPlaying = false;
+            renderAll();
+        });
+
+        document.getElementById('next-step-btn').addEventListener('click', () => {
+            if (!state.frames.length) return;
+            state.selectedIdx = (state.selectedIdx + 1) % state.frames.length;
+            const trans = state.transition === 'cut' ? 0 : state.transDur;
+            state.playTime = state.selectedIdx * (state.stepHold + trans);
+            state.isPlaying = false;
+            renderAll();
+        });
+
+        reelScrubSlider.addEventListener('input', () => {
+            const total = getTotalDuration();
+            state.playTime = parseFloat(reelScrubSlider.value) * total;
+            state.isPlaying = false;
+            renderInspector();
+            renderReelPreview();
+        });
+
+        document.querySelectorAll('.ratio-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.ratioKey = btn.dataset.ratio;
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.res-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.resShortEdge = Number(btn.dataset.res);
+                renderInspector();
+            });
+        });
+
+        document.querySelectorAll('.bg-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.backdrop = btn.dataset.bg;
+                renderAll();
+            });
+        });
+
+        bgHexInput.addEventListener('input', () => {
+            const p = parseHex(bgHexInput.value);
+            if (p) {
+                state.backdrop = p;
+                if (state.mode === 'preview') renderReelPreview();
+                document.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('is-active', b.dataset.bg.toLowerCase() === p.toLowerCase()));
+            }
+        });
+        bgHexInput.addEventListener('blur', renderInspector);
+
+        marginSlider.addEventListener('input', () => {
+            state.marginPct = parseInt(marginSlider.value, 10);
+            marginVal.textContent = state.marginPct + '%';
+            if (state.mode === 'preview') renderReelPreview();
+        });
+
+        document.querySelectorAll('.trans-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.transition = btn.dataset.trans;
+                renderAll();
+            });
+        });
+
+        holdSlider.addEventListener('input', () => {
+            state.stepHold = parseFloat(holdSlider.value);
+            renderInspector();
+        });
+
+        fadeSlider.addEventListener('input', () => {
+            state.transDur = parseFloat(fadeSlider.value);
+            renderInspector();
+        });
+
+        finalHoldSlider.addEventListener('input', () => {
+            state.finalHold = parseFloat(finalHoldSlider.value);
+            renderInspector();
+        });
+
+        document.querySelectorAll('.overlay-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.overlay = btn.dataset.overlay;
+                renderAll();
+            });
+        });
+
+        lightMatchToggle.addEventListener('click', () => {
+            state.lightMatch = !state.lightMatch;
+            invalidateFrameCache(0, true);
+            renderAll();
+        });
+
+        document.querySelectorAll('.anchor-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.lightAnchor = btn.dataset.anchor;
+                invalidateFrameCache(0, true);
+                renderAll();
+            });
+        });
+
+        lightStrengthSlider.addEventListener('input', () => {
+            state.lightStrength = parseInt(lightStrengthSlider.value, 10) / 100;
+            lightStrengthVal.textContent = lightStrengthSlider.value + '%';
+            invalidateFrameCache(0, true);
+            if (state.mode === 'preview') renderReelPreview();
+        });
+
+        document.getElementById('export-video-btn').addEventListener('click', exportVideoReel);
+        document.getElementById('export-gif-btn').addEventListener('click', exportAnimatedGifReel);
+        document.getElementById('export-sheet-btn').addEventListener('click', exportProgressSheetPng);
+        document.getElementById('export-frame-btn').addEventListener('click', () => exportSingleOrAllPng(false));
+        document.getElementById('export-all-png-btn').addEventListener('click', () => exportSingleOrAllPng(true));
+
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            state.frames = [];
+            state.selectedIdx = 0;
+            state.mode = 'align';
+            state.playTime = 0;
+            renderAll();
+            showToast('Cleared all WIP photos');
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+            if (!state.frames.length) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (state.mode === 'align') {
+                    state.mode = 'preview';
+                    state.isPlaying = true;
+                } else {
+                    state.isPlaying = !state.isPlaying;
+                }
+                renderAll();
+            } else if (e.code === 'ArrowLeft') {
+                e.preventDefault();
+                state.selectedIdx = Math.max(0, state.selectedIdx - 1);
+                if (state.mode === 'preview') {
+                    const trans = state.transition === 'cut' ? 0 : state.transDur;
+                    state.playTime = state.selectedIdx * (state.stepHold + trans);
+                    state.isPlaying = false;
+                }
+                renderAll();
+            } else if (e.code === 'ArrowRight') {
+                e.preventDefault();
+                state.selectedIdx = Math.min(state.frames.length - 1, state.selectedIdx + 1);
+                if (state.mode === 'preview') {
+                    const trans = state.transition === 'cut' ? 0 : state.transDur;
+                    state.playTime = state.selectedIdx * (state.stepHold + trans);
+                    state.isPlaying = false;
+                }
+                renderAll();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (!state.frames.length) return;
+            if (state.mode === 'align') renderAlignCanvas();
+            else renderReelPreview();
+        });
+
+        renderAll();
+    })();
+    </script>
+</body>
+</html>
