@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcohol Marker Color Matcher &amp; 3-Marker Blend Lab (Copic &amp; Ohuhu) – Free Artist Tool</title>
+    <meta name="description" content="Free Copic color matcher from photo, Ohuhu to Copic converter, and 3-marker feathering blend lab. Match authentic Copic Sketch/Ciao and Ohuhu Honolulu codes in perceptual CIELAB, generate seamless Light → Mid → Shadow blending triads, preview realistic translucent alcohol ink bleed on Marker Pad or Bristol paper, and filter by the marker sets you own.">
+    <link rel="canonical" href="https://colorwheel.app/tools/alcohol-marker-color-matcher/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/alcohol-marker-color-matcher/">
+    <meta property="og:title" content="Alcohol Marker Color Matcher &amp; 3-Marker Blend Lab (Copic &amp; Ohuhu)">
+    <meta property="og:description" content="Pick colors from any photo to match Copic &amp; Ohuhu Honolulu codes, convert Ohuhu ↔ Copic equivalents in CIELAB, and preview translucent 3-marker blending triads.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alcohol Marker Matcher &amp; 3-Marker Blend Lab">
+    <meta name="twitter:description" content="Match Copic &amp; Ohuhu marker codes from photos, auto-generate 3-marker blends, and preview paper bleed.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Alcohol Marker Color Matcher & 3-Marker Blend Lab (Copic & Ohuhu)",
+          "url": "https://colorwheel.app/tools/alcohol-marker-color-matcher/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free client-side Copic and Ohuhu Honolulu alcohol marker matcher, Ohuhu-to-Copic CIELAB converter, and translucent 3-marker feathering blend simulator with owned-stash filtering and paper bleed preview."
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Alcohol Marker Color Matcher", "item": "https://colorwheel.app/tools/alcohol-marker-color-matcher/" }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the Ohuhu to Copic converter find the closest match?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every Copic and Ohuhu Honolulu swatch is converted into perceptual CIE L*a*b* color space and ranked by Delta E color distance so matches align closely with how the human eye perceives hue, chroma, and lightness."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does a 3-Marker Feathering Triad work with alcohol markers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Alcohol ink is translucent and builds up multiplicatively. Lay down the Light marker first to wet the paper, feather the Mid tone into the transition zone, deepen the shadow edge with the Dark marker, then sweep back lightly with the Light marker to dissolve seams."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I save which Copic and Ohuhu markers I already own?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click the star/own toggle next to any marker to save it to My Stash in your browser's local storage, then filter matches to My Stash or retail starter sets so you only get blending recipes using markers on your desk."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: #FFFFFF; text-decoration: none; }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 7px 11px;
+            min-height: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 11px;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        .tool-button:hover:not(:disabled) { background-color: #EFEFEF; }
+        .tool-button.is-active { background-color: var(--color-text); color: #FFFFFF; }
+        .tool-button.is-active:hover:not(:disabled) { background-color: #323236; }
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 10px 14px;
+            min-height: 36px;
+        }
+        .tool-button.primary:hover:not(:disabled) { background-color: #323236; }
+        .tool-button.sm { padding: 5px 9px; min-height: 26px; font-size: 10.5px; }
+
+        .text-input, .select-input {
+            width: 100%;
+            background: var(--color-surface);
+            border: 1px solid rgba(29, 29, 31, 0.18);
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 7px 9px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .text-input:focus { border-color: var(--color-text); }
+
+        .color-swatch-input {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 34px;
+            height: 30px;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            padding: 0;
+            background: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .color-swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-swatch-input::-webkit-color-swatch { border: none; }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+        .slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            z-index: 1200;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-line);
+            z-index: 10;
+        }
+        .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+
+        .stage-body {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-surface-soft);
+        }
+
+        .canvas-stage-inner {
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #photo-canvas, #blend-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.16);
+            background: #FFFFFF;
+        }
+        #photo-canvas { cursor: crosshair; }
+
+        .quick-swatches {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--color-surface);
+            border: 1px solid var(--color-line);
+        }
+        .qsw-btn {
+            all: unset;
+            box-sizing: border-box;
+            flex: 1 1 78px;
+            min-width: 78px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .qsw-btn:hover { filter: brightness(1.06); }
+
+        /* Converter View */
+        .converter-wrap {
+            width: 100%;
+            max-width: 760px;
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 4px 2px 16px;
+        }
+        .conv-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background: var(--color-surface);
+            padding: 12px;
+            border: 1px solid var(--color-line);
+        }
+        .conv-controls .text-input { flex: 1 1 200px; }
+        .conv-source-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--color-surface);
+            padding: 12px 14px;
+            border: 2px solid var(--color-text);
+        }
+        .conv-sw-big {
+            width: 56px;
+            height: 56px;
+            border: 1px solid rgba(29,29,31,0.22);
+            flex-shrink: 0;
+        }
+        .conv-list { display: flex; flex-direction: column; gap: 6px; }
+        .conv-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--color-surface);
+            padding: 10px 12px;
+            border: 1px solid var(--color-line);
+        }
+        .conv-sw-pair { display: flex; width: 64px; height: 40px; flex-shrink: 0; border: 1px solid rgba(29,29,31,0.22); }
+        .conv-sw-pair span { flex: 1; display: block; }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 30;
+        }
+        .drop-overlay span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            color: #D4D4D8;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-line);
+            color: var(--color-muted);
+            font-size: 11px;
+        }
+        .stage-footer strong { color: var(--color-text); font-weight: 600; }
+
+        /* Right Inspector */
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 325px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+        .panel-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+        .section-head strong { color: var(--color-text); }
+
+        .btn-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+        .btn-grid .tool-button { flex: 1 0 auto; }
+
+        .slider-row { display: flex; flex-direction: column; gap: 1px; }
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .picked-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-surface);
+            padding: 8px 10px;
+            border: 1px solid var(--color-line);
+        }
+
+        .marker-list { display: flex; flex-direction: column; gap: 5px; }
+        .marker-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--color-surface);
+            padding: 6px 8px;
+            border: 1px solid var(--color-line);
+        }
+        .marker-chip {
+            min-width: 60px;
+            height: 28px;
+            padding: 0 7px;
+            box-sizing: border-box;
+            white-space: nowrap;
+            cursor: pointer;
+            border: 1px solid rgba(29,29,31,0.22);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .marker-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+        .marker-name { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .marker-meta { font-size: 10px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+        .own-btn {
+            all: unset;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 2px 6px;
+            color: #A1A1AA;
+            user-select: none;
+        }
+        .own-btn.is-owned { color: #D97706; }
+
+        .triad-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .triad-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-line);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .triad-sw {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(29,29,31,0.12);
+        }
+        .triad-cap {
+            padding: 5px 6px;
+            font-size: 9.5px;
+            text-align: center;
+            color: var(--color-muted);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .export-grid .tool-button.primary { grid-column: span 2; }
+
+        [hidden] { display: none !important; }
+
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            border-top: 1px solid #27272A;
+        }
+        .seo-container { max-width: 780px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #FFFFFF; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 34px 0 12px; color: #FFFFFF; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #D4D4D8; margin-bottom: 14px; }
+        .seo-container code { background: #27272A; padding: 2px 6px; color: #FFFFFF; font-size: 13px; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 920px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .workspace-split { flex-direction: column; overflow: visible; flex: 0 0 auto; }
+            .stage-pane { flex: 0 0 auto; }
+            .stage-body { min-height: 400px; }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <input type="file" id="img-input" accept="image/*,.heic,.heif" hidden>
+
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <section id="stage-pane" class="stage-pane" aria-label="Alcohol Marker Matcher and Blend Lab Stage">
+                <div class="stage-topbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Workspace View">
+                        <button class="tool-button view-btn is-active" data-view="photo" role="tab" aria-selected="true" type="button">1. PHOTO MATCHER</button>
+                        <button class="tool-button view-btn" data-view="blend" role="tab" aria-selected="false" type="button">2. 3-MARKER BLEND LAB</button>
+                        <button class="tool-button view-btn" data-view="convert" role="tab" aria-selected="false" type="button">3. OHUHU ↔ COPIC</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="tool-button sm brand-btn is-active" data-brand="copic" type="button">COPIC</button>
+                        <button class="tool-button sm brand-btn" data-brand="ohuhu" type="button">OHUHU</button>
+                        <button id="upload-btn" class="tool-button sm" type="button">+ PHOTO</button>
+                        <button id="demo-btn" class="tool-button sm" type="button">DEMO</button>
+                    </div>
+                </div>
+
+                <div class="stage-body">
+                    <!-- View 1: Photo Picker -->
+                    <div id="view-photo" class="canvas-stage-inner">
+                        <canvas id="photo-canvas" aria-label="Click anywhere on photo to match Copic and Ohuhu marker codes"></canvas>
+                    </div>
+                    <div id="quick-swatches" class="quick-swatches" aria-label="Auto-extracted photo swatches"></div>
+
+                    <!-- View 2: 3-Marker Blend Lab -->
+                    <div id="view-blend" class="canvas-stage-inner" hidden>
+                        <canvas id="blend-canvas" aria-label="Translucent 3-marker feathering blend and paper bleed preview"></canvas>
+                    </div>
+
+                    <!-- View 3: Ohuhu <-> Copic Converter -->
+                    <div id="view-convert" class="converter-wrap" hidden>
+                        <div class="conv-controls">
+                            <button id="conv-dir-btn" class="tool-button is-active" type="button">COPIC → OHUHU</button>
+                            <input type="text" id="conv-search" class="text-input" placeholder="Search code or name (e.g. E00, R20, B24, Y110)...">
+                        </div>
+                        <div id="conv-source-card" class="conv-source-card"></div>
+                        <div id="conv-list" class="conv-list"></div>
+                    </div>
+
+                    <div id="drop-overlay" class="drop-overlay" hidden>
+                        <span>Drop Reference Photo (JPG, PNG, WebP, HEIC)</span>
+                        <span class="sub">Matches authentic Copic &amp; Ohuhu Honolulu codes 100% locally</span>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span id="footer-hint"><strong>Click anywhere</strong> on the photo or swatches to match markers &middot; Star (★) markers to build your saved <strong>My Stash</strong></span>
+                    <span id="stage-status"><strong>COPIC</strong> &middot; E04 / E00 / E000</span>
+                </div>
+            </section>
+
+            <aside class="inspector-pane" aria-label="Marker Matches, Triad and Export">
+
+                <!-- 1. Sampled Color & Set Filter -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Target Color &amp; Owned Set</span>
+                        <strong id="stash-tag">0 OWNED</strong>
+                    </div>
+                    <div class="picked-bar">
+                        <input type="color" id="target-color-input" class="color-swatch-input" value="#E27A66" aria-label="Target color to match">
+                        <div style="flex:1 1 auto;min-width:0;">
+                            <div style="font-size:12px;font-weight:700;" id="target-hex-label">#E27A66</div>
+                            <div style="font-size:10px;color:var(--color-muted);">Tap photo or edit HEX/swatch</div>
+                        </div>
+                        <button id="open-blend-btn" class="tool-button sm is-active" type="button">BLEND LAB →</button>
+                    </div>
+                    <div class="btn-grid">
+                        <button class="tool-button sm set-btn is-active" data-set="all" type="button">ALL</button>
+                        <button class="tool-button sm set-btn" data-set="72" type="button">72 SET</button>
+                        <button class="tool-button sm set-btn" data-set="36" type="button">36 SET</button>
+                        <button class="tool-button sm set-btn" data-set="skin" type="button">SKIN TONES</button>
+                        <button class="tool-button sm set-btn" data-set="stash" type="button">MY STASH ★</button>
+                    </div>
+                </div>
+
+                <!-- 2. Top CIELAB Matches -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="matches-title">Closest Copic Matches (ΔE)</span>
+                        <strong id="db-count-tag">—</strong>
+                    </div>
+                    <div id="match-list" class="marker-list"></div>
+                </div>
+
+                <!-- 3. Auto-Generated 3-Marker Feathering Triad -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>3-Marker Feathering Triad</span>
+                        <strong>L → M → S</strong>
+                    </div>
+                    <div id="triad-row" class="triad-row"></div>
+                </div>
+
+                <!-- 4. Paper & Blend Settings -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Ink Layering &amp; Paper Bleed</span>
+                        <strong id="paper-tag">MARKER PAD</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button class="tool-button sm paper-btn is-active" data-paper="pad" type="button">MARKER PAD</button>
+                        <button class="tool-button sm paper-btn" data-paper="bristol" type="button">BRISTOL</button>
+                        <button class="tool-button sm paper-btn" data-paper="mixed" type="button">MIXED MEDIA</button>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Paper Bleed / Feathering</span><span id="bleed-val">48%</span></div>
+                        <input type="range" id="bleed-slider" class="slider" min="0" max="100" step="2" value="48">
+                    </div>
+                    <div class="btn-grid">
+                        <button id="blender-btn" class="tool-button sm is-active" type="button">0 COLORLESS BLENDER: ON</button>
+                    </div>
+                </div>
+
+                <!-- 5. Export -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Recipe Card</span>
+                        <strong>STUDIO READY</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-card-btn" class="tool-button primary" type="button">EXPORT BLEND CARD PNG</button>
+                        <button id="print-pdf-btn" class="tool-button" type="button">PRINT / SAVE PDF</button>
+                        <button id="copy-list-btn" class="tool-button" type="button">COPY MARKER LIST</button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Alcohol Marker Color Matcher &amp; 3-Marker Blend Lab (Copic &amp; Ohuhu)</h1>
+            <p>
+                Match any reference photo directly to authentic <strong>Copic</strong> and <strong>Ohuhu Honolulu</strong> alcohol marker codes in perceptual <strong>CIE L*a*b*</strong> space. Auto-generate smooth <strong>3-Marker Feathering Triads (Light → Mid → Shadow)</strong>, preview realistic translucent alcohol-ink bleed across Marker Pad, Bristol, or Mixed Media paper, convert <strong>Ohuhu ↔ Copic</strong> equivalents instantly, and save the exact markers you own in <strong>My Stash</strong>.
+            </p>
+            <h2>Why Translucent Alcohol Ink Needs a Different Color Matcher</h2>
+            <ul>
+                <li><strong>Subtractive Feathering Preview:</strong> Unlike opaque paint, alcohol ink layers multiplicatively. The <strong>3-Marker Blend Lab</strong> simulates 1-pass, 2-pass, and 3-pass ink buildup plus optional <code>0</code> Colorless Blender highlight lifts.</li>
+                <li><strong>Filter by Owned Sets &amp; My Stash:</strong> Star any marker you own to persist your personal collection locally in your browser—so you never buy duplicate markers at the art store.</li>
+                <li><strong>Ohuhu ↔ Copic Cross-Brand Lookup:</strong> Search any marker code or name to find the 5 closest CIELAB equivalents across brands with exact Delta E scores.</li>
+            </ul>
+            <h2>Explore More Free Artist Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/graphite-pencil-grade-mapper/" class="link-button">Graphite Pencil Grade Mapper (2H–8B)</a>
+                <a href="/tools/cross-stitch-pattern-maker/" class="link-button">Cross-Stitch &amp; DMC Pattern Maker</a>
+                <a href="/tools/pigment-brand-converter/" class="link-button">Paint Brand &amp; Pigment Converter</a>
+                <a href="/tools/watercolor-granulation-simulator/" class="link-button">Watercolor Granulation Simulator</a>
+                <a href="/tools/image-color-picker/" class="link-button">Image Color Picker</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        function hexToRgb(hex) {
+            const c = String(hex || '#FFFFFF').replace('#', '');
+            return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+        }
+        function rgbToHex(r, g, b) {
+            return '#' + [r,g,b].map(x => clamp(Math.round(x),0,255).toString(16).padStart(2,'0')).join('').toUpperCase();
+        }
+        function rgbToLab(r, g, b) {
+            let sr = r/255, sg = g/255, sb = b/255;
+            sr = sr > 0.04045 ? Math.pow((sr+0.055)/1.055, 2.4) : sr/12.92;
+            sg = sg > 0.04045 ? Math.pow((sg+0.055)/1.055, 2.4) : sg/12.92;
+            sb = sb > 0.04045 ? Math.pow((sb+0.055)/1.055, 2.4) : sb/12.92;
+            let x = (sr*0.4124564 + sg*0.3575761 + sb*0.1804375) / 0.95047;
+            let y = (sr*0.2126729 + sg*0.7151522 + sb*0.0721750);
+            let z = (sr*0.0193339 + sg*0.1191920 + sb*0.9503041) / 1.08883;
+            const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787*t + 16/116);
+            x = f(x); y = f(y); z = f(z);
+            return [116*y - 16, 500*(x - y), 200*(y - z)];
+        }
+        function deltaE(l1, l2) {
+            return Math.hypot(l1[0]-l2[0], l1[1]-l2[1], l1[2]-l2[2]);
+        }
+        function contrastInk(hex) {
+            const [r,g,b] = hexToRgb(hex);
+            return (0.299*r + 0.587*g + 0.114*b) > 142 ? '#1D1D1F' : '#FFFFFF';
+        }
+
+        /* =====================================================================
+           Curated Authentic Copic & Ohuhu Honolulu Databases
+           Format: [code, name, hex, setTags] ('72','36','skin')
+           ===================================================================== */
+        const COPIC_RAW = [
+            // R - Reds
+            ['R00','Pinkish White','#FDECE5','skin'],['R01','Pinkish Vanilla','#FBDAD0','skin'],['R02','Rose Salmon','#F8C1B4','skin'],
+            ['R05','Salmon Red','#F28B79','72'],['R08','Vermilion','#EE6252','72'],['R11','Pale Cherry Pink','#FDE2D6','skin'],
+            ['R14','Light Rouge','#F08275','72'],['R17','Lipstick Orange','#ED785B','72'],['R20','Blush','#FBD1CB','36,skin'],
+            ['R22','Light Prawn','#F5A5A2','72'],['R24','Prawn','#EE7478','72'],['R27','Cadmium Red','#EA4A55','36'],
+            ['R29','Lipstick Red','#E41E35','36'],['R32','Peach','#F7B5A9','72,skin'],['R35','Coral','#EE6D70','72'],
+            ['R37','Carmine','#DC5A64','72'],['R39','Garnet','#B83E56','72'],['R46','Strong Red','#DE4058','72'],
+            ['R59','Cardinal','#A63E52','72'],['R81','Rose Pink','#F2C3D0','72'],['R83','Rose Mist','#E793AB','72'],
+            ['R85','Rose Red','#CC5C7D','72'],['R89','Dark Red','#7B283A','72'],
+            // RV - Red Violets
+            ['RV00','Water Lily','#F5E3F0','72'],['RV02','Sugared Almond','#FAD6E6','72'],['RV04','Shock Pink','#F6A6C7','36'],
+            ['RV06','Cerise','#F184B2','72'],['RV10','Pale Pink','#FDEEF4','36,skin'],['RV11','Pink','#FAD1E0','72,skin'],
+            ['RV14','Begonia Pink','#F089B1','72'],['RV17','Deep Magenta','#CE5F95','72'],['RV21','Light Pink','#FDE1E9','36,skin'],
+            ['RV23','Pure Pink','#F5AEC4','72'],['RV29','Crimson','#E44174','36'],['RV32','Shadow Pink','#F7C4CA','72,skin'],
+            ['RV34','Dark Pink','#F19DA5','72'],['RV42','Salmon Pink','#F5ADAA','72'],['RV63','Begonia','#CE8D9A','72'],
+            ['RV66','Raspberry','#B86077','72'],['RV69','Peony','#85485A','72'],['RV99','Argyle Purple','#563744','72'],
+            // V - Violets
+            ['V000','Pale Heath','#EFEAF4','72'],['V01','Heath','#E8CFE4','72'],['V04','Lilac','#DFB1D4','72'],
+            ['V06','Lavender','#CE96C5','72'],['V09','Violet','#8955A0','36'],['V12','Pale Lilac','#EDE0F0','36'],
+            ['V15','Mallow','#D4B5D9','72'],['V17','Amethyst','#A188C0','36'],['V20','Wisteria','#E4E0F0','72'],
+            ['V22','Ash Lavender','#B9B0D0','72'],['V25','Pale Blackberry','#8B7DA6','72'],['V28','Eggplant','#695B7A','72'],
+            ['V91','Pale Grape','#E6CED5','72'],['V95','Light Grape','#B68195','72'],['V99','Aubergine','#4F3946','72'],
+            // BV - Blue Violets
+            ['BV00','Mauve Shadow','#E5DFF0','72'],['BV02','Prune','#C8C7E2','72'],['BV04','Blue Berry','#8F9FD0','72'],
+            ['BV08','Blue Violet','#977BB8','36'],['BV11','Soft Violet','#D9D4E8','72'],['BV13','Hydrangea Blue','#8790C4','72'],
+            ['BV17','Deep Reddish Blue','#6E7EB0','72'],['BV20','Dull Lavender','#CCD4E4','72'],['BV23','Grayish Lavender','#A6B4CC','72'],
+            ['BV25','Grayish Violet','#7A819E','72'],['BV29','Slate','#383E4F','72'],
+            // B - Blues
+            ['B00','Frost Blue','#DFF2F5','72'],['B01','Mint Blue','#CFECEF','72'],['B02','Robin Egg Blue','#B0DDE6','72'],
+            ['B05','Process Blue','#3CB0DE','36'],['B06','Peacock Blue','#0095D3','72'],['B12','Ice Blue','#CBE6F0','72'],
+            ['B14','Light Blue','#75C8E4','72'],['B18','Lapis Lazuli','#1D8AC8','72'],['B21','Baby Blue','#D7EAF6','36'],
+            ['B23','Phthalo Blue','#9AC3E4','72'],['B24','Sky','#86C2E8','36'],['B26','Cobalt Blue','#62A7DA','72'],
+            ['B29','Ultramarine','#0072B8','36'],['B32','Pale Blue','#DAEBF4','36'],['B34','Manganese Blue','#7CB3DB','72'],
+            ['B37','Antwerp Blue','#1A6EA2','72'],['B39','Prussian Blue','#2A5E9E','36'],['B41','Powder Blue','#DCEEF7','72'],
+            ['B45','Smoky Blue','#72A9D3','72'],['B52','Soft Greenish Blue','#B5CED6','72'],['B60','Pale Blue Gray','#E0E5F1','72'],
+            ['B63','Light Hydrangea','#ABBBD8','72'],['B66','Clematis','#6B8EC2','72'],['B91','Pale Grayish Blue','#D4E1E8','72'],
+            ['B93','Light Crockery Blue','#94B8CD','72'],['B95','Light Grayish Cobalt','#749BB5','72'],['B97','Night Blue','#44718E','72'],
+            ['B99','Agate','#204A65','72'],
+            // BG - Blue Greens
+            ['BG000','Pale Aqua','#EAF5F2','72'],['BG01','Aqua Blue','#CAEBF2','36'],['BG05','Holiday Blue','#77CBDC','72'],
+            ['BG09','Blue Green','#00A9B5','36'],['BG10','Cool Shadow','#DCEEEF','36'],['BG11','Moon White','#CEEAE9','72'],
+            ['BG13','Mint Green','#BCE4DF','72'],['BG15','Aqua','#9FD6CC','36'],['BG18','Teal Blue','#44B6A5','72'],
+            ['BG23','Coral Sea','#B9E1D6','72'],['BG32','Aqua Mint','#B6DFCE','72'],['BG45','Nile Blue','#A8DBD6','72'],
+            ['BG49','Duck Blue','#00A49B','36'],['BG72','Ice Ocean','#71AAB0','72'],['BG75','Abyss Green','#548B8E','72'],
+            ['BG93','Green Gray','#B6C4B8','72'],['BG96','Bush','#80A38D','72'],['BG99','Flagstone Blue','#6E8C7D','72'],
+            // G - Greens
+            ['G00','Jade Green','#E2F1EA','72'],['G02','Spectrum Green','#CDE6B9','72'],['G05','Emerald Green','#5FB86E','36'],
+            ['G07','Nile Green','#74BE66','72'],['G09','Veronese Green','#6EB848','36'],['G14','Apple Green','#95CA7B','36'],
+            ['G17','Forest Green','#0D9A5C','36'],['G20','Wax White','#EDF4DC','72'],['G21','Lime Green','#C3DEC2','36'],
+            ['G24','Willow','#BEDBB0','72'],['G28','Ocean Green','#128F5A','72'],['G29','Pine Tree Green','#2A7254','72'],
+            ['G40','Dim Green','#E5F0DC','72'],['G82','Spring Dim Green','#CBD5B2','72'],['G85','Verdigris','#9FC4AD','72'],
+            ['G94','Grayish Olive','#99A67D','72'],['G99','Olive','#5F7A3E','72'],
+            // YG - Yellow Greens
+            ['YG00','Mimosa Yellow','#E7EC9F','72'],['YG03','Yellow Green','#DBE48D','36'],['YG06','Yellowish Green','#C4DC7D','36'],
+            ['YG09','Lettuce Green','#87C44F','72'],['YG11','Mignonette','#E4EECA','36'],['YG13','Chartreuse','#D4E29A','72'],
+            ['YG17','Grass Green','#72B753','72'],['YG21','Anise','#F7F6B6','72'],['YG23','New Leaf','#E8EB8F','72'],
+            ['YG25','Celadon Green','#D0DF70','72'],['YG41','Pale Cobalt Green','#D5E8CE','72'],['YG63','Pea Green','#9FC297','72'],
+            ['YG67','Moss','#7BA66D','72'],['YG91','Putty','#D5D49E','72'],['YG95','Pale Olive','#B7BA63','72'],
+            ['YG97','Spanish Olive','#959440','72'],['YG99','Marine Green','#4F5D24','72'],
+            // Y - Yellows
+            ['Y00','Barium Yellow','#FEFCE0','72'],['Y02','Canary Yellow','#F7F19A','36'],['Y06','Yellow','#FEF04A','36'],
+            ['Y08','Acid Yellow','#FDE900','72'],['Y11','Pale Yellow','#FEFBC6','36'],['Y13','Lemon Yellow','#FCF4A1','36'],
+            ['Y15','Cadmium Yellow','#FDE65E','36'],['Y17','Golden Yellow','#FCD849','36'],['Y19','Napoli Yellow','#FDE24D','72'],
+            ['Y21','Buttercup Yellow','#FCEAC0','72,skin'],['Y23','Yellowish Beige','#F7E2AF','72,skin'],['Y26','Mustard','#EFCE59','72'],
+            ['Y28','Lionet Gold','#C8A456','72'],['Y32','Cashmere','#F6DFC0','72,skin'],['Y35','Maize','#FED86F','72'],
+            ['Y38','Honey','#FCD06C','72'],
+            // YR - Yellow Reds
+            ['YR00','Powder Pink','#FDE4CE','36,skin'],['YR01','Peach Puff','#FDD7B9','skin'],['YR02','Light Orange','#FCD4AF','skin'],
+            ['YR04','Chrome Orange','#FBC057','36'],['YR07','Cadmium Orange','#EE7231','36'],['YR09','Chinese Orange','#EB5A28','72'],
+            ['YR14','Caramel','#F8B04F','72'],['YR15','Pumpkin Yellow','#F6A95F','72'],['YR16','Apricot','#F69B3D','36'],
+            ['YR18','Sanguine','#EB6A3A','72'],['YR20','Yellowish Shade','#FCD9B2','72,skin'],['YR21','Cream','#F4D4A7','72,skin'],
+            ['YR23','Yellow Ochre','#E8C078','36'],['YR24','Pale Sepia','#ECC667','72'],['YR27','Tuscan Orange','#CC6738','72'],
+            ['YR31','Light Reddish Yellow','#FCD9AA','72,skin'],['YR61','Yellowish Skin Pink','#FCD7BF','skin'],['YR65','Atoll','#F69B5D','72'],
+            ['YR68','Orange','#EA6B2F','72'],['YR82','Mellow Peach','#FBB27C','72'],
+            // E - Earth Tones
+            ['E000','Pale Fruit Pink','#FDF2E9','skin'],['E00','Cotton Pearl','#FCEEE1','36,skin'],['E01','Pink Flamingo','#FBE6D6','skin'],
+            ['E02','Fruit Pink','#F9DFCC','skin'],['E04','Lipstick Natural','#E5BEC0','72,skin'],['E07','Light Mahogany','#CC8468','72,skin'],
+            ['E09','Burnt Sienna','#D26F4C','72'],['E11','Barley Beige','#FBE2C6','36,skin'],['E13','Light Suntan','#E8BA92','72,skin'],
+            ['E15','Dark Suntan','#F5B982','72,skin'],['E17','Reddish Brass','#B55F44','72,skin'],['E18','Copper','#8A5440','72,skin'],
+            ['E19','Redwood','#B95638','72'],['E21','Soft Sun','#F8D7B2','36,skin'],['E23','Hazelnut','#EBC29B','72,skin'],
+            ['E25','Caramel',' #D19B70','72,skin'],['E27','Milk Chocolate','#9A7455','72,skin'],['E29','Burnt Umber','#814528','36,skin'],
+            ['E31','Brick Beige','#F2DFC2','36,skin'],['E33','Sand','#F0CEA0','36,skin'],['E35','Chamois','#E5BD8E','36,skin'],
+            ['E37','Sepia','#C88C4C','36,skin'],['E39','Leather','#C27238','72'],['E40','Brick White','#F2E9DF','72'],
+            ['E41','Pearl White','#FDEFE0','72,skin'],['E42','Sand White','#EFE2CF','72'],['E43','Dull Ivory','#E5D2B5','72'],
+            ['E44','Clay','#C3AF94','72'],['E47','Dark Brown','#87705E','72'],['E49','Dark Bark','#624F41','36'],
+            ['E50','Egg Shell','#F8ECE2','72,skin'],['E51','Milky White','#FDEBD3','36,skin'],['E53','Raw Silk','#F3DFB9','72,skin'],
+            ['E55','Light Camel','#F0D2A2','72'],['E57','Light Walnut','#B08151','72'],['E59','Walnut','#9A7858','72'],
+            ['E70','Ash Rose','#EFE7E1','72'],['E71','Champagne','#E1CFC3','72'],['E74','Cocoa Brown','#A0857A','72'],
+            ['E77','Maroon','#7F6052','72'],['E79','Cashew','#4A332A','72'],
+            ['E81','Ivory','#EFE9D2','72'],['E84','Khaki','#AD9C74','72'],['E87','Fig','#6E5B45','72'],['E93','Tea Rose','#F9CEB0','skin'],
+            // Grays & Black
+            ['C0','Cool Gray 0','#E2E8ED','72'],['C1','Cool Gray 1','#DAE2E8','36'],['C2','Cool Gray 2','#C7D1D8','72'],
+            ['C3','Cool Gray 3','#B7C3CC','36'],['C4','Cool Gray 4','#A1AEB8','72'],['C5','Cool Gray 5','#8D9BA6','36'],
+            ['C6','Cool Gray 6','#788590','72'],['C7','Cool Gray 7','#626E78','36'],['C8','Cool Gray 8','#4E5861','72'],['C9','Cool Gray 9','#394148','72'],
+            ['W0','Warm Gray 0','#ECEBE4','72'],['W1','Warm Gray 1','#E2E0D6','36'],['W2','Warm Gray 2','#D4D1C6','72'],
+            ['W3','Warm Gray 3','#C4C0B5','36'],['W4','Warm Gray 4','#B0ACA2','72'],['W5','Warm Gray 5','#99958C','36'],
+            ['W6','Warm Gray 6','#848078','72'],['W7','Warm Gray 7','#6E6B64','36'],['W8','Warm Gray 8','#57544E','72'],['W9','Warm Gray 9','#403D38','72'],
+            ['N0','Neutral Gray 0','#EEEEEE','72'],['N2','Neutral Gray 2','#DCDCDC','72'],['N4','Neutral Gray 4','#B8B8B8','72'],
+            ['N6','Neutral Gray 6','#8C8C8C','72'],['N8','Neutral Gray 8','#595959','72'],['100','Black','#1E1E20','36,72']
+        ];
+
+        const OHUHU_RAW = [
+            // Reds
+            ['R030','Pale Pinkish White','#FDECE6','skin'],['R070','Agate','#E88882','72'],['R1','Coral Pink','#F49F98','36,skin'],
+            ['R2','Vermilion','#E95344','36'],['R3','Coral Red','#E46261','72'],['R4','Deep Red','#C73640','72'],
+            ['R5','Cherry Pink','#F29CA8','72'],['R7','Old Red','#B0424A','72'],['R8','Geranium','#DF4349','36'],
+            ['R10','Pastel Pink','#F9D7D7','36,skin'],['R11','Mauve Shadow','#E5C8CF','72'],['R12','Rose Buvard','#E8A7AF','72'],
+            ['R13','Lipstick Red','#DC293C','72'],['R14','Carnation Pink','#F7C2C7','72,skin'],['R17','Pomegranate','#A62B38','72'],
+            ['R18','Pastel Peach','#FBD7CA','skin'],['R19','Barely Beige','#FDE9DC','skin'],['R20','Powder Pink','#F9DDD3','skin'],
+            ['R21','Fruit Pink','#F8C8B9','skin'],['R22','Dark Blush','#E0958E','72,skin'],['R25','Pale Cherry Pink','#FDE3DC','skin'],
+            ['R27','Blush Pink','#F8BEB7','skin'],['R28','Cotton Pearl','#FCEEE4','skin'],['R29','Pear Color','#EED5B8','skin'],
+            ['R30','Dark Red','#8C2432','72'],['R160','Cadmium Red','#E2323D','36'],['R180','Bright Red','#E9474F','72'],
+            // Red-Violets
+            ['RV010','Water Lily','#F4E4EF','72'],['RV030','Light Pink','#FBD2DF','36'],['RV080','Rose Pink','#F1A0BF','72'],
+            ['RV100','Reddish Violet','#BA5386','72'],['RV130','Light Orchid','#E2B0CE','72'],['RV160','Shock Pink','#EF7FB2','36'],
+            ['RV200','Deep Rose','#C94E7C','72'],['RV240','Crimson','#DE466C','72'],['RV260','Pink Flamingo','#F399B7','72'],
+            ['RV280','Dark Pink','#DE6D91','72'],
+            // Violets
+            ['V020','Pale Lilac','#EDE2F2','72'],['V030','Light Violet','#DFCBE9','72'],['V060','Amethyst','#A68CC4','36'],
+            ['V080','Dark Violet','#7A569E','36'],['V150','Mallow','#D4B2D8','72'],['V210','Ash Lavender','#B8AFCB','72'],
+            ['V230','Deep Violet','#6B5587','72'],['V250','Wisteria','#C8C5E2','72'],['V320','Lavender Mist','#E4E0F0','72'],
+            // Blues
+            ['B030','Frost Blue','#DFF2F6','72'],['B050','Robin Egg Blue','#AFDEE8','72'],['B070','Cerulean Blue','#4CB2DA','36'],
+            ['B080','Process Blue','#2A9DD2','72'],['B110','Crystal Blue','#CEEAF2','72'],['B120','Pale Blue','#DAEBF5','36'],
+            ['B140','Sky Blue','#89C4EA','36'],['B180','Cobalt Blue','#5CA2DA','72'],['B190','Ultramarine','#146EB4','36'],
+            ['B220','Baby Blue','#D7EBF7','72'],['B250','Soft Blue','#9CC4E3','72'],['B260','Blue Gray','#A8BACB','72'],
+            ['B270','Vivid Blue','#237EC0','72'],['B290','Antwerp Blue','#1C6B9E','72'],['B340','Lavender Blue','#B6C3DE','72'],
+            ['B350','Prussian Blue','#2A5A96','36'],['B440','Night Blue','#446E8E','72'],
+            ['PB1','Sky Blue','#8AC3E6','36'],['PB2','Brilliant Blue','#1E88C8','72'],['PB6','Royal Blue','#2B5BA0','72'],
+            ['PB7','Pastel Blue','#C7DFEE','72'],['PB9','Cloud Blue','#DCEEF7','72'],['PB10','Turquoise Blue','#3AAFC5','72'],
+            // Blue-Greens
+            ['BG1','Turquoise Green','#8FD5C8','36'],['BG2','Deep Mint','#50B5A2','72'],['BG3','Mint Green','#BFE5DE','36'],
+            ['BG4','Mint Blue','#CAEBEF','72'],['BG5','Teal Blue','#32A4A6','72'],['BG6','Peacock Green','#198D87','72'],
+            ['BG7','Ice Aqua','#DFEFF0','72'],['BG9','Pigeon Blue','#7AA3AC','72'],['BG68','Duck Blue','#0E9B95','36'],
+            // Greens
+            ['G1','Emerald Green','#50B36B','36'],['G2','Vivid Green','#39A75E','72'],['G3','Apple Green','#98CE7D','36'],
+            ['G4','Mint','#C6E2B8','72'],['G5','Forest Green','#1B8E56','36'],['G6','Moss','#709E62','72'],
+            ['G7','Pine Tree','#2A6E50','72'],['G8','Olive Green','#8A9854','72'],['G9','Grayish Olive','#9BA77C','72'],
+            ['G110','Pale Green','#E1F0DC','72'],['G120','Celadon','#C2DFC6','72'],['G170','Deep Green','#1F6644','72'],
+            ['GY1','Pale Yellow Green','#E5EECA','36'],['GY2','Grass Green','#72B852','72'],['GY3','Bud Green','#CEE086','72'],
+            ['GY4','Yellow Green','#C2DC76','36'],['GY5','Anise','#F4F3AE','72'],['GY6','Chartreuse','#DCE68C','72'],
+            ['GY7','Putty Olive','#D3D29C','72'],['GY8','Dark Olive','#5E6D32','72'],['GY42','Bronze Green','#878E4E','72'],
+            // Yellows & Yellow-Reds
+            ['Y1','Pastel Lemon','#FEFBC8','36'],['Y2','Sunflower','#FDE556','36'],['Y3','Barium Yellow','#FEFBE2','72'],
+            ['Y4','Quince','#F7ED8E','36'],['Y5','Rouge Orange','#FCD45C','72'],['Y6','Primrose','#FBEFA4','72'],
+            ['Y7','Acid Yellow','#FDE818','72'],['Y8','Canary Yellow','#F5EC7D','72'],['Y9','Golden Yellow','#FCD547','36'],
+            ['Y10','Buttercup','#FCEBC2','72,skin'],['Y110','Cream','#F8E7BE','skin'],['Y120','Eggshell','#F9ECD8','skin'],
+            ['Y130','Mustard','#EECA56','72'],['Y140','Amber Gold','#D4A84E','72'],
+            ['YR1','Dark Yellow','#F4BE58','36'],['YR2','Marigold','#F6A23C','36'],['YR3','Orange','#EC6F2F','36'],
+            ['YR4','Salmon Pink','#F7B99D','skin'],['YR5','Terra Cotta','#CE6F4C','72'],['YR6','Cadmium Orange','#EE7632','72'],
+            ['YR7','Light Orange','#FCD2AB','skin'],['YR8','Peach','#FBCBA6','skin'],['YR9','Yellow Ochre','#E8BE76','36'],
+            ['YR10','Light Suntan','#EDBF94','72,skin'],['YR20','Morandi Peach','#F2D0B4','skin'],['YR33','Melon Yellow','#F9B864','72'],
+            ['YR170','Chrome Orange','#F9B244','72'],['YR180','Burnt Sienna','#C86742','72'],['YR212','Milk Peach','#FCE0C8','skin'],
+            ['YR240','Sanguine','#E56338','72'],
+            // Browns & Earth
+            ['BR1','Raw Umber','#7D472B','36,skin'],['BR2','Potato Brown','#B9885F','72,skin'],['BR3','Rose Beige','#E6BEA2','72,skin'],
+            ['BR208','Burnt Umber','#6E3F2A','72'],['E010','Pale Fruit Pink','#FDF0E4','skin'],['E030','Almond','#F5DCC2','skin'],
+            ['E060','Light Walnut','#B48456','72,skin'],['E090','Cocoa','#8C624A','72,skin'],['E110','Dark Suntan','#D9A276','72,skin'],
+            ['E160','Sepia','#C48A4F','72'],['E210','Brick Beige','#EFE0C6','36,skin'],['E240','Sand','#ECCB9E','72,skin'],
+            ['E280','Dark Bark','#5B483B','36'],['E310','Dark Brown','#7B6454','72'],['E370','Warm Tan','#E2BA8D','72,skin'],
+            // Grays & Black
+            ['CG030','Cool Gray 03','#E4E9EE','72'],['CG050','Cool Gray 05','#CED6DD','36'],['CG1','Cool Gray 1','#DAE1E7','72'],
+            ['CG2','Cool Gray 2','#C1CBD3','72'],['CG3','Cool Gray 3','#B0BCC6','36'],['CG5','Cool Gray 5','#8996A2','36'],
+            ['CG7','Cool Gray 7','#5F6B75','36'],['CG9','Cool Gray 9','#3A4249','72'],
+            ['WG01','Warm Gray 01','#E7E5DC','72'],['WG05','Warm Gray 05','#BDB9AE','36'],['WG1','Warm Gray 1','#E0DDD3','72'],
+            ['WG3','Warm Gray 3','#C0BCB0','36'],['WG5','Warm Gray 5','#969288','36'],['WG7','Warm Gray 7','#6C6962','36'],
+            ['NG03','Neutral Gray 3','#DCDCDC','72'],['NG06','Neutral Gray 6','#949494','72'],['120','Black','#1C1C1E','36,72']
+        ];
+
+        function hydrateDb(raw, brand) {
+            return raw.map(([code, name, hex, tags]) => {
+                const cleanHex = hex.trim().toUpperCase();
+                const [r,g,b] = hexToRgb(cleanHex);
+                return {
+                    id: `${brand}:${code}`,
+                    brand, code, name, hex: cleanHex, r, g, b,
+                    lab: rgbToLab(r, g, b),
+                    tags: new Set(String(tags || '').split(',').filter(Boolean))
+                };
+            });
+        }
+
+        const COPIC_DB = hydrateDb(COPIC_RAW, 'copic');
+        const OHUHU_DB = hydrateDb(OHUHU_RAW, 'ohuhu');
+
+        const STASH_KEY = 'cw-marker-stash-v1';
+        function loadStash() {
+            try { return new Set(JSON.parse(localStorage.getItem(STASH_KEY) || '[]')); }
+            catch (_) { return new Set(); }
+        }
+        function saveStash(set) {
+            try { localStorage.setItem(STASH_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+        }
+
+        const state = {
+            view: 'photo',        // 'photo' | 'blend' | 'convert'
+            brand: 'copic',       // 'copic' | 'ohuhu'
+            setFilter: 'all',     // 'all' | '72' | '36' | 'skin' | 'stash'
+            targetHex: '#E27A66',
+            paper: 'pad',         // 'pad' | 'bristol' | 'mixed'
+            bleed: 48,
+            blender: true,
+            convDir: 'c2o',       // 'c2o' | 'o2c'
+            convSourceId: 'copic:R08',
+            convQuery: '',
+            stash: loadStash(),
+            srcCanvas: null,
+            quickSwatches: [],
+            matches: [],
+            triad: []             // [light, mid, shadow]
+        };
+
+        const photoCanvas = document.getElementById('photo-canvas');
+        const pctx = photoCanvas.getContext('2d');
+        const blendCanvas = document.getElementById('blend-canvas');
+        const bctx = blendCanvas.getContext('2d');
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2000);
+        }
+
+        function getFilteredDb(brand) {
+            const db = brand === 'copic' ? COPIC_DB : OHUHU_DB;
+            if (state.setFilter === 'all') return db;
+            if (state.setFilter === 'stash') {
+                const owned = db.filter(m => state.stash.has(m.id));
+                return owned.length ? owned : db;
+            }
+            const sub = db.filter(m => m.tags.has(state.setFilter));
+            return sub.length ? sub : db;
+        }
+
+        function matchColorToDb(hex, db, count = 6) {
+            const [r,g,b] = hexToRgb(hex);
+            const tLab = rgbToLab(r, g, b);
+            return db
+                .map(m => ({ m, dE: deltaE(tLab, m.lab) }))
+                .sort((a, b) => a.dE - b.dE)
+                .slice(0, count);
+        }
+
+        function buildTriad(midMarker, db) {
+            if (!midMarker) return [];
+            const [mL, ma, mb] = midMarker.lab;
+            const mHue = Math.atan2(mb, ma);
+            const scoreForTargetL = (m, targetL) => {
+                const hue = Math.atan2(m.lab[2], m.lab[1]);
+                let dh = Math.abs(hue - mHue);
+                if (dh > Math.PI) dh = Math.PI * 2 - dh;
+                const dL = Math.abs(m.lab[0] - targetL);
+                const dC = Math.abs(Math.hypot(m.lab[1], m.lab[2]) - Math.hypot(ma, mb));
+                return dL * 1.45 + dh * 38 + dC * 0.45;
+            };
+            const pool = db.filter(m => m.id !== midMarker.id);
+            const lighter = pool.filter(m => m.lab[0] > mL + 4)
+                .sort((a, b) => scoreForTargetL(a, Math.min(96, mL + 16)) - scoreForTargetL(b, Math.min(96, mL + 16)))[0] || midMarker;
+            const darker = pool.filter(m => m.lab[0] < mL - 5 && m.id !== lighter.id)
+                .sort((a, b) => scoreForTargetL(a, Math.max(12, mL - 18)) - scoreForTargetL(b, Math.max(12, mL - 18)))[0] || midMarker;
+            return [lighter, midMarker, darker];
+        }
+
+        function recomputeMatches() {
+            const db = getFilteredDb(state.brand);
+            state.matches = matchColorToDb(state.targetHex, db, 6);
+            state.triad = state.matches[0] ? buildTriad(state.matches[0].m, db) : [];
+        }
+
+        /* =====================================================================
+           Built-In Botanical Illustration Demo + Photo Upload (incl. HEIC)
+           ===================================================================== */
+        function createDemoIllustration() {
+            const w = 720, h = 540;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d');
+            g.fillStyle = '#FBF7F2'; g.fillRect(0, 0, w, h);
+
+            // Soft sky wash
+            const sky = g.createLinearGradient(0, 0, 0, 320);
+            sky.addColorStop(0, '#85C1E9'); sky.addColorStop(1, '#E6F4F9');
+            g.fillStyle = sky; g.fillRect(0, 0, w, 320);
+
+            // Terracotta & coral petals
+            const blooms = [[230, 225, '#E27A66'], [380, 175, '#F29CA8'], [505, 255, '#FBC057']];
+            blooms.forEach(([bx, by, col]) => {
+                for (let i = 0; i < 6; i++) {
+                    g.save(); g.translate(bx, by); g.rotate((i * Math.PI * 2) / 6);
+                    g.fillStyle = col; g.beginPath(); g.ellipse(0, -48, 28, 52, 0, 0, Math.PI * 2); g.fill();
+                    g.restore();
+                }
+                g.fillStyle = '#814528'; g.beginPath(); g.arc(bx, by, 22, 0, Math.PI * 2); g.fill();
+            });
+
+            // Lush foliage
+            const leaves = [[155, 365, -0.6, '#50B36B'], [295, 385, 0.4, '#1B8E56'], [435, 365, -0.3, '#95CA7B'], [565, 385, 0.55, '#50B5A2']];
+            leaves.forEach(([lx, ly, ang, col]) => {
+                g.save(); g.translate(lx, ly); g.rotate(ang);
+                g.fillStyle = col; g.beginPath(); g.ellipse(0, 0, 44, 88, 0, 0, Math.PI * 2); g.fill();
+                g.restore();
+            });
+
+            // Ceramic vase
+            const vg = g.createLinearGradient(255, 0, 465, 0);
+            vg.addColorStop(0, '#CBE6F0'); vg.addColorStop(0.5, '#62A7DA'); vg.addColorStop(1, '#2A5E9E');
+            g.fillStyle = vg;
+            g.beginPath(); g.roundRect(265, 390, 190, 128, 24); g.fill();
+
+            state.srcCanvas = c;
+            state.quickSwatches = ['#E27A66', '#F29CA8', '#FBC057', '#50B36B', '#62A7DA', '#814528'];
+            drawPhotoCanvas();
+            recomputeMatches();
+            renderAll();
+        }
+
+        function drawPhotoCanvas() {
+            if (!state.srcCanvas) return;
+            photoCanvas.width = state.srcCanvas.width;
+            photoCanvas.height = state.srcCanvas.height;
+            pctx.drawImage(state.srcCanvas, 0, 0);
+        }
+
+        let heic2anyPromise = null;
+        function ensureHeic2Any() {
+            if (typeof window.heic2any === 'function') return Promise.resolve(window.heic2any);
+            if (heic2anyPromise) return heic2anyPromise;
+            const load = src => new Promise((res, rej) => {
+                const s = document.createElement('script'); s.src = src; s.async = true;
+                s.onload = () => typeof window.heic2any === 'function' ? res(window.heic2any) : rej(new Error('missing'));
+                s.onerror = () => rej(new Error('load'));
+                document.head.appendChild(s);
+            });
+            heic2anyPromise = load('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js')
+                .catch(() => load('https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js'))
+                .catch(e => { heic2anyPromise = null; throw e; });
+            return heic2anyPromise;
+        }
+        function loadImgUrl(url) {
+            return new Promise((res, rej) => {
+                const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('decode')); im.src = url;
+            });
+        }
+        async function loadPhotoFile(file) {
+            if (!file) return;
+            const isHeic = /\.(heic|heif)$/i.test(file.name || '') || /heic|heif/i.test(file.type || '');
+            let url = URL.createObjectURL(file);
+            let img;
+            try { img = await loadImgUrl(url); }
+            catch (_) {
+                URL.revokeObjectURL(url);
+                if (!isHeic) { showToast('Could not read image'); return; }
+                showToast('Converting HEIC locally...');
+                try {
+                    const h2a = await ensureHeic2Any();
+                    const out = await h2a({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+                    url = URL.createObjectURL(Array.isArray(out) ? out[0] : out);
+                    img = await loadImgUrl(url);
+                } catch (e) { showToast('HEIC conversion failed'); return; }
+            }
+            const maxS = 900;
+            const s = Math.min(1, maxS / Math.max(img.naturalWidth, img.naturalHeight));
+            const c = document.createElement('canvas');
+            c.width = Math.max(40, Math.round(img.naturalWidth * s));
+            c.height = Math.max(40, Math.round(img.naturalHeight * s));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+
+            state.srcCanvas = c;
+            // Sample 6 distributed representative swatches
+            const sws = [];
+            const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            [[0.2,0.28],[0.5,0.25],[0.8,0.32],[0.25,0.68],[0.52,0.58],[0.78,0.72]].forEach(([fx,fy]) => {
+                const i = (Math.floor(c.height*fy)*c.width + Math.floor(c.width*fx)) * 4;
+                sws.push(rgbToHex(d[i], d[i+1], d[i+2]));
+            });
+            state.quickSwatches = sws;
+            state.targetHex = sws[0];
+            state.view = 'photo';
+            drawPhotoCanvas();
+            recomputeMatches();
+            renderAll();
+            showToast('Loaded photo — click anywhere to sample markers');
+        }
+
+        /* =====================================================================
+           Translucent 3-Marker Feathering Blend Lab Renderer
+           ===================================================================== */
+        function renderBlendCard(cvs) {
+            const W = 1040, H = 740;
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext('2d');
+            const paperBg = state.paper === 'pad' ? '#FFFFFF' : (state.paper === 'bristol' ? '#FAF8F4' : '#F2ECE2');
+            ctx.fillStyle = paperBg; ctx.fillRect(0, 0, W, H);
+
+            // Subtle paper grain
+            const grainAlpha = state.paper === 'pad' ? 0.018 : (state.paper === 'bristol' ? 0.032 : 0.068);
+            for (let i = 0; i < 1800; i++) {
+                ctx.fillStyle = (i % 2 === 0) ? `rgba(29,29,31,${grainAlpha})` : `rgba(255,255,255,${grainAlpha})`;
+                ctx.fillRect((i * 197) % W, (i * 353) % H, 3, 2);
+            }
+
+            ctx.strokeStyle = 'rgba(29,29,31,0.16)'; ctx.lineWidth = 2;
+            ctx.strokeRect(20, 20, W - 40, H - 40);
+
+            const [lt, md, dk] = state.triad.length === 3 ? state.triad : [COPIC_DB[0], COPIC_DB[1], COPIC_DB[2]];
+            const brandLabel = state.brand === 'copic' ? 'COPIC' : 'OHUHU HONOLULU';
+
+            // Header
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = '600 24px Inter, sans-serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+            ctx.fillText(`3-MARKER BLEND LAB  ·  ${brandLabel}`, 50, 46);
+            ctx.fillStyle = '#52525B';
+            ctx.font = '400 15px Inter, sans-serif';
+            ctx.fillText(`Paper: ${state.paper.toUpperCase()}  ·  Bleed: ${state.bleed}%  ·  Colorless Blender 0: ${state.blender ? 'ON' : 'OFF'}`, 50, 80);
+
+            // 1. Main Translucent Feathering Strip
+            const bx = 50, by = 132, bw = W - 100, bh = 250;
+            ctx.save();
+            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.clip();
+            ctx.fillStyle = paperBg; ctx.fillRect(bx, by, bw, bh);
+
+            const feather = 0.06 + (state.bleed / 100) * 0.24;
+            const gBase = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+            gBase.addColorStop(0.00, state.blender ? paperBg : lt.hex);
+            gBase.addColorStop(state.blender ? 0.14 : 0.01, lt.hex);
+            gBase.addColorStop(0.50 - feather * 0.5, lt.hex);
+            gBase.addColorStop(0.50 + feather * 0.5, md.hex);
+            gBase.addColorStop(0.76 - feather * 0.4, md.hex);
+            gBase.addColorStop(0.84 + feather * 0.35, dk.hex);
+            gBase.addColorStop(1.00, dk.hex);
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.fillStyle = gBase;
+            ctx.fillRect(bx, by, bw, bh);
+
+            // Simulated alcohol nib feather streaks
+            for (let s = 0; s < 38; s++) {
+                const sy = by + (s / 38) * bh;
+                const sh = 6 + (s % 5) * 3;
+                const alpha = 0.10 + (state.bleed / 100) * 0.18;
+                ctx.fillStyle = s % 3 === 0 ? lt.hex : (s % 3 === 1 ? md.hex : dk.hex);
+                ctx.globalAlpha = alpha;
+                const ox = s % 3 === 0 ? bx : (s % 3 === 1 ? bx + bw * 0.24 : bx + bw * 0.54);
+                const ow = s % 3 === 0 ? bw * 0.48 : (s % 3 === 1 ? bw * 0.46 : bw * 0.46);
+                ctx.fillRect(ox, sy, ow, sh);
+            }
+            ctx.globalAlpha = 1;
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.restore();
+            ctx.strokeStyle = 'rgba(29,29,31,0.22)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.stroke();
+
+            // 2. Multiplicative Ink Layering Swatches (1-Pass, 2-Pass, 3-Pass)
+            const ly = by + bh + 34;
+            ctx.fillStyle = '#1D1D1F'; ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText('INK LAYERING BUILDUP (1× / 2× / 3× PASSES)', bx, ly);
+            [lt, md, dk].forEach((mk, idx) => {
+                const cw = Math.floor((bw - 36) / 3);
+                const cx = bx + idx * (cw + 18);
+                const cy = ly + 24;
+                // 3-column multiplicative passes
+                ctx.save();
+                ctx.fillStyle = paperBg; ctx.fillRect(cx, cy, cw, 118);
+                ctx.globalCompositeOperation = 'multiply';
+                for (let p = 0; p < 3; p++) {
+                    const px = cx + p * (cw / 3);
+                    for (let pass = 0; pass <= p; pass++) {
+                        ctx.globalAlpha = pass === 0 ? 0.88 : 0.48;
+                        ctx.fillStyle = mk.hex;
+                        ctx.fillRect(px, cy, cw / 3 + 1, 118);
+                    }
+                }
+                ctx.restore();
+                ctx.strokeStyle = 'rgba(29,29,31,0.22)'; ctx.strokeRect(cx, cy, cw, 118);
+
+                const roleName = idx === 0 ? 'LIGHT BASE' : (idx === 1 ? 'MID BLEND' : 'SHADOW CORE');
+                ctx.fillStyle = '#1D1D1F'; ctx.font = '700 17px Inter, sans-serif';
+                ctx.fillText(`${mk.code} · ${mk.name}`, cx, cy + 130);
+                ctx.fillStyle = '#52525B'; ctx.font = '500 13px Inter, sans-serif';
+                ctx.fillText(`${roleName}  ·  ${mk.hex}`, cx, cy + 154);
+            });
+
+            // Footer
+            ctx.fillStyle = '#52525B'; ctx.font = '400 13px Inter, sans-serif';
+            ctx.fillText('Technique: Wet with Light → Feather Mid into transition → Deepen with Shadow → Dissolve edge with Light  ·  ColorWheel.app', bx, H - 52);
+        }
+
+        /* =====================================================================
+           Converter View (Ohuhu <-> Copic)
+           ===================================================================== */
+        function renderConverter() {
+            const srcDb = state.convDir === 'c2o' ? COPIC_DB : OHUHU_DB;
+            const dstDb = state.convDir === 'c2o' ? OHUHU_DB : COPIC_DB;
+            const q = state.convQuery.trim().toLowerCase();
+
+            document.getElementById('conv-dir-btn').textContent = state.convDir === 'c2o' ? 'COPIC → OHUHU' : 'OHUHU → COPIC';
+
+            let src = srcDb.find(m => m.id === state.convSourceId) || srcDb[0];
+            if (q) {
+                const hit = srcDb.find(m => m.code.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
+                if (hit) { src = hit; state.convSourceId = hit.id; }
+            }
+
+            const srcCard = document.getElementById('conv-source-card');
+            srcCard.innerHTML = `
+                <div class="conv-sw-big" style="background:${src.hex}"></div>
+                <div style="flex:1 1 auto;">
+                    <div style="font-size:15px;font-weight:700;">${src.brand.toUpperCase()} ${src.code} — ${src.name}</div>
+                    <div style="font-size:11.5px;color:var(--color-muted);margin-top:2px;">${src.hex} · L* ${src.lab[0].toFixed(0)} · Showing top 5 ${state.convDir === 'c2o' ? 'Ohuhu Honolulu' : 'Copic'} equivalents in CIELAB</div>
+                </div>
+                <button id="conv-load-btn" class="tool-button sm is-active" type="button">BLEND LAB →</button>
+            `;
+            document.getElementById('conv-load-btn').addEventListener('click', () => {
+                state.targetHex = src.hex;
+                state.brand = src.brand;
+                state.view = 'blend';
+                recomputeMatches(); renderAll();
+            });
+
+            const listEl = document.getElementById('conv-list');
+            listEl.innerHTML = '';
+            const equivs = matchColorToDb(src.hex, dstDb, 5);
+            equivs.forEach(({ m, dE }) => {
+                const row = document.createElement('div');
+                row.className = 'conv-row';
+                const qLabel = dE < 3.5 ? 'Near Exact' : (dE < 7 ? 'Very Close' : (dE < 12 ? 'Close Alt' : 'Approx'));
+                row.innerHTML = `
+                    <div class="conv-sw-pair"><span style="background:${src.hex}"></span><span style="background:${m.hex}"></span></div>
+                    <div style="flex:1 1 auto;min-width:0;">
+                        <div style="font-size:13px;font-weight:700;">${m.brand.toUpperCase()} ${m.code} — ${m.name}</div>
+                        <div style="font-size:11px;color:var(--color-muted);">${m.hex} · ΔE ${dE.toFixed(1)} (${qLabel})</div>
+                    </div>
+                    <button class="tool-button sm" type="button">LOAD BLEND</button>
+                `;
+                row.querySelector('button').addEventListener('click', () => {
+                    state.targetHex = m.hex; state.brand = m.brand; state.view = 'blend';
+                    recomputeMatches(); renderAll();
+                });
+                listEl.appendChild(row);
+            });
+        }
+
+        function renderAll() {
+            document.querySelectorAll('.view-btn').forEach(b => {
+                const a = b.dataset.view === state.view;
+                b.classList.toggle('is-active', a); b.setAttribute('aria-selected', String(a));
+            });
+            document.querySelectorAll('.brand-btn').forEach(b => b.classList.toggle('is-active', b.dataset.brand === state.brand));
+            document.querySelectorAll('.set-btn').forEach(b => b.classList.toggle('is-active', b.dataset.set === state.setFilter));
+            document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('is-active', b.dataset.paper === state.paper));
+
+            document.getElementById('view-photo').hidden = state.view !== 'photo';
+            document.getElementById('quick-swatches').hidden = state.view !== 'photo';
+            document.getElementById('view-blend').hidden = state.view !== 'blend';
+            document.getElementById('view-convert').hidden = state.view !== 'convert';
+
+            document.getElementById('target-color-input').value = state.targetHex;
+            document.getElementById('target-hex-label').textContent = state.targetHex;
+            document.getElementById('stash-tag').textContent = `${state.stash.size} OWNED`;
+            document.getElementById('matches-title').textContent = `Closest ${state.brand === 'copic' ? 'Copic' : 'Ohuhu'} Matches (ΔE)`;
+            document.getElementById('db-count-tag').textContent = `${getFilteredDb(state.brand).length} CODES`;
+            document.getElementById('paper-tag').textContent = state.paper.toUpperCase();
+            document.getElementById('bleed-val').textContent = `${state.bleed}%`;
+            document.getElementById('blender-btn').textContent = `0 COLORLESS BLENDER: ${state.blender ? 'ON' : 'OFF'}`;
+            document.getElementById('blender-btn').classList.toggle('is-active', state.blender);
+
+            const triadTxt = state.triad.map(m => m.code).join(' / ');
+            document.getElementById('stage-status').innerHTML = `<strong>${state.brand.toUpperCase()}</strong> &middot; ${triadTxt || '—'}`;
+
+            // Quick swatches strip
+            const qsw = document.getElementById('quick-swatches');
+            qsw.innerHTML = '';
+            state.quickSwatches.forEach(hex => {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'qsw-btn';
+                b.style.background = hex; b.style.color = contrastInk(hex);
+                b.textContent = hex;
+                b.addEventListener('click', () => { state.targetHex = hex; recomputeMatches(); renderAll(); });
+                qsw.appendChild(b);
+            });
+
+            // Matches list
+            const ml = document.getElementById('match-list');
+            ml.innerHTML = '';
+            state.matches.forEach(({ m, dE }) => {
+                const owned = state.stash.has(m.id);
+                const row = document.createElement('div');
+                row.className = 'marker-row';
+                row.innerHTML = `
+                    <span class="marker-chip" style="background:${m.hex};color:${contrastInk(m.hex)}">${m.code}</span>
+                    <div class="marker-info">
+                        <span class="marker-name">${m.name}</span>
+                        <span class="marker-meta">${m.hex} · ΔE ${dE.toFixed(1)}</span>
+                    </div>
+                    <button class="own-btn ${owned ? 'is-owned' : ''}" type="button" title="Toggle owned in My Stash">${owned ? '★' : '☆'}</button>
+                `;
+                row.querySelector('.own-btn').addEventListener('click', () => {
+                    if (state.stash.has(m.id)) state.stash.delete(m.id); else state.stash.add(m.id);
+                    saveStash(state.stash);
+                    recomputeMatches();
+                    renderAll();
+                });
+                row.querySelector('.marker-chip').addEventListener('click', () => {
+                    state.triad = buildTriad(m, getFilteredDb(state.brand));
+                    state.view = 'blend';
+                    renderAll();
+                });
+                ml.appendChild(row);
+            });
+
+            // Triad cards
+            const tr = document.getElementById('triad-row');
+            tr.innerHTML = '';
+            ['LIGHT', 'MID', 'SHADOW'].forEach((lbl, idx) => {
+                const m = state.triad[idx];
+                if (!m) return;
+                const card = document.createElement('div');
+                card.className = 'triad-card';
+                card.innerHTML = `
+                    <div class="triad-sw" style="background:${m.hex};color:${contrastInk(m.hex)}">${m.code}</div>
+                    <div class="triad-cap">${lbl}</div>
+                `;
+                tr.appendChild(card);
+            });
+
+            if (state.view === 'blend') renderBlendCard(blendCanvas);
+            if (state.view === 'convert') renderConverter();
+        }
+
+        // Events
+        const imgInput = document.getElementById('img-input');
+        const stagePane = document.getElementById('stage-pane');
+        const dropOverlay = document.getElementById('drop-overlay');
+        document.getElementById('upload-btn').addEventListener('click', () => imgInput.click());
+        imgInput.addEventListener('change', e => { if (e.target.files[0]) loadPhotoFile(e.target.files[0]); imgInput.value = ''; });
+        document.getElementById('demo-btn').addEventListener('click', () => { state.view = 'photo'; createDemoIllustration(); });
+
+        stagePane.addEventListener('dragover', e => { e.preventDefault(); dropOverlay.hidden = false; });
+        stagePane.addEventListener('dragleave', e => { if (!stagePane.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stagePane.addEventListener('drop', e => {
+            e.preventDefault(); dropOverlay.hidden = true;
+            if (e.dataTransfer && e.dataTransfer.files[0]) loadPhotoFile(e.dataTransfer.files[0]);
+        });
+
+        photoCanvas.addEventListener('click', e => {
+            if (!state.srcCanvas) return;
+            const r = photoCanvas.getBoundingClientRect();
+            const px = clamp(Math.floor((e.clientX - r.left) * (photoCanvas.width / r.width)), 0, photoCanvas.width - 1);
+            const py = clamp(Math.floor((e.clientY - r.top) * (photoCanvas.height / r.height)), 0, photoCanvas.height - 1);
+            const d = pctx.getImageData(px, py, 1, 1).data;
+            state.targetHex = rgbToHex(d[0], d[1], d[2]);
+            recomputeMatches(); renderAll();
+        });
+
+        document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; renderAll(); }));
+        document.querySelectorAll('.brand-btn').forEach(b => b.addEventListener('click', () => {
+            state.brand = b.dataset.brand; recomputeMatches(); renderAll();
+        }));
+        document.querySelectorAll('.set-btn').forEach(b => b.addEventListener('click', () => {
+            state.setFilter = b.dataset.set; recomputeMatches(); renderAll();
+        }));
+        document.getElementById('target-color-input').addEventListener('input', e => {
+            state.targetHex = e.target.value.toUpperCase(); recomputeMatches(); renderAll();
+        });
+        document.getElementById('open-blend-btn').addEventListener('click', () => { state.view = 'blend'; renderAll(); });
+
+        document.querySelectorAll('.paper-btn').forEach(b => b.addEventListener('click', () => { state.paper = b.dataset.paper; renderAll(); }));
+        document.getElementById('bleed-slider').addEventListener('input', e => { state.bleed = +e.target.value; renderAll(); });
+        document.getElementById('blender-btn').addEventListener('click', () => { state.blender = !state.blender; renderAll(); });
+
+        document.getElementById('conv-dir-btn').addEventListener('click', () => {
+            state.convDir = state.convDir === 'c2o' ? 'o2c' : 'c2o';
+            state.convSourceId = state.convDir === 'c2o' ? 'copic:R08' : 'ohuhu:R2';
+            renderConverter();
+        });
+        document.getElementById('conv-search').addEventListener('input', e => {
+            state.convQuery = e.target.value;
+            renderConverter();
+        });
+
+        // Exports
+        document.getElementById('export-card-btn').addEventListener('click', () => {
+            const c = document.createElement('canvas');
+            renderBlendCard(c);
+            c.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url;
+                a.download = `marker-blend-${state.brand}-${state.triad.map(m => m.code).join('-')}.png`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1200);
+                showToast('Exported 3-Marker Blend Card PNG');
+            }, 'image/png');
+        });
+        document.getElementById('print-pdf-btn').addEventListener('click', () => {
+            const c = document.createElement('canvas');
+            renderBlendCard(c);
+            const dataUrl = c.toDataURL('image/png');
+            const win = window.open('', '_blank');
+            if (!win) { showToast('Popup blocked — use Export PNG'); return; }
+            win.document.open();
+            win.document.write(
+                '<!DOCTYPE html><html><head><title>Alcohol Marker Blend Card<\/title><style>' +
+                '@page { margin: 8mm; } body { margin: 0; display: flex; justify-content: center; background: #fff; } ' +
+                'img { max-width: 100%; max-height: 100vh; height: auto; }' +
+                '<\/style><\/head><body><img src="' + dataUrl + '" onload="window.print();"><\/body><\/html>'
+            );
+            win.document.close();
+        });
+        document.getElementById('copy-list-btn').addEventListener('click', () => {
+            const txt = [
+                `Target: ${state.targetHex} (${state.brand.toUpperCase()})`,
+                `3-Marker Blend Triad: ${state.triad.map((m,i) => `${['Light','Mid','Shadow'][i]}: ${m.code} (${m.name})`).join(' | ')}`,
+                `Top Matches: ${state.matches.map(x => `${x.m.code} (ΔE ${x.dE.toFixed(1)})`).join(', ')}`
+            ].join('\n');
+            navigator.clipboard.writeText(txt).then(() => showToast('Copied marker list to clipboard')).catch(() => showToast('Clipboard unavailable'));
+        });
+
+        createDemoIllustration();
+    })();
+    </script>
+</body>
+</html>

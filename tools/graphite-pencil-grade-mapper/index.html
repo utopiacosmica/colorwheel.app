@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Value-to-Graphite Pencil Grade Mapper (2H → 8B Shading Blueprint) – Free Artist Tool</title>
+    <meta name="description" content="Free photo to pencil shading guide and graphite value map generator. Upload any portrait or still-life photo (JPG, PNG, WebP, HEIC), choose your exact pencil set (2H, HB, 2B, 4B, 6B, 8B or charcoal), calibrate paper white vs. darkest graphite sheen, and export a zone-labeled shading blueprint and printable transfer guide.">
+    <link rel="canonical" href="https://colorwheel.app/tools/graphite-pencil-grade-mapper/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/graphite-pencil-grade-mapper/">
+    <meta property="og:title" content="Value-to-Graphite Pencil Grade Mapper (2H → 8B Shading Blueprint)">
+    <meta property="og:description" content="Turn any reference photo into a crisp zone-labeled 2H–8B graphite or charcoal shading map with calibrated paper white, graphite sheen, spotlighting, and printable transfer outlines.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Value-to-Graphite Pencil Grade Mapper">
+    <meta name="twitter:description" content="Know exactly which pencil grade (2H, HB, 2B, 4B, 6B, 8B) to use for every tone in your drawing.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Value-to-Graphite Pencil Grade Mapper",
+          "url": "https://colorwheel.app/tools/graphite-pencil-grade-mapper/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free client-side photo to pencil shading guide for graphite and charcoal artists. Maps tonal values to custom pencil kits (4H to 8B or charcoal), calibrates paper white and darkest graphite sheen, labels shading zones with pencil grades, and exports printable transfer blueprints."
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Graphite Pencil Grade Mapper", "item": "https://colorwheel.app/tools/graphite-pencil-grade-mapper/" }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which pencil grade should I use for light, mid, and dark shading?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Reserve untouched paper for bright highlights, use 4H or 2H for delicate light halftones, HB and 2B for core midtones, 4B for form shadows, and 6B or 8B (or charcoal) for deep cast shadows and core occlusion accents."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why calibrate Paper White and Darkest Graphite Sheen?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pure digital black (0%) is darker than real 8B graphite sheen on toothy paper (~12–20% reflectance). Calibrating both endpoints keeps your shading blueprint realistic for actual drawing pencils."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my reference photos uploaded to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Smoothing, tonal binning, connected-component zone labeling, and PNG/PDF exports run 100% locally in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: #FFFFFF; text-decoration: none; }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 7px 11px;
+            min-height: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 11px;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        .tool-button:hover:not(:disabled) { background-color: #EFEFEF; }
+        .tool-button.is-active { background-color: var(--color-text); color: #FFFFFF; }
+        .tool-button.is-active:hover:not(:disabled) { background-color: #323236; }
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 10px 14px;
+            min-height: 36px;
+        }
+        .tool-button.primary:hover:not(:disabled) { background-color: #323236; }
+        .tool-button.sm { padding: 5px 9px; min-height: 26px; font-size: 10.5px; }
+        .tool-button:disabled { opacity: 0.38; cursor: default; }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+        .slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            z-index: 1200;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-line);
+            z-index: 10;
+        }
+        .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-surface-soft);
+        }
+
+        #map-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.16);
+            cursor: crosshair;
+            background: #FFFFFF;
+        }
+
+        .drop-overlay {
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed #FFFFFF;
+            background: rgba(29, 29, 31, 0.86);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 30;
+        }
+        .drop-overlay span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            color: #D4D4D8;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-line);
+            color: var(--color-muted);
+            font-size: 11px;
+        }
+        .stage-footer strong { color: var(--color-text); font-weight: 600; }
+
+        .inspector-pane {
+            flex: 0 0 385px;
+            min-width: 325px;
+            max-width: 415px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+        .panel-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+        .section-head strong { color: var(--color-text); }
+
+        .btn-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+        .btn-grid .tool-button { flex: 1 0 auto; }
+
+        .slider-row { display: flex; flex-direction: column; gap: 1px; }
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .grade-key-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .grade-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-surface);
+            border: 2px solid transparent;
+            padding: 6px 8px;
+            cursor: pointer;
+            transition: border-color 0.12s;
+            user-select: none;
+        }
+        .grade-row:hover { border-color: rgba(29, 29, 31, 0.3); }
+        .grade-row.is-spot { border-color: var(--color-text); background: var(--color-text); color: #FFFFFF; }
+        .grade-swatch {
+            width: 34px;
+            height: 24px;
+            border: 1px solid rgba(29, 29, 31, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .grade-meta {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .grade-title { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+        .grade-sub { font-size: 10px; color: var(--color-muted); line-height: 1.2; }
+        .grade-row.is-spot .grade-sub { color: #D4D4D8; }
+        .grade-pct {
+            font-size: 11px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .export-grid .tool-button.primary { grid-column: span 2; }
+
+        [hidden] { display: none !important; }
+
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            border-top: 1px solid #27272A;
+        }
+        .seo-container { max-width: 780px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #FFFFFF; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 34px 0 12px; color: #FFFFFF; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #D4D4D8; margin-bottom: 14px; }
+        .seo-container code { background: #27272A; padding: 2px 6px; color: #FFFFFF; font-size: 13px; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 920px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .workspace-split { flex-direction: column; overflow: visible; flex: 0 0 auto; }
+            .stage-pane { flex: 0 0 auto; }
+            .stage-canvas-area { height: 420px; }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <input type="file" id="img-input" accept="image/*,.heic,.heif" hidden>
+
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <section id="stage-pane" class="stage-pane" aria-label="Graphite Pencil Shading Blueprint Stage">
+                <div class="stage-topbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Blueprint View Mode">
+                        <button class="tool-button view-btn is-active" data-view="map" role="tab" aria-selected="true" type="button">1. ZONE-LABELED MAP</button>
+                        <button class="tool-button view-btn" data-view="outline" role="tab" aria-selected="false" type="button">2. TRANSFER OUTLINE</button>
+                        <button class="tool-button view-btn" data-view="split" role="tab" aria-selected="false" type="button">3. SIDE-BY-SIDE</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="labels-btn" class="tool-button sm is-active" type="button">LABELS: ON</button>
+                        <button id="grid-btn" class="tool-button sm" type="button">GRID: OFF</button>
+                        <button id="clear-spot-btn" class="tool-button sm" type="button" hidden>SHOW ALL</button>
+                    </div>
+                </div>
+
+                <div class="stage-canvas-area">
+                    <canvas id="map-canvas" aria-label="Value-to-graphite pencil shading map"></canvas>
+                    <div id="drop-overlay" class="drop-overlay" hidden>
+                        <span>Drop Reference Photo (JPG, PNG, WebP, HEIC)</span>
+                        <span class="sub">Maps tones to your exact 2H–8B pencil kit 100% locally</span>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <span><strong>Click any zone</strong> or key row to spotlight one pencil grade &middot; Hold <strong>Space</strong> to peek original &middot; <strong>Drop / Paste</strong> photo</span>
+                    <span id="stage-status"><strong>Classic 6</strong> &middot; 2H → 8B</span>
+                </div>
+            </section>
+
+            <aside class="inspector-pane" aria-label="Pencil Kit and Calibration Controls">
+
+                <!-- 1. Input -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Reference Photo</span>
+                        <strong id="dim-tag">DEMO STUDY</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="upload-btn" class="tool-button primary" type="button">UPLOAD PHOTO</button>
+                        <button id="demo-btn" class="tool-button sm" type="button">DEMO</button>
+                    </div>
+                </div>
+
+                <!-- 2. Pencil / Charcoal Kit -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Pencil / Charcoal Kit</span>
+                        <strong id="kit-tag">CLASSIC 6</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button class="tool-button sm kit-btn is-active" data-kit="classic6" type="button">2H–8B (6)</button>
+                        <button class="tool-button sm kit-btn" data-kit="student4" type="button">HB–6B (4)</button>
+                        <button class="tool-button sm kit-btn" data-kit="full8" type="button">4H–8B (8)</button>
+                        <button class="tool-button sm kit-btn" data-kit="charcoal" type="button">CHARCOAL</button>
+                    </div>
+                    <div class="btn-grid" id="grade-toggles" aria-label="Toggle individual pencil grades"></div>
+                </div>
+
+                <!-- 3. Calibration & Zone Simplification -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Paper &amp; Graphite Calibration</span>
+                        <button id="reset-cal-btn" class="tool-button sm" type="button">RESET</button>
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Paper White Point</span><span id="white-val">96%</span></div>
+                        <input type="range" id="white-slider" class="slider" min="82" max="100" step="1" value="96">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Darkest Graphite Sheen</span><span id="black-val">14%</span></div>
+                        <input type="range" id="black-slider" class="slider" min="4" max="32" step="1" value="14">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Simplify Zones (Smooth)</span><span id="smooth-val">2 px</span></div>
+                        <input type="range" id="smooth-slider" class="slider" min="0" max="6" step="1" value="2">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label-line"><span>Midtone Bias</span><span id="bias-val">0</span></div>
+                        <input type="range" id="bias-slider" class="slider" min="-30" max="30" step="1" value="0">
+                    </div>
+                </div>
+
+                <!-- 4. Interactive Grade Key -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Pencil Value Key (Tap to Spotlight)</span>
+                        <strong id="active-cnt-tag">6 GRADES</strong>
+                    </div>
+                    <div id="grade-key-list" class="grade-key-list"></div>
+                </div>
+
+                <!-- 5. Exports -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Blueprint</span>
+                        <strong>PRINT-READY</strong>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-map-btn" class="tool-button primary" type="button">EXPORT SHADING MAP PNG</button>
+                        <button id="export-outline-btn" class="tool-button" type="button">TRANSFER GUIDE PNG</button>
+                        <button id="print-pdf-btn" class="tool-button" type="button">PRINT / SAVE PDF</button>
+                        <button id="copy-img-btn" class="tool-button" type="button" style="grid-column: span 2;">COPY IMAGE</button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Value-to-Graphite Pencil Grade Mapper (2H → 8B Shading Blueprint)</h1>
+            <p>
+                Stop guessing <strong>which pencil grade to use for shading</strong> portraits, plaster casts, and still-life drawings. Drop any photo (JPG, PNG, WebP, or iPhone HEIC) above to generate a calibrated, <strong>zone-labeled graphite value map</strong> matched to your exact pencil kit—<code>2H</code>, <code>HB</code>, <code>2B</code>, <code>4B</code>, <code>6B</code>, <code>8B</code>, or charcoal—complete with printable transfer outlines and single-grade spotlighting.
+            </p>
+            <h2>How to Use the Shading Blueprint at Your Easel</h2>
+            <ul>
+                <li><strong>Match Your Actual Pencil Box:</strong> Pick a preset kit or toggle individual grades ON/OFF so every mapped zone corresponds strictly to pencils on your desk.</li>
+                <li><strong>Calibrate Real Graphite Sheen:</strong> Even heavy 8B graphite reflects light on toothy paper (~12–18%). Adjust <strong>Darkest Graphite Sheen</strong> and <strong>Paper White</strong> so your value plan reflects real drawing materials rather than pure screen black.</li>
+                <li><strong>Shade One Grade at a Time:</strong> Click any pencil row in the Value Key (or any region directly on the drawing) to isolate only the areas belonging to that grade.</li>
+            </ul>
+            <h2>Explore More Free Drawing &amp; Value Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study Generator</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/photo-to-line-art/" class="link-button">Photo to Line Art Converter</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/3d-still-life-reference-generator/" class="link-button">3D Still-Life Sandbox</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+        const ALL_GRAPHITE = [
+            { code: 'Paper', name: 'Untouched Paper', val: 0.98, role: 'Specular highlight' },
+            { code: '4H',    name: '4H Hard Lead',    val: 0.88, role: 'Whisper light tone' },
+            { code: '2H',    name: '2H Light Lead',   val: 0.77, role: 'Light halftone' },
+            { code: 'HB',    name: 'HB Neutral',      val: 0.62, role: 'Mid halftone' },
+            { code: '2B',    name: '2B Soft',         val: 0.47, role: 'Midtone mass' },
+            { code: '4B',    name: '4B Dark Soft',    val: 0.33, role: 'Form shadow' },
+            { code: '6B',    name: '6B Very Soft',    val: 0.21, role: 'Deep shadow' },
+            { code: '8B',    name: '8B Deep Core',    val: 0.11, role: 'Core & occlusion' }
+        ];
+
+        const ALL_CHARCOAL = [
+            { code: 'Paper', name: 'Paper White',     val: 0.98, role: 'Bright highlight' },
+            { code: 'CH-H',  name: 'Hard Charcoal',   val: 0.74, role: 'Light wash' },
+            { code: 'CH-HB', name: 'Medium Vine',     val: 0.52, role: 'Midtone sweep' },
+            { code: 'CH-2B', name: 'Soft Willow',     val: 0.32, role: 'Broad shadow' },
+            { code: 'CH-4B', name: 'Compressed 4B',   val: 0.18, role: 'Rich dark' },
+            { code: 'CH-6B', name: 'Extra Dark 6B',   val: 0.06, role: 'Velvet black' }
+        ];
+
+        const KITS = {
+            classic6: { name: 'CLASSIC 6',  pool: ALL_GRAPHITE, active: ['2H','HB','2B','4B','6B','8B'] },
+            student4: { name: 'STUDENT 4',  pool: ALL_GRAPHITE, active: ['HB','2B','4B','6B'] },
+            full8:    { name: 'FULL 8',     pool: ALL_GRAPHITE, active: ['Paper','4H','2H','HB','2B','4B','6B','8B'] },
+            charcoal: { name: 'CHARCOAL',   pool: ALL_CHARCOAL, active: ['Paper','CH-H','CH-HB','CH-2B','CH-4B','CH-6B'] }
+        };
+
+        const state = {
+            viewMode: 'map',       // 'map' | 'outline' | 'split'
+            kitKey: 'classic6',
+            activeCodes: new Set(KITS.classic6.active),
+            paperWhite: 96,
+            graphiteDark: 14,
+            smoothPx: 2,
+            bias: 0,
+            showLabels: true,
+            gridMode: 'off',       // 'off' | '3' | '4'
+            spotIdx: -1,
+            peekOrig: false,
+            srcCanvas: null,
+            srcName: 'demo-study',
+            workW: 0,
+            workH: 0,
+            origLuma: null,
+            zoneMap: null,
+            activeGrades: [],
+            gradeCounts: [],
+            labelSpots: []
+        };
+
+        const mapCanvas = document.getElementById('map-canvas');
+        const mctx = mapCanvas.getContext('2d');
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2000);
+        }
+
+        /* =====================================================================
+           HEIC Decoding (Native-first + lazy heic2any fallback)
+           ===================================================================== */
+        let heic2anyPromise = null;
+        function ensureHeic2Any() {
+            if (typeof window.heic2any === 'function') return Promise.resolve(window.heic2any);
+            if (heic2anyPromise) return heic2anyPromise;
+            const load = src => new Promise((res, rej) => {
+                const s = document.createElement('script');
+                s.src = src; s.async = true;
+                s.onload = () => typeof window.heic2any === 'function' ? res(window.heic2any) : rej(new Error('heic2any missing'));
+                s.onerror = () => rej(new Error('load failed'));
+                document.head.appendChild(s);
+            });
+            heic2anyPromise = load('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js')
+                .catch(() => load('https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js'))
+                .catch(e => { heic2anyPromise = null; throw e; });
+            return heic2anyPromise;
+        }
+        function loadImgUrl(url) {
+            return new Promise((res, rej) => {
+                const im = new Image();
+                im.onload = () => res(im);
+                im.onerror = () => rej(new Error('decode'));
+                im.src = url;
+            });
+        }
+        async function loadFile(file) {
+            if (!file) return;
+            const isHeic = /\.(heic|heif)$/i.test(file.name || '') || /heic|heif/i.test(file.type || '');
+            const isImg = isHeic || (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name || '');
+            if (!isImg) { showToast('Please select JPG, PNG, WebP, or HEIC'); return; }
+
+            let url = URL.createObjectURL(file);
+            let img = null;
+            try {
+                img = await loadImgUrl(url);
+            } catch (_) {
+                URL.revokeObjectURL(url);
+                if (!isHeic) { showToast('Could not decode image'); return; }
+                showToast('Converting HEIC locally...');
+                try {
+                    const h2a = await ensureHeic2Any();
+                    const out = await h2a({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+                    url = URL.createObjectURL(Array.isArray(out) ? out[0] : out);
+                    img = await loadImgUrl(url);
+                } catch (e) {
+                    showToast('HEIC decode failed in this browser');
+                    return;
+                }
+            }
+            const maxSide = 760;
+            const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+            const c = document.createElement('canvas');
+            c.width = Math.max(24, Math.round(img.naturalWidth * s));
+            c.height = Math.max(24, Math.round(img.naturalHeight * s));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+
+            state.srcCanvas = c;
+            state.srcName = (file.name || 'study').replace(/\.[^.]+$/, '');
+            state.spotIdx = -1;
+            document.getElementById('dim-tag').textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+            recomputeZones();
+            renderAll();
+            showToast(`Mapped ${img.naturalWidth}×${img.naturalHeight} to ${state.activeGrades.length} grades`);
+        }
+
+        /* =====================================================================
+           Built-In Classical Chiaroscuro Sphere & Bust Study Demo
+           ===================================================================== */
+        function createDemoStudy() {
+            const w = 640, h = 760;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d');
+
+            // Studio backdrop gradient
+            const bg = g.createLinearGradient(0, 0, w, h * 0.72);
+            bg.addColorStop(0, '#5A5C60');
+            bg.addColorStop(0.55, '#9B9DA0');
+            bg.addColorStop(1, '#323438');
+            g.fillStyle = bg; g.fillRect(0, 0, w, h);
+
+            // Plinth / table
+            const tb = g.createLinearGradient(0, 505, 0, h);
+            tb.addColorStop(0, '#D4D2CE'); tb.addColorStop(1, '#84827E');
+            g.fillStyle = tb; g.fillRect(0, 505, w, h - 505);
+
+            // Cast shadows
+            g.fillStyle = 'rgba(20,20,22,0.72)';
+            g.beginPath(); g.ellipse(418, 560, 148, 34, -0.05, 0, Math.PI * 2); g.fill();
+            g.fillStyle = 'rgba(20,20,22,0.52)';
+            g.beginPath(); g.ellipse(258, 608, 92, 22, 0, 0, Math.PI * 2); g.fill();
+
+            // Back cube / pedestal block
+            g.fillStyle = '#E6E4DF';
+            g.beginPath(); g.moveTo(260, 165); g.lineTo(445, 220); g.lineTo(445, 515); g.lineTo(260, 485); g.closePath(); g.fill();
+            g.fillStyle = '#4B4D52';
+            g.beginPath(); g.moveTo(445, 220); g.lineTo(548, 178); g.lineTo(548, 468); g.lineTo(445, 515); g.closePath(); g.fill();
+            g.fillStyle = '#F6F5F2';
+            g.beginPath(); g.moveTo(260, 165); g.lineTo(368, 128); g.lineTo(548, 178); g.lineTo(445, 220); g.closePath(); g.fill();
+
+            // Classical plaster sphere (full value range from Paper to 8B core!)
+            const sg = g.createRadialGradient(182, 425, 14, 240, 485, 142);
+            sg.addColorStop(0.00, '#FFFFFF');
+            sg.addColorStop(0.24, '#DFDFDD');
+            sg.addColorStop(0.54, '#929294');
+            sg.addColorStop(0.76, '#3B3B3F');
+            sg.addColorStop(0.89, '#1A1A1D');
+            sg.addColorStop(1.00, '#626266'); // reflected light!
+            g.fillStyle = sg;
+            g.beginPath(); g.arc(240, 485, 118, 0, Math.PI * 2); g.fill();
+
+            // Second smaller egg form on pedestal
+            const eg = g.createRadialGradient(392, 118, 8, 412, 148, 66);
+            eg.addColorStop(0, '#FFFFFF'); eg.addColorStop(0.45, '#ACACAE'); eg.addColorStop(0.82, '#2B2B2E'); eg.addColorStop(1, '#58585C');
+            g.fillStyle = eg;
+            g.beginPath(); g.ellipse(412, 148, 44, 58, -0.18, 0, Math.PI * 2); g.fill();
+
+            // Crisp cylinder in foreground right
+            const cg = g.createLinearGradient(422, 0, 540, 0);
+            cg.addColorStop(0.00, '#F5F4F0');
+            cg.addColorStop(0.32, '#CCCCCC');
+            cg.addColorStop(0.65, '#46464A');
+            cg.addColorStop(0.84, '#222226');
+            cg.addColorStop(1.00, '#646468');
+            g.fillStyle = cg;
+            g.fillRect(422, 412, 116, 178);
+            g.beginPath(); g.ellipse(480, 590, 58, 18, 0, 0, Math.PI * 2); g.fill();
+            g.fillStyle = '#F7F6F2';
+            g.beginPath(); g.ellipse(480, 412, 58, 18, 0, 0, Math.PI * 2); g.fill();
+
+            state.srcCanvas = c;
+            state.srcName = 'plaster-cast-study';
+            document.getElementById('dim-tag').textContent = 'DEMO STUDY';
+            recomputeZones();
+            renderAll();
+        }
+
+        /* =====================================================================
+           Value Binning, Box Blur Smoothing & Connected-Component Label Placement
+           ===================================================================== */
+        function getSortedActiveGrades() {
+            const pool = KITS[state.kitKey].pool;
+            const list = pool.filter(g => state.activeCodes.has(g.code));
+            if (!list.length) return [pool[0]];
+            // Lightest -> Darkest
+            return list.slice().sort((a, b) => b.val - a.val);
+        }
+
+        function boxBlur1D(src, dst, w, h, r, horiz) {
+            const kSize = r * 2 + 1;
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    let sum = 0;
+                    for (let k = -r; k <= r; k++) {
+                        const sx = horiz ? clamp(x + k, 0, w - 1) : x;
+                        const sy = horiz ? y : clamp(y + k, 0, h - 1);
+                        sum += src[sy * w + sx];
+                    }
+                    dst[y * w + x] = sum / kSize;
+                }
+            }
+        }
+
+        function recomputeZones() {
+            if (!state.srcCanvas) return;
+            const w = state.srcCanvas.width;
+            const h = state.srcCanvas.height;
+            state.workW = w; state.workH = h;
+            const n = w * h;
+
+            const px = state.srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+            const luma = new Float32Array(n);
+            for (let i = 0, p = 0; i < n; i++, p += 4) {
+                luma[i] = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+            }
+            state.origLuma = luma;
+
+            let smooth = luma;
+            const r = state.smoothPx;
+            if (r > 0) {
+                const tmp = new Float32Array(n);
+                const out = new Float32Array(n);
+                boxBlur1D(luma, tmp, w, h, r, true);
+                boxBlur1D(tmp, out, w, h, r, false);
+                smooth = out;
+            }
+
+            const grades = getSortedActiveGrades();
+            state.activeGrades = grades;
+            const k = grades.length;
+            const counts = new Uint32Array(k);
+            const zMap = new Uint8Array(n);
+
+            const pw = state.paperWhite * 2.55;
+            const gd = state.graphiteDark * 2.55;
+            const range = Math.max(20, pw - gd);
+            const bias = state.bias / 100;
+
+            for (let i = 0; i < n; i++) {
+                // Normalize to calibrated 0 (darkest graphite) .. 1 (paper white)
+                let t = clamp((smooth[i] - gd) / range, 0, 1);
+                if (Math.abs(bias) > 0.001) {
+                    t = Math.pow(t, Math.pow(2, -bias * 2.2));
+                }
+                // Bin index: 0 = lightest grade, k-1 = darkest grade
+                const idx = clamp(Math.floor((1 - t) * k), 0, k - 1);
+                zMap[i] = idx;
+                counts[idx]++;
+            }
+            state.zoneMap = zMap;
+            state.gradeCounts = Array.from(counts);
+            if (state.spotIdx >= k) state.spotIdx = -1;
+
+            // Find clean label anchor points via downsampled connected-component flood fill
+            const step = 4;
+            const sw = Math.floor(w / step), sh = Math.floor(h / step);
+            const visited = new Uint8Array(sw * sh);
+            const queue = new Int32Array(sw * sh);
+            const spots = [];
+
+            for (let sy = 1; sy < sh - 1; sy++) {
+                for (let sx = 1; sx < sw - 1; sx++) {
+                    const si = sy * sw + sx;
+                    if (visited[si]) continue;
+                    const gIdx = zMap[(sy * step) * w + (sx * step)];
+                    let head = 0, tail = 0;
+                    queue[tail++] = si;
+                    visited[si] = 1;
+                    let sumX = 0, sumY = 0, minX = sx, maxX = sx, minY = sy, maxY = sy;
+
+                    while (head < tail) {
+                        const cur = queue[head++];
+                        const cx = cur % sw, cy = (cur / sw) | 0;
+                        sumX += cx; sumY += cy;
+                        if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+                        if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+                        const nbrs = [[cx-1,cy],[cx+1,cy],[cx,cy-1],[cx,cy+1]];
+                        for (let d = 0; d < 4; d++) {
+                            const nx = nbrs[d][0], ny = nbrs[d][1];
+                            if (nx < 0 || nx >= sw || ny < 0 || ny >= sh) continue;
+                            const ni = ny * sw + nx;
+                            if (visited[ni]) continue;
+                            if (zMap[(ny * step) * w + (nx * step)] === gIdx) {
+                                visited[ni] = 1;
+                                queue[tail++] = ni;
+                            }
+                        }
+                    }
+
+                    if (tail >= 38 && (maxX - minX) >= 6 && (maxY - minY) >= 5) {
+                        const avgX = Math.round(sumX / tail);
+                        const avgY = Math.round(sumY / tail);
+                        // Ensure centroid lies inside the same zone; otherwise snap to bbox mid or skip
+                        let lx = avgX * step, ly = avgY * step;
+                        if (zMap[ly * w + lx] !== gIdx) {
+                            lx = ((minX + maxX) >> 1) * step;
+                            ly = ((minY + maxY) >> 1) * step;
+                        }
+                        if (zMap[ly * w + lx] === gIdx) {
+                            spots.push({ x: lx, y: ly, gradeIdx: gIdx, area: tail });
+                        }
+                    }
+                }
+            }
+            spots.sort((a, b) => b.area - a.area);
+            // Keep well-spaced top callouts so labels never collide
+            const kept = [];
+            const minDist = Math.max(38, Math.min(w, h) * 0.08);
+            for (const sp of spots) {
+                if (kept.length >= 26) break;
+                if (kept.some(k0 => Math.hypot(k0.x - sp.x, k0.y - sp.y) < minDist)) continue;
+                kept.push(sp);
+            }
+            state.labelSpots = kept;
+        }
+
+        function getCalibratedToneByte(idx, k) {
+            const hi = state.paperWhite * 2.55;
+            const lo = state.graphiteDark * 2.55;
+            if (k <= 1) return Math.round(hi);
+            const t = idx / (k - 1); // 0 = lightest, 1 = darkest
+            return Math.round(hi - t * (hi - lo));
+        }
+
+        /* =====================================================================
+           Canvas Rendering (Map, Transfer Outline, Side-by-Side)
+           ===================================================================== */
+        function renderMapToCanvas(targetCanvas, mode, includeFooter) {
+            const w = state.workW, h = state.workH;
+            if (!w || !h || !state.zoneMap) return;
+            const k = state.activeGrades.length;
+            const zMap = state.zoneMap;
+
+            const isSplit = mode === 'split';
+            const outW = isSplit ? w * 2 + 12 : w;
+            const footerH = includeFooter ? 92 : 0;
+            targetCanvas.width = outW;
+            targetCanvas.height = h + footerH;
+            const ctx = targetCanvas.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, outW, h + footerH);
+
+            if (state.peekOrig && !includeFooter) {
+                const imgD = ctx.createImageData(w, h);
+                for (let i = 0, p = 0; i < w * h; i++, p += 4) {
+                    const v = Math.round(state.origLuma[i]);
+                    imgD.data[p] = imgD.data[p + 1] = imgD.data[p + 2] = v;
+                    imgD.data[p + 3] = 255;
+                }
+                ctx.putImageData(imgD, 0, 0);
+                return;
+            }
+
+            // Left panel when split = original grayscale value
+            const mapX = isSplit ? w + 12 : 0;
+            if (isSplit) {
+                const origD = ctx.createImageData(w, h);
+                for (let i = 0, p = 0; i < w * h; i++, p += 4) {
+                    const v = Math.round(state.origLuma[i]);
+                    origD.data[p] = origD.data[p + 1] = origD.data[p + 2] = v;
+                    origD.data[p + 3] = 255;
+                }
+                ctx.putImageData(origD, 0, 0);
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillRect(w, 0, 12, h);
+            }
+
+            const imgD = ctx.createImageData(w, h);
+            const isOutline = mode === 'outline';
+            const spot = state.spotIdx;
+
+            for (let y = 0; y < h; y++) {
+                const row = y * w;
+                for (let x = 0; x < w; x++) {
+                    const i = row + x;
+                    const gIdx = zMap[i];
+                    const isEdge =
+                        (x < w - 1 && zMap[i + 1] !== gIdx) ||
+                        (y < h - 1 && zMap[i + w] !== gIdx);
+
+                    let v;
+                    if (isOutline) {
+                        if (isEdge) {
+                            v = (spot === -1 || gIdx === spot || (x < w - 1 && zMap[i + 1] === spot) || (y < h - 1 && zMap[i + w] === spot)) ? 28 : 205;
+                        } else if (spot !== -1 && gIdx === spot) {
+                            v = 224;
+                        } else {
+                            v = 255;
+                        }
+                    } else {
+                        const baseV = getCalibratedToneByte(gIdx, k);
+                        if (spot !== -1 && gIdx !== spot) {
+                            v = Math.round(baseV * 0.14 + 245 * 0.86);
+                        } else if (isEdge) {
+                            v = baseV > 120 ? Math.max(20, baseV - 36) : Math.min(240, baseV + 34);
+                        } else {
+                            v = baseV;
+                        }
+                    }
+                    const p = i * 4;
+                    imgD.data[p] = imgD.data[p + 1] = imgD.data[p + 2] = v;
+                    imgD.data[p + 3] = 255;
+                }
+            }
+            ctx.putImageData(imgD, mapX, 0);
+
+            // Optional drawing grid
+            if (state.gridMode !== 'off') {
+                const div = parseInt(state.gridMode, 10);
+                ctx.strokeStyle = isOutline ? 'rgba(200,46,107,0.45)' : 'rgba(200,46,107,0.55)';
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                for (let i = 1; i < div; i++) {
+                    const gx = mapX + (w * i) / div;
+                    const gy = (h * i) / div;
+                    ctx.moveTo(gx, 0); ctx.lineTo(gx, h);
+                    ctx.moveTo(mapX, gy); ctx.lineTo(mapX + w, gy);
+                }
+                ctx.stroke();
+            }
+
+            // Crisp zone-centered pencil grade labels
+            if (state.showLabels) {
+                const fs = Math.max(11, Math.min(14, Math.round(Math.min(w, h) * 0.021)));
+                ctx.font = `700 ${fs}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (const sp of state.labelSpots) {
+                    if (spot !== -1 && sp.gradeIdx !== spot) continue;
+                    const grade = state.activeGrades[sp.gradeIdx];
+                    if (!grade) continue;
+                    const txt = grade.code;
+                    const tw = ctx.measureText(txt).width + 10;
+                    const th = fs + 7;
+                    const px = mapX + sp.x, py = sp.y;
+                    ctx.fillStyle = isOutline ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.88)';
+                    ctx.fillRect(px - tw / 2, py - th / 2, tw, th);
+                    ctx.strokeStyle = '#1D1D1F';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(px - tw / 2, py - th / 2, tw, th);
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillText(txt, px, py + 0.5);
+                }
+            }
+
+            if (includeFooter) {
+                const fy = h;
+                ctx.fillStyle = '#FAF8F4';
+                ctx.fillRect(0, fy, outW, footerH);
+                ctx.strokeStyle = 'rgba(29,29,31,0.18)';
+                ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(outW, fy); ctx.stroke();
+
+                const pad = 16;
+                const swW = Math.floor((outW - pad * 2 - (k - 1) * 8) / k);
+                state.activeGrades.forEach((gr, i) => {
+                    const v = getCalibratedToneByte(i, k);
+                    const x = pad + i * (swW + 8);
+                    ctx.fillStyle = `rgb(${v},${v},${v})`;
+                    ctx.fillRect(x, fy + 16, swW, 38);
+                    ctx.strokeStyle = '#1D1D1F';
+                    ctx.strokeRect(x, fy + 16, swW, 38);
+                    ctx.fillStyle = v > 130 ? '#1D1D1F' : '#FFFFFF';
+                    ctx.font = '700 13px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(gr.code, x + swW / 2, fy + 35);
+                });
+                ctx.fillStyle = '#52525B';
+                ctx.font = '500 12px Inter, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Paper ${state.paperWhite}% → Darkest Sheen ${state.graphiteDark}%  ·  ColorWheel.app/tools/graphite-pencil-grade-mapper`, pad, fy + 74);
+            }
+        }
+
+        function renderAll() {
+            document.querySelectorAll('.view-btn').forEach(b => {
+                const a = b.dataset.view === state.viewMode;
+                b.classList.toggle('is-active', a);
+                b.setAttribute('aria-selected', String(a));
+            });
+            document.querySelectorAll('.kit-btn').forEach(b => b.classList.toggle('is-active', b.dataset.kit === state.kitKey));
+            document.getElementById('kit-tag').textContent = KITS[state.kitKey].name;
+            document.getElementById('labels-btn').classList.toggle('is-active', state.showLabels);
+            document.getElementById('labels-btn').textContent = state.showLabels ? 'LABELS: ON' : 'LABELS: OFF';
+            document.getElementById('grid-btn').textContent = state.gridMode === 'off' ? 'GRID: OFF' : `GRID: ${state.gridMode}×${state.gridMode}`;
+            document.getElementById('clear-spot-btn').hidden = state.spotIdx === -1;
+
+            document.getElementById('white-val').textContent = `${state.paperWhite}%`;
+            document.getElementById('black-val').textContent = `${state.graphiteDark}%`;
+            document.getElementById('smooth-val').textContent = `${state.smoothPx} px`;
+            document.getElementById('bias-val').textContent = state.bias > 0 ? `+${state.bias}` : `${state.bias}`;
+            document.getElementById('active-cnt-tag').textContent = `${state.activeGrades.length} GRADES`;
+            document.getElementById('stage-status').innerHTML = `<strong>${KITS[state.kitKey].name}</strong> &middot; ${state.activeGrades.length} Active Grades`;
+
+            // Individual grade toggles
+            const togWrap = document.getElementById('grade-toggles');
+            togWrap.innerHTML = '';
+            KITS[state.kitKey].pool.forEach(gr => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tool-button sm' + (state.activeCodes.has(gr.code) ? ' is-active' : '');
+                b.textContent = gr.code;
+                b.addEventListener('click', () => {
+                    if (state.activeCodes.has(gr.code)) {
+                        if (state.activeCodes.size <= 2) { showToast('Keep at least 2 grades active'); return; }
+                        state.activeCodes.delete(gr.code);
+                    } else {
+                        state.activeCodes.add(gr.code);
+                    }
+                    state.spotIdx = -1;
+                    recomputeZones();
+                    renderAll();
+                });
+                togWrap.appendChild(b);
+            });
+
+            // Key list
+            const keyEl = document.getElementById('grade-key-list');
+            keyEl.innerHTML = '';
+            const total = Math.max(1, state.workW * state.workH);
+            const k = state.activeGrades.length;
+            state.activeGrades.forEach((gr, i) => {
+                const v = getCalibratedToneByte(i, k);
+                const pct = ((state.gradeCounts[i] || 0) / total * 100).toFixed(1);
+                const row = document.createElement('div');
+                row.className = 'grade-row' + (state.spotIdx === i ? ' is-spot' : '');
+                row.innerHTML = `
+                    <span class="grade-swatch" style="background:rgb(${v},${v},${v});color:${v > 130 ? '#1D1D1F' : '#FFFFFF'}">${gr.code}</span>
+                    <div class="grade-meta">
+                        <span class="grade-title">${gr.name}</span>
+                        <span class="grade-sub">${gr.role}</span>
+                    </div>
+                    <span class="grade-pct">${pct}%</span>
+                `;
+                row.addEventListener('click', () => {
+                    state.spotIdx = state.spotIdx === i ? -1 : i;
+                    renderAll();
+                });
+                keyEl.appendChild(row);
+            });
+
+            renderMapToCanvas(mapCanvas, state.viewMode, false);
+        }
+
+        // Events
+        const imgInput = document.getElementById('img-input');
+        const stagePane = document.getElementById('stage-pane');
+        const dropOverlay = document.getElementById('drop-overlay');
+        document.getElementById('upload-btn').addEventListener('click', () => imgInput.click());
+        imgInput.addEventListener('change', e => { if (e.target.files[0]) loadFile(e.target.files[0]); imgInput.value = ''; });
+        document.getElementById('demo-btn').addEventListener('click', () => { createDemoStudy(); showToast('Loaded plaster cast study demo'); });
+
+        stagePane.addEventListener('dragover', e => { e.preventDefault(); dropOverlay.hidden = false; });
+        stagePane.addEventListener('dragleave', e => { if (!stagePane.contains(e.relatedTarget)) dropOverlay.hidden = true; });
+        stagePane.addEventListener('drop', e => {
+            e.preventDefault(); dropOverlay.hidden = true;
+            if (e.dataTransfer && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+        });
+        window.addEventListener('paste', e => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const it of items) {
+                if (it.type.startsWith('image/')) { e.preventDefault(); loadFile(it.getAsFile()); return; }
+            }
+        });
+
+        document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => { state.viewMode = b.dataset.view; renderAll(); }));
+        document.querySelectorAll('.kit-btn').forEach(b => b.addEventListener('click', () => {
+            state.kitKey = b.dataset.kit;
+            state.activeCodes = new Set(KITS[state.kitKey].active);
+            state.spotIdx = -1;
+            recomputeZones();
+            renderAll();
+        }));
+
+        document.getElementById('labels-btn').addEventListener('click', () => { state.showLabels = !state.showLabels; renderAll(); });
+        const GRID_SEQ = ['off', '3', '4'];
+        document.getElementById('grid-btn').addEventListener('click', () => {
+            state.gridMode = GRID_SEQ[(GRID_SEQ.indexOf(state.gridMode) + 1) % GRID_SEQ.length];
+            renderAll();
+        });
+        document.getElementById('clear-spot-btn').addEventListener('click', () => { state.spotIdx = -1; renderAll(); });
+
+        document.getElementById('white-slider').addEventListener('input', e => { state.paperWhite = +e.target.value; recomputeZones(); renderAll(); });
+        document.getElementById('black-slider').addEventListener('input', e => { state.graphiteDark = +e.target.value; recomputeZones(); renderAll(); });
+        document.getElementById('smooth-slider').addEventListener('input', e => { state.smoothPx = +e.target.value; recomputeZones(); renderAll(); });
+        document.getElementById('bias-slider').addEventListener('input', e => { state.bias = +e.target.value; recomputeZones(); renderAll(); });
+        document.getElementById('reset-cal-btn').addEventListener('click', () => {
+            state.paperWhite = 96; state.graphiteDark = 14; state.smoothPx = 2; state.bias = 0;
+            document.getElementById('white-slider').value = 96;
+            document.getElementById('black-slider').value = 14;
+            document.getElementById('smooth-slider').value = 2;
+            document.getElementById('bias-slider').value = 0;
+            recomputeZones(); renderAll();
+        });
+
+        // Click zone directly on canvas to spotlight
+        mapCanvas.addEventListener('click', e => {
+            if (!state.zoneMap) return;
+            const r = mapCanvas.getBoundingClientRect();
+            const sx = (e.clientX - r.left) * (mapCanvas.width / r.width);
+            const sy = (e.clientY - r.top) * (mapCanvas.height / r.height);
+            const mapX = state.viewMode === 'split' ? state.workW + 12 : 0;
+            const gx = Math.floor(sx - mapX), gy = Math.floor(sy);
+            if (gx >= 0 && gx < state.workW && gy >= 0 && gy < state.workH) {
+                const hit = state.zoneMap[gy * state.workW + gx];
+                state.spotIdx = state.spotIdx === hit ? -1 : hit;
+                renderAll();
+            }
+        });
+
+        window.addEventListener('keydown', e => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.code === 'Space' && !e.repeat) { e.preventDefault(); state.peekOrig = true; renderMapToCanvas(mapCanvas, state.viewMode, false); }
+        });
+        window.addEventListener('keyup', e => {
+            if (e.code === 'Space' && state.peekOrig) { state.peekOrig = false; renderMapToCanvas(mapCanvas, state.viewMode, false); }
+        });
+
+        // Exports
+        function exportSheet(mode, suffix) {
+            const c = document.createElement('canvas');
+            renderMapToCanvas(c, mode, true);
+            c.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = `${state.srcName}-${suffix}.png`; a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1200);
+                showToast(`Exported ${suffix.replace('-', ' ')}`);
+            }, 'image/png');
+        }
+        document.getElementById('export-map-btn').addEventListener('click', () => exportSheet('map', 'graphite-map'));
+        document.getElementById('export-outline-btn').addEventListener('click', () => exportSheet('outline', 'transfer-guide'));
+        document.getElementById('print-pdf-btn').addEventListener('click', () => {
+            const c = document.createElement('canvas');
+            renderMapToCanvas(c, state.viewMode === 'outline' ? 'outline' : 'map', true);
+            const dataUrl = c.toDataURL('image/png');
+            const win = window.open('', '_blank');
+            if (!win) { showToast('Popup blocked — use Export PNG'); return; }
+            win.document.open();
+            win.document.write(
+                '<!DOCTYPE html><html><head><title>Graphite Shading Blueprint<\/title><style>' +
+                '@page { margin: 8mm; } body { margin: 0; display: flex; justify-content: center; background: #fff; } ' +
+                'img { max-width: 100%; max-height: 100vh; height: auto; }' +
+                '<\/style><\/head><body><img src="' + dataUrl + '" onload="window.print();"><\/body><\/html>'
+            );
+            win.document.close();
+        });
+        document.getElementById('copy-img-btn').addEventListener('click', () => {
+            const c = document.createElement('canvas');
+            renderMapToCanvas(c, state.viewMode, true);
+            c.toBlob(async blob => {
+                if (!blob || !navigator.clipboard || typeof ClipboardItem === 'undefined') { showToast('Clipboard unavailable'); return; }
+                try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); showToast('Copied blueprint to clipboard'); }
+                catch (_) { showToast('Clipboard blocked — use Export PNG'); }
+            }, 'image/png');
+        });
+
+        createDemoStudy();
+    })();
+    </script>
+</body>
+</html>

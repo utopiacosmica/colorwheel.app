@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorblind Painter's Studio Helper – Named Paint Mixes &amp; Daltonized Zone Map</title>
+    <meta name="description" content="Free painting assistant built for colorblind artists (Deuteranopia, Protanopia, Tritanopia). Tap any reference photo for plain-English color names, exact artist pigment recipes, 3-stop Highlight/Midtone/Shadow mixes, red/green confusion alerts, spoken color readouts, and a Daltonized + Pattern Zone Map.">
+    <link rel="canonical" href="https://colorwheel.app/tools/colorblind-painting-helper/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/colorblind-painting-helper/">
+    <meta property="og:title" content="Colorblind Painter's Studio Helper – Named Mixes &amp; Daltonized Zone Map">
+    <meta property="og:description" content="Built to help colorblind painters paint with confidence: unmistakable color names, physical paint recipes, confusion-pair warnings, voice readouts, and Daltonized pattern maps—100% private in-browser.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Colorblind Painter's Studio Helper – Named Mixes &amp; Daltonized Map">
+    <meta name="twitter:description" content="Free in-browser studio helper for colorblind painters: sample any reference photo for plain-English hue names, pigment recipes, danger alerts, and high-contrast Daltonized zone maps.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Colorblind Painter's Studio Helper",
+          "url": "https://colorwheel.app/tools/colorblind-painting-helper/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free assistive painting studio tool for colorblind artists with Deuteranopia, Protanopia, or Tritanopia. Translates any sampled pixel into plain-English color names, Munsell value (1 to 10), warm/cool temperature, colorblind confusion warnings, physical artist pigment mixing recipes with 3-stop Highlight/Midtone/Shadow ladders, optional voice readouts, and a Daltonized + hatched pattern zone map."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Colorblind Painter's Studio Helper",
+              "item": "https://colorwheel.app/tools/colorblind-painting-helper/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is a Colorblind Painter's Helper different from a colorblindness simulator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A simulator only previews what colorblindness looks like for sighted designers. This tool is built for colorblind painters themselves: it translates reference colors into plain-English hue names, flags red/green or blue/purple traps, computes exact paint-tube recipes with Highlight/Midtone/Shadow mixes, speaks color names aloud, and highlights confusing zones with Daltonized contrast and distinct hatch patterns."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the Daltonized Zone Map with Pattern Overlays help while painting?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For red-green color vision deficiency (Deuteranopia and Protanopia), muted reds, olive greens, and warm browns can merge together. Daltonization shifts lost red-green contrast into visible blue-yellow and luminance channels, while optional Pattern Overlays mark Red/Blush, Green/Foliage, Purple/Violet, and Earth/Brown zones with unmistakable diagonal lines, crosshatches, dots, and horizontal stripes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are the physical artist pigment recipes calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The solver evaluates subtractive optical blends from a standard 10-tube studio palette (Titanium White, Ivory Black, Burnt Umber, Burnt Sienna, Yellow Ochre, Cadmium Yellow, Cadmium Red, Alizarin Crimson, French Ultramarine, and Phthalo Green) in CIE L*a*b* space to find the closest real-world mixture and generates matching Highlight and Shadow variations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my reference photos or paintings uploaded to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. All pixel sampling, Daltonization, pattern mapping, pigment recipe solving, speech readouts, and PNG guide exports run 100% locally inside your browser with zero uploads and zero watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.12);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Accessible Off-Screen File Input (Reliable on Safari, iOS, Chrome) */
+        .sr-file-input {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls — Generous Internal Text Padding */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover:not(:disabled) {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button.is-compact {
+            padding: 5px 10px;
+            min-height: 26px;
+            font-size: 11px;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button.secondary-outlined {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            border: 1.5px solid var(--color-text);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.secondary-outlined:hover:not(:disabled) {
+            background-color: var(--color-surface-soft);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 1px solid var(--color-text);
+        }
+
+        .slider:disabled {
+            opacity: 0.35;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-canvas-area.is-dragover::after {
+            content: 'DROP REFERENCE PHOTO HERE';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.84);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* Empty Onboarding Card */
+        .empty-stage {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 570px;
+            background-color: white;
+            border: 2px solid var(--color-text);
+            padding: 36px 28px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 12px 32px rgba(29, 29, 31, 0.1);
+        }
+
+        .empty-stage[hidden] {
+            display: none !important;
+        }
+
+        .empty-badge {
+            background-color: var(--color-text);
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .empty-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .empty-desc {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--color-muted);
+            max-width: 470px;
+        }
+
+        .empty-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .canvas-wrap[hidden] {
+            display: none !important;
+        }
+
+        #ref-canvas {
+            display: block;
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.15);
+            background: white;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* Live Hover Readout Pill (Bottom-Left of Stage) */
+        .hover-hud {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(29, 29, 31, 0.94);
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+            z-index: 20;
+            pointer-events: none;
+            max-width: calc(100% - 28px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .hover-hud.is-visible {
+            display: inline-flex;
+        }
+
+        .hover-swatch {
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            flex-shrink: 0;
+        }
+
+        .hover-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            line-height: 1.25;
+        }
+
+        .hover-name {
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .hover-sub {
+            font-size: 10px;
+            color: #D4D4D8;
+        }
+
+        /* Pattern Legend Strip (Shown Below Stage in Mode 2 Daltonized Zones) */
+        .pattern-legend-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 16px;
+            border-top: 1px solid var(--color-line);
+            background-color: var(--color-surface-soft);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .pattern-legend-bar[hidden] {
+            display: none !important;
+        }
+
+        .pat-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .pat-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pat-glyph {
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-text);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 420px;
+            min-width: 350px;
+            max-width: 450px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        /* Selected Color Plain-English Card */
+        .color-identity-card {
+            background: white;
+            padding: 11px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .identity-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .identity-swatch {
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid rgba(29, 29, 31, 0.25);
+            flex-shrink: 0;
+        }
+
+        .identity-meta {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .identity-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        .identity-sub {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-muted);
+            line-height: 1.3;
+        }
+
+        .attr-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .attr-pill {
+            background: var(--color-surface-soft);
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .attr-k {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .attr-v {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* Confusion Trap Alert Box */
+        .alert-box {
+            padding: 8px 10px;
+            font-size: 11px;
+            line-height: 1.45;
+            font-weight: 500;
+            background: #1D1D1F;
+            color: #FFFFFF;
+            border-left: 4px solid #F59E0B;
+        }
+
+        .alert-box.is-safe {
+            background: var(--color-surface-soft);
+            color: var(--color-text);
+            border-left: 4px solid #1D1D1F;
+        }
+
+        /* Physical Paint Tube Recipe Card */
+        .recipe-card {
+            background: white;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .recipe-bar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .recipe-bar-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .recipe-tube-name {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .tube-dot {
+            width: 12px;
+            height: 12px;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .recipe-bar-track {
+            width: 100%;
+            height: 6px;
+            background: #E4E4E7;
+        }
+
+        .recipe-bar-fill {
+            height: 100%;
+            background: var(--color-text);
+        }
+
+        /* 3-Stop Highlight / Midtone / Shadow Strip */
+        .ladder-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .ladder-card {
+            background: white;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .ladder-swatch {
+            width: 100%;
+            height: 24px;
+            border: 1px solid rgba(29, 29, 31, 0.2);
+        }
+
+        .ladder-title {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .ladder-mix {
+            font-size: 10px;
+            line-height: 1.35;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Saved Reference Pins List */
+        .pin-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 175px;
+            overflow-y: auto;
+        }
+
+        .pin-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 6px 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .pin-row:hover {
+            border-color: rgba(29, 29, 31, 0.35);
+        }
+
+        .pin-row.is-active {
+            border-color: var(--color-text);
+            background: var(--color-text);
+            color: white;
+        }
+
+        .pin-num {
+            width: 22px;
+            height: 22px;
+            background: var(--color-text);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pin-row.is-active .pin-num {
+            background: white;
+            color: var(--color-text);
+        }
+
+        .pin-swatch {
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            flex-shrink: 0;
+        }
+
+        .pin-info {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .pin-title {
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pin-recipe {
+            font-size: 10px;
+            color: var(--color-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pin-row.is-active .pin-recipe {
+            color: #D4D4D8;
+        }
+
+        .pin-del-btn {
+            all: unset;
+            background: var(--color-surface-soft);
+            color: var(--color-text);
+            padding: 4px 7px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pin-del-btn:hover {
+            background: #1D1D1F;
+            color: white;
+        }
+
+        .pin-row.is-active .pin-del-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 360px;
+                padding: 12px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Accessible Off-Screen File Input -->
+    <input type="file" id="ref-file-input" class="sr-file-input" accept="image/*">
+
+    <!-- Full-Viewport Colorblind Painter's Studio Helper -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left Stage -->
+            <section class="stage-pane" aria-label="Reference Photo and Daltonized Zone Map">
+
+                <!-- Mode & Import Toolbar -->
+                <div class="stage-toolbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Studio View Mode">
+                        <button id="mode-ref-btn" class="tool-button is-active" type="button" role="tab" aria-selected="true">1. REFERENCE + PINS</button>
+                        <button id="mode-dalt-btn" class="tool-button" type="button" role="tab" aria-selected="false">2. DALTONIZED ZONES</button>
+                        <button id="mode-val-btn" class="tool-button" type="button" role="tab" aria-selected="false">3. VALUE &amp; TRAP CHECK</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <label id="upload-ref-btn" for="ref-file-input" class="tool-button" role="button" tabindex="0">+ UPLOAD PHOTO</label>
+                        <button id="load-demo-btn" class="tool-button" type="button">LOAD DEMO</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Reference Canvas Area -->
+                <div id="stage-canvas-area" class="stage-canvas-area">
+
+                    <!-- Empty Onboarding Card -->
+                    <div id="empty-stage" class="empty-stage">
+                        <span class="empty-badge">Assistive Studio Tool · 100% Private</span>
+                        <h2 class="empty-title">Colorblind Painter's Studio Helper</h2>
+                        <p class="empty-desc">
+                            Upload any reference photo and click spots to get unmistakable <strong>plain-English hue names</strong>, <strong>red/green &amp; purple confusion alerts</strong>, exact <strong>artist pigment recipes</strong> with Highlight/Midtone/Shadow mixes, spoken readouts, and a <strong>Daltonized + Patterned Zone Map</strong>.
+                        </p>
+                        <div class="empty-actions">
+                            <label id="empty-upload-btn" for="ref-file-input" class="tool-button primary" role="button" tabindex="0">SELECT REFERENCE PHOTO</label>
+                            <button id="empty-demo-btn" class="tool-button secondary-outlined" type="button">TRY DEMO STILL LIFE</button>
+                        </div>
+                    </div>
+
+                    <!-- Reference Canvas Wrap -->
+                    <div id="canvas-wrap" class="canvas-wrap" hidden>
+                        <canvas id="ref-canvas" aria-label="Interactive Reference Photo and Color Pin Map"></canvas>
+                        <div id="hover-hud" class="hover-hud" aria-live="off">
+                            <span id="hover-swatch" class="hover-swatch"></span>
+                            <div class="hover-text">
+                                <span id="hover-name" class="hover-name">Hover photo to read color</span>
+                                <span id="hover-sub" class="hover-sub">Value 5/10 · Neutral</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Daltonized Pattern Legend Strip (Visible Only in Mode 2) -->
+                <div id="pattern-legend-bar" class="pattern-legend-bar" hidden>
+                    <div class="pat-items">
+                        <span class="pat-item"><span class="pat-glyph">/</span> Red &amp; Blush</span>
+                        <span class="pat-item"><span class="pat-glyph">✕</span> Green &amp; Olive</span>
+                        <span class="pat-item"><span class="pat-glyph">•</span> Purple &amp; Violet</span>
+                        <span class="pat-item"><span class="pat-glyph">—</span> Warm Brown &amp; Ochre</span>
+                    </div>
+                    <button id="toggle-patterns-btn" class="tool-button is-compact is-active" type="button">PATTERNS: ON</button>
+                </div>
+
+                <!-- Stage Footer -->
+                <div class="stage-footer">
+                    <span id="stage-hint-text"><strong>Hover</strong> to inspect plain-English color names · <strong>Click</strong> anywhere on photo to drop a numbered Mix Pin</span>
+                    <span id="stage-meta-readout"><strong>Deuteranopia Assist</strong> · 0 Pins</span>
+                </div>
+
+            </section>
+
+            <!-- Right Inspector Controls -->
+            <aside class="inspector-pane" aria-label="Colorblind Assist and Mixing Controls">
+
+                <!-- 1. Vision Profile & Voice Assist -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>My Vision Profile</span>
+                        <button id="auto-speak-btn" class="tool-button is-compact" type="button">VOICE: OFF</button>
+                    </div>
+                    <div class="btn-grid" role="group" aria-label="Color Vision Deficiency Profile">
+                        <button class="tool-button cvd-btn is-active" data-cvd="deutan" type="button">DEUTAN (RED-GREEN)</button>
+                        <button class="tool-button cvd-btn" data-cvd="protan" type="button">PROTAN (RED-WEAK)</button>
+                        <button class="tool-button cvd-btn" data-cvd="tritan" type="button">TRITAN (BLUE-YELLOW)</button>
+                    </div>
+                    <div class="slider-row" id="dalt-strength-row">
+                        <div class="slider-label-line">
+                            <span>Daltonized Separation Boost</span>
+                            <span id="dalt-strength-val">80%</span>
+                        </div>
+                        <input type="range" id="dalt-strength-slider" class="slider" min="20" max="100" step="5" value="80" aria-label="Daltonization Strength">
+                    </div>
+                </div>
+
+                <!-- 2. Unmistakable Plain-English Color Readout -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span id="sampled-title">Sampled Color Identity</span>
+                        <button id="speak-now-btn" class="tool-button is-compact" type="button">SPEAK ALOUD</button>
+                    </div>
+
+                    <div class="color-identity-card">
+                        <div class="identity-top">
+                            <span id="id-swatch" class="identity-swatch" style="background:#C26B55;"></span>
+                            <div class="identity-meta">
+                                <span id="id-name" class="identity-name">Muted Warm Terracotta Red</span>
+                                <span id="id-sub" class="identity-sub">Family: Red-Orange · #C26B55 · RGB(194, 107, 85)</span>
+                            </div>
+                        </div>
+
+                        <div class="attr-pills">
+                            <div class="attr-pill">
+                                <span class="attr-k">Value</span>
+                                <span id="id-val" class="attr-v">5.5 / 10</span>
+                            </div>
+                            <div class="attr-pill">
+                                <span class="attr-k">Temperature</span>
+                                <span id="id-temp" class="attr-v">Warm</span>
+                            </div>
+                            <div class="attr-pill">
+                                <span class="attr-k">Chroma</span>
+                                <span id="id-chroma" class="attr-v">Moderate</span>
+                            </div>
+                        </div>
+
+                        <div id="id-alert" class="alert-box">
+                            DEUTAN WATCH: Contains clear RED-ORANGE pigment — do not confuse with Olive Green or Mid Brown.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Physical Artist Pigment Recipe + 3-Stop Value Ladder -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Studio Paint Tube Recipe</span>
+                        <strong id="recipe-match-tag">ΔE 1.8 Match</strong>
+                    </div>
+
+                    <div id="recipe-card" class="recipe-card"></div>
+
+                    <div class="ladder-grid" id="ladder-grid">
+                        <div class="ladder-card">
+                            <span id="lad-hi-swatch" class="ladder-swatch"></span>
+                            <span class="ladder-title">Highlight</span>
+                            <span id="lad-hi-text" class="ladder-mix">—</span>
+                        </div>
+                        <div class="ladder-card">
+                            <span id="lad-mid-swatch" class="ladder-swatch"></span>
+                            <span class="ladder-title">Midtone</span>
+                            <span id="lad-mid-text" class="ladder-mix">—</span>
+                        </div>
+                        <div class="ladder-card">
+                            <span id="lad-sh-swatch" class="ladder-swatch"></span>
+                            <span class="ladder-title">Shadow</span>
+                            <span id="lad-sh-text" class="ladder-mix">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Pinned Reference Spots -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Pinned Mix Spots</span>
+                        <button id="clear-pins-btn" class="tool-button is-compact" type="button">CLEAR PINS</button>
+                    </div>
+                    <div id="pin-list" class="pin-list"></div>
+                </div>
+
+                <!-- 5. Export Studio Mix Guide -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Assistive Guide</span>
+                        <button id="reset-all-btn" class="tool-button is-compact" type="button">RESET</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-guide-btn" class="tool-button primary" type="button">EXPORT MIX GUIDE PNG</button>
+                        <button id="export-dalt-btn" class="tool-button" type="button">DALTONIZED MAP PNG</button>
+                        <button id="copy-notes-btn" class="tool-button" type="button">COPY MIX NOTES</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Colorblind Painter's Studio Helper – Named Paint Recipes, Confusion Alerts &amp; Daltonized Zone Maps</h1>
+            <p>
+                Most online colorblind tools are built as simulators for sighted graphic designers—very few actually help <strong>colorblind painters paint with confidence</strong>. Whether you have <strong>Deuteranopia / Deuteranomaly</strong>, <strong>Protanopia / Protanomaly</strong>, or <strong>Tritanopia</strong>, this free, <strong>100% private in-browser Studio Helper</strong> translates any reference photo into unmistakable plain-English hue names, flags red/green and blue/purple confusion traps, solves real artist tube recipes (plus Highlight and Shadow mixes), speaks color names aloud, and reveals hidden hue boundaries with a <strong>Daltonized + Patterned Zone Map</strong>.
+            </p>
+
+            <h2>Common Colorblind Painting Traps &amp; How This Tool Prevents Them</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Vision Profile</th>
+                        <th>Most Common Studio Trap</th>
+                        <th>How the Helper Protects Your Painting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Deutan (Red-Green)</strong></td><td>Skin blush / rosy cheeks drifting olive-green; muted red apples merging into foliage</td><td>Flags every Red vs. Olive sample explicitly, overlays <code>/</code> (Red) vs. <code>✕</code> (Green) zone patterns, and gives exact tube ratios</td></tr>
+                    <tr><td><strong>Protan (Red-Weak)</strong></td><td>Deep crimson reds reading nearly black; purple shadows looking like pure navy blue</td><td>Separates true Munsell Value (1–10) from red darkness and warns whenever Alizarin or Violet is present in a dark blue</td></tr>
+                    <tr><td><strong>Tritan (Blue-Yellow)</strong></td><td>Cool turquoise skies blending with mint greens; warm yellows looking pale pink</td><td>Shifts blue-yellow contrast into crisp red-cyan channels and flags Sky Blue vs. Green and Yellow vs. Pink clearly</td></tr>
+                </tbody>
+            </table>
+
+            <h2>How to Use the Helper at Your Easel</h2>
+            <ol>
+                <li><strong>Pick Your Vision Profile:</strong> Choose <code>DEUTAN</code>, <code>PROTAN</code>, or <code>TRITAN</code> so both the Daltonized Zone Map and confusion warnings match your eyes.</li>
+                <li><strong>Drop Mix Pins on Key Areas:</strong> Click 4 to 10 key spots on your reference photo (skin highlight, cheek blush, shadow plane, foliage, background). Each numbered pin locks its plain-English name, Munsell value, and real pigment recipe.</li>
+                <li><strong>Inspect Hidden Boundaries in Daltonized Zones:</strong> Switch to <code>2. DALTONIZED ZONES</code> with <code>PATTERNS: ON</code> to instantly see where warm reds end and olive greens begin without guessing.</li>
+                <li><strong>Use Hands-Free Voice or Print the Mix Guide:</strong> Turn on <code>VOICE: ON</code> to hear every color name and warning read aloud as you tap, or click <code>EXPORT MIX GUIDE PNG</code> to save a complete numbered studio sheet.</li>
+            </ol>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Why does the tool show Highlight, Midtone, and Shadow mixes automatically?</h3>
+            <p>
+                A common trap for colorblind painters is darkening a warm skin tone or red fruit with the wrong dark tube—accidentally turning a warm shadow muddy green. The 3-Stop Ladder automatically computes safe, harmonizing Highlight (tinted with Titanium White / warm yellow) and Shadow (deepened with Burnt Umber / Ultramarine) tube mixes for every sampled spot.
+            </p>
+
+            <h3>Does this work for oil, acrylic, gouache, and watercolor?</h3>
+            <p>
+                Yes. The 10-tube studio palette uses universal artist pigments (Titanium White, Ivory Black, Burnt Umber, Burnt Sienna, Yellow Ochre, Cadmium Yellow, Cadmium Red, Alizarin Crimson, French Ultramarine, and Phthalo Green). For transparent watercolor, simply dilute with water instead of adding Titanium White.
+            </p>
+
+            <h2>Explore More Free Studio Tools for Painters</h2>
+            <div class="seo-links">
+                <a href="/tools/color-blindness-simulator/" class="link-button">Color Blindness Simulator</a>
+                <a href="/tools/paint-color-mixer/" class="link-button">Paint Color Mixer</a>
+                <a href="/tools/photo-to-paint-recipe/" class="link-button">Photo to Paint Recipe Matcher</a>
+                <a href="/tools/value-checker/" class="link-button">Value Checker</a>
+                <a href="/tools/skin-tone-palette/" class="link-button">Skin Tone Palette Studio</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function initApp() {
+            /* =========================================================================
+               1. UTILITIES, COLOR SPACES (RGB / HSL / CIELAB) & CVD MATRICES
+               ========================================================================= */
+            const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+            function rgbToHex(r, g, b) {
+                return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+            }
+
+            function rgbToHsl(r, g, b) {
+                const rn = r / 255, gn = g / 255, bn = b / 255;
+                const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+                const l = (max + min) / 2;
+                let h = 0, s = 0;
+                if (max !== min) {
+                    const d = max - min;
+                    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                    if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+                    else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+                    else h = ((rn - gn) / d + 4) * 60;
+                }
+                return { h, s: s * 100, l: l * 100 };
+            }
+
+            function rgbToLab(r, g, b) {
+                let sr = r / 255, sg = g / 255, sb = b / 255;
+                sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+                sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+                sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+                let x = (sr * 0.4124564 + sg * 0.3575761 + sb * 0.1804375) / 0.95047;
+                let y = (sr * 0.2126729 + sg * 0.7151522 + sb * 0.0721750);
+                let z = (sr * 0.0193339 + sg * 0.1191920 + sb * 0.9503041) / 1.08883;
+
+                const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116);
+                x = f(x); y = f(y); z = f(z);
+                return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+            }
+
+            function deltaE(lab1, lab2) {
+                const dL = lab1[0] - lab2[0];
+                const da = lab1[1] - lab2[1];
+                const db = lab1[2] - lab2[2];
+                return Math.sqrt(dL * dL + da * da + db * db);
+            }
+
+            // Viénot / Machado accurate linear-RGB CVD simulation matrices
+            const CVD_MATRICES = {
+                deutan: [
+                    0.367322, 0.860646, -0.227968,
+                    0.280085, 0.672501,  0.047413,
+                   -0.011820, 0.042940,  0.968881
+                ],
+                protan: [
+                    0.152286, 1.052583, -0.204868,
+                    0.114503, 0.786281,  0.099216,
+                   -0.003882, -0.048116, 1.051998
+                ],
+                tritan: [
+                    1.255528, -0.076749, -0.178779,
+                   -0.078411,  0.930809,  0.147602,
+                    0.004733,  0.691367,  0.303900
+                ]
+            };
+
+            function simulateCvdRgb(r, g, b, cvdType) {
+                const m = CVD_MATRICES[cvdType] || CVD_MATRICES.deutan;
+                return [
+                    clamp(r * m[0] + g * m[1] + b * m[2], 0, 255),
+                    clamp(r * m[3] + g * m[4] + b * m[5], 0, 255),
+                    clamp(r * m[6] + g * m[7] + b * m[8], 0, 255)
+                ];
+            }
+
+            // Daltonization: computes lost color error (original - simulated) and projects it into visible channels
+            function daltonizeRgb(r, g, b, cvdType, strength) {
+                const [sr, sg, sb] = simulateCvdRgb(r, g, b, cvdType);
+                const errR = r - sr;
+                const errG = g - sg;
+                const errB = b - sb;
+                const s = strength;
+
+                let dr = 0, dg = 0, db = 0;
+                if (cvdType === 'tritan') {
+                    // Project lost blue-yellow difference into red-green channels
+                    dr = (errB * 0.95 - errG * 0.25) * s;
+                    dg = (-errB * 0.55 + errG * 0.65) * s;
+                    db = (errR * 0.2) * s;
+                } else {
+                    // Deutan / Protan: project lost red-green error into unmistakable blue/luminance channels
+                    dr = (errR * 0.25) * s;
+                    dg = (errR * 0.72 + errG * 0.55) * s;
+                    db = (errR * 0.85 - errG * 0.85) * s;
+                }
+
+                return [
+                    clamp(r + dr, 0, 255),
+                    clamp(g + dg, 0, 255),
+                    clamp(b + db, 0, 255)
+                ];
+            }
+
+            /* =========================================================================
+               2. PLAIN-ENGLISH PAINTER COLOR CLASSIFIER & CONFUSION TRAP DETECTOR
+               ========================================================================= */
+            function classifyPainterColor(r, g, b, cvdType) {
+                const hsl = rgbToHsl(r, g, b);
+                const lab = rgbToLab(r, g, b);
+                const munsellVal = clamp(lab[0] / 10, 0.5, 9.8);
+                const chromaVal = Math.hypot(lab[1], lab[2]);
+
+                // Value word
+                let valWord = 'Mid';
+                if (munsellVal >= 8.4) valWord = 'Very Pale';
+                else if (munsellVal >= 6.8) valWord = 'Light';
+                else if (munsellVal <= 2.3) valWord = 'Very Dark';
+                else if (munsellVal <= 4.0) valWord = 'Deep';
+
+                // Chroma word
+                let chromaWord = 'Moderate';
+                if (chromaVal < 6) chromaWord = 'Neutral';
+                else if (chromaVal < 18) chromaWord = 'Muted';
+                else if (chromaVal > 52) chromaWord = 'Vivid';
+                else if (chromaVal > 35) chromaWord = 'Rich';
+
+                // Hue family & specific painter noun
+                const h = hsl.h;
+                let family = 'Neutral Grey';
+                let noun = 'Grey';
+                let temp = 'Neutral';
+                let zone = 'neutral'; // 'red' | 'green' | 'purple' | 'brown' | 'blue' | 'yellow' | 'neutral'
+
+                if (chromaVal < 6.5) {
+                    if (munsellVal >= 8.8) { noun = 'White'; family = 'White'; }
+                    else if (munsellVal <= 1.8) { noun = 'Black'; family = 'Black'; }
+                    else {
+                        const warmBias = lab[1] * 0.4 + lab[2] * 0.6;
+                        temp = warmBias > 1.8 ? 'Slightly Warm' : (warmBias < -1.8 ? 'Slightly Cool' : 'Neutral');
+                        noun = temp === 'Slightly Warm' ? 'Warm Grey' : (temp === 'Slightly Cool' ? 'Cool Grey' : 'Neutral Grey');
+                        family = 'Neutral Grey';
+                    }
+                } else {
+                    if (h >= 345 || h < 14) {
+                        family = 'Red'; temp = h < 14 ? 'Warm' : 'Cool'; zone = 'red';
+                        noun = munsellVal > 6.8 ? (chromaVal < 28 ? 'Dusty Rose Pink' : 'Rose Pink') : (munsellVal < 3.6 ? 'Crimson Red' : 'True Red');
+                    } else if (h < 34) {
+                        family = 'Red-Orange'; temp = 'Warm';
+                        if (chromaVal < 28 && munsellVal < 5.5) { noun = 'Warm Earth Brown'; zone = 'brown'; }
+                        else if (munsellVal > 6.4 && chromaVal < 36) { noun = 'Warm Peachy Skin'; zone = 'red'; }
+                        else { noun = chromaVal < 38 ? 'Terracotta Red-Orange' : 'Orange-Red'; zone = 'red'; }
+                    } else if (h < 52) {
+                        family = 'Orange / Ochre'; temp = 'Warm';
+                        if (chromaVal < 28 && munsellVal < 5.8) { noun = 'Umber / Golden Brown'; zone = 'brown'; }
+                        else if (munsellVal > 7.2 && chromaVal < 30) { noun = 'Warm Cream / Peach'; zone = 'brown'; }
+                        else { noun = chromaVal < 40 ? 'Yellow Ochre' : 'Warm Orange'; zone = 'brown'; }
+                    } else if (h < 72) {
+                        family = 'Yellow'; temp = 'Warm'; zone = 'yellow';
+                        noun = chromaVal < 26 ? 'Olive Ochre' : (munsellVal < 4.8 ? 'Dark Olive Yellow' : 'Warm Yellow');
+                        if (chromaVal < 26 || munsellVal < 4.8) zone = 'green';
+                    } else if (h < 105) {
+                        family = 'Yellow-Green'; temp = 'Warm'; zone = 'green';
+                        noun = chromaVal < 30 ? 'Olive Green' : 'Yellow-Green';
+                    } else if (h < 158) {
+                        family = 'Green'; temp = h > 135 ? 'Cool' : 'Balanced'; zone = 'green';
+                        noun = chromaVal < 22 ? 'Sage / Moss Green' : (munsellVal < 3.8 ? 'Forest Green' : 'Leaf Green');
+                    } else if (h < 195) {
+                        family = 'Blue-Green / Teal'; temp = 'Cool'; zone = 'blue';
+                        noun = chromaVal < 24 ? 'Muted Teal' : 'Turquoise Teal';
+                    } else if (h < 245) {
+                        family = 'Blue'; temp = 'Cool'; zone = 'blue';
+                        noun = chromaVal < 20 ? 'Slate Blue' : (munsellVal < 3.8 ? 'Navy / Ultramarine Blue' : (munsellVal > 6.8 ? 'Sky Blue' : 'Cobalt Blue'));
+                    } else if (h < 292) {
+                        family = 'Purple / Violet'; temp = h < 268 ? 'Cool' : 'Warm'; zone = 'purple';
+                        noun = chromaVal < 22 ? 'Muted Plum-Grey' : (munsellVal > 6.6 ? 'Lavender Violet' : 'Deep Violet Purple');
+                    } else {
+                        family = 'Magenta / Rose'; temp = 'Cool'; zone = 'red';
+                        noun = munsellVal > 6.6 ? 'Cool Rose Pink' : 'Magenta Crimson';
+                    }
+                }
+
+                const fullName = chromaVal < 6.5
+                    ? (noun === 'White' || noun === 'Black' ? noun : `${valWord} ${noun}`)
+                    : `${valWord === 'Mid' ? '' : valWord + ' '}${chromaWord === 'Moderate' ? '' : chromaWord + ' '}${noun}`.replace(/\s+/g, ' ').trim();
+
+                // Confusion-Pair Danger Warning tailored to the user's exact CVD profile
+                let alertMsg = '';
+                let isDanger = false;
+
+                if (cvdType === 'deutan' || cvdType === 'protan') {
+                    if (zone === 'red') {
+                        isDanger = true;
+                        alertMsg = cvdType === 'protan'
+                            ? `PROTAN WATCH: This is TRUE ${family.toUpperCase()} (not dark grey or brown). Use Cadmium Red / Alizarin — avoid green.`
+                            : `DEUTAN WATCH: This is TRUE ${family.toUpperCase()} (contains red/pink pigment, ZERO green). Don't confuse with olive or grey.`;
+                    } else if (zone === 'green') {
+                        isDanger = true;
+                        alertMsg = `RED-GREEN WATCH: This is ${noun.toUpperCase()} (definitely GREEN). Mix with Blue + Yellow/Ochre — keep red out unless muting.`;
+                    } else if (zone === 'purple') {
+                        isDanger = true;
+                        alertMsg = `BLUE-PURPLE WATCH: This is TRUE ${noun.toUpperCase()} (contains RED + BLUE, not pure blue). Add Alizarin Crimson to Ultramarine.`;
+                    } else if (zone === 'brown') {
+                        isDanger = true;
+                        alertMsg = `EARTH-GREEN WATCH: This is WARM ${noun.toUpperCase()} (reddish/yellow earth, NOT olive green). Use Burnt Sienna / Ochre.`;
+                    } else if (zone === 'blue') {
+                        alertMsg = `SAFE ZONE: Clear ${noun} (pure blue-cool family, no red-violet drift).`;
+                    } else {
+                        alertMsg = `SAFE ZONE: ${fullName} — low red-green confusion risk. Focus on matching Value ${munsellVal.toFixed(1)}/10.`;
+                    }
+                } else {
+                    // Tritan (Blue-Yellow)
+                    if (zone === 'blue' || zone === 'green') {
+                        isDanger = true;
+                        alertMsg = `TRITAN WATCH: This is ${family.toUpperCase()} (${noun}). Verify whether you need Phthalo/Ultramarine Blue vs. Yellow-Green.`;
+                    } else if (zone === 'yellow' || zone === 'brown') {
+                        isDanger = true;
+                        alertMsg = `TRITAN WATCH: This is WARM ${noun.toUpperCase()} (contains YELLOW pigment — not pale pink or neutral grey).`;
+                    } else if (zone === 'purple') {
+                        isDanger = true;
+                        alertMsg = `TRITAN WATCH: This is ${noun.toUpperCase()} (Blue + Red Violet, not dark charcoal red).`;
+                    } else {
+                        alertMsg = `SAFE ZONE: Clear ${fullName} — strong red/cyan separation for Tritan vision.`;
+                    }
+                }
+
+                return {
+                    fullName,
+                    family,
+                    noun,
+                    temp,
+                    valueNum: munsellVal,
+                    chromaWord,
+                    zone,
+                    alertMsg,
+                    isDanger,
+                    hex: rgbToHex(r, g, b),
+                    r, g, b, lab
+                };
+            }
+
+            /* =========================================================================
+               3. PHYSICAL 10-TUBE ARTIST PIGMENT SOLVER (SUBTRACTIVE OPTICAL MIXING)
+               ========================================================================= */
+            const TUBES = [
+                { id: 'tw',  name: 'Titanium White',    rgb: [250, 249, 246], hex: '#FAF9F6' },
+                { id: 'ib',  name: 'Ivory Black',       rgb: [28,  29,  32],  hex: '#1C1D20' },
+                { id: 'bu',  name: 'Burnt Umber',       rgb: [76,  52,  38],  hex: '#4C3426' },
+                { id: 'bs',  name: 'Burnt Sienna',      rgb: [152, 68,  38],  hex: '#984426' },
+                { id: 'yo',  name: 'Yellow Ochre',      rgb: [204, 154, 62],  hex: '#CC9A3E' },
+                { id: 'cy',  name: 'Cadmium Yellow',    rgb: [244, 206, 36],  hex: '#F4CE24' },
+                { id: 'cr',  name: 'Cadmium Red',       rgb: [212, 46,  38],  hex: '#D42E26' },
+                { id: 'ac',  name: 'Alizarin Crimson',  rgb: [142, 22,  54],  hex: '#8E1636' },
+                { id: 'ub',  name: 'Ultramarine Blue',  rgb: [30,  58,  156], hex: '#1E3A9C' },
+                { id: 'pg',  name: 'Phthalo Green',     rgb: [14,  112, 82],  hex: '#0E7052' }
+            ];
+
+            // Approximate Kubelka-Munk / geometric-subtractive pigment blend in reflectance space
+            function mixPigments(entries) {
+                // entries: [{ tube, w }]
+                let sumW = 0;
+                for (let i = 0; i < entries.length; i++) sumW += entries[i].w;
+                if (sumW <= 0) return [250, 249, 246];
+
+                // Weighted geometric (subtractive) + mild linear (scattering white) blend
+                let lr = 0, lg = 0, lb = 0;
+                let gr = 0, gg = 0, gb = 0;
+                for (let i = 0; i < entries.length; i++) {
+                    const f = entries[i].w / sumW;
+                    const [r, g, b] = entries[i].tube.rgb;
+                    lr += (r / 255) * f;
+                    lg += (g / 255) * f;
+                    lb += (b / 255) * f;
+                    gr += Math.log(Math.max(0.015, r / 255)) * f;
+                    gg += Math.log(Math.max(0.015, g / 255)) * f;
+                    gb += Math.log(Math.max(0.015, b / 255)) * f;
+                }
+                const sr = Math.exp(gr), sg = Math.exp(gg), sb = Math.exp(gb);
+                // 62% subtractive + 38% opaque scattering approximates oil/acrylic body paint cleanly
+                return [
+                    clamp((sr * 0.62 + lr * 0.38) * 255, 0, 255),
+                    clamp((sg * 0.62 + lg * 0.38) * 255, 0, 255),
+                    clamp((sb * 0.62 + lb * 0.38) * 255, 0, 255)
+                ];
+            }
+
+            function solvePaintRecipe(tr, tg, tb) {
+                const targetLab = rgbToLab(tr, tg, tb);
+                const chromatic = TUBES.slice(2); // exclude White (0) and Black (1) from base hue pair search
+
+                let bestErr = Infinity;
+                let bestRecipe = [{ tube: TUBES[0], w: 1 }];
+                let bestRgb = [250, 249, 246];
+
+                // 1. Check neutral greys (White + Black / Burnt Umber / Ultramarine)
+                for (let bw = 0; bw <= 10; bw++) {
+                    for (let darkIdx of [1, 2]) {
+                        const mix = [];
+                        if (bw < 10) mix.push({ tube: TUBES[0], w: 10 - bw });
+                        if (bw > 0) mix.push({ tube: TUBES[darkIdx], w: bw });
+                        const rgb = mixPigments(mix);
+                        const err = deltaE(targetLab, rgbToLab(rgb[0], rgb[1], rgb[2]));
+                        if (err < bestErr) { bestErr = err; bestRecipe = mix; bestRgb = rgb; }
+                    }
+                }
+
+                // 2. Coarse search over pairs of chromatic pigments + White/Black/Umber
+                const candidates = [];
+                for (let i = 0; i < chromatic.length; i++) {
+                    for (let j = i; j < chromatic.length; j++) {
+                        for (let rIdx = 0; rIdx <= 4; rIdx++) {
+                            const p1 = rIdx / 4, p2 = 1 - p1;
+                            if (i === j && rIdx > 0) continue;
+                            for (let wAmt of [0, 0.2, 0.45, 0.72]) {
+                                for (let dAmt of [0, 0.2, 0.45]) {
+                                    if (wAmt > 0 && dAmt > 0.3) continue;
+                                    const rem = Math.max(0.05, 1 - wAmt - dAmt);
+                                    const mix = [];
+                                    if (p1 * rem > 0.01) mix.push({ tube: chromatic[i], w: p1 * rem });
+                                    if (i !== j && p2 * rem > 0.01) mix.push({ tube: chromatic[j], w: p2 * rem });
+                                    if (wAmt > 0) mix.push({ tube: TUBES[0], w: wAmt });
+                                    if (dAmt > 0) mix.push({ tube: TUBES[2], w: dAmt });
+                                    const rgb = mixPigments(mix);
+                                    const err = deltaE(targetLab, rgbToLab(rgb[0], rgb[1], rgb[2]));
+                                    if (err < bestErr) {
+                                        bestErr = err;
+                                        bestRecipe = mix;
+                                        bestRgb = rgb;
+                                    }
+                                    if (err < 14) candidates.push({ err, mix });
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 3. Coordinate-descent fine refinement on best candidate
+                let weights = bestRecipe.map(e => ({ tube: e.tube, w: e.w }));
+                // Allow adding small amount of White or Black if not present to nail exact value
+                if (!weights.some(e => e.tube.id === 'tw')) weights.push({ tube: TUBES[0], w: 0 });
+                if (!weights.some(e => e.tube.id === 'ib')) weights.push({ tube: TUBES[1], w: 0 });
+
+                for (let step of [0.12, 0.05, 0.02]) {
+                    for (let iter = 0; iter < 5; iter++) {
+                        for (let k = 0; k < weights.length; k++) {
+                            const orig = weights[k].w;
+                            for (const delta of [step, -step]) {
+                                const next = Math.max(0, orig + delta);
+                                weights[k].w = next;
+                                const active = weights.filter(e => e.w > 0.001);
+                                if (!active.length) continue;
+                                const rgb = mixPigments(active);
+                                const err = deltaE(targetLab, rgbToLab(rgb[0], rgb[1], rgb[2]));
+                                if (err < bestErr) {
+                                    bestErr = err;
+                                    bestRgb = rgb;
+                                    break;
+                                } else {
+                                    weights[k].w = orig;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Normalize & drop tiny < 3% traces so painters get a practical, clean 2–4 tube recipe
+                let cleaned = weights.filter(e => e.w > 0.001);
+                const sum1 = cleaned.reduce((a, b) => a + b.w, 0) || 1;
+                cleaned = cleaned
+                    .map(e => ({ tube: e.tube, pct: (e.w / sum1) * 100 }))
+                    .filter(e => e.pct >= 3.5)
+                    .sort((a, b) => b.pct - a.pct)
+                    .slice(0, 4);
+
+                const sum2 = cleaned.reduce((a, b) => a + b.pct, 0) || 1;
+                let running = 0;
+                const finalParts = cleaned.map((e, idx) => {
+                    const rounded = idx === cleaned.length - 1 ? Math.max(1, 100 - running) : Math.max(1, Math.round((e.pct / sum2) * 100));
+                    running += rounded;
+                    return { tube: e.tube, pct: rounded };
+                });
+
+                const finalRgb = mixPigments(finalParts.map(p => ({ tube: p.tube, w: p.pct })));
+                const finalErr = deltaE(targetLab, rgbToLab(finalRgb[0], finalRgb[1], finalRgb[2]));
+
+                // Build safe 3-stop Highlight / Midtone / Shadow ladder
+                const hiParts = finalParts.map(p => ({ tube: p.tube, w: p.pct * 0.55 }));
+                hiParts.push({ tube: TUBES[0], w: 40 }, { tube: TUBES[4], w: 5 });
+                const hiRgb = mixPigments(hiParts);
+
+                const shParts = finalParts.map(p => ({ tube: p.tube, w: p.pct * 0.58 }));
+                // Cool shadow deepen with Ultramarine + Burnt Umber so warm colors never turn muddy green
+                shParts.push({ tube: TUBES[2], w: 26 }, { tube: TUBES[8], w: 16 });
+                const shRgb = mixPigments(shParts);
+
+                return {
+                    parts: finalParts,
+                    deltaE: finalErr,
+                    matchedHex: rgbToHex(finalRgb[0], finalRgb[1], finalRgb[2]),
+                    hiHex: rgbToHex(hiRgb[0], hiRgb[1], hiRgb[2]),
+                    midHex: rgbToHex(tr, tg, tb),
+                    shHex: rgbToHex(shRgb[0], shRgb[1], shRgb[2]),
+                    hiHint: 'Base mix + Titanium White + touch Yellow Ochre',
+                    midHint: finalParts.slice(0, 2).map(p => `${p.pct}% ${p.tube.name}`).join(' + '),
+                    shHint: 'Base mix + Burnt Umber + Ultramarine Blue'
+                };
+            }
+
+            /* =========================================================================
+               4. STATE
+               ========================================================================= */
+            const state = {
+                viewMode: 'ref',       // 'ref' | 'dalt' | 'val'
+                cvdType: 'deutan',     // 'deutan' | 'protan' | 'tritan'
+                daltStrength: 0.80,
+                showPatterns: true,
+                autoSpeak: false,
+
+                srcImg: null,          // HTMLImageElement or HTMLCanvasElement
+                srcCanvas: null,       // working copy <= 1200px
+                daltCanvas: null,      // cached daltonized + pattern canvas
+                valCanvas: null,       // cached value & trap split canvas
+
+                pins: [],              // [{ id, nx, ny, r, g, b, info, recipe }]
+                activePinIdx: -1,
+                currentSample: null,   // { info, recipe }
+                nextPinId: 1
+            };
+
+            /* =========================================================================
+               5. DOM REFERENCES
+               ========================================================================= */
+            const stageArea = document.getElementById('stage-canvas-area');
+            const emptyStage = document.getElementById('empty-stage');
+            const canvasWrap = document.getElementById('canvas-wrap');
+            const refCanvas = document.getElementById('ref-canvas');
+            const hoverHud = document.getElementById('hover-hud');
+            const hoverSwatch = document.getElementById('hover-swatch');
+            const hoverName = document.getElementById('hover-name');
+            const hoverSub = document.getElementById('hover-sub');
+            const patternLegendBar = document.getElementById('pattern-legend-bar');
+            const togglePatternsBtn = document.getElementById('toggle-patterns-btn');
+
+            const modeRefBtn = document.getElementById('mode-ref-btn');
+            const modeDaltBtn = document.getElementById('mode-dalt-btn');
+            const modeValBtn = document.getElementById('mode-val-btn');
+            const refFileInput = document.getElementById('ref-file-input');
+
+            const autoSpeakBtn = document.getElementById('auto-speak-btn');
+            const daltStrengthSlider = document.getElementById('dalt-strength-slider');
+            const daltStrengthVal = document.getElementById('dalt-strength-val');
+
+            const sampledTitle = document.getElementById('sampled-title');
+            const idSwatch = document.getElementById('id-swatch');
+            const idName = document.getElementById('id-name');
+            const idSub = document.getElementById('id-sub');
+            const idVal = document.getElementById('id-val');
+            const idTemp = document.getElementById('id-temp');
+            const idChroma = document.getElementById('id-chroma');
+            const idAlert = document.getElementById('id-alert');
+
+            const recipeMatchTag = document.getElementById('recipe-match-tag');
+            const recipeCard = document.getElementById('recipe-card');
+            const ladHiSwatch = document.getElementById('lad-hi-swatch');
+            const ladMidSwatch = document.getElementById('lad-mid-swatch');
+            const ladShSwatch = document.getElementById('lad-sh-swatch');
+            const ladHiText = document.getElementById('lad-hi-text');
+            const ladMidText = document.getElementById('lad-mid-text');
+            const ladShText = document.getElementById('lad-sh-text');
+
+            const pinListEl = document.getElementById('pin-list');
+            const stageHintText = document.getElementById('stage-hint-text');
+            const stageMetaReadout = document.getElementById('stage-meta-readout');
+            const toastEl = document.getElementById('toast');
+
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.style.opacity = '1';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2200);
+            }
+
+            /* =========================================================================
+               6. VOICE READOUT (WEB SPEECH API)
+               ========================================================================= */
+            function speakSample(info, recipe) {
+                if (!('speechSynthesis' in window) || !info) {
+                    showToast('Speech synthesis unavailable in this browser');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const topMix = recipe ? recipe.parts.slice(0, 2).map(p => `${p.pct} percent ${p.tube.name}`).join(' and ') : '';
+                const text = `${info.fullName}. Value ${info.valueNum.toFixed(0)} out of 10. ${info.isDanger ? info.alertMsg.replace(/^[A-Z\-]+ WATCH:\s*/i, '') : ''} Mix ${topMix}.`;
+                const utt = new SpeechSynthesisUtterance(text);
+                utt.rate = 1.02;
+                window.speechSynthesis.speak(utt);
+            }
+
+            /* =========================================================================
+               7. PRECOMPUTE DALTONIZED + PATTERNED ZONE CANVAS & VALUE/TRAP CANVAS
+               ========================================================================= */
+            function buildWorkingCanvases() {
+                if (!state.srcImg) {
+                    state.srcCanvas = null;
+                    state.daltCanvas = null;
+                    state.valCanvas = null;
+                    return;
+                }
+                const img = state.srcImg;
+                const sw = img.naturalWidth || img.width;
+                const sh = img.naturalHeight || img.height;
+                const scale = Math.min(1, 1000 / Math.max(sw, sh));
+                const cw = Math.max(2, Math.round(sw * scale));
+                const ch = Math.max(2, Math.round(sh * scale));
+
+                const sc = document.createElement('canvas');
+                sc.width = cw; sc.height = ch;
+                const sctx = sc.getContext('2d', { willReadFrequently: true });
+                sctx.drawImage(img, 0, 0, cw, ch);
+                state.srcCanvas = sc;
+                rebuildProcessedMaps();
+            }
+
+            function rebuildProcessedMaps() {
+                if (!state.srcCanvas) return;
+                const sc = state.srcCanvas;
+                const w = sc.width, h = sc.height;
+                const raw = sc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+
+                // 1. Daltonized + Optional Hatch Pattern Zone Map
+                const dc = document.createElement('canvas');
+                dc.width = w; dc.height = h;
+                const dctx = dc.getContext('2d');
+                const dImg = dctx.createImageData(w, h);
+                const dd = dImg.data;
+
+                // 2. 10-Step Munsell Value + Confusion Trap Map
+                const vc = document.createElement('canvas');
+                vc.width = w; vc.height = h;
+                const vctx = vc.getContext('2d');
+                const vImg = vctx.createImageData(w, h);
+                const vd = vImg.data;
+
+                const cvd = state.cvdType;
+                const str = state.daltStrength;
+                const usePat = state.showPatterns;
+
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const i = (y * w + x) * 4;
+                        const r = raw[i], g = raw[i + 1], b = raw[i + 2];
+
+                        // Daltonized color
+                        let [dr, dg, db] = daltonizeRgb(r, g, b, cvd, str);
+
+                        // Overlay subtle unmistakable geometric patterns on key confusion zones
+                        if (usePat) {
+                            const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                            const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
+                            if (sat > 0.22 && maxC > 45) {
+                                // Fast hue angle
+                                const d = maxC - minC;
+                                let hue = 0;
+                                if (maxC === r) hue = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+                                else if (maxC === g) hue = ((b - r) / d + 2) * 60;
+                                else hue = ((r - g) / d + 4) * 60;
+
+                                let mark = false;
+                                if (hue >= 332 || hue < 22) {
+                                    // Red & Blush -> Diagonal /
+                                    mark = ((x + y) % 10) === 0;
+                                } else if (hue >= 68 && hue < 162) {
+                                    // Green & Olive -> Crosshatch X
+                                    mark = ((x + y) % 12) === 0 || ((x - y + 1200) % 12) === 0;
+                                } else if (hue >= 252 && hue < 320) {
+                                    // Purple & Violet -> Crisp Dots
+                                    mark = (x % 9 < 2) && (y % 9 < 2);
+                                } else if (hue >= 22 && hue < 54 && (r * 0.3 + g * 0.59 + b * 0.11) < 168) {
+                                    // Warm Brown & Ochre -> Horizontal Stripes
+                                    mark = (y % 9) === 0;
+                                }
+
+                                if (mark) {
+                                    const luma = dr * 0.299 + dg * 0.587 + db * 0.114;
+                                    const boost = luma > 130 ? -62 : 72;
+                                    dr = clamp(dr + boost, 0, 255);
+                                    dg = clamp(dg + boost, 0, 255);
+                                    db = clamp(db + boost, 0, 255);
+                                }
+                            }
+                        }
+
+                        dd[i] = dr; dd[i + 1] = dg; dd[i + 2] = db; dd[i + 3] = 255;
+
+                        // Mode 3: Quantized 10-step value on left half, CVD Loss Heatmap on right half
+                        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                        const qVal = Math.round((luma / 255) * 9) * (255 / 9);
+                        const [sr, sg, sb] = simulateCvdRgb(r, g, b, cvd);
+                        const loss = Math.hypot(r - sr, g - sg, b - sb);
+
+                        if (x < w / 2) {
+                            vd[i] = qVal; vd[i + 1] = qVal; vd[i + 2] = qVal; vd[i + 3] = 255;
+                        } else {
+                            // Highlight areas with high CVD color loss in warm amber over grayscale so traps jump out!
+                            const trapAmt = clamp((loss - 18) / 72, 0, 1);
+                            vd[i]     = clamp(qVal * (1 - trapAmt) + 245 * trapAmt, 0, 255);
+                            vd[i + 1] = clamp(qVal * (1 - trapAmt) + 158 * trapAmt, 0, 255);
+                            vd[i + 2] = clamp(qVal * (1 - trapAmt) + 11  * trapAmt, 0, 255);
+                            vd[i + 3] = 255;
+                        }
+                    }
+                }
+
+                dctx.putImageData(dImg, 0, 0);
+                vctx.putImageData(vImg, 0, 0);
+
+                // Crisp divider & labels on Value & Trap Check canvas
+                vctx.save();
+                vctx.strokeStyle = '#FFFFFF';
+                vctx.lineWidth = 2;
+                vctx.beginPath(); vctx.moveTo(w / 2, 0); vctx.lineTo(w / 2, h); vctx.stroke();
+                const fs = Math.max(11, Math.round(w * 0.017));
+                vctx.font = `600 ${fs}px Inter, sans-serif`;
+                vctx.fillStyle = 'rgba(29,29,31,0.85)';
+                vctx.fillRect(10, 10, 165, fs + 12);
+                vctx.fillRect(w / 2 + 10, 10, 225, fs + 12);
+                vctx.fillStyle = '#FFFFFF';
+                vctx.textBaseline = 'top';
+                vctx.fillText('10-STEP VALUE', 18, 16);
+                vctx.fillText('AMBER = HIGH CVD TRAP', w / 2 + 18, 16);
+                vctx.restore();
+
+                state.daltCanvas = dc;
+                state.valCanvas = vc;
+            }
+
+            /* =========================================================================
+               8. STAGE RENDERER & PIXEL SAMPLER (AVERAGE 5x5 PATCH TO AVOID NOISE)
+               ========================================================================= */
+            let dispW = 500, dispH = 400;
+
+            function sampleRgbAtNorm(nx, ny) {
+                if (!state.srcCanvas) return null;
+                const sc = state.srcCanvas;
+                const cx = clamp(Math.round(nx * (sc.width - 1)), 0, sc.width - 1);
+                const cy = clamp(Math.round(ny * (sc.height - 1)), 0, sc.height - 1);
+                const x0 = Math.max(0, cx - 2), y0 = Math.max(0, cy - 2);
+                const bw = Math.min(sc.width - x0, 5), bh = Math.min(sc.height - y0, 5);
+                const d = sc.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, bw, bh).data;
+                let rs = 0, gs = 0, bs = 0, cnt = 0;
+                for (let i = 0; i < d.length; i += 4) {
+                    rs += d[i]; gs += d[i + 1]; bs += d[i + 2]; cnt++;
+                }
+                return [Math.round(rs / cnt), Math.round(gs / cnt), Math.round(bs / cnt)];
+            }
+
+            function renderStageCanvas() {
+                if (!state.srcCanvas) return;
+                const rect = stageArea.getBoundingClientRect();
+                const availW = Math.max(200, rect.width - 32);
+                const availH = Math.max(200, rect.height - 32);
+                const asp = state.srcCanvas.width / Math.max(1, state.srcCanvas.height);
+
+                if (availW / availH > asp) {
+                    dispH = Math.floor(availH);
+                    dispW = Math.floor(availH * asp);
+                } else {
+                    dispW = Math.floor(availW);
+                    dispH = Math.floor(availW / asp);
+                }
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                refCanvas.style.width = dispW + 'px';
+                refCanvas.style.height = dispH + 'px';
+                refCanvas.width = Math.round(dispW * dpr);
+                refCanvas.height = Math.round(dispH * dpr);
+
+                const ctx = refCanvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const activeLayer = state.viewMode === 'dalt' ? state.daltCanvas
+                    : (state.viewMode === 'val' ? state.valCanvas : state.srcCanvas);
+                ctx.drawImage(activeLayer, 0, 0, dispW, dispH);
+
+                // Draw numbered Mix Pins on stage
+                state.pins.forEach((pin, idx) => {
+                    const px = pin.nx * dispW;
+                    const py = pin.ny * dispH;
+                    const isAct = idx === state.activePinIdx;
+                    const sz = isAct ? 26 : 22;
+
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+                    ctx.shadowBlur = 8;
+                    ctx.fillStyle = isAct ? '#FFFFFF' : '#1D1D1F';
+                    ctx.strokeStyle = isAct ? '#1D1D1F' : '#FFFFFF';
+                    ctx.lineWidth = 2.5;
+                    ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+                    ctx.strokeRect(px - sz / 2, py - sz / 2, sz, sz);
+                    ctx.shadowBlur = 0;
+
+                    ctx.fillStyle = isAct ? '#1D1D1F' : '#FFFFFF';
+                    ctx.font = '700 11px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(String(idx + 1), px, py + 0.5);
+                    ctx.restore();
+                });
+            }
+
+            /* =========================================================================
+               9. INSPECTOR RENDERING (IDENTITY CARD, RECIPE, 3-STOP LADDER, PINS)
+               ========================================================================= */
+            function updateSampleDisplay(info, recipe, titleLabel) {
+                if (!info || !recipe) return;
+                state.currentSample = { info, recipe };
+
+                sampledTitle.textContent = titleLabel || 'Sampled Color Identity';
+                idSwatch.style.backgroundColor = info.hex;
+                idName.textContent = info.fullName;
+                idSub.textContent = `Family: ${info.family} · ${info.hex} · RGB(${info.r}, ${info.g}, ${info.b})`;
+                idVal.textContent = `${info.valueNum.toFixed(1)} / 10`;
+                idTemp.textContent = info.temp;
+                idChroma.textContent = info.chromaWord;
+
+                idAlert.textContent = info.alertMsg;
+                idAlert.classList.toggle('is-safe', !info.isDanger);
+
+                recipeMatchTag.textContent = `ΔE ${recipe.deltaE.toFixed(1)} Match`;
+                recipeCard.innerHTML = recipe.parts.map(p => `
+                    <div class="recipe-bar-row">
+                        <div class="recipe-bar-head">
+                            <span class="recipe-tube-name"><span class="tube-dot" style="background:${p.tube.hex};"></span>${p.tube.name}</span>
+                            <strong>${p.pct}%</strong>
+                        </div>
+                        <div class="recipe-bar-track"><div class="recipe-bar-fill" style="width:${p.pct}%;"></div></div>
+                    </div>
+                `).join('');
+
+                ladHiSwatch.style.backgroundColor = recipe.hiHex;
+                ladMidSwatch.style.backgroundColor = recipe.midHex;
+                ladShSwatch.style.backgroundColor = recipe.shHex;
+                ladHiText.textContent = recipe.hiHint;
+                ladMidText.textContent = recipe.midHint;
+                ladShText.textContent = recipe.shHint;
+            }
+
+            function renderPinList() {
+                pinListEl.innerHTML = '';
+                if (!state.pins.length) {
+                    pinListEl.innerHTML = `<div style="background:white;padding:10px 12px;font-size:11px;color:#52525B;">Click anywhere on the reference photo to drop numbered Mix Pins.</div>`;
+                    return;
+                }
+                state.pins.forEach((pin, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'pin-row' + (idx === state.activePinIdx ? ' is-active' : '');
+                    const topMix = pin.recipe.parts.slice(0, 2).map(p => `${p.pct}% ${p.tube.name}`).join(' + ');
+                    row.innerHTML = `
+                        <span class="pin-num">${idx + 1}</span>
+                        <span class="pin-swatch" style="background:${pin.info.hex};"></span>
+                        <div class="pin-info">
+                            <span class="pin-title">${pin.info.fullName} (Val ${pin.info.valueNum.toFixed(1)})</span>
+                            <span class="pin-recipe">${topMix}</span>
+                        </div>
+                        <button type="button" class="pin-del-btn" aria-label="Remove Pin ${idx + 1}">✕</button>
+                    `;
+                    row.addEventListener('click', (e) => {
+                        if (e.target.closest('.pin-del-btn')) return;
+                        state.activePinIdx = idx;
+                        updateSampleDisplay(pin.info, pin.recipe, `Pin #${idx + 1} Color Identity`);
+                        renderPinList();
+                        renderStageCanvas();
+                        if (state.autoSpeak) speakSample(pin.info, pin.recipe);
+                    });
+                    row.querySelector('.pin-del-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        state.pins.splice(idx, 1);
+                        if (state.activePinIdx >= state.pins.length) state.activePinIdx = state.pins.length - 1;
+                        if (state.activePinIdx >= 0) {
+                            const act = state.pins[state.activePinIdx];
+                            updateSampleDisplay(act.info, act.recipe, `Pin #${state.activePinIdx + 1} Color Identity`);
+                        }
+                        renderAll();
+                    });
+                    pinListEl.appendChild(row);
+                });
+            }
+
+            function renderInspector() {
+                const hasImg = !!state.srcCanvas;
+                emptyStage.hidden = hasImg;
+                canvasWrap.hidden = !hasImg;
+                patternLegendBar.hidden = !hasImg || state.viewMode !== 'dalt';
+
+                modeRefBtn.classList.toggle('is-active', state.viewMode === 'ref');
+                modeDaltBtn.classList.toggle('is-active', state.viewMode === 'dalt');
+                modeValBtn.classList.toggle('is-active', state.viewMode === 'val');
+                modeRefBtn.setAttribute('aria-selected', String(state.viewMode === 'ref'));
+                modeDaltBtn.setAttribute('aria-selected', String(state.viewMode === 'dalt'));
+                modeValBtn.setAttribute('aria-selected', String(state.viewMode === 'val'));
+
+                togglePatternsBtn.textContent = state.showPatterns ? 'PATTERNS: ON' : 'PATTERNS: OFF';
+                togglePatternsBtn.classList.toggle('is-active', state.showPatterns);
+
+                document.querySelectorAll('.cvd-btn').forEach(b => b.classList.toggle('is-active', b.dataset.cvd === state.cvdType));
+                autoSpeakBtn.textContent = state.autoSpeak ? 'VOICE: ON' : 'VOICE: OFF';
+                autoSpeakBtn.classList.toggle('is-active', state.autoSpeak);
+
+                daltStrengthSlider.value = Math.round(state.daltStrength * 100);
+                daltStrengthVal.textContent = `${Math.round(state.daltStrength * 100)}%`;
+
+                if (state.viewMode === 'dalt') {
+                    stageHintText.innerHTML = '<strong>Daltonized Zone Map</strong> · Confusing hues are shifted apart + patterned; clicking still samples TRUE original colors';
+                } else if (state.viewMode === 'val') {
+                    stageHintText.innerHTML = '<strong>Value &amp; Trap Check</strong> · Left shows 10-Step Munsell Value; Right highlights high colorblind confusion areas in amber';
+                } else {
+                    stageHintText.innerHTML = '<strong>Hover</strong> for live plain-English color names · <strong>Click</strong> anywhere on photo to drop a numbered Mix Pin';
+                }
+
+                const cvdLabel = state.cvdType === 'deutan' ? 'Deutan Assist' : (state.cvdType === 'protan' ? 'Protan Assist' : 'Tritan Assist');
+                stageMetaReadout.innerHTML = `<strong>${cvdLabel}</strong> · ${state.pins.length} Pin${state.pins.length === 1 ? '' : 's'}`;
+
+                ['export-guide-btn', 'export-dalt-btn', 'copy-notes-btn', 'clear-pins-btn', 'reset-all-btn'].forEach(id => {
+                    document.getElementById(id).disabled = !hasImg;
+                });
+
+                renderPinList();
+            }
+
+            function renderAll() {
+                renderInspector();
+                if (state.srcCanvas) renderStageCanvas();
+            }
+
+            /* =========================================================================
+               10. POINTER HOVER & CLICK-TO-PIN INTERACTION
+               ========================================================================= */
+            refCanvas.addEventListener('pointermove', (e) => {
+                if (!state.srcCanvas) return;
+                const r = refCanvas.getBoundingClientRect();
+                const nx = clamp((e.clientX - r.left) / r.width, 0, 1);
+                const ny = clamp((e.clientY - r.top) / r.height, 0, 1);
+                const rgb = sampleRgbAtNorm(nx, ny);
+                if (!rgb) return;
+                const info = classifyPainterColor(rgb[0], rgb[1], rgb[2], state.cvdType);
+                hoverSwatch.style.backgroundColor = info.hex;
+                hoverName.textContent = info.fullName;
+                hoverSub.textContent = `Val ${info.valueNum.toFixed(1)}/10 · ${info.temp} · ${info.family}${info.isDanger ? ' · ⚠ Watch' : ''}`;
+                hoverHud.classList.add('is-visible');
+            });
+
+            refCanvas.addEventListener('pointerleave', () => {
+                hoverHud.classList.remove('is-visible');
+            });
+
+            refCanvas.addEventListener('click', (e) => {
+                if (!state.srcCanvas) return;
+                const r = refCanvas.getBoundingClientRect();
+                const nx = clamp((e.clientX - r.left) / r.width, 0.01, 0.99);
+                const ny = clamp((e.clientY - r.top) / r.height, 0.01, 0.99);
+
+                // Check if user clicked an existing pin to select it
+                for (let i = 0; i < state.pins.length; i++) {
+                    const px = state.pins[i].nx * r.width;
+                    const py = state.pins[i].ny * r.height;
+                    if (Math.hypot(px - (e.clientX - r.left), py - (e.clientY - r.top)) < 16) {
+                        state.activePinIdx = i;
+                        updateSampleDisplay(state.pins[i].info, state.pins[i].recipe, `Pin #${i + 1} Color Identity`);
+                        renderAll();
+                        if (state.autoSpeak) speakSample(state.pins[i].info, state.pins[i].recipe);
+                        return;
+                    }
+                }
+
+                if (state.pins.length >= 12) {
+                    showToast('Maximum 12 pins reached — remove a pin to add more');
+                    return;
+                }
+
+                const rgb = sampleRgbAtNorm(nx, ny);
+                if (!rgb) return;
+                const info = classifyPainterColor(rgb[0], rgb[1], rgb[2], state.cvdType);
+                const recipe = solvePaintRecipe(rgb[0], rgb[1], rgb[2]);
+
+                state.pins.push({ id: state.nextPinId++, nx, ny, r: rgb[0], g: rgb[1], b: rgb[2], info, recipe });
+                state.activePinIdx = state.pins.length - 1;
+                updateSampleDisplay(info, recipe, `Pin #${state.pins.length} Color Identity`);
+                renderAll();
+                if (state.autoSpeak) speakSample(info, recipe);
+                showToast(`Pinned #${state.pins.length}: ${info.fullName}`);
+            });
+
+            /* =========================================================================
+               11. IMAGE LOADING & SYNCHRONOUS CLASSIC STILL-LIFE DEMO
+               ========================================================================= */
+            function handleRefFile(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Please select an image file (PNG, JPG, WebP)');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        state.srcImg = img;
+                        state.pins = [];
+                        state.activePinIdx = -1;
+                        buildWorkingCanvases();
+                        // Auto-sample center pixel so inspector updates right away
+                        const cRgb = sampleRgbAtNorm(0.5, 0.5);
+                        if (cRgb) {
+                            const info = classifyPainterColor(cRgb[0], cRgb[1], cRgb[2], state.cvdType);
+                            const rec = solvePaintRecipe(cRgb[0], cRgb[1], cRgb[2]);
+                            updateSampleDisplay(info, rec, 'Center Sample (Click to Pin)');
+                        }
+                        renderAll();
+                        showToast('Loaded reference photo — click spots to drop Mix Pins');
+                    };
+                    img.onerror = () => showToast('Could not decode image file');
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => showToast('Could not read file');
+                reader.readAsDataURL(file);
+            }
+
+            function loadDemoStillLife() {
+                // Deliberately crafted painter's still life containing classic colorblind traps:
+                // crimson red apples beside olive-green pear & leaves, deep purple plum beside cobalt pitcher, warm peach drapery!
+                const w = 880, h = 660;
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const ctx = c.getContext('2d');
+
+                // Olive-sage studio backdrop
+                const bgG = ctx.createLinearGradient(0, 0, w, h * 0.72);
+                bgG.addColorStop(0, '#5F6C4B');
+                bgG.addColorStop(1, '#3D4730');
+                ctx.fillStyle = bgG;
+                ctx.fillRect(0, 0, w, h * 0.70);
+
+                // Warm ochre wooden tabletop
+                const tabG = ctx.createLinearGradient(0, h * 0.68, 0, h);
+                tabG.addColorStop(0, '#9E6E46');
+                tabG.addColorStop(1, '#634128');
+                ctx.fillStyle = tabG;
+                ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+                // Soft peach-rose studio cloth draped left
+                ctx.fillStyle = '#DCA28D';
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.54);
+                ctx.quadraticCurveTo(185, h * 0.48, 295, h * 0.74);
+                ctx.lineTo(240, h);
+                ctx.lineTo(0, h);
+                ctx.closePath();
+                ctx.fill();
+                // Cool shadow fold on cloth
+                ctx.fillStyle = '#A86E62';
+                ctx.beginPath();
+                ctx.moveTo(60, h * 0.64);
+                ctx.quadraticCurveTo(160, h * 0.68, 235, h);
+                ctx.lineTo(135, h);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cast shadows on table
+                ctx.fillStyle = 'rgba(32, 24, 28, 0.45)';
+                ctx.beginPath(); ctx.ellipse(465, 508, 235, 34, 0, 0, Math.PI * 2); ctx.fill();
+
+                // Deep Cobalt Ceramic Pitcher (back-left)
+                const pitG = ctx.createRadialGradient(270, 275, 18, 310, 320, 145);
+                pitG.addColorStop(0, '#6290C8');
+                pitG.addColorStop(0.55, '#2A4E8F');
+                pitG.addColorStop(1, '#192852');
+                ctx.fillStyle = pitG;
+                ctx.beginPath(); ctx.ellipse(310, 365, 108, 128, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillRect(264, 165, 92, 110);
+                ctx.beginPath(); ctx.ellipse(310, 165, 54, 16, 0, 0, Math.PI * 2); ctx.fill();
+
+                // Lush Green Leaves behind fruit
+                function leaf(lx, ly, rx, ry, rot, fill) {
+                    ctx.save(); ctx.translate(lx, ly); ctx.rotate(rot);
+                    ctx.fillStyle = fill;
+                    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                leaf(485, 335, 78, 28, -0.5, '#4A7C3A');
+                leaf(565, 355, 72, 26, 0.35, '#689A48');
+                leaf(395, 365, 64, 24, -0.9, '#3B6632');
+
+                // Ripe Crimson Red Apple (center — classic Deutan/Protan trap against olive leaves!)
+                const apG = ctx.createRadialGradient(445, 395, 14, 470, 425, 96);
+                apG.addColorStop(0, '#EB6452');
+                apG.addColorStop(0.45, '#BF2B2B');
+                apG.addColorStop(1, '#6E141D');
+                ctx.fillStyle = apG;
+                ctx.beginPath(); ctx.arc(470, 430, 86, 0, Math.PI * 2); ctx.fill();
+
+                // Warm Golden-Green Pear (right)
+                const prG = ctx.createRadialGradient(600, 370, 12, 620, 420, 92);
+                prG.addColorStop(0, '#D4CE5A');
+                prG.addColorStop(0.55, '#899B3B');
+                prG.addColorStop(1, '#4C5B24');
+                ctx.fillStyle = prG;
+                ctx.beginPath(); ctx.arc(625, 445, 72, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(618, 365, 42, 0, Math.PI * 2); ctx.fill();
+
+                // Deep Violet-Purple Plum (foreground left — classic Blue vs. Purple trap!)
+                const plG = ctx.createRadialGradient(345, 452, 8, 362, 472, 60);
+                plG.addColorStop(0, '#9B5CA8');
+                plG.addColorStop(0.55, '#632B72');
+                plG.addColorStop(1, '#331440');
+                ctx.fillStyle = plG;
+                ctx.beginPath(); ctx.arc(365, 472, 54, 0, Math.PI * 2); ctx.fill();
+
+                // Load synchronously directly from canvas
+                state.srcImg = c;
+                buildWorkingCanvases();
+
+                // Drop 5 helpful starter pins across key trap areas!
+                state.pins = [];
+                const starterCoords = [
+                    [0.52, 0.64], // Crimson Red Apple
+                    [0.71, 0.66], // Olive-Green Pear
+                    [0.41, 0.71], // Violet Plum
+                    [0.34, 0.50], // Cobalt Pitcher
+                    [0.14, 0.74]  // Peachy Rose Drapery
+                ];
+                starterCoords.forEach(([nx, ny]) => {
+                    const rgb = sampleRgbAtNorm(nx, ny);
+                    const info = classifyPainterColor(rgb[0], rgb[1], rgb[2], state.cvdType);
+                    const recipe = solvePaintRecipe(rgb[0], rgb[1], rgb[2]);
+                    state.pins.push({ id: state.nextPinId++, nx, ny, r: rgb[0], g: rgb[1], b: rgb[2], info, recipe });
+                });
+
+                state.activePinIdx = 0;
+                updateSampleDisplay(state.pins[0].info, state.pins[0].recipe, 'Pin #1 Color Identity');
+                renderAll();
+                showToast('Loaded Demo Still Life with 5 Mix Pins — try 2. DALTONIZED ZONES');
+            }
+
+            /* =========================================================================
+               12. EXPORTS (STUDIO MIX GUIDE PNG, DALTONIZED MAP PNG, COPY MIX NOTES)
+               ========================================================================= */
+            function downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1400);
+            }
+
+            function exportMixGuidePng() {
+                if (!state.srcCanvas) return;
+                const sc = state.srcCanvas;
+                const W = 1480;
+                const pad = 48;
+                const imgMaxW = 760, imgMaxH = 540;
+                const asp = sc.width / Math.max(1, sc.height);
+                let iw = imgMaxW, ih = Math.round(imgMaxW / asp);
+                if (ih > imgMaxH) { ih = imgMaxH; iw = Math.round(imgMaxH * asp); }
+
+                const pinsToDraw = state.pins.length ? state.pins : (state.currentSample ? [{ nx: 0.5, ny: 0.5, info: state.currentSample.info, recipe: state.currentSample.recipe }] : []);
+                const rowH = 74;
+                const tableTop = 120 + ih + 38;
+                const H = tableTop + 48 + pinsToDraw.length * rowH + 64;
+
+                const cvs = document.createElement('canvas');
+                cvs.width = W; cvs.height = H;
+                const ctx = cvs.getContext('2d');
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, W, H);
+
+                // Top header bar
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillRect(0, 0, W, 82);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '600 24px Inter, -apple-system, sans-serif';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`COLORBLIND PAINTER'S MIX GUIDE (${state.cvdType.toUpperCase()} ASSIST)`, pad, 42);
+                ctx.font = '400 14px Inter, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText('colorwheel.app/tools/colorblind-painting-helper', W - pad, 42);
+                ctx.textAlign = 'left';
+
+                // Left: Reference Photo with Numbered Pins
+                const iy = 114;
+                ctx.drawImage(sc, pad, iy, iw, ih);
+                ctx.strokeStyle = '#1D1D1F';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(pad, iy, iw, ih);
+
+                pinsToDraw.forEach((pin, idx) => {
+                    const px = pad + pin.nx * iw;
+                    const py = iy + pin.ny * ih;
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillRect(px - 13, py - 13, 26, 26);
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(px - 13, py - 13, 26, 26);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '700 13px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(String(idx + 1), px, py + 0.5);
+                });
+                ctx.textAlign = 'left';
+
+                // Right: Daltonized Mini-Reference Map
+                const dx = pad + iw + 32;
+                const dw = W - dx - pad;
+                const dh = Math.min(ih, Math.round(dw / asp));
+                if (state.daltCanvas) {
+                    ctx.drawImage(state.daltCanvas, dx, iy, dw, dh);
+                    ctx.strokeStyle = '#1D1D1F';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(dx, iy, dw, dh);
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillRect(dx, iy + dh + 10, dw, 32);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '600 12px Inter, sans-serif';
+                    ctx.fillText('DALTONIZED ZONE MAP (/ Red · ✕ Green · • Purple · — Brown)', dx + 12, iy + dh + 26);
+                }
+
+                // Mix Recipe Table
+                ctx.fillStyle = '#1D1D1F';
+                ctx.fillRect(pad, tableTop, W - pad * 2, 40);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '600 12px Inter, sans-serif';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('PIN', pad + 14, tableTop + 20);
+                ctx.fillText('PLAIN-ENGLISH COLOR NAME & VALUE', pad + 104, tableTop + 20);
+                ctx.fillText('ARTIST PIGMENT TUBE FORMULA', pad + 560, tableTop + 20);
+                ctx.fillText('VISION WATCH', pad + 1040, tableTop + 20);
+
+                pinsToDraw.forEach((pin, idx) => {
+                    const ry = tableTop + 40 + idx * rowH;
+                    ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#FAF6F9';
+                    ctx.fillRect(pad, ry, W - pad * 2, rowH);
+                    ctx.strokeStyle = 'rgba(29,29,31,0.12)';
+                    ctx.beginPath(); ctx.moveTo(pad, ry + rowH); ctx.lineTo(W - pad, ry + rowH); ctx.stroke();
+
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.fillRect(pad + 12, ry + 23, 28, 28);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '700 14px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(String(idx + 1), pad + 26, ry + 37);
+                    ctx.textAlign = 'left';
+
+                    ctx.fillStyle = pin.info.hex;
+                    ctx.fillRect(pad + 50, ry + 19, 36, 36);
+                    ctx.strokeStyle = 'rgba(29,29,31,0.28)';
+                    ctx.strokeRect(pad + 50, ry + 19, 36, 36);
+
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.font = '600 15px Inter, sans-serif';
+                    ctx.fillText(pin.info.fullName, pad + 104, ry + 27);
+                    ctx.fillStyle = '#52525B';
+                    ctx.font = '400 12px Inter, sans-serif';
+                    ctx.fillText(`Val ${pin.info.valueNum.toFixed(1)}/10 · ${pin.info.temp} · ${pin.info.hex}`, pad + 104, ry + 49);
+
+                    ctx.fillStyle = '#1D1D1F';
+                    ctx.font = '600 13px Inter, sans-serif';
+                    const formulaStr = pin.recipe.parts.map(p => `${p.pct}% ${p.tube.name}`).join(' + ');
+                    ctx.fillText(formulaStr.slice(0, 56), pad + 560, ry + 27);
+                    ctx.fillStyle = '#52525B';
+                    ctx.font = '400 11px Inter, sans-serif';
+                    ctx.fillText(`Shadow: + Burnt Umber & Ultramarine | Light: + Titanium White`, pad + 560, ry + 49);
+
+                    ctx.fillStyle = pin.info.isDanger ? '#B45309' : '#52525B';
+                    ctx.font = '600 12px Inter, sans-serif';
+                    ctx.fillText(pin.info.isDanger ? `⚠ ${pin.info.family.toUpperCase()} TRAP` : `Safe (${pin.info.family})`, pad + 1040, ry + 37);
+                });
+
+                cvs.toBlob(blob => {
+                    if (blob) {
+                        downloadBlob(blob, `colorblind-painter-mix-guide-${state.cvdType}.png`);
+                        showToast('Exported Painter Mix Guide PNG');
+                    }
+                }, 'image/png');
+            }
+
+            function exportDaltonizedMapPng() {
+                if (!state.daltCanvas) return;
+                state.daltCanvas.toBlob(blob => {
+                    if (blob) {
+                        downloadBlob(blob, `daltonized-zone-map-${state.cvdType}.png`);
+                        showToast('Exported Daltonized Zone Map PNG');
+                    }
+                }, 'image/png');
+            }
+
+            function copyMixNotes() {
+                const list = state.pins.length ? state.pins : (state.currentSample ? [{ info: state.currentSample.info, recipe: state.currentSample.recipe }] : []);
+                if (!list.length) return;
+                const lines = [
+                    `Colorblind Painter's Studio Notes (${state.cvdType.toUpperCase()} Assist)`,
+                    ...list.map((p, i) => {
+                        const mix = p.recipe.parts.map(t => `${t.pct}% ${t.tube.name}`).join(' + ');
+                        return `Pin #${i + 1}: ${p.info.fullName} | Val ${p.info.valueNum.toFixed(1)}/10 | ${p.info.temp} | ${p.info.hex} | Mix: ${mix}`;
+                    })
+                ];
+                navigator.clipboard.writeText(lines.join('\n')).then(() => {
+                    showToast('Copied plain-English color & pigment notes');
+                }).catch(() => showToast('Clipboard blocked by browser'));
+            }
+
+            /* =========================================================================
+               13. EVENT WIRING
+               ========================================================================= */
+            modeRefBtn.addEventListener('click', () => { state.viewMode = 'ref'; renderAll(); });
+            modeDaltBtn.addEventListener('click', () => { state.viewMode = 'dalt'; renderAll(); });
+            modeValBtn.addEventListener('click', () => { state.viewMode = 'val'; renderAll(); });
+
+            ['upload-ref-btn', 'empty-upload-btn'].forEach(id => {
+                document.getElementById(id).addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        refFileInput.click();
+                    }
+                });
+            });
+
+            document.getElementById('load-demo-btn').addEventListener('click', loadDemoStillLife);
+            document.getElementById('empty-demo-btn').addEventListener('click', loadDemoStillLife);
+
+            refFileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) handleRefFile(e.target.files[0]);
+                refFileInput.value = '';
+            });
+
+            stageArea.addEventListener('dragover', (e) => { e.preventDefault(); stageArea.classList.add('is-dragover'); });
+            stageArea.addEventListener('dragleave', (e) => {
+                if (!stageArea.contains(e.relatedTarget)) stageArea.classList.remove('is-dragover');
+            });
+            stageArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                stageArea.classList.remove('is-dragover');
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleRefFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            document.querySelectorAll('.cvd-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.cvdType = btn.dataset.cvd;
+                    // Re-evaluate all existing pins & current sample for new vision profile
+                    state.pins.forEach(p => { p.info = classifyPainterColor(p.r, p.g, p.b, state.cvdType); });
+                    if (state.currentSample) {
+                        const s = state.currentSample.info;
+                        const freshInfo = classifyPainterColor(s.r, s.g, s.b, state.cvdType);
+                        updateSampleDisplay(freshInfo, state.currentSample.recipe, sampledTitle.textContent);
+                    }
+                    rebuildProcessedMaps();
+                    renderAll();
+                });
+            });
+
+            daltStrengthSlider.addEventListener('input', () => {
+                state.daltStrength = parseInt(daltStrengthSlider.value, 10) / 100;
+                daltStrengthVal.textContent = `${daltStrengthSlider.value}%`;
+                if (state.srcCanvas) {
+                    rebuildProcessedMaps();
+                    if (state.viewMode === 'dalt') renderStageCanvas();
+                }
+            });
+
+            togglePatternsBtn.addEventListener('click', () => {
+                state.showPatterns = !state.showPatterns;
+                rebuildProcessedMaps();
+                renderAll();
+            });
+
+            autoSpeakBtn.addEventListener('click', () => {
+                state.autoSpeak = !state.autoSpeak;
+                renderInspector();
+                showToast(state.autoSpeak ? 'Voice readouts enabled on click' : 'Voice readouts muted');
+            });
+
+            document.getElementById('speak-now-btn').addEventListener('click', () => {
+                if (state.currentSample) speakSample(state.currentSample.info, state.currentSample.recipe);
+            });
+
+            document.getElementById('clear-pins-btn').addEventListener('click', () => {
+                state.pins = [];
+                state.activePinIdx = -1;
+                renderAll();
+                showToast('Cleared all Mix Pins');
+            });
+
+            document.getElementById('export-guide-btn').addEventListener('click', exportMixGuidePng);
+            document.getElementById('export-dalt-btn').addEventListener('click', exportDaltonizedMapPng);
+            document.getElementById('copy-notes-btn').addEventListener('click', copyMixNotes);
+
+            document.getElementById('reset-all-btn').addEventListener('click', () => {
+                state.srcImg = null;
+                state.srcCanvas = null;
+                state.daltCanvas = null;
+                state.valCanvas = null;
+                state.pins = [];
+                state.activePinIdx = -1;
+                state.viewMode = 'ref';
+                renderAll();
+                showToast('Workspace reset');
+            });
+
+            window.addEventListener('paste', (e) => {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.startsWith('image/')) {
+                        const blob = items[i].getAsFile();
+                        if (blob) { e.preventDefault(); handleRefFile(blob); return; }
+                    }
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (state.srcCanvas) renderStageCanvas();
+            });
+
+            // Initialize inspector with an example terracotta color before photo upload
+            const initInfo = classifyPainterColor(194, 107, 85, state.cvdType);
+            const initRec = solvePaintRecipe(194, 107, 85);
+            updateSampleDisplay(initInfo, initRec, 'Sampled Color Identity');
+            renderAll();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramic Glaze &amp; Underglaze Layering Planner (Cone 06 / 6 / 10) – Free Pottery Simulator</title>
+    <meta name="description" content="Free ceramic glaze combination simulator and Cone 06 / 6 / 10 pottery layering planner. Preview Porcelain, Speckled Buff, Red Terracotta, and Dark Stoneware clay bodies showing through translucent celadons and underglazes. Test Base × Overglaze dip overlaps with melt/drip bleed, Sgraffito &amp; Wax Resist contrast, 4×4 combo matrices, and export studio Test-Tile Recipe Cards.">
+    <link rel="canonical" href="https://colorwheel.app/tools/ceramic-glaze-layering-planner/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/ceramic-glaze-layering-planner/">
+    <meta property="og:title" content="Ceramic Glaze &amp; Underglaze Layering Planner (Cone 06 / 6 / 10)">
+    <meta property="og:description" content="Simulate ceramic glaze overlaps, raw clay body tint, melt/drip bleed, Sgraffito contrast, and export studio Test-Tile Recipe Cards tagged by firing cone.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ceramic Glaze &amp; Underglaze Layering Planner">
+    <meta name="twitter:description" content="Test Base × Overglaze pottery dips, clay body tint, Sgraffito contrast, and export Cone 06 / 6 / 10 Test-Tile Recipe Cards.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Ceramic Glaze & Underglaze Layering Planner",
+          "url": "https://colorwheel.app/tools/ceramic-glaze-layering-planner/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free pottery glaze combo tracker and Cone 06 / 6 / 10 layering simulator. Preview raw clay body tint (Porcelain, Speckled Buff, Red Terracotta, Dark Stoneware), translucent Base × Overglaze dip overlaps with realistic drip bleed and rim breaking, Sgraffito / Wax Resist contrast, 4×4 combination matrices, and exportable studio Test-Tile Recipe Cards."
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Color Wheel", "item": "https://colorwheel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://colorwheel.app/tools/" },
+            { "@type": "ListItem", "position": 3, "name": "Ceramic Glaze Layering Planner", "item": "https://colorwheel.app/tools/ceramic-glaze-layering-planner/" }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does clay body color affect translucent celadons and underglazes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Translucent glazes act like stained glass over clay: Porcelain keeps celadons bright and crisp, Speckled Buff adds warmth and iron dots bleeding through, and Red Terracotta deepens blues and greens toward earthy olive or slate tones."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this replace firing real physical test tiles in a kiln?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No—real kiln chemistry depends on glaze chemistry, silica/alumina ratio, cooling rate, and thickness. Use this planner to visualize color layering, rim breaking, and Sgraffito contrast before dipping, then export a tagged Test-Tile Recipe Card for your studio binder."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I test Cone 06, Cone 6, and Cone 10 firing differences?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Switching between Cone 06 (earthenware), Cone 6 (mid-fire stoneware), and Cone 10 (high-fire), plus Oxidation vs. Reduction, adjusts glaze melt fluidity, drip length, rim breaking, and iron speckle bleeding."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.13);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .top-nav-left-block { display: flex; align-items: baseline; gap: 20px; margin-left: 20px; }
+        .top-nav-right-block { display: flex; margin-right: 20px; }
+        .top-nav-btn { font-size: 18px; font-weight: 300; color: #FFFFFF; text-decoration: none; }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 7px 11px;
+            min-height: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 11px;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        .tool-button:hover:not(:disabled) { background-color: #EFEFEF; }
+        .tool-button.is-active { background-color: var(--color-text); color: #FFFFFF; }
+        .tool-button.is-active:hover:not(:disabled) { background-color: #323236; }
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 10px 14px;
+            min-height: 36px;
+        }
+        .tool-button.primary:hover:not(:disabled) { background-color: #323236; }
+        .tool-button.sm { padding: 5px 9px; min-height: 26px; font-size: 10.5px; }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 8px 0 2px;
+            display: block;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+        .slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: none;
+        }
+
+        .color-swatch-input {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 26px;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            padding: 0;
+            background: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .color-swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-swatch-input::-webkit-color-swatch { border: none; }
+
+        .text-input, .select-input {
+            width: 100%;
+            background: var(--color-surface);
+            border: 1px solid rgba(29, 29, 31, 0.16);
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 6px 8px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .text-input:focus, .select-input:focus { border-color: var(--color-text); }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            z-index: 1200;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-topbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-line);
+            z-index: 10;
+        }
+        .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-surface-soft);
+        }
+
+        #glaze-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.16);
+            cursor: pointer;
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-line);
+            color: var(--color-muted);
+            font-size: 11px;
+        }
+        .stage-footer strong { color: var(--color-text); font-weight: 600; }
+
+        .inspector-pane {
+            flex: 0 0 390px;
+            min-width: 325px;
+            max-width: 420px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+        .panel-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+        .section-head strong { color: var(--color-text); }
+
+        .btn-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+        .btn-grid .tool-button { flex: 1 0 auto; }
+
+        .slider-row { display: flex; flex-direction: column; gap: 1px; }
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .swatch-row { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+        .swatch-row > div { min-width: 0; }
+        .mini-swatch {
+            all: unset;
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(29, 29, 31, 0.28);
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .mini-swatch:hover { transform: scale(1.08); }
+
+        .card-box {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid var(--color-line);
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .field-box { display: flex; flex-direction: column; gap: 2px; }
+        .field-box.full { grid-column: span 2; }
+        .field-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); }
+
+        .contrast-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 8px;
+            background: var(--color-surface);
+            border-left: 3px solid var(--color-text);
+        }
+
+        .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .export-grid .tool-button.primary { grid-column: span 2; }
+
+        [hidden] { display: none !important; }
+
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            border-top: 1px solid #27272A;
+        }
+        .seo-container { max-width: 780px; margin: 0 auto; line-height: 1.65; }
+        .seo-container h1 { font-size: 26px; font-weight: 500; margin: 0 0 16px; color: #FFFFFF; }
+        .seo-container h2 { font-size: 19px; font-weight: 500; margin: 34px 0 12px; color: #FFFFFF; }
+        .seo-container p, .seo-container li { font-size: 15px; font-weight: 300; color: #D4D4D8; margin-bottom: 14px; }
+        .seo-container code { background: #27272A; padding: 2px 6px; color: #FFFFFF; font-size: 13px; }
+        .seo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+        @media (max-width: 920px) {
+            .tool-viewport { height: auto; min-height: calc(100dvh - 50px); overflow: visible; }
+            .workspace-split { flex-direction: column; overflow: visible; flex: 0 0 auto; }
+            .stage-pane { flex: 0 0 auto; }
+            .stage-canvas-area { height: 430px; }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <section class="stage-pane" aria-label="Ceramic Glaze Test Tile Stage">
+                <div class="stage-topbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Glaze Preview Mode">
+                        <button class="tool-button view-btn is-active" data-view="tile" role="tab" aria-selected="true" type="button">1. TEST TILE (BASE × OVER)</button>
+                        <button class="tool-button view-btn" data-view="sgraffito" role="tab" aria-selected="false" type="button">2. SGRAFFITO &amp; WAX</button>
+                        <button class="tool-button view-btn" data-view="matrix" role="tab" aria-selected="false" type="button">3. 4×4 COMBO MATRIX</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="tool-button sm cone-btn" data-cone="06" type="button">CONE 06</button>
+                        <button class="tool-button sm cone-btn is-active" data-cone="6" type="button">CONE 6</button>
+                        <button class="tool-button sm cone-btn" data-cone="10" type="button">CONE 10</button>
+                        <button id="atmo-btn" class="tool-button sm" type="button">OXIDATION</button>
+                    </div>
+                </div>
+
+                <div class="stage-canvas-area">
+                    <canvas id="glaze-canvas" aria-label="Ceramic glaze test tile and layering preview"></canvas>
+                </div>
+
+                <div class="stage-footer">
+                    <span id="footer-hint"><strong>Test Tile Preview</strong> &middot; Shows raw clay tint, rim breaking, and overlap drip bleed</span>
+                    <span id="stage-status"><strong>Cone 6 Oxidation</strong> &middot; Speckled Buff</span>
+                </div>
+            </section>
+
+            <aside class="inspector-pane" aria-label="Clay Body and Glaze Layer Controls">
+
+                <!-- 1. Clay Body -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Raw Clay Body Tint</span>
+                        <strong id="clay-tag">SPECKLED BUFF</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button class="tool-button sm clay-btn" data-clay="porcelain" type="button">PORCELAIN</button>
+                        <button class="tool-button sm clay-btn is-active" data-clay="buff" type="button">SPECKLED BUFF</button>
+                        <button class="tool-button sm clay-btn" data-clay="terracotta" type="button">TERRACOTTA</button>
+                        <button class="tool-button sm clay-btn" data-clay="dark" type="button">DARK STONE</button>
+                    </div>
+                    <div class="swatch-row">
+                        <input type="color" id="clay-color" class="color-swatch-input" value="#C8B296" aria-label="Custom clay body color">
+                        <div style="flex:1 1 auto;">
+                            <div class="slider-label-line"><span>Iron Speckle Density</span><span id="speckle-val">42%</span></div>
+                            <input type="range" id="speckle-slider" class="slider" min="0" max="100" step="2" value="42">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Base Glaze / Underglaze -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Base Dip (Glaze / Underglaze)</span>
+                        <strong id="base-coats-tag">2 COATS</strong>
+                    </div>
+                    <div class="card-box">
+                        <select id="base-preset" class="select-input" aria-label="Base glaze preset"></select>
+                        <div class="swatch-row">
+                            <input type="color" id="base-color" class="color-swatch-input" value="#7FA39D" aria-label="Base glaze color">
+                            <div style="flex:1 1 auto;">
+                                <div class="slider-label-line"><span>Translucency</span><span id="base-trans-val">55%</span></div>
+                                <input type="range" id="base-trans" class="slider" min="0" max="90" step="2" value="55">
+                            </div>
+                        </div>
+                        <div class="slider-row">
+                            <div class="slider-label-line"><span>Base Dip Coats</span><span id="base-coats-val">2</span></div>
+                            <input type="range" id="base-coats" class="slider" min="1" max="3" step="1" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Overglaze & Melt Physics -->
+                <div class="panel-section" id="overglaze-section">
+                    <div class="section-head">
+                        <span>Overglaze Overlap Dip</span>
+                        <strong id="finish-tag">GLOSSY</strong>
+                    </div>
+                    <div class="card-box">
+                        <select id="over-preset" class="select-input" aria-label="Overglaze preset"></select>
+                        <div class="swatch-row">
+                            <input type="color" id="over-color" class="color-swatch-input" value="#4D3228" aria-label="Overglaze color">
+                            <div style="flex:1 1 auto;">
+                                <div class="slider-label-line"><span>Translucency</span><span id="over-trans-val">48%</span></div>
+                                <input type="range" id="over-trans" class="slider" min="0" max="90" step="2" value="48">
+                            </div>
+                        </div>
+                        <div class="slider-row">
+                            <div class="slider-label-line"><span>Overglaze Coats</span><span id="over-coats-val">2</span></div>
+                            <input type="range" id="over-coats" class="slider" min="1" max="3" step="1" value="2">
+                        </div>
+                        <div class="slider-row">
+                            <div class="slider-label-line"><span>Melt / Drip Bleed</span><span id="drip-val">46%</span></div>
+                            <input type="range" id="drip-slider" class="slider" min="0" max="100" step="2" value="46">
+                        </div>
+                        <div class="btn-grid">
+                            <button class="tool-button sm fin-btn is-active" data-fin="glossy" type="button">GLOSSY</button>
+                            <button class="tool-button sm fin-btn" data-fin="satin" type="button">SATIN</button>
+                            <button class="tool-button sm fin-btn" data-fin="matte" type="button">MATTE</button>
+                            <button class="tool-button sm fin-btn" data-fin="crackle" type="button">CRACKLE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Sgraffito & Wax Resist Options -->
+                <div class="panel-section" id="sgraffito-section" hidden>
+                    <div class="section-head">
+                        <span>Sgraffito &amp; Wax Resist</span>
+                        <strong>CARVED SLIP</strong>
+                    </div>
+                    <div class="btn-grid">
+                        <button class="tool-button sm motif-btn is-active" data-motif="botanical" type="button">BOTANICAL</button>
+                        <button class="tool-button sm motif-btn" data-motif="geometric" type="button">GEOMETRIC</button>
+                        <button class="tool-button sm motif-btn" data-motif="fluted" type="button">FLUTED</button>
+                        <button class="tool-button sm motif-btn" data-motif="waves" type="button">WAVES</button>
+                    </div>
+                    <div class="btn-grid">
+                        <button id="wax-btn" class="tool-button sm" type="button">WAX RESIST BAND: OFF</button>
+                        <button id="clear-over-btn" class="tool-button sm is-active" type="button">CLEAR OVER: ON</button>
+                    </div>
+                    <div id="contrast-readout" class="contrast-pill">Contrast: HIGH (4.8:1)</div>
+                </div>
+
+                <!-- 5. Studio Test-Tile Recipe Card -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Test-Tile Recipe Card</span>
+                        <strong>EXPORT</strong>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field-box">
+                            <label class="field-label" for="tile-code">Tile ID</label>
+                            <input type="text" id="tile-code" class="text-input" value="C6-014">
+                        </div>
+                        <div class="field-box">
+                            <label class="field-label" for="tile-studio">Studio / Potter</label>
+                            <input type="text" id="tile-studio" class="text-input" value="North Kiln Studio">
+                        </div>
+                        <div class="field-box full">
+                            <label class="field-label" for="tile-notes">Kiln Notes</label>
+                            <input type="text" id="tile-notes" class="text-input" value="Slow cool 100°C/hr; wipe bottom 1/2 in. foot">
+                        </div>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-card-btn" class="tool-button primary" type="button">EXPORT RECIPE CARD PNG</button>
+                        <button id="export-matrix-btn" class="tool-button" type="button">4×4 MATRIX PNG</button>
+                        <button id="print-pdf-btn" class="tool-button" type="button">PRINT / SAVE PDF</button>
+                        <button id="copy-recipe-btn" class="tool-button" type="button" style="grid-column: span 2;">COPY RECIPE TEXT</button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Ceramic Glaze &amp; Underglaze Layering Planner (Cone 06 / 6 / 10)</h1>
+            <p>
+                Plan your kiln loads before dipping a single pot. This free <strong>ceramic glaze combination simulator</strong> previews how <strong>Porcelain, Speckled Buff, Red Terracotta, and Dark Stoneware</strong> clay bodies tint translucent celadons and underglazes—complete with <strong>Base × Overglaze dip overlaps, realistic melt/drip bleed, rim breaking, Sgraffito / Wax Resist contrast checks, 4×4 combination matrices</strong>, and printable <strong>Test-Tile Recipe Cards</strong> tagged by firing cone.
+            </p>
+            <h2>Built for Potters &amp; Ceramic Studios</h2>
+            <ul>
+                <li><strong>Raw Clay Tint &amp; Iron Speckle:</strong> See how translucent glazes shift dramatically between cool Porcelain and iron-rich Speckled Buff or Terracotta.</li>
+                <li><strong>Cone 06 / 6 / 10 + Oxidation / Reduction:</strong> Adjust firing cone and atmosphere to explore stiffer earthenware melts versus fluid high-fire runs and reduction iron speckles.</li>
+                <li><strong>Sgraffito &amp; Wax Resist Readability:</strong> Verify whether your carved underglaze motif has crisp value contrast against the raw clay body before carving an entire vessel.</li>
+            </ul>
+            <h2>Explore More Free Artist &amp; Craft Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/cross-stitch-pattern-maker/" class="link-button">Cross-Stitch &amp; Mosaic Pattern Maker</a>
+                <a href="/tools/glazing-scumbling-simulator/" class="link-button">Optical Glazing &amp; Scumbling Simulator</a>
+                <a href="/tools/watercolor-granulation-simulator/" class="link-button">Watercolor Granulation Simulator</a>
+                <a href="/tools/color-mixing-chart/" class="link-button">Paint Mixing Chart Generator</a>
+                <a href="/tools/graphite-pencil-grade-mapper/" class="link-button">Graphite Pencil Grade Mapper</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        function hexToRgb(hex) {
+            const c = String(hex || '#FFFFFF').replace('#', '');
+            return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+        }
+        function rgbToHex(r, g, b) {
+            return '#' + [r,g,b].map(x => clamp(Math.round(x),0,255).toString(16).padStart(2,'0')).join('').toUpperCase();
+        }
+        function mixRgb(a, b, t) {
+            return [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t];
+        }
+        // Subtractive-inspired ceramic glaze layering blend
+        function glazeOver(underRgb, glazeRgb, opacity) {
+            const mul = [underRgb[0]*glazeRgb[0]/255, underRgb[1]*glazeRgb[1]/255, underRgb[2]*glazeRgb[2]/255];
+            const tinted = mixRgb(mul, glazeRgb, 0.42);
+            return mixRgb(underRgb, tinted, clamp(opacity, 0, 1));
+        }
+        function relLum(rgb) {
+            const f = v => { const c = v/255; return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); };
+            return 0.2126*f(rgb[0]) + 0.7152*f(rgb[1]) + 0.0722*f(rgb[2]);
+        }
+        function contrastRatio(a, b) {
+            const l1 = relLum(a), l2 = relLum(b);
+            return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        }
+
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return () => {
+                a |= 0; a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        const CLAYS = {
+            porcelain:  { name: 'PORCELAIN',      hex: '#EDEAE4', speckle: 4 },
+            buff:       { name: 'SPECKLED BUFF',  hex: '#C8B296', speckle: 42 },
+            terracotta: { name: 'TERRACOTTA',     hex: '#B06246', speckle: 22 },
+            dark:       { name: 'DARK STONE',     hex: '#574A43', speckle: 56 }
+        };
+
+        const GLAZE_PRESETS = [
+            { id: 'celadon',  name: 'Celadon Ice (Translucent)',    hex: '#89B0A6', trans: 62 },
+            { id: 'tenmoku',  name: 'Iron Tenmoku (Breaking)',      hex: '#4A2F24', trans: 42 },
+            { id: 'floating', name: 'Floating Blue (Rutile)',       hex: '#3E6580', trans: 50 },
+            { id: 'oatmeal',  name: 'Oatmeal Flux (Cream)',         hex: '#DED1BA', trans: 38 },
+            { id: 'shino',    name: 'Shino Amber (Warm)',           hex: '#C4773D', trans: 46 },
+            { id: 'cobalt',   name: 'Deep Cobalt Underglaze',       hex: '#223E7A', trans: 22 },
+            { id: 'satinwht', name: 'Satin White (Opaque)',         hex: '#F0ECE4', trans: 16 },
+            { id: 'copper',   name: 'Copper Red (Oxblood)',         hex: '#8A2B30', trans: 36 },
+            { id: 'moss',     name: 'Moss Olive Ash',               hex: '#6B7A4A', trans: 52 },
+            { id: 'clear',    name: 'Zinc-Free Gloss Clear',        hex: '#F7FAF9', trans: 88 }
+        ];
+
+        const MATRIX_KEYS = ['celadon', 'floating', 'oatmeal', 'tenmoku'];
+
+        const state = {
+            viewMode: 'tile',       // 'tile' | 'sgraffito' | 'matrix'
+            cone: '6',              // '06' | '6' | '10'
+            reduction: false,
+            clayKey: 'buff',
+            clayColor: '#C8B296',
+            speckle: 42,
+            basePreset: 'celadon',
+            baseColor: '#89B0A6',
+            baseTrans: 62,
+            baseCoats: 2,
+            overPreset: 'tenmoku',
+            overColor: '#4A2F24',
+            overTrans: 42,
+            overCoats: 2,
+            drip: 46,
+            finish: 'glossy',       // 'glossy' | 'satin' | 'matte' | 'crackle'
+            motif: 'botanical',     // 'botanical' | 'geometric' | 'fluted' | 'waves'
+            waxResist: false,
+            clearOver: true,
+            tileCode: 'C6-014',
+            studio: 'North Kiln Studio',
+            notes: 'Slow cool 100°C/hr; wipe bottom 1/2 in. foot'
+        };
+
+        const glazeCanvas = document.getElementById('glaze-canvas');
+        const gctx = glazeCanvas.getContext('2d');
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2000);
+        }
+
+        function coneFluidity() {
+            const c = state.cone === '06' ? 0.55 : (state.cone === '6' ? 1.0 : 1.38);
+            return c * (state.reduction ? 1.15 : 1.0);
+        }
+
+        function effectiveClayRgb() {
+            const base = hexToRgb(state.clayColor);
+            if (state.reduction) return mixRgb(base, [118, 102, 88], 0.16);
+            return base;
+        }
+
+        function glazeOpacity(transPct, coats) {
+            const single = 1 - transPct / 100;
+            // Multiple coats compound opacity non-linearly
+            return clamp(1 - Math.pow(1 - single, coats * 0.85), 0.1, 0.98);
+        }
+
+        function applyAtmosphereTint(rgb) {
+            if (!state.reduction) return rgb;
+            // Reduction slightly enriches iron amber & cools celadons
+            return mixRgb(rgb, [rgb[0]*0.96, rgb[1]*1.03, rgb[2]*0.94], 0.35);
+        }
+
+        /* =====================================================================
+           High-Res Ceramic Test Tile Renderer
+           ===================================================================== */
+        function drawTestTile(ctx, x, y, w, h, opts) {
+            const clay = effectiveClayRgb();
+            const baseG = applyAtmosphereTint(hexToRgb(opts.baseColor));
+            const overG = applyAtmosphereTint(hexToRgb(opts.overColor));
+            const baseOp = glazeOpacity(opts.baseTrans, opts.baseCoats);
+            const overOp = glazeOpacity(opts.overTrans, opts.overCoats);
+            const fluid = coneFluidity() * (opts.drip / 50);
+            const rng = mulberry32(90210);
+
+            const rCorner = Math.round(w * 0.04);
+            ctx.save();
+            // Drop shadow under tile
+            ctx.shadowColor = 'rgba(29,29,31,0.20)';
+            ctx.shadowBlur = Math.round(w * 0.05);
+            ctx.shadowOffsetY = Math.round(w * 0.02);
+            ctx.fillStyle = rgbToHex(clay[0], clay[1], clay[2]);
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, rCorner);
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+
+            // Clip inside ceramic tile
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, rCorner);
+            ctx.clip();
+
+            // Base raw clay texture + slight throwing ribs
+            for (let ry = 0; ry < h; ry += 6) {
+                const rib = Math.sin(ry * 0.24) * 6;
+                ctx.fillStyle = rib > 0 ? `rgba(255,255,255,${rib*0.008})` : `rgba(0,0,0,${-rib*0.009})`;
+                ctx.fillRect(x, y + ry, w, 6);
+            }
+
+            // Foot line (raw unglazed clay bottom 18%)
+            const footY = y + Math.round(h * 0.82);
+
+            // Base dipped glaze over raw clay
+            const baseMixed = glazeOver(clay, baseG, baseOp);
+            ctx.fillStyle = rgbToHex(baseMixed[0], baseMixed[1], baseMixed[2]);
+            ctx.fillRect(x, y, w, footY - y);
+
+            // Subtle pooling in throwing grooves
+            for (let ry = 0; ry < footY - y; ry += 10) {
+                ctx.fillStyle = Math.sin(ry * 0.14) > 0 ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.05)';
+                ctx.fillRect(x, y + ry, w, 5);
+            }
+
+            // Rim breaking over top lip (clay peeking through thin glaze on rim)
+            const rimH = Math.round(h * 0.085);
+            const rimGrad = ctx.createLinearGradient(0, y, 0, y + rimH);
+            const rimBreak = mixRgb(clay, baseMixed, 0.35);
+            rimGrad.addColorStop(0, `rgba(${Math.round(rimBreak[0])},${Math.round(rimBreak[1])},${Math.round(rimBreak[2])},0.78)`);
+            rimGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rimGrad;
+            ctx.fillRect(x, y, w, rimH);
+
+            // Overglaze dip on top 56% + realistic melt/drip bleed!
+            const ovBaseRgb = glazeOver(clay, overG, overOp);
+            const blendRgb = glazeOver(baseMixed, overG, clamp(overOp * 0.82, 0.2, 0.92));
+            const ovLineY = y + Math.round(h * 0.56);
+
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + w, y);
+            ctx.lineTo(x + w, ovLineY);
+            const steps = 22;
+            for (let i = steps; i >= 0; i--) {
+                const px = x + (w * i) / steps;
+                const dripWave = Math.sin(i * 1.9 + 0.5) * 0.5 + 0.5;
+                const dripRun = (Math.pow(dripWave, 2.2) * h * 0.14 * fluid) + (rng() * h * 0.03 * fluid);
+                ctx.lineTo(px, Math.min(footY + h * 0.04, ovLineY + dripRun));
+            }
+            ctx.closePath();
+
+            const ovGrad = ctx.createLinearGradient(0, y, 0, ovLineY + h * 0.12);
+            ovGrad.addColorStop(0, rgbToHex(blendRgb[0]*0.95, blendRgb[1]*0.95, blendRgb[2]*0.95));
+            ovGrad.addColorStop(0.65, rgbToHex(blendRgb[0], blendRgb[1], blendRgb[2]));
+            // Warm flux halo edge where glazes react
+            const halo = mixRgb(blendRgb, ovBaseRgb, 0.55);
+            ovGrad.addColorStop(1, rgbToHex(Math.min(255, halo[0]*1.08), Math.min(255, halo[1]*1.06), Math.min(255, halo[2]*0.98)));
+            ctx.fillStyle = ovGrad;
+            ctx.fill();
+
+            // Rim breaking over top edge of double-dip
+            const rim2 = ctx.createLinearGradient(0, y, 0, y + rimH * 1.15);
+            const brk2 = mixRgb(clay, mixRgb(baseG, overG, 0.5), 0.45);
+            rim2.addColorStop(0, `rgba(${Math.round(brk2[0])},${Math.round(brk2[1])},${Math.round(brk2[2])},0.65)`);
+            rim2.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rim2;
+            ctx.fillRect(x, y, w, rimH * 1.15);
+
+            // Iron speckles bleeding through clay & glaze
+            const speckCnt = Math.round(state.speckle * (state.reduction ? 3.4 : 2.1) * (w / 260));
+            for (let i = 0; i < speckCnt; i++) {
+                const sx = x + rng() * w;
+                const sy = y + rng() * h;
+                const isRaw = sy >= footY;
+                const sr = (isRaw ? 1.1 : 1.7 + fluid * 0.5) * (w / 280) * (0.6 + rng() * 0.9);
+                ctx.fillStyle = isRaw ? 'rgba(54,36,24,0.68)' : `rgba(58,34,20,${(0.32 + fluid * 0.14).toFixed(2)})`;
+                ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.8, sr), 0, Math.PI * 2); ctx.fill();
+            }
+
+            // Crackle crazing lines if finish === 'crackle'
+            if (opts.finish === 'crackle') {
+                ctx.strokeStyle = 'rgba(42,32,26,0.34)';
+                ctx.lineWidth = Math.max(0.7, w * 0.003);
+                for (let i = 0; i < 24; i++) {
+                    let cx = x + rng() * w, cy = y + rng() * (footY - y);
+                    ctx.beginPath(); ctx.moveTo(cx, cy);
+                    for (let s = 0; s < 4; s++) {
+                        cx += (rng() - 0.5) * w * 0.24;
+                        cy += (rng() - 0.5) * h * 0.18;
+                        ctx.lineTo(cx, Math.min(footY, cy));
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            // Surface sheen highlight (glossy vs satin vs matte)
+            if (opts.finish === 'glossy' || opts.finish === 'crackle') {
+                const sheen = ctx.createLinearGradient(x + w * 0.08, y, x + w * 0.58, y + h * 0.68);
+                sheen.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+                sheen.addColorStop(0.28, 'rgba(255,255,255,0.36)');
+                sheen.addColorStop(0.36, 'rgba(255,255,255,0.06)');
+                sheen.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+                ctx.fillStyle = sheen;
+                ctx.fillRect(x, y, w, footY - y);
+            } else if (opts.finish === 'satin') {
+                const sheen = ctx.createLinearGradient(x, y, x + w * 0.85, y + h * 0.7);
+                sheen.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+                sheen.addColorStop(0.32, 'rgba(255,255,255,0.16)');
+                sheen.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+                ctx.fillStyle = sheen;
+                ctx.fillRect(x, y, w, footY - y);
+            }
+
+            // Glaze bead shadow at foot line
+            ctx.fillStyle = 'rgba(0,0,0,0.22)';
+            ctx.fillRect(x, footY, w, Math.max(2, h * 0.012));
+
+            ctx.restore();
+
+            // Subtle outline stroke
+            ctx.strokeStyle = 'rgba(29,29,31,0.18)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, rCorner);
+            ctx.stroke();
+
+            return { baseMixed, blendRgb, clay };
+        }
+
+        function drawSgraffitoTile(ctx, x, y, w, h) {
+            const clay = effectiveClayRgb();
+            const slip = hexToRgb(state.baseColor);
+            const over = state.clearOver ? glazeOver(slip, hexToRgb('#F5F9F8'), 0.22) : slip;
+            const clayDisplay = state.clearOver ? glazeOver(clay, hexToRgb('#F5F9F8'), 0.14) : clay;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, Math.round(w * 0.04));
+            ctx.clip();
+
+            // Coated underglaze / slip surface
+            ctx.fillStyle = rgbToHex(over[0], over[1], over[2]);
+            ctx.fillRect(x, y, w, h);
+
+            // Optional Wax Resist unglazed bottom band
+            if (state.waxResist) {
+                const wy = y + Math.round(h * 0.74);
+                ctx.fillStyle = rgbToHex(clay[0], clay[1], clay[2]);
+                ctx.fillRect(x, wy, w, h - (wy - y));
+                ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(x, wy); ctx.lineTo(x + w, wy); ctx.stroke();
+            }
+
+            // Carved Sgraffito motif exposing raw clay body
+            ctx.strokeStyle = rgbToHex(clayDisplay[0], clayDisplay[1], clayDisplay[2]);
+            ctx.fillStyle = rgbToHex(clayDisplay[0], clayDisplay[1], clayDisplay[2]);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            const lw = Math.max(4, w * 0.022);
+            ctx.lineWidth = lw;
+
+            if (state.motif === 'botanical') {
+                ctx.beginPath();
+                ctx.moveTo(x + w * 0.5, y + h * 0.72);
+                ctx.quadraticCurveTo(x + w * 0.44, y + h * 0.42, x + w * 0.52, y + h * 0.16);
+                ctx.stroke();
+                const leaves = [[0.5,0.58,-0.65],[0.48,0.44,0.62],[0.49,0.32,-0.55],[0.51,0.24,0.5]];
+                leaves.forEach(([lx, ly, ang]) => {
+                    ctx.save();
+                    ctx.translate(x + w * lx, y + h * ly);
+                    ctx.rotate(ang);
+                    ctx.beginPath(); ctx.ellipse(0, -h * 0.07, w * 0.055, h * 0.085, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                });
+            } else if (state.motif === 'geometric') {
+                for (let i = 1; i <= 3; i++) {
+                    const pad = w * (0.1 + i * 0.09);
+                    ctx.strokeRect(x + pad, y + pad, w - pad * 2, h * 0.68 - pad * 1.4);
+                }
+                ctx.beginPath();
+                ctx.moveTo(x + w * 0.5, y + h * 0.12);
+                ctx.lineTo(x + w * 0.82, y + h * 0.38);
+                ctx.lineTo(x + w * 0.5, y + h * 0.64);
+                ctx.lineTo(x + w * 0.18, y + h * 0.38);
+                ctx.closePath(); ctx.stroke();
+            } else if (state.motif === 'fluted') {
+                const cols = 7;
+                for (let i = 0; i < cols; i++) {
+                    const fx = x + w * (0.12 + (i / (cols - 1)) * 0.76);
+                    ctx.beginPath(); ctx.moveTo(fx, y + h * 0.08); ctx.lineTo(fx, y + h * 0.68); ctx.stroke();
+                }
+            } else {
+                for (let r = 0; r < 6; r++) {
+                    const wy = y + h * (0.14 + r * 0.095);
+                    ctx.beginPath();
+                    for (let i = 0; i <= 20; i++) {
+                        const px = x + w * (0.08 + (i / 20) * 0.84);
+                        const py = wy + Math.sin(i * 0.8 + r) * h * 0.025;
+                        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            if (state.clearOver) {
+                const sheen = ctx.createLinearGradient(x + w * 0.1, y, x + w * 0.65, y + h * 0.7);
+                sheen.addColorStop(0, 'rgba(255,255,255,0)');
+                sheen.addColorStop(0.32, 'rgba(255,255,255,0.28)');
+                sheen.addColorStop(0.45, 'rgba(255,255,255,0.03)');
+                sheen.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = sheen; ctx.fillRect(x, y, w, h);
+            }
+            ctx.restore();
+
+            ctx.strokeStyle = 'rgba(29,29,31,0.18)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.round(w * 0.04)); ctx.stroke();
+
+            const cr = contrastRatio(over, clayDisplay);
+            const lvl = cr >= 3.2 ? 'HIGH' : (cr >= 1.8 ? 'MEDIUM' : 'LOW');
+            document.getElementById('contrast-readout').textContent = `Sgraffito Contrast: ${lvl} (${cr.toFixed(1)}:1)`;
+        }
+
+        let matrixHitboxes = [];
+        function renderStage() {
+            matrixHitboxes = [];
+            if (state.viewMode === 'matrix') {
+                const W = 1200, H = 1040;
+                glazeCanvas.width = W; glazeCanvas.height = H;
+                gctx.textAlign = 'left'; gctx.textBaseline = 'top';
+                gctx.fillStyle = '#FAF8F4'; gctx.fillRect(0, 0, W, H);
+                gctx.fillStyle = '#1D1D1F';
+                gctx.font = '600 22px Inter, sans-serif';
+                gctx.fillText(`4×4 GLAZE COMBO MATRIX · CONE ${state.cone} ${state.reduction ? 'REDUCTION' : 'OXIDATION'} · ${CLAYS[state.clayKey]?.name || 'CUSTOM CLAY'}`, 44, 52);
+                gctx.fillStyle = '#52525B';
+                gctx.font = '400 14px Inter, sans-serif';
+                gctx.fillText('Rows = Base Dip · Columns = Overglaze Dip · Click any tile to inspect', 44, 78);
+
+                const leftM = 172, topM = 136, gap = 18;
+                const cellW = Math.floor((W - leftM - 44 - gap * 3) / 4);
+                const cellH = Math.floor((H - topM - 44 - gap * 3) / 4);
+
+                MATRIX_KEYS.forEach((rk, ri) => {
+                    const base = GLAZE_PRESETS.find(g => g.id === rk);
+                    gctx.fillStyle = '#1D1D1F'; gctx.font = '600 13px Inter, sans-serif';
+                    gctx.textAlign = 'right'; gctx.textBaseline = 'middle';
+                    gctx.fillText(base.name.split(' (')[0], leftM - 16, topM + ri * (cellH + gap) + cellH / 2);
+
+                    MATRIX_KEYS.forEach((ck, ci) => {
+                        const over = GLAZE_PRESETS.find(g => g.id === ck);
+                        if (ri === 0) {
+                            gctx.textAlign = 'center'; gctx.textBaseline = 'bottom';
+                            gctx.fillText(over.name.split(' (')[0], leftM + ci * (cellW + gap) + cellW / 2, topM - 12);
+                        }
+                        const tx = leftM + ci * (cellW + gap);
+                        const ty = topM + ri * (cellH + gap);
+                        drawTestTile(gctx, tx, ty, cellW, cellH, {
+                            baseColor: base.hex, baseTrans: base.trans, baseCoats: state.baseCoats,
+                            overColor: over.hex, overTrans: over.trans, overCoats: state.overCoats,
+                            drip: state.drip, finish: state.finish
+                        });
+                        matrixHitboxes.push({ x: tx, y: ty, w: cellW, h: cellH, base, over });
+                    });
+                });
+                gctx.textAlign = 'left';
+                return;
+            }
+
+            // Single Test Tile or Sgraffito Studio Card
+            const W = 1140, H = 960;
+            glazeCanvas.width = W; glazeCanvas.height = H;
+            gctx.textAlign = 'left'; gctx.textBaseline = 'top';
+            gctx.fillStyle = '#FAF8F4'; gctx.fillRect(0, 0, W, H);
+            gctx.strokeStyle = 'rgba(29,29,31,0.14)'; gctx.lineWidth = 2;
+            gctx.strokeRect(24, 24, W - 48, H - 48);
+
+            // Header
+            gctx.fillStyle = '#1D1D1F';
+            gctx.font = '600 26px Inter, sans-serif';
+            gctx.textBaseline = 'top';
+            gctx.fillText(`${state.tileCode}  ·  CONE ${state.cone} ${state.reduction ? 'REDUCTION' : 'OXIDATION'}`, 56, 56);
+            gctx.fillStyle = '#52525B';
+            gctx.font = '400 17px Inter, sans-serif';
+            gctx.fillText(`${state.studio}  ·  Clay: ${CLAYS[state.clayKey]?.name || 'Custom'}`, 56, 92);
+
+            const isSgraffito = state.viewMode === 'sgraffito';
+            const tw = isSgraffito ? 480 : 440;
+            const th = 600, tx = 56, ty = 148;
+
+            if (isSgraffito) {
+                drawSgraffitoTile(gctx, tx, ty, tw, th);
+            } else {
+                drawTestTile(gctx, tx, ty, tw, th, state);
+                // Dedicated middle column for callout labels with leader ticks (x = 504..700)
+                const callouts = [
+                    { frac: 0.22, label: 'OVERGLAZE DIP' },
+                    { frac: 0.56, label: 'MELT / OVERLAP' },
+                    { frac: 0.72, label: 'BASE GLAZE' },
+                    { frac: 0.90, label: 'RAW CLAY FOOT' }
+                ];
+                gctx.strokeStyle = 'rgba(29,29,31,0.45)';
+                gctx.fillStyle = '#1D1D1F';
+                gctx.lineWidth = 1.5;
+                gctx.font = '600 13px Inter, sans-serif';
+                gctx.textAlign = 'left';
+                gctx.textBaseline = 'middle';
+                callouts.forEach(c => {
+                    const cy = Math.round(ty + th * c.frac);
+                    gctx.beginPath();
+                    gctx.moveTo(tx + tw + 4, cy);
+                    gctx.lineTo(tx + tw + 24, cy);
+                    gctx.stroke();
+                    gctx.fillText(c.label, tx + tw + 32, cy);
+                });
+                gctx.textBaseline = 'top';
+            }
+
+            // Dedicated right column for Recipe Summary swatch cards
+            const rx = isSgraffito ? 584 : 724;
+            const ry = 148;
+            const cardW = W - rx - 56;
+            const drawSwInfo = (yy, title, hex, sub) => {
+                gctx.fillStyle = hex; gctx.fillRect(rx, yy, 60, 60);
+                gctx.strokeStyle = '#1D1D1F'; gctx.lineWidth = 1.5; gctx.strokeRect(rx, yy, 60, 60);
+                gctx.fillStyle = '#1D1D1F'; gctx.font = '600 15px Inter, sans-serif';
+                gctx.fillText(title, rx + 76, yy + 8);
+                gctx.fillStyle = '#52525B'; gctx.font = '400 14px Inter, sans-serif';
+                gctx.fillText(sub, rx + 76, yy + 34);
+            };
+            const baseObj = GLAZE_PRESETS.find(g => g.id === state.basePreset);
+            const overObj = GLAZE_PRESETS.find(g => g.id === state.overPreset);
+            const tempStr = state.cone === '06' ? '999°C' : (state.cone === '6' ? '1222°C' : '1305°C');
+
+            drawSwInfo(ry, 'CLAY BODY', state.clayColor, `Speckle ${state.speckle}% · ${tempStr}`);
+            drawSwInfo(ry + 94, isSgraffito ? 'UNDERGLAZE / SLIP' : 'BASE DIP', state.baseColor, `${baseObj ? baseObj.name.split(' (')[0] : 'Custom'} · ${state.baseCoats} coats`);
+            if (!isSgraffito) {
+                drawSwInfo(ry + 188, 'OVERGLAZE', state.overColor, `${overObj ? overObj.name.split(' (')[0] : 'Custom'} · ${state.overCoats} coats`);
+            }
+
+            // Firing Specs Summary Box
+            const sy = isSgraffito ? ry + 196 : ry + 290;
+            gctx.fillStyle = '#F1EDE5';
+            gctx.fillRect(rx, sy, cardW, 134);
+            gctx.strokeStyle = 'rgba(29,29,31,0.14)';
+            gctx.lineWidth = 1.5;
+            gctx.strokeRect(rx, sy, cardW, 134);
+            gctx.fillStyle = '#1D1D1F'; gctx.font = '600 13px Inter, sans-serif';
+            gctx.fillText('FIRING SPECS', rx + 18, sy + 18);
+            gctx.fillStyle = '#52525B'; gctx.font = '400 14px Inter, sans-serif';
+            gctx.fillText(`Cone: ${state.cone} (${tempStr})`, rx + 18, sy + 46);
+            gctx.fillText(`Atmosphere: ${state.reduction ? 'Reduction' : 'Oxidation'}`, rx + 18, sy + 72);
+            gctx.fillText(`Surface: ${state.finish.charAt(0).toUpperCase() + state.finish.slice(1)} · Drip ${state.drip}%`, rx + 18, sy + 98);
+
+            // Footer notes
+            gctx.strokeStyle = 'rgba(29,29,31,0.14)';
+            gctx.beginPath(); gctx.moveTo(56, 788); gctx.lineTo(W - 56, 788); gctx.stroke();
+            gctx.fillStyle = '#1D1D1F'; gctx.font = '600 15px Inter, sans-serif';
+            gctx.fillText(`STUDIO NOTES  ·  FINISH: ${state.finish.toUpperCase()}`, 56, 810);
+            gctx.fillStyle = '#52525B'; gctx.font = '400 16px Inter, sans-serif';
+            gctx.fillText(state.notes || '—', 56, 840);
+            gctx.font = '400 13px Inter, sans-serif';
+            gctx.fillText('Preview only — always fire a physical test tile before glazing production work  ·  ColorWheel.app', 56, 886);
+        }
+
+        function syncUI() {
+            document.querySelectorAll('.view-btn').forEach(b => {
+                const a = b.dataset.view === state.viewMode;
+                b.classList.toggle('is-active', a); b.setAttribute('aria-selected', String(a));
+            });
+            document.querySelectorAll('.cone-btn').forEach(b => b.classList.toggle('is-active', b.dataset.cone === state.cone));
+            document.querySelectorAll('.clay-btn').forEach(b => b.classList.toggle('is-active', b.dataset.clay === state.clayKey));
+            document.querySelectorAll('.fin-btn').forEach(b => b.classList.toggle('is-active', b.dataset.fin === state.finish));
+            document.querySelectorAll('.motif-btn').forEach(b => b.classList.toggle('is-active', b.dataset.motif === state.motif));
+
+            const atmoBtn = document.getElementById('atmo-btn');
+            atmoBtn.textContent = state.reduction ? 'REDUCTION' : 'OXIDATION';
+            atmoBtn.classList.toggle('is-active', state.reduction);
+
+            document.getElementById('overglaze-section').hidden = state.viewMode === 'sgraffito';
+            document.getElementById('sgraffito-section').hidden = state.viewMode !== 'sgraffito';
+
+            document.getElementById('clay-tag').textContent = CLAYS[state.clayKey]?.name || 'CUSTOM CLAY';
+            document.getElementById('clay-color').value = state.clayColor;
+            document.getElementById('speckle-val').textContent = `${state.speckle}%`;
+            document.getElementById('base-preset').value = state.basePreset;
+            document.getElementById('base-color').value = state.baseColor;
+            document.getElementById('base-trans-val').textContent = `${state.baseTrans}%`;
+            document.getElementById('base-coats-val').textContent = state.baseCoats;
+            document.getElementById('base-coats-tag').textContent = `${state.baseCoats} COAT${state.baseCoats > 1 ? 'S' : ''}`;
+
+            document.getElementById('over-preset').value = state.overPreset;
+            document.getElementById('over-color').value = state.overColor;
+            document.getElementById('over-trans-val').textContent = `${state.overTrans}%`;
+            document.getElementById('over-coats-val').textContent = state.overCoats;
+            document.getElementById('drip-val').textContent = `${state.drip}%`;
+            document.getElementById('finish-tag').textContent = state.finish.toUpperCase();
+
+            document.getElementById('wax-btn').textContent = `WAX RESIST BAND: ${state.waxResist ? 'ON' : 'OFF'}`;
+            document.getElementById('wax-btn').classList.toggle('is-active', state.waxResist);
+            document.getElementById('clear-over-btn').textContent = `CLEAR OVER: ${state.clearOver ? 'ON' : 'OFF'}`;
+            document.getElementById('clear-over-btn').classList.toggle('is-active', state.clearOver);
+
+            document.getElementById('stage-status').innerHTML = `<strong>Cone ${state.cone} ${state.reduction ? 'Reduction' : 'Oxidation'}</strong> &middot; ${CLAYS[state.clayKey]?.name || 'Custom'}`;
+            renderStage();
+        }
+
+        // Populate glaze preset dropdowns
+        const baseSel = document.getElementById('base-preset');
+        const overSel = document.getElementById('over-preset');
+        GLAZE_PRESETS.forEach(g => {
+            baseSel.add(new Option(g.name, g.id));
+            overSel.add(new Option(g.name, g.id));
+        });
+
+        // Events
+        document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => { state.viewMode = b.dataset.view; syncUI(); }));
+        document.querySelectorAll('.cone-btn').forEach(b => b.addEventListener('click', () => { state.cone = b.dataset.cone; syncUI(); }));
+        document.getElementById('atmo-btn').addEventListener('click', () => { state.reduction = !state.reduction; syncUI(); });
+
+        document.querySelectorAll('.clay-btn').forEach(b => b.addEventListener('click', () => {
+            const c = CLAYS[b.dataset.clay];
+            state.clayKey = b.dataset.clay; state.clayColor = c.hex; state.speckle = c.speckle;
+            document.getElementById('speckle-slider').value = c.speckle;
+            syncUI();
+        }));
+        document.getElementById('clay-color').addEventListener('input', e => { state.clayColor = e.target.value; state.clayKey = 'custom'; renderStage(); });
+        document.getElementById('speckle-slider').addEventListener('input', e => { state.speckle = +e.target.value; syncUI(); });
+
+        baseSel.addEventListener('change', () => {
+            const g = GLAZE_PRESETS.find(x => x.id === baseSel.value);
+            if (g) { state.basePreset = g.id; state.baseColor = g.hex; state.baseTrans = g.trans; document.getElementById('base-trans').value = g.trans; syncUI(); }
+        });
+        document.getElementById('base-color').addEventListener('input', e => { state.baseColor = e.target.value; renderStage(); });
+        document.getElementById('base-trans').addEventListener('input', e => { state.baseTrans = +e.target.value; syncUI(); });
+        document.getElementById('base-coats').addEventListener('input', e => { state.baseCoats = +e.target.value; syncUI(); });
+
+        overSel.addEventListener('change', () => {
+            const g = GLAZE_PRESETS.find(x => x.id === overSel.value);
+            if (g) { state.overPreset = g.id; state.overColor = g.hex; state.overTrans = g.trans; document.getElementById('over-trans').value = g.trans; syncUI(); }
+        });
+        document.getElementById('over-color').addEventListener('input', e => { state.overColor = e.target.value; renderStage(); });
+        document.getElementById('over-trans').addEventListener('input', e => { state.overTrans = +e.target.value; syncUI(); });
+        document.getElementById('over-coats').addEventListener('input', e => { state.overCoats = +e.target.value; syncUI(); });
+        document.getElementById('drip-slider').addEventListener('input', e => { state.drip = +e.target.value; syncUI(); });
+        document.querySelectorAll('.fin-btn').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.fin; syncUI(); }));
+
+        document.querySelectorAll('.motif-btn').forEach(b => b.addEventListener('click', () => { state.motif = b.dataset.motif; syncUI(); }));
+        document.getElementById('wax-btn').addEventListener('click', () => { state.waxResist = !state.waxResist; syncUI(); });
+        document.getElementById('clear-over-btn').addEventListener('click', () => { state.clearOver = !state.clearOver; syncUI(); });
+
+        document.getElementById('tile-code').addEventListener('input', e => { state.tileCode = e.target.value; renderStage(); });
+        document.getElementById('tile-studio').addEventListener('input', e => { state.studio = e.target.value; renderStage(); });
+        document.getElementById('tile-notes').addEventListener('input', e => { state.notes = e.target.value; renderStage(); });
+
+        // Click any matrix tile to inspect it
+        glazeCanvas.addEventListener('click', e => {
+            if (state.viewMode !== 'matrix') return;
+            const r = glazeCanvas.getBoundingClientRect();
+            const px = (e.clientX - r.left) * (glazeCanvas.width / r.width);
+            const py = (e.clientY - r.top) * (glazeCanvas.height / r.height);
+            const hit = matrixHitboxes.find(h => px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
+            if (hit) {
+                state.basePreset = hit.base.id; state.baseColor = hit.base.hex; state.baseTrans = hit.base.trans;
+                state.overPreset = hit.over.id; state.overColor = hit.over.hex; state.overTrans = hit.over.trans;
+                state.viewMode = 'tile';
+                syncUI();
+                showToast(`Loaded ${hit.base.name.split(' (')[0]} × ${hit.over.name.split(' (')[0]}`);
+            }
+        });
+
+        // Exports
+        function downloadCanvas(name) {
+            glazeCanvas.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1200);
+                showToast(`Exported ${name}`);
+            }, 'image/png');
+        }
+        document.getElementById('export-card-btn').addEventListener('click', () => {
+            const prev = state.viewMode;
+            if (prev === 'matrix') { state.viewMode = 'tile'; renderStage(); }
+            downloadCanvas(`glaze-card-${state.tileCode.toLowerCase()}.png`);
+            if (prev === 'matrix') { state.viewMode = prev; renderStage(); }
+        });
+        document.getElementById('export-matrix-btn').addEventListener('click', () => {
+            const prev = state.viewMode;
+            state.viewMode = 'matrix'; renderStage();
+            downloadCanvas(`glaze-matrix-cone${state.cone}.png`);
+            if (prev !== 'matrix') { state.viewMode = prev; renderStage(); }
+        });
+        document.getElementById('print-pdf-btn').addEventListener('click', () => {
+            renderStage();
+            const dataUrl = glazeCanvas.toDataURL('image/png');
+            const win = window.open('', '_blank');
+            if (!win) { showToast('Popup blocked — use Export PNG'); return; }
+            win.document.open();
+            win.document.write(
+                '<!DOCTYPE html><html><head><title>Ceramic Glaze Test-Tile Card<\/title><style>' +
+                '@page { margin: 8mm; } body { margin: 0; display: flex; justify-content: center; background: #fff; } ' +
+                'img { max-width: 100%; max-height: 100vh; height: auto; }' +
+                '<\/style><\/head><body><img src="' + dataUrl + '" onload="window.print();"><\/body><\/html>'
+            );
+            win.document.close();
+        });
+        document.getElementById('copy-recipe-btn').addEventListener('click', () => {
+            const baseObj = GLAZE_PRESETS.find(g => g.id === state.basePreset);
+            const overObj = GLAZE_PRESETS.find(g => g.id === state.overPreset);
+            const txt = [
+                `${state.tileCode} | Cone ${state.cone} ${state.reduction ? 'Reduction' : 'Oxidation'} | ${state.studio}`,
+                `Clay: ${CLAYS[state.clayKey]?.name || 'Custom'} (${state.clayColor}, speckle ${state.speckle}%)`,
+                `Base: ${baseObj ? baseObj.name : 'Custom'} (${state.baseColor}, ${state.baseCoats} coats)`,
+                `Overglaze: ${overObj ? overObj.name : 'Custom'} (${state.overColor}, ${state.overCoats} coats, ${state.finish})`,
+                `Notes: ${state.notes}`
+            ].join('\n');
+            navigator.clipboard.writeText(txt).then(() => showToast('Copied glaze recipe text')).catch(() => showToast('Clipboard unavailable'));
+        });
+
+        syncUI();
+    })();
+    </script>
+</body>
+</html>
