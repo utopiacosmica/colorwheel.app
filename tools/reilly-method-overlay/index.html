@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MGSKM9BJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7MGSKM9BJX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reilly Method Portrait Rhythm Overlay – Free 3D Head Abstraction Tool</title>
+    <meta name="description" content="Fit the classic Frank Reilly Head Abstraction and rhythmic construction lines onto any portrait photo 100% privately in your browser. Adjust 3D yaw, pitch, tilt, brow keystone, cheekbone loops, muzzle oval, and neck rhythms, step through the 6-stage drawing order, and export transparent PNG/SVG overlays.">
+    <link rel="canonical" href="https://colorwheel.app/tools/reilly-method-overlay/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://colorwheel.app/tools/reilly-method-overlay/">
+    <meta property="og:title" content="Reilly Method Portrait Rhythm Overlay – 3D Head Abstraction Studio">
+    <meta property="og:description" content="Interactive Frank Reilly portrait rhythm overlay for painters and illustrators. Fit centerline, keystone, brow, ear-to-chin loops, muzzle barrel, and neck sweeps onto any reference photo and export PNG/SVG study sheets.">
+    <meta property="og:site_name" content="Color Wheel">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reilly Method Portrait Rhythm Overlay – Free Online Studio">
+    <meta name="twitter:description" content="3D-projected Frank Reilly head abstraction over your portrait reference photos with 6-step order playback, archetype presets, and transparent Procreate PNG/SVG export.">
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Reilly Method Portrait Rhythm Overlay",
+          "url": "https://colorwheel.app/tools/reilly-method-overlay/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free in-browser Frank Reilly head abstraction and portrait rhythm overlay tool. Upload any portrait reference photo, pose a 3D-projected Reilly construction rig (yaw, pitch, roll, jaw width, facial thirds, cheekbone and muzzle rhythms), step through the 6-stage atelier drawing order, and export high-resolution study guides, transparent Procreate PNG layers, or crisp SVG vectors."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Color Wheel",
+              "item": "https://colorwheel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://colorwheel.app/tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Reilly Method Portrait Rhythm Overlay",
+              "item": "https://colorwheel.app/tools/reilly-method-overlay/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the Frank Reilly Method Head Abstraction?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Developed by Art Students League instructor Frank J. Reilly (and popularized by Fred Fixler and Watts Atelier), the Reilly Abstraction maps the human head with flowing, interconnected rhythmic C-curves and S-curves—linking the brow, glabella keystone, orbital sockets, ear-to-chin sweeps, muzzle barrel, and neck muscles so portrait features align harmoniously from any angle."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I match the Reilly overlay to a 3/4 or tilted portrait photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload your reference photo, drag the central cross handle to position the cranium, drag the bottom Chin handle to match head size and tilt, and drag the Nose handle (or slide Head Yaw and Pitch) to turn the 3D rhythm rig smoothly into 3/4, profile, or upward/downward tilts."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export just the Reilly rhythm lines for Procreate or Photoshop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click TRANSPARENT PNG or EXPORT SVG to save crisp Reilly construction lines with a transparent background so you can drop them directly as a reference layer over your portrait canvas in Procreate, Photoshop, or Clip Studio Paint."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my portrait reference photos uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. All 3D projection, canvas rendering, and PNG/SVG exports happen 100% locally inside your browser with zero server uploads, zero sign-up, and zero watermarks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Color Wheel">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Copyright Roman Sevastianov 2026. All rights reserved. -->
+
+    <style>
+        :root {
+            --color-bg: #FAECF6;
+            --color-text: #1D1D1F;
+            --color-muted: #52525B;
+            --color-line: rgba(29, 29, 31, 0.12);
+            --color-surface: #FFFFFF;
+            --color-surface-soft: #F3E3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding-top: 50px;
+        }
+
+        /* Accessible Off-Screen File Input */
+        .sr-file-input {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Always-On Top Navigation */
+        .top-nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            background-color: var(--color-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .top-nav-left-block {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 20px;
+            margin-left: 20px;
+        }
+
+        .top-nav-right-block {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .top-nav-btn {
+            font-size: 18px;
+            font-weight: 300;
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-button {
+            font-size: 18px;
+            font-weight: 300;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-text);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Shared ColorWheel.app Controls — Generous Internal Text Padding */
+        .tool-button {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: white;
+            color: var(--color-text);
+            padding: 8px 12px;
+            min-height: 32px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            transition: background-color 0.14s, color 0.14s;
+            text-align: center;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .tool-button:hover:not(:disabled) {
+            background-color: #EFEFEF;
+        }
+
+        .tool-button.is-active {
+            background-color: var(--color-text);
+            color: white;
+        }
+
+        .tool-button.is-active:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        .tool-button.is-compact {
+            padding: 5px 10px;
+            min-height: 26px;
+            font-size: 11px;
+        }
+
+        .tool-button.primary {
+            background-color: var(--color-text);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.primary:hover:not(:disabled) {
+            background-color: #323236;
+        }
+
+        .tool-button.secondary-outlined {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            border: 1.5px solid var(--color-text);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px 16px;
+            min-height: 38px;
+        }
+
+        .tool-button.secondary-outlined:hover:not(:disabled) {
+            background-color: var(--color-surface-soft);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 1px;
+            outline: none;
+            width: 100%;
+            margin: 9px 0 3px;
+            display: block;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--color-text);
+            cursor: pointer;
+            border-radius: 0px;
+            border: 1px solid var(--color-text);
+        }
+
+        .slider:disabled {
+            opacity: 0.35;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-text);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0px;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Exact Full-Viewport Workspace Below Fixed 50px Top Bar */
+        .tool-viewport {
+            height: calc(100vh - 50px);
+            height: calc(100dvh - 50px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .workspace-split {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Stage */
+        .stage-pane {
+            flex: 1 1 0%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-canvas-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .stage-canvas-area.is-dragover::after {
+            content: 'DROP PORTRAIT PHOTO HERE';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed white;
+            background: rgba(29, 29, 31, 0.84);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #reilly-canvas {
+            display: block;
+            box-shadow: 0 12px 34px rgba(29, 29, 31, 0.15);
+            background: white;
+            touch-action: none;
+            cursor: default;
+        }
+
+        /* Step-by-Step Construction Bar (Only in Mode 2) */
+        .step-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 16px;
+            border-top: 1px solid var(--color-line);
+            background-color: var(--color-surface-soft);
+        }
+
+        .step-bar[hidden] {
+            display: none !important;
+        }
+
+        .step-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .stage-footer {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+            font-size: 11px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .stage-footer strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Right Controls Inspector Sidebar */
+        .inspector-pane {
+            flex: 0 0 405px;
+            min-width: 345px;
+            max-width: 435px;
+            background-color: var(--color-bg);
+            border-left: 1px solid var(--color-line);
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--color-text);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .panel-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .section-head strong {
+            color: var(--color-text);
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .btn-grid .tool-button {
+            flex: 1 1 auto;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .layer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .export-grid .tool-button.primary {
+            grid-column: span 2;
+        }
+
+        /* Below-the-Fold SEO Content */
+        .seo-section {
+            background-color: #18181B;
+            color: #F4F4F5;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            border-top: 1px solid #27272A;
+        }
+
+        .seo-container {
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .seo-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 16px;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .seo-container h2 {
+            font-size: 19px;
+            font-weight: 500;
+            margin: 36px 0 12px;
+            color: #FFFFFF;
+        }
+
+        .seo-container h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 22px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .seo-container p,
+        .seo-container li {
+            font-size: 15px;
+            font-weight: 300;
+            color: #D4D4D8;
+            margin-bottom: 14px;
+        }
+
+        .seo-container code {
+            background: #27272A;
+            padding: 2px 6px;
+            color: #FFFFFF;
+            font-size: 13px;
+        }
+
+        .seo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .seo-table th,
+        .seo-table td {
+            border: 1px solid #3F3F46;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .seo-table th {
+            background-color: #27272A;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .seo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 950px) {
+            .tool-viewport {
+                height: auto;
+                min-height: calc(100dvh - 50px);
+                overflow: visible;
+            }
+            .workspace-split {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .stage-canvas-area {
+                min-height: 380px;
+                padding: 12px;
+            }
+            .inspector-pane {
+                flex: 0 0 auto;
+                max-width: none;
+                min-width: 0;
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--color-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Always-On Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-left-block">
+            <a href="/tools/" class="top-nav-btn">Tools</a>
+        </div>
+        <div class="top-nav-right-block">
+            <a href="/" class="top-nav-btn">Download App</a>
+        </div>
+    </nav>
+
+    <!-- Accessible Off-Screen File Input -->
+    <input type="file" id="photo-file-input" class="sr-file-input" accept="image/*">
+
+    <!-- Full-Viewport Reilly Method Portrait Rhythm Overlay -->
+    <main class="tool-viewport">
+        <div class="workspace-split">
+
+            <!-- Left Stage -->
+            <section class="stage-pane" aria-label="Reilly Method Head Abstraction Stage">
+
+                <!-- Top Stage Toolbar -->
+                <div class="stage-toolbar">
+                    <div class="toolbar-group" role="tablist" aria-label="Workspace View Mode">
+                        <button id="mode-overlay-btn" class="tool-button is-active" type="button" role="tab" aria-selected="true">1. PHOTO + REILLY</button>
+                        <button id="mode-steps-btn" class="tool-button" type="button" role="tab" aria-selected="false">2. 6-STEP ORDER</button>
+                        <button id="mode-trace-btn" class="tool-button" type="button" role="tab" aria-selected="false">3. TRACING SHEET</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <label id="upload-photo-btn" for="photo-file-input" class="tool-button primary" style="min-height:32px;padding:8px 12px;font-size:12px;" role="button" tabindex="0">+ UPLOAD PORTRAIT</label>
+                        <button id="demo-front-btn" class="tool-button is-active" type="button">FRONT DEMO</button>
+                        <button id="demo-34-btn" class="tool-button" type="button">3/4 DEMO</button>
+                        <button id="demo-tilt-btn" class="tool-button" type="button">TILT DEMO</button>
+                    </div>
+                </div>
+
+                <!-- Interactive 3D Reilly Overlay Canvas -->
+                <div id="stage-canvas-area" class="stage-canvas-area">
+                    <div class="canvas-wrap">
+                        <canvas id="reilly-canvas" aria-label="Interactive Reilly Method Head Rhythm Construction Canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- 6-Step Reilly Drawing Order Strip (Visible in Mode 2) -->
+                <div id="step-bar" class="step-bar" hidden>
+                    <div class="step-pills" role="group" aria-label="Reilly Drawing Steps">
+                        <button class="tool-button is-compact step-btn" data-step="1" type="button">1. CRANIUM</button>
+                        <button class="tool-button is-compact step-btn" data-step="2" type="button">2. THIRDS</button>
+                        <button class="tool-button is-compact step-btn" data-step="3" type="button">3. BROW &amp; EYES</button>
+                        <button class="tool-button is-compact step-btn" data-step="4" type="button">4. EAR-CHIN LOOPS</button>
+                        <button class="tool-button is-compact step-btn" data-step="5" type="button">5. MUZZLE</button>
+                        <button class="tool-button is-compact step-btn is-active" data-step="6" type="button">6. NECK &amp; FULL</button>
+                    </div>
+                    <span id="step-desc" class="step-desc">Step 6: Full Reilly abstraction with SCM neck &amp; shoulder sweeps</span>
+                </div>
+
+                <!-- Stage Footer -->
+                <div class="stage-footer">
+                    <span id="stage-hint-text"><strong>Drag MOVE</strong> to position · <strong>Drag NOSE</strong> to rotate 3D yaw/pitch · <strong>Drag CHIN</strong> to scale &amp; tilt</span>
+                    <span id="stage-meta-readout"><strong>Yaw 0° · Pitch 0° · Tilt 0°</strong> · Classical</span>
+                </div>
+
+            </section>
+
+            <!-- Right Inspector Controls -->
+            <aside class="inspector-pane" aria-label="Reilly Abstraction Pose and Rhythm Controls">
+
+                <!-- 1. 3D Head Pose & Fit -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>3D Head Pose &amp; Fit</span>
+                        <button id="reset-pose-btn" class="tool-button is-compact" type="button">RESET POSE</button>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Quick Pose Angles">
+                        <button class="tool-button pose-btn" data-yaw="0" data-pitch="0" data-roll="0" type="button">FRONT</button>
+                        <button class="tool-button pose-btn" data-yaw="28" data-pitch="-4" data-roll="0" type="button">3/4 RIGHT</button>
+                        <button class="tool-button pose-btn" data-yaw="-28" data-pitch="-4" data-roll="0" type="button">3/4 LEFT</button>
+                        <button class="tool-button pose-btn" data-yaw="52" data-pitch="0" data-roll="0" type="button">PROFILE</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Head Turn (Yaw)</span>
+                            <span id="yaw-val">0°</span>
+                        </div>
+                        <input type="range" id="yaw-slider" class="slider" min="-62" max="62" step="1" value="0" aria-label="Head Yaw Turn">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Up / Down Tilt (Pitch)</span>
+                            <span id="pitch-val">0°</span>
+                        </div>
+                        <input type="range" id="pitch-slider" class="slider" min="-32" max="32" step="1" value="0" aria-label="Head Pitch Angle">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Head Roll (Side Tilt)</span>
+                            <span id="roll-val">0°</span>
+                        </div>
+                        <input type="range" id="roll-slider" class="slider" min="-35" max="35" step="1" value="0" aria-label="Head Side Roll">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Overlay Scale</span>
+                            <span id="scale-val">100%</span>
+                        </div>
+                        <input type="range" id="scale-slider" class="slider" min="35" max="185" step="1" value="100" aria-label="Head Overlay Scale">
+                    </div>
+                </div>
+
+                <!-- 2. Head Proportions & Archetypes -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Proportion Archetype</span>
+                        <strong id="archetype-tag">Classical</strong>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Head Archetype">
+                        <button class="tool-button arch-btn is-active" data-arch="classical" type="button">CLASSICAL</button>
+                        <button class="tool-button arch-btn" data-arch="masculine" type="button">MASCULINE</button>
+                        <button class="tool-button arch-btn" data-arch="feminine" type="button">FEMININE</button>
+                        <button class="tool-button arch-btn" data-arch="child" type="button">CHILD</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Jaw Length &amp; Chin Drop</span>
+                            <span id="jaw-len-val">100%</span>
+                        </div>
+                        <input type="range" id="jaw-len-slider" class="slider" min="76" max="124" step="1" value="100" aria-label="Jaw Length">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Jaw &amp; Cheekbone Width</span>
+                            <span id="jaw-w-val">100%</span>
+                        </div>
+                        <input type="range" id="jaw-w-slider" class="slider" min="78" max="122" step="1" value="100" aria-label="Jaw Width">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Muzzle &amp; Mouth Width</span>
+                            <span id="muzzle-val">100%</span>
+                        </div>
+                        <input type="range" id="muzzle-slider" class="slider" min="80" max="125" step="1" value="100" aria-label="Muzzle Width">
+                    </div>
+                </div>
+
+                <!-- 3. Reilly Rhythm Layers -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Reilly Rhythm Layers</span>
+                        <button id="toggle-handles-btn" class="tool-button is-compact is-active" type="button">HANDLES: ON</button>
+                    </div>
+
+                    <div class="layer-grid">
+                        <button class="tool-button layer-btn is-active" data-layer="cranium" type="button">CRANIUM &amp; JAW</button>
+                        <button class="tool-button layer-btn is-active" data-layer="thirds" type="button">CENTER &amp; THIRDS</button>
+                        <button class="tool-button layer-btn is-active" data-layer="eyes" type="button">KEYSTONE &amp; EYES</button>
+                        <button class="tool-button layer-btn is-active" data-layer="cheeks" type="button">EAR-CHIN LOOPS</button>
+                        <button class="tool-button layer-btn is-active" data-layer="muzzle" type="button">MUZZLE &amp; NOSE</button>
+                        <button class="tool-button layer-btn is-active" data-layer="neck" type="button">NECK &amp; SCM</button>
+                        <button class="tool-button layer-btn" data-layer="planes" type="button">SIDE PLANE BREAK</button>
+                        <button class="tool-button layer-btn" data-layer="labels" type="button">ANATOMY LABELS</button>
+                    </div>
+                </div>
+
+                <!-- 4. Line Style & Reference Photo Display -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Line &amp; Photo Display</span>
+                        <button id="bw-photo-btn" class="tool-button is-compact" type="button">PHOTO B&amp;W: OFF</button>
+                    </div>
+
+                    <div class="btn-grid" role="group" aria-label="Line Color Style">
+                        <button class="tool-button ink-btn is-active" data-ink="crimson" type="button">CRIMSON</button>
+                        <button class="tool-button ink-btn" data-ink="cobalt" type="button">COBALT</button>
+                        <button class="tool-button ink-btn" data-ink="halo" type="button">AUTO HALO</button>
+                        <button class="tool-button ink-btn" data-ink="npb" type="button">NON-PHOTO BLUE</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Photo Opacity</span>
+                            <span id="photo-op-val">82%</span>
+                        </div>
+                        <input type="range" id="photo-op-slider" class="slider" min="0" max="100" step="1" value="82" aria-label="Reference Photo Opacity">
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <span>Rhythm Line Weight</span>
+                            <span id="line-w-val">2.0 px</span>
+                        </div>
+                        <input type="range" id="line-w-slider" class="slider" min="1" max="4" step="0.2" value="2.0" aria-label="Rhythm Line Weight">
+                    </div>
+                </div>
+
+                <!-- 5. Export Study Guide & Procreate Layers -->
+                <div class="panel-section">
+                    <div class="section-head">
+                        <span>Export Study &amp; Tracing</span>
+                        <button id="clear-photo-btn" class="tool-button is-compact" type="button">NO PHOTO</button>
+                    </div>
+                    <div class="export-grid">
+                        <button id="export-study-btn" class="tool-button primary" type="button">EXPORT STUDY GUIDE PNG</button>
+                        <button id="export-alpha-btn" class="tool-button" type="button">TRANSPARENT PNG</button>
+                        <button id="export-trace-btn" class="tool-button" type="button">TRACING SHEET PNG</button>
+                        <button id="export-svg-btn" class="tool-button" type="button">EXPORT SVG</button>
+                        <button id="copy-png-btn" class="tool-button" type="button">COPY PNG</button>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <!-- Below-the-Fold SEO Content -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <h1>Reilly Method Portrait Rhythm Overlay – Interactive 3D Head Abstraction for Portrait Artists</h1>
+            <p>
+                The <strong>Frank Reilly Method</strong> (taught at the Art Students League of New York and carried forward by Fred Fixler and Watts Atelier) solves the hardest problem in portrait drawing: keeping the eyes, brows, cheekbones, nose, and mouth locked into one rhythmic, three-dimensional structure at any angle. This free, <strong>100% private in-browser Reilly Overlay Studio</strong> projects a true 3D rhythmic head abstraction directly over your portrait reference photos, lets you drag handles to match <strong>Front, 3/4, Profile, or tilted poses</strong>, step through the classic <strong>6-Stage Atelier Drawing Order</strong>, and export transparent PNG/SVG layers for Procreate or printable tracing sheets.
+            </p>
+
+            <h2>The 6-Step Frank Reilly Order of Operations</h2>
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Reilly Structural Element</th>
+                        <th>What It Locks Into Place</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Step 1</strong></td><td><code>Cranium Sphere &amp; Jaw Wedge</code></td><td>Overall head silhouette, side-plane oval, and angle of the mandible</td></tr>
+                    <tr><td><strong>Step 2</strong></td><td><code>Centerline &amp; Horizontal Thirds</code></td><td>Sagittal face axis plus Hairline, Brow, Nose Base, and Chin divisions</td></tr>
+                    <tr><td><strong>Step 3</strong></td><td><code>Glabella Keystone &amp; Eye Sockets</code></td><td>Brow ridge arch, keystone bridge between eyebrows, and orbital socket cavities</td></tr>
+                    <tr><td><strong>Step 4</strong></td><td><code>Ear-to-Chin &amp; Cheekbone Loops</code></td><td>Signature swooping C-curves connecting top of ear, zygomatic arch, cheek pads, and chin sides</td></tr>
+                    <tr><td><strong>Step 5</strong></td><td><code>Muzzle Cylinder &amp; Nose Rhythm</code></td><td>Egg-shaped mouth barrel wrapping from nostril wings around lips to lower lip shadow</td></tr>
+                    <tr><td><strong>Step 6</strong></td><td><code>Neck &amp; SCM Sweeps</code></td><td>Sternocleidomastoid V-rhythm into the pit of the neck plus trapezius and clavicle balance</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Reilly Method vs. Loomis Method: When to Use Each</h2>
+            <p>
+                Andrew Loomis's head method excels at establishing the big geometric sphere and side-plane cut, while <strong>Frank Reilly's Abstraction</strong> goes a step further by linking every individual facial feature together through continuous anatomical C-curves and S-curves. Notice how the <strong>ear-to-chin rhythm</strong> automatically checks whether your cheek fullness, mouth corners, and jaw angle agree in perspective—eliminating the "floating features" look common in beginner portraits.
+            </p>
+
+            <h2>How to Use This Tool for Portrait Studies</h2>
+            <ul>
+                <li><strong>Fit Any Reference Photo:</strong> Upload your photo (or drag-and-drop it onto the stage), drag the <code>MOVE</code> handle onto the cranium center, pull <code>CHIN</code> to match head size and roll, and pull <code>NOSE</code> to dial in exact 3D Yaw and Pitch.</li>
+                <li><strong>Bridge Rhythms into Planes:</strong> Toggle <code>SIDE PLANE BREAK</code> to visualize where the front plane of the face turns into the temporal/jaw side plane—ideal before blocking in light and shadow shapes.</li>
+                <li><strong>Practice in Procreate or on Paper:</strong> Export a <code>TRANSPARENT PNG</code> to layer cleanly over your Procreate canvas, or export a <code>TRACING SHEET PNG</code> in classic <strong>Non-Photo Blue</strong> to print and draw over with charcoal or graphite.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Should every person's face fit the exact "Classical" archetype?</h3>
+            <p>
+                No—the Classical Reilly abstraction is a starting ruler, not a rigid stamp. After aligning the pose, use the <strong>Masculine / Feminine / Child</strong> archetypes and the <strong>Jaw Length, Jaw Width, and Muzzle Width</strong> sliders to observe how your specific model departs from standard proportions—those departures are where likeness lives.
+            </p>
+
+            <h3>Can I study the Reilly rhythms without uploading a photo?</h3>
+            <p>
+                Yes. Use the built-in <strong>Front, 3/4, and Tilt Demo Portraits</strong>, or click <code>NO PHOTO</code> / switch to <code>3. TRACING SHEET</code> to orbit the pure 3D Reilly abstraction at any yaw and pitch angle as an interactive drawing mannequin.
+            </p>
+
+            <h2>Explore More Free Portrait &amp; Drawing Tools</h2>
+            <div class="seo-links">
+                <a href="/tools/lighting-reference-studio/" class="link-button">3D Lighting &amp; Planar Head Studio</a>
+                <a href="/tools/grid-drawing-maker/" class="link-button">Drawing Grid Maker</a>
+                <a href="/tools/skin-tone-palette/" class="link-button">Skin Tone Palette Studio</a>
+                <a href="/tools/notan-value-study/" class="link-button">Notan &amp; Value Study</a>
+                <a href="/tools/gesture-drawing-timer/" class="link-button">Gesture Drawing Practice Studio</a>
+                <a href="/" class="link-button">Download Color Wheel App</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        function initApp() {
+            /* =========================================================================
+               1. 3D MATH & PARAMETRIC FRANK REILLY HEAD ABSTRACTION MODEL
+               ========================================================================= */
+            const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+            const DEG = Math.PI / 180;
+
+            const ARCHETYPES = {
+                classical: { label: 'Classical', jawLen: 100, jawW: 100, muzzleW: 100, browY: 0.00 },
+                masculine: { label: 'Masculine', jawLen: 106, jawW: 112, muzzleW: 106, browY: 0.04 },
+                feminine:  { label: 'Feminine',  jawLen: 95,  jawW: 90,  muzzleW: 94,  browY: -0.04 },
+                child:     { label: 'Child',     jawLen: 82,  jawW: 94,  muzzleW: 86,  browY: 0.14 }
+            };
+
+            const STEP_DESCRIPTIONS = {
+                1: 'Step 1: Establish cranium sphere, side-plane oval & jaw silhouette',
+                2: 'Step 2: Wrap centerline axis & align Hairline / Brow / Nose / Chin thirds',
+                3: 'Step 3: Place glabella keystone, brow arch & orbital eye-socket cavities',
+                4: 'Step 4: Sweep ear-to-chin & zygomatic cheekbone loops across the face',
+                5: 'Step 5: Construct muzzle barrel (mouth cylinder), nose bridge & lip rhythms',
+                6: 'Step 6: Anchor head with sternocleidomastoid (SCM) neck & shoulder sweeps'
+            };
+
+            const state = {
+                viewMode: 'overlay',     // 'overlay' | 'steps' | 'trace'
+                stepNum: 6,
+                demoType: 'front',       // 'front' | '34' | 'tilt' | 'custom' | 'none'
+                photoImg: null,          // HTMLImageElement or HTMLCanvasElement
+
+                // Head placement in normalized stage coords (0..1)
+                cx: 0.50,
+                cy: 0.44,
+                scalePct: 100,
+                yaw: 0,                  // -62..62 deg
+                pitch: 0,                // -32..32 deg
+                roll: 0,                 // -35..35 deg
+
+                // Proportions
+                archetype: 'classical',
+                jawLenPct: 100,
+                jawWPct: 100,
+                muzzlePct: 100,
+                browShift: 0,
+
+                // Layer toggles
+                layers: {
+                    cranium: true,
+                    thirds: true,
+                    eyes: true,
+                    cheeks: true,
+                    muzzle: true,
+                    neck: true,
+                    planes: false,
+                    labels: false
+                },
+
+                // Display style
+                showHandles: true,
+                inkStyle: 'crimson',     // 'crimson' | 'cobalt' | 'halo' | 'npb'
+                photoOpacity: 0.82,
+                photoBW: false,
+                lineWidth: 2.0
+            };
+
+            /* =========================================================================
+               2. DOM REFERENCES
+               ========================================================================= */
+            const stageArea = document.getElementById('stage-canvas-area');
+            const canvas = document.getElementById('reilly-canvas');
+            const photoFileInput = document.getElementById('photo-file-input');
+
+            const modeOverlayBtn = document.getElementById('mode-overlay-btn');
+            const modeStepsBtn = document.getElementById('mode-steps-btn');
+            const modeTraceBtn = document.getElementById('mode-trace-btn');
+            const demoFrontBtn = document.getElementById('demo-front-btn');
+            const demo34Btn = document.getElementById('demo-34-btn');
+            const demoTiltBtn = document.getElementById('demo-tilt-btn');
+
+            const stepBar = document.getElementById('step-bar');
+            const stepDesc = document.getElementById('step-desc');
+            const stageHintText = document.getElementById('stage-hint-text');
+            const stageMetaReadout = document.getElementById('stage-meta-readout');
+
+            const yawSlider = document.getElementById('yaw-slider');
+            const pitchSlider = document.getElementById('pitch-slider');
+            const rollSlider = document.getElementById('roll-slider');
+            const scaleSlider = document.getElementById('scale-slider');
+            const yawVal = document.getElementById('yaw-val');
+            const pitchVal = document.getElementById('pitch-val');
+            const rollVal = document.getElementById('roll-val');
+            const scaleVal = document.getElementById('scale-val');
+
+            const archetypeTag = document.getElementById('archetype-tag');
+            const jawLenSlider = document.getElementById('jaw-len-slider');
+            const jawWSlider = document.getElementById('jaw-w-slider');
+            const muzzleSlider = document.getElementById('muzzle-slider');
+            const jawLenVal = document.getElementById('jaw-len-val');
+            const jawWVal = document.getElementById('jaw-w-val');
+            const muzzleVal = document.getElementById('muzzle-val');
+
+            const toggleHandlesBtn = document.getElementById('toggle-handles-btn');
+            const bwPhotoBtn = document.getElementById('bw-photo-btn');
+            const photoOpSlider = document.getElementById('photo-op-slider');
+            const photoOpVal = document.getElementById('photo-op-val');
+            const lineWSlider = document.getElementById('line-w-slider');
+            const lineWVal = document.getElementById('line-w-val');
+            const toastEl = document.getElementById('toast');
+
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.style.opacity = '1';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2100);
+            }
+
+            /* =========================================================================
+               3. 3D ROTATION, PROJECTION & REILLY CURVE GEOMETRY BUILDER
+               ========================================================================= */
+            // Coordinate convention in normalized Head-Units (Cranium radius = 1.0):
+            // +X = viewer's right (model's left), +Y = downward, +Z = forward toward viewer
+            function makeProjector(stageW, stageH) {
+                const baseUnit = Math.min(stageW, stageH) * 0.235 * (state.scalePct / 100);
+                const ox = state.cx * stageW;
+                const oy = state.cy * stageH;
+
+                const cy = Math.cos(state.yaw * DEG), sy = Math.sin(state.yaw * DEG);
+                const cp = Math.cos(state.pitch * DEG), sp = Math.sin(state.pitch * DEG);
+                const cr = Math.cos(state.roll * DEG), sr = Math.sin(state.roll * DEG);
+                const fov = 7.5; // gentle portrait-lens perspective foreshortening
+
+                return function proj(x, y, z) {
+                    // 1. Yaw around Y
+                    let x1 = x * cy + z * sy;
+                    let y1 = y;
+                    let z1 = -x * sy + z * cy;
+                    // 2. Pitch around X (positive pitch = chin up / looking up)
+                    let x2 = x1;
+                    let y2 = y1 * cp + z1 * sp;
+                    let z2 = -y1 * sp + z1 * cp;
+                    // 3. Roll around Z
+                    let x3 = x2 * cr - y2 * sr;
+                    let y3 = x2 * sr + y2 * cr;
+                    let z3 = z2;
+
+                    const persp = fov / (fov - z3);
+                    return {
+                        x: ox + x3 * baseUnit * persp,
+                        y: oy + y3 * baseUnit * persp,
+                        z: z3
+                    };
+                };
+            }
+
+            // Sample a parametric 3D polyline & tag visibility for gentle depth fading
+            function sampleCurve(proj, fn, steps, group, weight, dashed) {
+                const pts = [];
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const p3 = fn(t);
+                    pts.push(proj(p3[0], p3[1], p3[2]));
+                }
+                return { pts, group, weight: weight || 1.0, dashed: !!dashed };
+            }
+
+            // Evaluates anatomical surface point on the Reilly face mask for clean 3D wrapping
+            function buildReillyGeometry(stageW, stageH) {
+                const proj = makeProjector(stageW, stageH);
+                const jL = state.jawLenPct / 100;
+                const jW = state.jawWPct / 100;
+                const mW = state.muzzlePct / 100;
+                const bS = state.browShift;
+
+                // Key vertical landmarks in cranium-radius units
+                const yCrown = -1.00;
+                const yHair  = -0.64 + bS * 0.35;
+                const yBrow  = -0.02 + bS;
+                const yEye   =  0.14 + bS * 0.85;
+                const yNose  =  0.60 * (0.45 + 0.55 * jL) + bS * 0.35;
+                const yMouth =  0.88 * (0.30 + 0.70 * jL) + bS * 0.2;
+                const yChin  =  1.28 * jL;
+
+                const curves = [];
+                const labels = [];
+
+                // Helper: front-face Z profile given (x, y)
+                function faceZ(x, y) {
+                    const normY = clamp((y - yBrow) / (yChin - yBrow), -1.2, 1.2);
+                    const widthAtY = 0.86 * jW * (1 - 0.34 * Math.max(0, normY));
+                    const nx = clamp(x / Math.max(0.25, widthAtY), -1.05, 1.05);
+                    const dome = Math.sqrt(Math.max(0.02, 1 - Math.min(0.96, nx * nx * 0.78)));
+                    const chinRecede = normY > 0 ? normY * 0.14 : normY * 0.16;
+                    return 0.94 * dome - chinRecede;
+                }
+
+                // =================================================================
+                // LAYER 1: CRANIUM SPHERE, SIDE-PLANE OVAL & JAW SILHOUETTE
+                // =================================================================
+                // Cranium silhouette circle (always faces viewer in screen plane around 3D sphere center)
+                const cCenter = proj(0, -0.04, 0);
+                const cEdge   = proj(1.0, -0.04, 0);
+                const cEdgeY  = proj(0, -1.04, 0);
+                const crRad   = (Math.hypot(cEdge.x - cCenter.x, cEdge.y - cCenter.y) + Math.hypot(cEdgeY.x - cCenter.x, cEdgeY.y - cCenter.y)) * 0.5;
+
+                curves.push(sampleCurve(proj, t => {
+                    // Screen-aligned cranium outer circle approximated via 3D inverse-rotated rim
+                    const a = t * Math.PI * 2;
+                    // Draw a true 3D latitude-zero + frontal sphere silhouette in camera space
+                    return [Math.cos(a) * 0.96, -0.04 + Math.sin(a) * 0.98, 0];
+                }, 48, 'cranium', 1.15, false));
+
+                // Side-plane Loomis/Reilly temporal cut oval (x = ±0.78)
+                for (const side of [-1, 1]) {
+                    curves.push(sampleCurve(proj, t => {
+                        const a = t * Math.PI * 2;
+                        const rx = side * 0.78 * (0.55 + 0.45 * jW);
+                        const ry = -0.02 + Math.sin(a) * 0.64;
+                        const rz = -0.08 + Math.cos(a) * 0.62;
+                        return [rx, ry, rz];
+                    }, 36, 'cranium', 0.8, true));
+
+                    // Jaw & Mandible outer rhythm: from ear base -> jaw angle -> chin
+                    curves.push(sampleCurve(proj, t => {
+                        if (t < 0.45) {
+                            const u = t / 0.45;
+                            const x = side * (0.76 * jW * (1 - u * 0.08));
+                            const y = (yBrow + 0.25) * (1 - u) + (yMouth + 0.04) * u;
+                            const z = -0.08 * (1 - u) + 0.18 * u;
+                            return [x, y, z];
+                        } else {
+                            const u = (t - 0.45) / 0.55;
+                            const x = side * 0.70 * jW * Math.pow(1 - u, 1.15);
+                            const y = (yMouth + 0.04) * (1 - u) + yChin * u + Math.sin(u * Math.PI) * 0.08;
+                            const z = 0.18 * (1 - u) + (0.78 * jL > 0.9 ? 0.76 : 0.72) * u + Math.sin(u * Math.PI) * 0.12;
+                            return [x, y, z];
+                        }
+                    }, 28, 'cranium', 1.15, false));
+
+                    // Ear rhythmic C-loop (sits between brow line and nose-base line on side plane)
+                    curves.push(sampleCurve(proj, t => {
+                        const a = -0.35 * Math.PI + t * Math.PI * 1.65;
+                        const ex = side * (0.83 * jW + Math.cos(a) * 0.04);
+                        const ey = (yBrow + yNose) * 0.5 + Math.sin(a) * ((yNose - yBrow) * 0.48);
+                        const ez = -0.18 - Math.cos(a) * 0.14;
+                        return [ex, ey, ez];
+                    }, 20, 'cranium', 0.9, false));
+                }
+
+                // =================================================================
+                // LAYER 2: CENTERLINE AXIS & HORIZONTAL FACIAL THIRDS
+                // =================================================================
+                // Curved sagittal centerline from crown over forehead, nose ridge, lips to chin
+                curves.push(sampleCurve(proj, t => {
+                    const y = yCrown + t * (yChin - yCrown);
+                    let z;
+                    if (y < yBrow) {
+                        const u = (y - yCrown) / Math.max(0.01, yBrow - yCrown);
+                        z = Math.sin(u * Math.PI * 0.52) * 0.96;
+                    } else if (y < yNose) {
+                        const u = (y - yBrow) / Math.max(0.01, yNose - yBrow);
+                        z = 0.95 + Math.sin(u * Math.PI * 0.75) * 0.20;
+                    } else {
+                        const u = (y - yNose) / Math.max(0.01, yChin - yNose);
+                        z = 0.92 - u * 0.18 + Math.sin(u * Math.PI) * 0.06;
+                    }
+                    return [0, y, z];
+                }, 40, 'thirds', 1.25, false));
+
+                // Horizontal wrapping Thirds: Hairline, Brow Line, Nose Base, Chin Line
+                const thirdDefs = [
+                    { y: yHair,  span: 0.72, w: 0.85, dash: true,  lbl: 'HAIRLINE' },
+                    { y: yBrow,  span: 0.84, w: 1.15, dash: false, lbl: 'BROW LINE' },
+                    { y: yNose,  span: 0.74, w: 1.00, dash: false, lbl: 'NOSE BASE' },
+                    { y: yMouth, span: 0.56, w: 0.75, dash: true,  lbl: 'MOUTH LINE' }
+                ];
+                thirdDefs.forEach(td => {
+                    curves.push(sampleCurve(proj, t => {
+                        const u = (t - 0.5) * 2;
+                        const x = u * td.span * jW;
+                        return [x, td.y, faceZ(x, td.y)];
+                    }, 24, 'thirds', td.w, td.dash));
+                    labels.push({ p: proj(td.span * jW * 0.96, td.y, faceZ(td.span * jW * 0.96, td.y)), text: td.lbl, group: 'thirds' });
+                });
+
+                // =================================================================
+                // LAYER 3: GLABELLA KEYSTONE, BROW ARCH & ORBITAL EYE SOCKETS
+                // =================================================================
+                // Glabella Keystone trapezoid between brows
+                curves.push(sampleCurve(proj, t => {
+                    const segs = [
+                        [-0.14, yBrow - 0.10], [0.14, yBrow - 0.10],
+                        [0.09,  yBrow + 0.12], [-0.09, yBrow + 0.12],
+                        [-0.14, yBrow - 0.10]
+                    ];
+                    const pos = t * 4;
+                    const idx = Math.min(3, Math.floor(pos));
+                    const f = pos - idx;
+                    const x = segs[idx][0] * (1 - f) + segs[idx + 1][0] * f;
+                    const y = segs[idx][1] * (1 - f) + segs[idx + 1][1] * f;
+                    return [x, y, faceZ(x, y) + 0.03];
+                }, 20, 'eyes', 1.1, false));
+                labels.push({ p: proj(0, yBrow - 0.16, faceZ(0, yBrow - 0.16) + 0.04), text: 'KEYSTONE', group: 'eyes' });
+
+                for (const side of [-1, 1]) {
+                    // Flowing Reilly Brow Arch sweeping from keystone to temporal ridge
+                    curves.push(sampleCurve(proj, t => {
+                        const x = side * (0.12 + t * 0.64 * jW);
+                        const arch = -Math.sin(t * Math.PI * 0.88) * 0.10;
+                        const y = yBrow + arch + t * 0.05;
+                        return [x, y, faceZ(x, y) + 0.02];
+                    }, 18, 'eyes', 1.15, false));
+
+                    // Orbital Eye-Socket Cavity Oval (upper & lower cheek-bag rhythm)
+                    curves.push(sampleCurve(proj, t => {
+                        const a = t * Math.PI * 2;
+                        const cx = side * 0.36 * (0.6 + 0.4 * jW);
+                        const cy = yEye + 0.02;
+                        const x = cx + Math.cos(a) * 0.22 * (0.6 + 0.4 * jW);
+                        const y = cy + Math.sin(a) * 0.14;
+                        return [x, y, faceZ(x, y) + 0.01];
+                    }, 28, 'eyes', 0.9, false));
+
+                    // Crisp Eye-Axis & Eyelid Curve inside socket
+                    curves.push(sampleCurve(proj, t => {
+                        const u = (t - 0.5) * 2;
+                        const cx = side * 0.36 * (0.6 + 0.4 * jW);
+                        const x = cx + u * 0.16 * (0.6 + 0.4 * jW);
+                        const y = yEye - (1 - u * u) * 0.045;
+                        return [x, y, faceZ(x, y) + 0.02];
+                    }, 14, 'eyes', 1.0, false));
+                }
+
+                // =================================================================
+                // LAYER 4: SIGNATURE REILLY EAR-TO-CHIN & ZYGOMATIC CHEEKBONE LOOPS
+                // =================================================================
+                for (const side of [-1, 1]) {
+                    // Primary Reilly Rhythm #1: Top of Ear -> Zygomatic Cheekbone -> Side of Chin
+                    curves.push(sampleCurve(proj, t => {
+                        // Sweeping C-curve wrapping from ear top forward over cheekbone down to chin corner
+                        const p0 = [side * 0.78 * jW, yBrow + 0.02, -0.10];
+                        const p1 = [side * 0.66 * jW, yNose - 0.04,  0.64];
+                        const p2 = [side * 0.44 * jW, yMouth + 0.12, 0.74];
+                        const p3 = [side * 0.16 * jW, yChin - 0.02,  0.74];
+                        const u = 1 - t;
+                        const x = u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0];
+                        const y = u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1];
+                        const z = u*u*u*p0[2] + 3*u*u*t*p1[2] + 3*u*t*t*p2[2] + t*t*t*p3[2];
+                        return [x, y, z];
+                    }, 28, 'cheeks', 1.15, false));
+
+                    // Primary Reilly Rhythm #2: Inner Corner of Eye -> Nasal-Labial / Cheek Pad -> Jaw
+                    curves.push(sampleCurve(proj, t => {
+                        const p0 = [side * 0.14,      yEye + 0.08,  faceZ(side * 0.14, yEye + 0.08) + 0.02];
+                        const p1 = [side * 0.42 * jW, yNose - 0.02, faceZ(side * 0.42 * jW, yNose) + 0.02];
+                        const p2 = [side * 0.56 * jW, yMouth + 0.06, 0.52];
+                        const p3 = [side * 0.68 * jW, yBrow + 0.44, -0.04];
+                        const u = 1 - t;
+                        return [
+                            u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0],
+                            u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1],
+                            u*u*u*p0[2] + 3*u*u*t*p1[2] + 3*u*t*t*p2[2] + t*t*t*p3[2]
+                        ];
+                    }, 24, 'cheeks', 0.85, false));
+
+                    // Forehead Temple Rhythm sweeping from brow outer corner up to hairline
+                    curves.push(sampleCurve(proj, t => {
+                        const x = side * (0.72 * jW - t * 0.24 * jW);
+                        const y = yBrow - t * (yBrow - yHair) * 1.05;
+                        return [x, y, faceZ(x, y) - 0.02];
+                    }, 14, 'cheeks', 0.85, false));
+                }
+
+                // =================================================================
+                // LAYER 5: MUZZLE CYLINDER (MOUTH BARREL), NOSE & CHIN SHIELD
+                // =================================================================
+                // Signature Reilly Muzzle Oval: wraps from nose base around corners of mouth to chin crease
+                curves.push(sampleCurve(proj, t => {
+                    const a = t * Math.PI * 2;
+                    const rx = 0.36 * mW * (0.65 + 0.35 * jW);
+                    const cy = (yNose + yChin) * 0.49;
+                    const ry = (yChin - yNose) * 0.48;
+                    const x = Math.cos(a) * rx;
+                    const y = cy + Math.sin(a) * ry;
+                    return [x, y, faceZ(x, y) + 0.04];
+                }, 36, 'muzzle', 1.2, false));
+                labels.push({ p: proj(0.40 * mW, yMouth, faceZ(0.40 * mW, yMouth) + 0.05), text: 'MUZZLE', group: 'muzzle' });
+
+                // Nose Keystone -> Bridge -> Ball & Wings
+                for (const side of [-1, 1]) {
+                    curves.push(sampleCurve(proj, t => {
+                        const x = side * (0.085 + t * 0.095 * mW);
+                        const y = (yBrow + 0.12) * (1 - t) + (yNose - 0.03) * t;
+                        const z = faceZ(x, y) + 0.04 + t * 0.14;
+                        return [x, y, z];
+                    }, 14, 'muzzle', 0.95, false));
+                }
+                // Nose Base Wing Curve
+                curves.push(sampleCurve(proj, t => {
+                    const u = (t - 0.5) * 2;
+                    const x = u * 0.21 * mW;
+                    const y = yNose - (1 - u * u) * 0.035;
+                    const z = faceZ(x, y) + 0.05 + (1 - u * u) * 0.15;
+                    return [x, y, z];
+                }, 16, 'muzzle', 1.1, false));
+
+                // Mouth Bow & Lower Lip Cushion Rhythm
+                curves.push(sampleCurve(proj, t => {
+                    const u = (t - 0.5) * 2;
+                    const x = u * 0.30 * mW;
+                    const y = yMouth + (u * u) * 0.025;
+                    return [x, y, faceZ(x, y) + 0.055];
+                }, 18, 'muzzle', 1.15, false));
+
+                // Chin Shield Cup Rhythm
+                curves.push(sampleCurve(proj, t => {
+                    const u = (t - 0.5) * 2;
+                    const x = u * 0.20 * jW;
+                    const y = yChin - 0.12 + (1 - u * u) * 0.06;
+                    return [x, y, faceZ(x, y) + 0.04];
+                }, 14, 'muzzle', 0.85, false));
+
+                // =================================================================
+                // LAYER 6: NECK CYLINDER, SCM V-SWEEP & CLAVICLE RHYTHM
+                // =================================================================
+                const yPit = yChin + 0.62;
+                for (const side of [-1, 1]) {
+                    // Outer Neck Cylinder Contour
+                    curves.push(sampleCurve(proj, t => {
+                        const x = side * (0.48 * jW + t * 0.08);
+                        const y = (yMouth + 0.12) * (1 - t) + (yPit + 0.08) * t;
+                        const z = -0.18 + t * 0.06;
+                        return [x, y, z];
+                    }, 16, 'neck', 1.0, false));
+
+                    // Sternocleidomastoid (SCM) Ribbon from behind ear -> Pit of Neck
+                    curves.push(sampleCurve(proj, t => {
+                        const p0 = [side * 0.66 * jW, yNose + 0.10, -0.22];
+                        const p1 = [side * 0.42 * jW, yChin + 0.15,  0.04];
+                        const p2 = [side * 0.06,      yPit,          0.32];
+                        const u = 1 - t;
+                        return [
+                            u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0],
+                            u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1],
+                            u*u*p0[2] + 2*u*t*p1[2] + t*t*p2[2]
+                        ];
+                    }, 20, 'neck', 1.15, false));
+
+                    // Trapezius & Shoulder Sweep
+                    curves.push(sampleCurve(proj, t => {
+                        const x = side * (0.50 * jW + t * 0.95);
+                        const y = (yChin + 0.18) + Math.pow(t, 0.8) * 0.56;
+                        const z = -0.22 + t * 0.12;
+                        return [x, y, z];
+                    }, 16, 'neck', 0.9, false));
+
+                    // Clavicle Rhythm from Pit of Neck outward
+                    curves.push(sampleCurve(proj, t => {
+                        const x = side * (0.06 + t * 1.10);
+                        const y = yPit + Math.sin(t * Math.PI) * 0.05 + t * 0.08;
+                        const z = 0.30 - t * 0.22;
+                        return [x, y, z];
+                    }, 14, 'neck', 0.85, true));
+                }
+                labels.push({ p: proj(0, yPit + 0.12, 0.34), text: 'PIT OF NECK', group: 'neck' });
+
+                // =================================================================
+                // OPTIONAL LAYER 7: ASARO FRONT-TO-SIDE PLANE BREAK
+                // =================================================================
+                for (const side of [-1, 1]) {
+                    curves.push(sampleCurve(proj, t => {
+                        const pts3 = [
+                            [side * 0.54 * jW, yHair,         faceZ(side * 0.54 * jW, yHair)],
+                            [side * 0.66 * jW, yBrow,         faceZ(side * 0.66 * jW, yBrow)],
+                            [side * 0.60 * jW, yNose - 0.08,  faceZ(side * 0.60 * jW, yNose) + 0.02],
+                            [side * 0.42 * jW, yMouth + 0.16, faceZ(side * 0.42 * jW, yMouth) + 0.02],
+                            [side * 0.18 * jW, yChin,         0.74]
+                        ];
+                        const pos = t * 4;
+                        const i = Math.min(3, Math.floor(pos));
+                        const f = pos - i;
+                        return [
+                            pts3[i][0] * (1 - f) + pts3[i + 1][0] * f,
+                            pts3[i][1] * (1 - f) + pts3[i + 1][1] * f,
+                            pts3[i][2] * (1 - f) + pts3[i + 1][2] * f
+                        ];
+                    }, 24, 'planes', 1.15, true));
+                }
+
+                // Interactive Direct-Manipulation Handles
+                const handles = {
+                    move: proj(0, -0.18, 0.10),
+                    nose: proj(0, yNose - 0.06, faceZ(0, yNose) + 0.18),
+                    chin: proj(0, yChin, 0.74)
+                };
+
+                return { curves, labels, handles, crCenter: cCenter, crRad };
+            }
+
+            /* =========================================================================
+               4. RENDERER (SHARED BY LIVE CANVAS, STUDY PNG, TRANSPARENT PNG & SVG)
+               ========================================================================= */
+            function isGroupVisible(group) {
+                if (state.viewMode === 'steps') {
+                    const stepMap = { cranium: 1, thirds: 2, eyes: 3, cheeks: 4, muzzle: 5, neck: 6, planes: 7, labels: 7 };
+                    return (stepMap[group] || 6) <= state.stepNum;
+                }
+                return !!state.layers[group];
+            }
+
+            function getInkStrokeColor() {
+                if (state.inkStyle === 'crimson') return '#D9264B';
+                if (state.inkStyle === 'cobalt')  return '#1D4ED8';
+                if (state.inkStyle === 'npb')     return '#4FA3D1';
+                return '#1D1D1F'; // halo core
+            }
+
+            function renderSceneToContext(ctx, W, H, opts) {
+                const {
+                    transparent = false,
+                    forceTracePaper = false,
+                    drawHandles = true,
+                    scaleLineMul = 1
+                } = opts || {};
+
+                ctx.save();
+                if (!transparent) {
+                    ctx.fillStyle = forceTracePaper || state.viewMode === 'trace' ? '#FFFFFF' : '#F4F1EC';
+                    ctx.fillRect(0, 0, W, H);
+                } else {
+                    ctx.clearRect(0, 0, W, H);
+                }
+
+                // 1. Reference Portrait Photo (cover-fit cleanly inside canvas)
+                if (!transparent && !forceTracePaper && state.viewMode !== 'trace' && state.photoImg && state.photoOpacity > 0.005) {
+                    const img = state.photoImg;
+                    const iw = img.naturalWidth || img.width;
+                    const ih = img.naturalHeight || img.height;
+                    const sc = Math.min(W / iw, H / ih);
+                    const dw = iw * sc, dh = ih * sc;
+                    ctx.save();
+                    ctx.globalAlpha = state.photoOpacity;
+                    if (state.photoBW) ctx.filter = 'grayscale(100%) contrast(106%)';
+                    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+                    ctx.filter = 'none';
+                    ctx.restore();
+                }
+
+                // 2. Build & Draw 3D Projected Reilly Abstraction
+                const geo = buildReillyGeometry(W, H);
+                const strokeCol = getInkStrokeColor();
+                const isHalo = state.inkStyle === 'halo' && !forceTracePaper && state.viewMode !== 'trace';
+                const baseLw = state.lineWidth * scaleLineMul;
+
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                geo.curves.forEach(curve => {
+                    if (!isGroupVisible(curve.group)) return;
+                    const pts = curve.pts;
+                    if (pts.length < 2) return;
+
+                    // Average depth determines subtle front/back alpha cue
+                    let avgZ = 0;
+                    for (let i = 0; i < pts.length; i++) avgZ += pts[i].z;
+                    avgZ /= pts.length;
+                    const depthAlpha = curve.group === 'cranium' ? 0.90 : clamp(0.42 + (avgZ + 0.5) * 0.55, 0.30, 1.0);
+
+                    const drawPath = () => {
+                        ctx.beginPath();
+                        ctx.moveTo(pts[0].x, pts[0].y);
+                        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+                        ctx.stroke();
+                    };
+
+                    ctx.save();
+                    ctx.setLineDash(curve.dashed ? [6 * scaleLineMul, 5 * scaleLineMul] : []);
+                    if (isHalo) {
+                        ctx.globalAlpha = depthAlpha * 0.9;
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                        ctx.lineWidth = baseLw * curve.weight + 2.6 * scaleLineMul;
+                        drawPath();
+                    }
+                    ctx.globalAlpha = depthAlpha;
+                    ctx.strokeStyle = strokeCol;
+                    ctx.lineWidth = baseLw * curve.weight;
+                    drawPath();
+                    ctx.restore();
+                });
+
+                // Optional Anatomy Labels
+                if (state.layers.labels && state.viewMode !== 'steps') {
+                    ctx.save();
+                    const fs = Math.max(9, Math.round(10 * scaleLineMul));
+                    ctx.font = `600 ${fs}px Inter, sans-serif`;
+                    ctx.textBaseline = 'middle';
+                    geo.labels.forEach(item => {
+                        if (!isGroupVisible(item.group)) return;
+                        const tw = ctx.measureText(item.text).width;
+                        const lx = item.p.x + 8 * scaleLineMul;
+                        const ly = item.p.y;
+                        ctx.fillStyle = 'rgba(29, 29, 31, 0.82)';
+                        ctx.fillRect(lx - 4, ly - fs * 0.65, tw + 8, fs * 1.3);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillText(item.text, lx, ly);
+                    });
+                    ctx.restore();
+                }
+
+                // 3. Interactive Direct-Manipulation Handles (Hidden on exports)
+                if (drawHandles && state.showHandles) {
+                    const hDefs = [
+                        { key: 'move', pt: geo.handles.move, label: 'MOVE' },
+                        { key: 'nose', pt: geo.handles.nose, label: 'NOSE (3D)' },
+                        { key: 'chin', pt: geo.handles.chin, label: 'CHIN' }
+                    ];
+                    hDefs.forEach(h => {
+                        const isAct = activeHandle === h.key || hoveredHandle === h.key;
+                        const sz = isAct ? 14 : 11;
+                        ctx.save();
+                        ctx.fillStyle = isAct ? '#1D1D1F' : '#FFFFFF';
+                        ctx.strokeStyle = isAct ? '#FFFFFF' : '#1D1D1F';
+                        ctx.lineWidth = 2;
+                        ctx.fillRect(h.pt.x - sz / 2, h.pt.y - sz / 2, sz, sz);
+                        ctx.strokeRect(h.pt.x - sz / 2, h.pt.y - sz / 2, sz, sz);
+
+                        ctx.font = '600 9px Inter, sans-serif';
+                        const tw = ctx.measureText(h.label).width;
+                        const tx = h.pt.x + sz / 2 + 6;
+                        const ty = h.pt.y;
+                        ctx.fillStyle = 'rgba(29, 29, 31, 0.82)';
+                        ctx.fillRect(tx - 3, ty - 7, tw + 6, 14);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(h.label, tx, ty + 0.5);
+                        ctx.restore();
+                    });
+                }
+
+                ctx.restore();
+                return geo;
+            }
+
+            let dispW = 600, dispH = 720;
+            let lastGeo = null;
+
+            function renderStage() {
+                const rect = stageArea.getBoundingClientRect();
+                const availW = Math.max(240, rect.width - 32);
+                const availH = Math.max(240, rect.height - 32);
+
+                let asp = 4 / 5;
+                if (state.photoImg && state.viewMode !== 'trace') {
+                    const iw = state.photoImg.naturalWidth || state.photoImg.width;
+                    const ih = state.photoImg.naturalHeight || state.photoImg.height;
+                    asp = clamp(iw / Math.max(1, ih), 0.45, 2.0);
+                }
+
+                if (availW / availH > asp) {
+                    dispH = Math.floor(availH);
+                    dispW = Math.floor(availH * asp);
+                } else {
+                    dispW = Math.floor(availW);
+                    dispH = Math.floor(availW / asp);
+                }
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.style.width = dispW + 'px';
+                canvas.style.height = dispH + 'px';
+                canvas.width = Math.round(dispW * dpr);
+                canvas.height = Math.round(dispH * dpr);
+
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                lastGeo = renderSceneToContext(ctx, dispW, dispH, { drawHandles: true, scaleLineMul: 1 });
+            }
+
+            /* =========================================================================
+               5. DIRECT ON-CANVAS HANDLE DRAGGING (MOVE, 3D YAW/PITCH, SCALE/ROLL)
+               ========================================================================= */
+            let activeHandle = null;
+            let hoveredHandle = null;
+            let dragStart = null;
+
+            function hitTestHandle(px, py) {
+                if (!lastGeo || !state.showHandles) return null;
+                for (const key of ['nose', 'chin', 'move']) {
+                    const h = lastGeo.handles[key];
+                    if (Math.hypot(h.x - px, h.y - py) < 18) return key;
+                }
+                return null;
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return;
+                const r = canvas.getBoundingClientRect();
+                const px = e.clientX - r.left;
+                const py = e.clientY - r.top;
+                const hit = hitTestHandle(px, py);
+                activeHandle = hit || 'move';
+                dragStart = {
+                    px, py,
+                    cx: state.cx, cy: state.cy,
+                    yaw: state.yaw, pitch: state.pitch,
+                    roll: state.roll, scalePct: state.scalePct
+                };
+                canvas.setPointerCapture(e.pointerId);
+                canvas.style.cursor = 'grabbing';
+                renderStage();
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                const px = e.clientX - r.left;
+                const py = e.clientY - r.top;
+
+                if (activeHandle && dragStart) {
+                    const dx = px - dragStart.px;
+                    const dy = py - dragStart.py;
+                    if (activeHandle === 'move') {
+                        state.cx = clamp(dragStart.cx + dx / r.width, 0.12, 0.88);
+                        state.cy = clamp(dragStart.cy + dy / r.height, 0.12, 0.88);
+                    } else if (activeHandle === 'nose') {
+                        // Dragging Nose smoothly turns 3D Yaw and Pitch!
+                        state.yaw   = clamp(Math.round(dragStart.yaw + dx * 0.42), -62, 62);
+                        state.pitch = clamp(Math.round(dragStart.pitch - dy * 0.34), -32, 32);
+                    } else if (activeHandle === 'chin') {
+                        // Dragging Chin adjusts scale vertically and roll horizontally
+                        state.scalePct = clamp(Math.round(dragStart.scalePct + dy * 0.48), 35, 185);
+                        state.roll     = clamp(Math.round(dragStart.roll - dx * 0.32), -35, 35);
+                    }
+                    renderInspector();
+                    renderStage();
+                } else {
+                    const hit = hitTestHandle(px, py);
+                    if (hit !== hoveredHandle) {
+                        hoveredHandle = hit;
+                        canvas.style.cursor = hit ? 'grab' : 'move';
+                        renderStage();
+                    }
+                }
+            });
+
+            function endDrag(e) {
+                if (!activeHandle) return;
+                activeHandle = null;
+                dragStart = null;
+                canvas.style.cursor = hoveredHandle ? 'grab' : 'move';
+                try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+                renderStage();
+            }
+            canvas.addEventListener('pointerup', endDrag);
+            canvas.addEventListener('pointercancel', endDrag);
+
+            /* =========================================================================
+               6. SYNTHETIC SCULPTED DEMO PORTRAITS (FRONT, 3/4, TILTED)
+               ========================================================================= */
+            function buildSculptedDemoPortrait(kind) {
+                // Draws a realistic classical atelier plaster-bust portrait lit from upper-left
+                // matched cleanly to our 3D Reilly pose so users immediately see how rhythms lock onto anatomy!
+                const w = 720, h = 900;
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const ctx = c.getContext('2d');
+
+                // Warm studio tonal background
+                const bg = ctx.createRadialGradient(w * 0.35, h * 0.3, 40, w * 0.5, h * 0.5, w * 0.85);
+                bg.addColorStop(0, '#58534E');
+                bg.addColorStop(1, '#292624');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                const cfg = kind === '34'
+                    ? { yaw: 28, pitch: -4, roll: 0, cx: 0.48, cy: 0.43, scale: 102 }
+                    : (kind === 'tilt'
+                        ? { yaw: -20, pitch: 14, roll: -10, cx: 0.51, cy: 0.45, scale: 98 }
+                        : { yaw: 0, pitch: 0, roll: 0, cx: 0.50, cy: 0.43, scale: 102 });
+
+                // Apply pose before rendering matching sculpted bust
+                state.yaw = cfg.yaw;
+                state.pitch = cfg.pitch;
+                state.roll = cfg.roll;
+                state.cx = cfg.cx;
+                state.cy = cfg.cy;
+                state.scalePct = cfg.scale;
+
+                const proj = makeProjector(w, h);
+
+                function poly(pts3, fill) {
+                    const p2 = pts3.map(p => proj(p[0], p[1], p[2]));
+                    ctx.fillStyle = fill;
+                    ctx.beginPath();
+                    ctx.moveTo(p2[0].x, p2[0].y);
+                    for (let i = 1; i < p2.length; i++) ctx.lineTo(p2[i].x, p2[i].y);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Shoulders & Neck
+                poly([[-1.45, 2.1, -0.2], [1.45, 2.1, -0.2], [0.65, 1.55, -0.25], [-0.65, 1.55, -0.25]], '#7B695B');
+                poly([[-0.48, 0.9, -0.18], [0.48, 0.9, -0.18], [0.55, 1.9, -0.12], [-0.55, 1.9, -0.12]], '#9A8472');
+                // Neck cast shadow under chin
+                poly([[-0.46, 1.05, 0.0], [0.46, 1.05, 0.0], [0.36, 1.58, 0.14], [-0.36, 1.58, 0.14]], 'rgba(42, 32, 28, 0.65)');
+
+                // Main Head Cranium + Jaw Egg
+                const headCenter = proj(0, 0.12, 0.05);
+                const headTop = proj(0, -1.0, 0);
+                const headBot = proj(0, 1.28, 0.72);
+                const headL = proj(-0.92, 0.0, 0.1);
+                const headR = proj(0.92, 0.0, 0.1);
+
+                const lit = ctx.createRadialGradient(
+                    headCenter.x - 75, headCenter.y - 95, 24,
+                    headCenter.x + 25, headCenter.y + 30, Math.abs(headBot.y - headTop.y) * 0.72
+                );
+                lit.addColorStop(0, '#F0DFCE');
+                lit.addColorStop(0.52, '#C8AC95');
+                lit.addColorStop(1, '#5C483C');
+
+                ctx.save();
+                ctx.fillStyle = lit;
+                ctx.beginPath();
+                // Sculpt organic head contour from 3D rim points
+                const contour = [
+                    [0, -1.02, 0.0], [0.68, -0.82, 0.0], [0.94, -0.22, 0.0],
+                    [0.82, 0.35, 0.05], [0.68, 0.88, 0.20], [0.28, 1.22, 0.62],
+                    [0, 1.28, 0.74], [-0.28, 1.22, 0.62], [-0.68, 0.88, 0.20],
+                    [-0.82, 0.35, 0.05], [-0.94, -0.22, 0.0], [-0.68, -0.82, 0.0]
+                ].map(p => proj(p[0], p[1], p[2]));
+
+                ctx.moveTo(contour[0].x, contour[0].y);
+                for (let i = 0; i < contour.length; i++) {
+                    const p1 = contour[i];
+                    const p2 = contour[(i + 1) % contour.length];
+                    ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                // Sculpted Eye Socket Shadows (classic Reilly/Asaro shading)
+                for (const side of [-1, 1]) {
+                    const ec = proj(side * 0.36, 0.14, 0.86);
+                    const gEye = ctx.createRadialGradient(ec.x, ec.y, 4, ec.x, ec.y, 44);
+                    gEye.addColorStop(0, 'rgba(54, 38, 32, 0.62)');
+                    gEye.addColorStop(1, 'rgba(54, 38, 32, 0)');
+                    ctx.fillStyle = gEye;
+                    ctx.beginPath(); ctx.ellipse(ec.x, ec.y, 42, 26, 0, 0, Math.PI * 2); ctx.fill();
+
+                    // Iris accent
+                    const ir = proj(side * 0.36, 0.15, 0.88);
+                    ctx.fillStyle = 'rgba(42, 34, 30, 0.72)';
+                    ctx.beginPath(); ctx.arc(ir.x, ir.y, 9, 0, Math.PI * 2); ctx.fill();
+                }
+
+                // Sculpted Nose Light Ridge & Underplane Shadow
+                const nTop = proj(0, 0.08, 0.96);
+                const nTip = proj(0, 0.56, 1.12);
+                const nL = proj(-0.18, 0.59, 0.96);
+                const nR = proj(0.18, 0.59, 0.96);
+                ctx.fillStyle = 'rgba(252, 240, 228, 0.55)';
+                ctx.beginPath();
+                ctx.moveTo(nTop.x - 8, nTop.y); ctx.lineTo(nTop.x + 8, nTop.y);
+                ctx.lineTo(nTip.x + 12, nTip.y); ctx.lineTo(nTip.x - 12, nTip.y);
+                ctx.closePath(); ctx.fill();
+
+                ctx.fillStyle = 'rgba(56, 38, 32, 0.58)';
+                ctx.beginPath();
+                ctx.moveTo(nL.x, nL.y); ctx.lineTo(nTip.x, nTip.y + 4);
+                ctx.lineTo(nR.x, nR.y); ctx.lineTo(nTip.x, nTip.y + 18);
+                ctx.closePath(); ctx.fill();
+
+                // Upper Lip Shadow & Lower Lip Cushion Highlight
+                const mL = proj(-0.28, 0.88, 0.86);
+                const mC = proj(0, 0.87, 0.94);
+                const mR = proj(0.28, 0.88, 0.86);
+                ctx.fillStyle = 'rgba(110, 56, 52, 0.55)';
+                ctx.beginPath();
+                ctx.moveTo(mL.x, mL.y); ctx.quadraticCurveTo(mC.x, mC.y - 12, mR.x, mR.y);
+                ctx.quadraticCurveTo(mC.x, mC.y + 5, mL.x, mL.y);
+                ctx.fill();
+
+                const chinSh = proj(0, 1.04, 0.88);
+                ctx.fillStyle = 'rgba(58, 40, 34, 0.35)';
+                ctx.beginPath(); ctx.ellipse(chinSh.x, chinSh.y, 26, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+                ctx.restore();
+
+                state.photoImg = c;
+                state.demoType = kind;
+                renderAll();
+            }
+
+            function handlePhotoUpload(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Please select an image file (PNG, JPG, WebP)');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        state.photoImg = img;
+                        state.demoType = 'custom';
+                        state.cx = 0.5; state.cy = 0.44;
+                        state.viewMode = 'overlay';
+                        renderAll();
+                        showToast('Loaded portrait — drag MOVE, NOSE & CHIN handles to align Reilly rhythms');
+                    };
+                    img.onerror = () => showToast('Could not decode image');
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => showToast('Could not read file');
+                reader.readAsDataURL(file);
+            }
+
+            /* =========================================================================
+               7. INSPECTOR UI SYNC
+               ========================================================================= */
+            function renderInspector() {
+                modeOverlayBtn.classList.toggle('is-active', state.viewMode === 'overlay');
+                modeStepsBtn.classList.toggle('is-active', state.viewMode === 'steps');
+                modeTraceBtn.classList.toggle('is-active', state.viewMode === 'trace');
+                modeOverlayBtn.setAttribute('aria-selected', String(state.viewMode === 'overlay'));
+                modeStepsBtn.setAttribute('aria-selected', String(state.viewMode === 'steps'));
+                modeTraceBtn.setAttribute('aria-selected', String(state.viewMode === 'trace'));
+
+                demoFrontBtn.classList.toggle('is-active', state.demoType === 'front');
+                demo34Btn.classList.toggle('is-active', state.demoType === '34');
+                demoTiltBtn.classList.toggle('is-active', state.demoType === 'tilt');
+
+                stepBar.hidden = state.viewMode !== 'steps';
+                stepDesc.textContent = STEP_DESCRIPTIONS[state.stepNum] || '';
+                document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.step) === state.stepNum));
+
+                yawSlider.value = state.yaw;       yawVal.textContent = `${state.yaw}°`;
+                pitchSlider.value = state.pitch;   pitchVal.textContent = `${state.pitch}°`;
+                rollSlider.value = state.roll;     rollVal.textContent = `${state.roll}°`;
+                scaleSlider.value = state.scalePct; scaleVal.textContent = `${state.scalePct}%`;
+
+                jawLenSlider.value = state.jawLenPct; jawLenVal.textContent = `${state.jawLenPct}%`;
+                jawWSlider.value = state.jawWPct;     jawWVal.textContent = `${state.jawWPct}%`;
+                muzzleSlider.value = state.muzzlePct; muzzleVal.textContent = `${state.muzzlePct}%`;
+                archetypeTag.textContent = ARCHETYPES[state.archetype] ? ARCHETYPES[state.archetype].label : 'Custom';
+
+                document.querySelectorAll('.arch-btn').forEach(b => b.classList.toggle('is-active', b.dataset.arch === state.archetype));
+                document.querySelectorAll('.layer-btn').forEach(b => {
+                    b.classList.toggle('is-active', !!state.layers[b.dataset.layer]);
+                    b.disabled = state.viewMode === 'steps';
+                });
+                document.querySelectorAll('.ink-btn').forEach(b => b.classList.toggle('is-active', b.dataset.ink === state.inkStyle));
+
+                toggleHandlesBtn.textContent = state.showHandles ? 'HANDLES: ON' : 'HANDLES: OFF';
+                toggleHandlesBtn.classList.toggle('is-active', state.showHandles);
+
+                bwPhotoBtn.textContent = state.photoBW ? 'PHOTO B&W: ON' : 'PHOTO B&W: OFF';
+                bwPhotoBtn.classList.toggle('is-active', state.photoBW);
+
+                photoOpSlider.value = Math.round(state.photoOpacity * 100);
+                photoOpVal.textContent = `${Math.round(state.photoOpacity * 100)}%`;
+                photoOpSlider.disabled = state.viewMode === 'trace' || !state.photoImg;
+
+                lineWSlider.value = state.lineWidth;
+                lineWVal.textContent = `${state.lineWidth.toFixed(1)} px`;
+
+                stageMetaReadout.innerHTML = `<strong>Yaw ${state.yaw}° · Pitch ${state.pitch}° · Roll ${state.roll}°</strong> · ${archetypeTag.textContent}`;
+            }
+
+            function renderAll() {
+                renderInspector();
+                renderStage();
+            }
+
+            /* =========================================================================
+               8. HIGH-RES EXPORTS (STUDY GUIDE PNG, TRANSPARENT PROCREATE PNG, TRACING SHEET, SVG)
+               ========================================================================= */
+            function downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1400);
+            }
+
+            function getExportSize() {
+                const asp = dispW / Math.max(1, dispH);
+                const maxEdge = 2048;
+                return asp >= 1
+                    ? { w: maxEdge, h: Math.round(maxEdge / asp) }
+                    : { w: Math.round(maxEdge * asp), h: maxEdge };
+            }
+
+            function exportPng(mode) {
+                const { w, h } = getExportSize();
+                const cvs = document.createElement('canvas');
+                cvs.width = w; cvs.height = h;
+                const ctx = cvs.getContext('2d');
+                const scaleMul = w / Math.max(300, dispW);
+
+                renderSceneToContext(ctx, w, h, {
+                    transparent: mode === 'alpha',
+                    forceTracePaper: mode === 'trace',
+                    drawHandles: false,
+                    scaleLineMul: scaleMul
+                });
+
+                cvs.toBlob(blob => {
+                    if (blob) {
+                        const slug = mode === 'alpha' ? 'transparent-layer' : (mode === 'trace' ? 'tracing-sheet' : 'study-guide');
+                        downloadBlob(blob, `reilly-method-${slug}-${w}x${h}.png`);
+                        showToast(`Exported ${slug.replace('-', ' ').toUpperCase()} (${w}×${h})`);
+                    }
+                }, 'image/png');
+            }
+
+            function exportSvg() {
+                const { w, h } = getExportSize();
+                const scaleMul = w / Math.max(300, dispW);
+                const geo = buildReillyGeometry(w, h);
+                const col = getInkStrokeColor();
+                const baseLw = state.lineWidth * scaleMul;
+
+                const pathEls = [];
+                geo.curves.forEach(curve => {
+                    if (!isGroupVisible(curve.group) || curve.pts.length < 2) return;
+                    const d = curve.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                    const dashAttr = curve.dashed ? ` stroke-dasharray="${(6 * scaleMul).toFixed(1)} ${(5 * scaleMul).toFixed(1)}"` : '';
+                    pathEls.push(`  <path d="${d}" fill="none" stroke="${col}" stroke-width="${(baseLw * curve.weight).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"${dashAttr} />`);
+                });
+
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">\n${pathEls.join('\n')}\n</svg>`;
+                downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), `reilly-method-abstraction-${state.yaw}deg.svg`);
+                showToast('Exported scalable SVG vector');
+            }
+
+            function copyPngToClipboard() {
+                const { w, h } = getExportSize();
+                const cvs = document.createElement('canvas');
+                cvs.width = w; cvs.height = h;
+                const ctx = cvs.getContext('2d');
+                renderSceneToContext(ctx, w, h, {
+                    transparent: false,
+                    forceTracePaper: state.viewMode === 'trace',
+                    drawHandles: false,
+                    scaleLineMul: w / Math.max(300, dispW)
+                });
+                cvs.toBlob(async (blob) => {
+                    if (!blob) return;
+                    try {
+                        if (navigator.clipboard && window.ClipboardItem) {
+                            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                            showToast('Copied Reilly study PNG to clipboard');
+                        } else {
+                            showToast('Clipboard copy unavailable — use Export PNG');
+                        }
+                    } catch (err) {
+                        showToast('Clipboard blocked — use Export PNG');
+                    }
+                }, 'image/png');
+            }
+
+            /* =========================================================================
+               9. EVENT WIRING
+               ========================================================================= */
+            modeOverlayBtn.addEventListener('click', () => { state.viewMode = 'overlay'; renderAll(); });
+            modeStepsBtn.addEventListener('click', () => { state.viewMode = 'steps'; renderAll(); });
+            modeTraceBtn.addEventListener('click', () => { state.viewMode = 'trace'; renderAll(); });
+
+            demoFrontBtn.addEventListener('click', () => { buildSculptedDemoPortrait('front'); showToast('Loaded Front Portrait Demo'); });
+            demo34Btn.addEventListener('click', () => { buildSculptedDemoPortrait('34'); showToast('Loaded 3/4 Portrait Demo'); });
+            demoTiltBtn.addEventListener('click', () => { buildSculptedDemoPortrait('tilt'); showToast('Loaded Tilted Upward Portrait Demo'); });
+
+            document.getElementById('upload-photo-btn').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); photoFileInput.click(); }
+            });
+
+            photoFileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) handlePhotoUpload(e.target.files[0]);
+                photoFileInput.value = '';
+            });
+
+            stageArea.addEventListener('dragover', (e) => { e.preventDefault(); stageArea.classList.add('is-dragover'); });
+            stageArea.addEventListener('dragleave', (e) => {
+                if (!stageArea.contains(e.relatedTarget)) stageArea.classList.remove('is-dragover');
+            });
+            stageArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                stageArea.classList.remove('is-dragover');
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handlePhotoUpload(e.dataTransfer.files[0]);
+                }
+            });
+
+            document.querySelectorAll('.step-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.stepNum = Number(btn.dataset.step);
+                    renderAll();
+                });
+            });
+
+            document.querySelectorAll('.pose-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.yaw = Number(btn.dataset.yaw);
+                    state.pitch = Number(btn.dataset.pitch);
+                    state.roll = Number(btn.dataset.roll);
+                    renderAll();
+                });
+            });
+
+            document.getElementById('reset-pose-btn').addEventListener('click', () => {
+                state.cx = 0.5; state.cy = 0.44;
+                state.yaw = 0; state.pitch = 0; state.roll = 0; state.scalePct = 100;
+                renderAll();
+            });
+
+            yawSlider.addEventListener('input', () => { state.yaw = parseInt(yawSlider.value, 10); renderAll(); });
+            pitchSlider.addEventListener('input', () => { state.pitch = parseInt(pitchSlider.value, 10); renderAll(); });
+            rollSlider.addEventListener('input', () => { state.roll = parseInt(rollSlider.value, 10); renderAll(); });
+            scaleSlider.addEventListener('input', () => { state.scalePct = parseInt(scaleSlider.value, 10); renderAll(); });
+
+            document.querySelectorAll('.arch-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const a = ARCHETYPES[btn.dataset.arch];
+                    if (!a) return;
+                    state.archetype = btn.dataset.arch;
+                    state.jawLenPct = a.jawLen;
+                    state.jawWPct = a.jawW;
+                    state.muzzlePct = a.muzzleW;
+                    state.browShift = a.browY;
+                    renderAll();
+                });
+            });
+
+            jawLenSlider.addEventListener('input', () => { state.jawLenPct = parseInt(jawLenSlider.value, 10); state.archetype = 'custom'; renderAll(); });
+            jawWSlider.addEventListener('input', () => { state.jawWPct = parseInt(jawWSlider.value, 10); state.archetype = 'custom'; renderAll(); });
+            muzzleSlider.addEventListener('input', () => { state.muzzlePct = parseInt(muzzleSlider.value, 10); state.archetype = 'custom'; renderAll(); });
+
+            document.querySelectorAll('.layer-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.layer;
+                    state.layers[key] = !state.layers[key];
+                    renderAll();
+                });
+            });
+
+            toggleHandlesBtn.addEventListener('click', () => { state.showHandles = !state.showHandles; renderAll(); });
+            bwPhotoBtn.addEventListener('click', () => { state.photoBW = !state.photoBW; renderAll(); });
+
+            document.querySelectorAll('.ink-btn').forEach(btn => {
+                btn.addEventListener('click', () => { state.inkStyle = btn.dataset.ink; renderAll(); });
+            });
+
+            photoOpSlider.addEventListener('input', () => {
+                state.photoOpacity = parseInt(photoOpSlider.value, 10) / 100;
+                photoOpVal.textContent = `${photoOpSlider.value}%`;
+                renderStage();
+            });
+
+            lineWSlider.addEventListener('input', () => {
+                state.lineWidth = parseFloat(lineWSlider.value);
+                lineWVal.textContent = `${state.lineWidth.toFixed(1)} px`;
+                renderStage();
+            });
+
+            document.getElementById('clear-photo-btn').addEventListener('click', () => {
+                state.photoImg = null;
+                state.demoType = 'none';
+                renderAll();
+                showToast('Switched to pure 3D Reilly mannequin mode');
+            });
+
+            document.getElementById('export-study-btn').addEventListener('click', () => exportPng('study'));
+            document.getElementById('export-alpha-btn').addEventListener('click', () => exportPng('alpha'));
+            document.getElementById('export-trace-btn').addEventListener('click', () => exportPng('trace'));
+            document.getElementById('export-svg-btn').addEventListener('click', exportSvg);
+            document.getElementById('copy-png-btn').addEventListener('click', copyPngToClipboard);
+
+            window.addEventListener('paste', (e) => {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.startsWith('image/')) {
+                        const blob = items[i].getAsFile();
+                        if (blob) { e.preventDefault(); handlePhotoUpload(blob); return; }
+                    }
+                }
+            });
+
+            window.addEventListener('resize', renderStage);
+
+            // Start immediately with the sculpted Front Portrait Demo aligned cleanly
+            buildSculptedDemoPortrait('front');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    })();
+    </script>
+</body>
+</html>
